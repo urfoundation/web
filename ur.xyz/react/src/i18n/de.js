@@ -413,6 +413,15 @@ operators: {
         metaDescription: 'Offene UR-Forschung: Routing-, Zuordnungs-, Übertragungs- und Belohnungsalgorithmen mit Quellcode und anonymen Daten, der Apex-SN1-Wettbewerb und Audits.',
         minersLink: 'Einen UR-Miner auf SN25 betreiben: was er braucht und wie er bezahlt wird',
         intro:   'Das Protokoll ist ein dezentral-natives Multi-IP-, Multi-Transport-System, das auf Millionen von Minern pro Netzbetreiber skalieren soll. Jeder Algorithmenbereich unten ist mit seinem Quellcode und, wo zutreffend, mit anonymisierten Datensätzen für unabhängige Analyse veröffentlicht.',
+        // the card for the security audit release (/research/audit), first under the intro
+        auditCard: {
+            tag: 'Sicherheitsaudit',
+            date: '29. November 2026',
+            title: 'URnetwork schließt erstes unabhängiges Sicherheitsaudit mit Cure53 ab, bestätigt seine kryptografischen Grundlagen und behebt alle Befunde',
+            body: 'Das White-Box-Review durch vier Auditoren bestätigt die Kernkryptografie von URnetwork ohne Timing-Schwachstellen über Seitenkanäle; alle neun festgestellten Protokoll- und Netzwerkprobleme wurden behoben und von Cure53 erneut verifiziert.',
+            cta: 'Die Mitteilung lesen',
+            ctaEnglish: 'Die Mitteilung lesen (auf Englisch)'
+        },
         // the card for the research report (an English page, so the link says so)
         report: {
             tag: 'Bericht',
@@ -564,10 +573,9 @@ operators: {
             intro: 'Peer-Audits des Protokolls und seiner Implementierungen.',
             tag: 'Peer-Audit',
             items: [
-                { id: 'cure53-2026', pending: true, name: 'Verschlüsselungsaudit 2026', firm: 'Cure53',
-                  tag: 'Geplant', status: 'Geplant für November – Dezember 2026',
-                  scope: 'Umfang: Design der Verschlüsselung und Korrektheit der Implementierung.',
-                  note: 'Die Ergebnisse werden von UR und Cure53 veröffentlicht.' },
+                { id: 'cure53-2026', name: 'Verschlüsselungsaudit 2026', firm: 'Cure53',
+                  status: 'Abgeschlossen im November 2026',
+                  scope: 'Umfang: Design der Verschlüsselung und Korrektheit der Implementierung.' },
                 { id: 'masa-l2-2025', name: 'MASA L2 2025', firm: 'Leviathan Security Group',
                   status: 'Abgeschlossen im Mai 2025' }
             ]

@@ -2,7 +2,7 @@ import React from 'react';
 import Section from '../Section';
 import { groupPageHref } from '../../../../astro/src/lib/route-localization.js';
 import { useLanguage } from '../../i18n';
-import { ResearchCompetition, ResearchReportCard, ResearchMethodologyCard, ResearchAreas, ResearchNotes, ResearchFoot } from '../ResearchExtras';
+import { ResearchCompetition, ResearchAuditCard, ResearchReportCard, ResearchMethodologyCard, ResearchAreas, ResearchNotes, ResearchFoot } from '../ResearchExtras';
 
 export default function Research() {
     const { t, code } = useLanguage();
@@ -11,6 +11,7 @@ export default function Research() {
             <ResearchCompetition t={t} lang={code} />
             <p>{t.research.intro}</p>
             {t.research.minersLink && <p><a href={groupPageHref('/miners', code) || '/miners'}>{t.research.minersLink}</a></p>}
+            <ResearchAuditCard t={t} lang={code} />
             <ResearchReportCard t={t} lang={code} />
             <ResearchMethodologyCard t={t} lang={code} />
             <ResearchAreas t={t} />

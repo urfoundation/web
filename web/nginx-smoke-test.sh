@@ -197,9 +197,11 @@ expect_response ur.xyz /ctf/ke 200
 expect_response ur.xyz /ctf/flags/ke.svg 200
 expect_response ur.xyz /research/2026-q3-report 200
 expect_response ur.xyz /research/methodology 200
+expect_response ur.xyz /research/audit 200
+expect_response ur.xyz /audits/cure53-urn-01-2026-11.pdf 200
 for lang in ru ar zh de es; do
     for path in /about /build /ctf /ctf/ke /dashboard /docs /docs/miner /docs/litepaper /terms /privacy /vdp \
-        /investors /investors/deck /mainnet /price /reserve /research/2026-q3-report /research/methodology; do
+        /investors /investors/deck /mainnet /price /reserve /research/2026-q3-report /research/methodology /research/audit; do
         expect_localized_page "$lang" "$path"
     done
     # the docs corpus copies of the legal documents, and the retired aliases,

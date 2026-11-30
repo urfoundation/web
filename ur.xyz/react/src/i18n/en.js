@@ -441,6 +441,15 @@ operators: {
         // a link after the intro, to /miners
         minersLink: 'Run a UR miner on SN25: what it needs and how it is paid',
         intro:   'The protocol is a decentralized-native, multi-IP, multi-transport system designed to scale to millions of miners per network operator. Each algorithm area below is published with its source and, where applicable, anonymized data sets for independent analysis.',
+        // the card for the security audit release (/research/audit), first under the intro
+        auditCard: {
+            tag: 'Security audit',
+            date: 'November 29, 2026',
+            title: 'URnetwork Completes First Independent Security Audit with Cure53, Verifying Cryptographic Foundations and Remediating All Findings',
+            body: 'Four-auditor white-box review validates URnetwork’s core cryptography with zero side-channel timing flaws; all nine identified protocol and networking issues have been resolved and re-verified by Cure53.',
+            cta: 'Read the release',
+            ctaEnglish: 'Read the release (in English)'
+        },
         // the card for the research report, under the intro
         report: {
             tag: 'Report',
@@ -608,10 +617,9 @@ operators: {
             intro: 'Peer audits of the protocol and its implementations.',
             tag: 'Peer audit',
             items: [
-                { id: 'cure53-2026', pending: true, name: 'Encryption audit 2026', firm: 'Cure53',
-                  tag: 'Scheduled', status: 'Scheduled for November – December 2026',
-                  scope: 'Scope: encryption design and implementation correctness.',
-                  note: 'Results will be published by UR and Cure53.' },
+                { id: 'cure53-2026', name: 'Encryption audit 2026', firm: 'Cure53',
+                  status: 'Completed November 2026',
+                  scope: 'Scope: encryption design and implementation correctness.' },
                 { id: 'masa-l2-2025', name: 'MASA L2 2025', firm: 'Leviathan Security Group',
                   status: 'Completed May 2025' }
             ]

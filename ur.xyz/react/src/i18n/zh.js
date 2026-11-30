@@ -411,6 +411,15 @@ operators: {
         metaDescription: '公开的 UR 研究：路由、匹配、传输与奖励算法及其源代码和匿名数据，Apex SN1 延迟竞赛，以及审计。',
         minersLink: '在 SN25 上运行 UR 矿工：需要什么，如何获得报酬',
         intro:   '协议是一个去中心化原生、多 IP、多传输的系统，旨在扩展到每个网络运营商数百万矿工的规模。下面的每个算法领域都发布了其源代码，以及（如适用）用于独立分析的匿名数据集。',
+        // the card for the security audit release (/research/audit), first under the intro
+        auditCard: {
+            tag: '安全审计',
+            date: '2026 年 11 月 29 日',
+            title: 'URnetwork 完成与 Cure53 合作的首次独立安全审计，密码学基础获得验证，所有发现的问题均已修复',
+            body: '由四名审计员进行的白盒审查验证了 URnetwork 的核心密码学，未发现任何侧信道计时缺陷；已识别的全部九个协议和网络问题均已解决，并经 Cure53 重新验证。',
+            cta: '阅读新闻稿',
+            ctaEnglish: '阅读新闻稿（英文）'
+        },
         // the card for the research report (an English page, so the link says so)
         report: {
             tag: '报告',
@@ -562,10 +571,9 @@ operators: {
             intro: '对协议及其实现的同行审计。',
             tag: '同行审计',
             items: [
-                { id: 'cure53-2026', pending: true, name: '2026 年加密审计', firm: 'Cure53',
-                  tag: '已排期', status: '计划于 2026 年 11 月至 12 月进行',
-                  scope: '范围：加密设计与实现正确性。',
-                  note: '结果将由 UR 和 Cure53 共同发布。' },
+                { id: 'cure53-2026', name: '2026 年加密审计', firm: 'Cure53',
+                  status: '已于 2026 年 11 月完成',
+                  scope: '范围：加密设计与实现正确性。' },
                 { id: 'masa-l2-2025', name: 'MASA L2 2025', firm: 'Leviathan Security Group',
                   status: '已于 2025 年 5 月完成' }
             ]

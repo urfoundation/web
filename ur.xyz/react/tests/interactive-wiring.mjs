@@ -29,7 +29,7 @@ const UR_ENV = process.env.UR_ENV || "main";
 const ASTRO_OUT = path.join(ASTRO_DIR, "build", UR_ENV);
 const OUT = path.join(__dirname, "__wiring__");
 
-const ROUTES = ["/", "/price", "/operators", "/miners", "/validators", "/research", "/terms", "/privacy", "/vdp", "/about", "/investors", "/investors/deck", "/investors/conviction-lock", "/investors/apex-competition", "/investors/our-letter-to-bittensor", "/investors/letter-to-tokenholders-september-2026", "/build", "/reserve", "/mainnet", "/ctf", "/ctf/ke", "/research/2026-q3-report", "/research/methodology",
+const ROUTES = ["/", "/price", "/operators", "/miners", "/validators", "/research", "/terms", "/privacy", "/vdp", "/about", "/investors", "/investors/deck", "/investors/conviction-lock", "/investors/apex-competition", "/investors/our-letter-to-bittensor", "/investors/letter-to-tokenholders-september-2026", "/build", "/reserve", "/mainnet", "/ctf", "/ctf/ke", "/research/2026-q3-report", "/research/methodology", "/research/audit",
   // a page of each localized page group, in German (localized-samples.mjs)
   ...localizedSamples(["de"])];
 // Same screens as the pixel test: desktop + two phones. On phones the header collapses to a

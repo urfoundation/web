@@ -280,6 +280,9 @@ function pageSourcesFor(urlPath) {
         const ctf = ['model.js', 'parts.jsx', 'Board.jsx', 'CountryIslands.jsx', 'data.js', 'og.js'].map((f) => `react/src/components/pages/ctf/${f}`);
         return ['react/src/components/pages/Ctf.jsx', 'react/src/components/pages/CtfCountry.jsx', 'react/src/components/pages/Ctf.css', ...ctf, 'react/src/data/ctf-epoch.json', 'react/src/data/ctf-local-notes.js', 'astro/src/pages/ctf.astro', 'astro/src/pages/ctf/[cc].astro'];
     }
+    if (name === 'research/audit') {
+        return ['react/src/components/pages/ResearchAudit.jsx', 'react/src/components/pages/ResearchAudit.css', 'react/public/audits/cure53-urn-01-2026-11.pdf', 'astro/src/pages/research/audit.astro'];
+    }
     if (name === 'research/methodology') {
         return ['react/src/components/pages/ResearchMethodology.jsx', 'react/src/components/ResearchLoops.jsx', 'react/src/data/research-methodology.js', 'astro/src/pages/research/methodology.astro'];
     }

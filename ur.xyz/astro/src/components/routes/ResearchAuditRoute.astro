@@ -1,0 +1,66 @@
+---
+// The security audit release, in one language: /research/audit (English,
+// pages/research/audit.astro) and /<lang>/research/audit
+// (pages/[lang]/research/audit.astro). The owner's release on Cure53's audit
+// of URnetwork's cryptography and protocols, with the report PDF, which this
+// site hosts (/audits/). Linked from the audit's card on /research in every
+// language.
+//
+// The page body is the React component the SPA renders for this route
+// (react/src/components/pages/ResearchAudit.jsx), rendered to static HTML. It
+// needs no island. Its words are the copy unit
+// react/src/i18n/pages/research-audit/.
+import Base from '../../layouts/Base.astro';
+import DisclaimerStatic from '../DisclaimerStatic.astro';
+import NavIsland from '../../islands/NavIsland.jsx';
+import FooterStatic from '../FooterStatic.astro';
+import ResearchAuditPage, { RESEARCH_AUDIT_PATH, AUDIT_PUBLISHED } from '@react/components/pages/ResearchAudit.jsx';
+import { loadPageCopy } from '@react/i18n/page-copy.js';
+import { getDict } from '../../lib/i18n.js';
+
+import '@react/components/Nav.css';
+
+interface Props {
+    lang?: string;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = (await loadPageCopy('research-audit'))(lang);
+const dict = await getDict(lang);
+
+const title = t.metaTitle;
+const description = t.description;
+const canonical = `https://ur.xyz${lang === 'en' ? '' : `/${lang}`}${RESEARCH_AUDIT_PATH}`;
+const jsonLd = [{
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    headline: t.heading,
+    description,
+    inLanguage: lang,
+    datePublished: AUDIT_PUBLISHED,
+    author: { '@id': 'https://ur.xyz/#org' },
+    publisher: { '@id': 'https://ur.xyz/#org' },
+    mainEntityOfPage: canonical,
+    url: canonical,
+}];
+---
+<Base
+    title={title}
+    description={description}
+    breadcrumbName={t.name}
+    lang={lang}
+    ogType="article"
+    article={{ publishedTime: AUDIT_PUBLISHED, author: 'UR Foundation' }}
+    jsonLd={jsonLd}
+>
+    <div class="app">
+        <DisclaimerStatic t={dict} />
+        <NavIsland activeRoute="research" lang={lang} client:idle={{ timeout: 1000 }} />
+
+        <main class="section-page">
+            <ResearchAuditPage lang={lang} />
+        </main>
+
+        <FooterStatic t={dict} lang={lang} />
+    </div>
+</Base>

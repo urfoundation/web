@@ -76,6 +76,13 @@ export const RESEARCH_REPORT_SLUGS = ['2026-q3-report'];
  */
 export const RESEARCH_METHODOLOGY_PATH = '/research/methodology';
 
+/**
+ * The security audit release (/research/audit): Cure53's audit of URnetwork,
+ * with the report PDF, under the research section. Its route name is
+ * 'research-audit'.
+ */
+export const RESEARCH_AUDIT_PATH = '/research/audit';
+
 const SECTION_SET = new Set(SECTION_ROUTES);
 const LEGAL_SET = new Set(LEGAL_ROUTES);
 const PAGE_SET = new Set(PAGE_ROUTES);
@@ -87,6 +94,7 @@ function englishPath(route) {
     if (SECTION_SET.has(route.name)) return `/${route.name}`;
     if (route.name === 'research-report') return `/research/${route.slug}`;
     if (route.name === 'research-methodology') return RESEARCH_METHODOLOGY_PATH;
+    if (route.name === 'research-audit') return RESEARCH_AUDIT_PATH;
     if (route.name === 'docs') {
         return route.slug ? `/docs/${route.slug}` : '/docs';
     }
@@ -111,6 +119,7 @@ export function parseRoute(pathname) {
     const bare = rest.replace(/^\//, '').replace(/\/$/, '');
     if (SECTION_SET.has(bare)) return { name: bare, slug: null };
     if (`/${bare}` === RESEARCH_METHODOLOGY_PATH) return { name: 'research-methodology', slug: null };
+    if (`/${bare}` === RESEARCH_AUDIT_PATH) return { name: 'research-audit', slug: null };
     if (bare.startsWith('research/') && REPORT_SET.has(bare.slice('research/'.length))) {
         return { name: 'research-report', slug: bare.slice('research/'.length) };
     }

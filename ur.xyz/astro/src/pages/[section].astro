@@ -12,7 +12,7 @@ import MinerGlobeIntro from '@react/components/MinerGlobeIntro.jsx';
 import ValidatorSim from '@react/components/ValidatorSim.jsx';
 import RoleGuide, { roleGuideBlock } from '@react/components/RoleGuide.jsx';
 import OperatorsDirectoryIsland from '../islands/OperatorsDirectoryIsland.jsx';
-import { ResearchCompetition, ResearchReportCard, ResearchMethodologyCard, ResearchAreas, ResearchNotes, ResearchFoot, competitionPhase } from '@react/components/ResearchExtras.jsx';
+import { ResearchCompetition, ResearchAuditCard, ResearchReportCard, ResearchMethodologyCard, ResearchAreas, ResearchNotes, ResearchFoot, competitionPhase } from '@react/components/ResearchExtras.jsx';
 import { RESEARCH_DEEP_LINK_SCRIPT, researchCollectionJsonLd } from '@react/components/research-areas.js';
 import en from '@react/i18n/en.js';
 import { sentenceClamp } from '../lib/meta.js';
@@ -61,6 +61,7 @@ const jsonLd = section === 'research'
                 {section === 'miners' && <MinerGlobeIntro client:load alt={sectionData.globeAlt} labels={sectionData.globeLabels} />}
                 <p>{sectionData.intro}</p>
                 {section === 'research' && sectionData.minersLink && <p><a href={'/miners'}>{sectionData.minersLink}</a></p>}
+                {section === 'research' && <ResearchAuditCard t={t} />}
                 {section === 'research' && <ResearchReportCard t={t} />}
                 {section === 'research' && <ResearchMethodologyCard t={t} />}
                 {section === 'miners' && <p>{sectionData.both}</p>}

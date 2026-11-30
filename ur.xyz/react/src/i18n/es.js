@@ -413,6 +413,15 @@ operators: {
         metaDescription: 'Investigación abierta de UR: algoritmos de enrutamiento, matching, transferencia y recompensas con código y datos anónimos, el concurso Apex SN1 y auditorías.',
         minersLink: 'Ejecuta un minero de UR en SN25: qué necesita y cómo se le paga',
         intro:   'El protocolo es un sistema nativo descentralizado, multi-IP y multi-transporte diseñado para escalar a millones de mineros por operador de red. Cada área algorítmica a continuación se publica con su código fuente y, cuando corresponde, conjuntos de datos anonimizados para análisis independiente.',
+        // the card for the security audit release (/research/audit), first under the intro
+        auditCard: {
+            tag: 'Auditoría de seguridad',
+            date: '29 de noviembre de 2026',
+            title: 'URnetwork completa su primera auditoría de seguridad independiente con Cure53, que verifica sus fundamentos criptográficos, y corrige todos los hallazgos',
+            body: 'La revisión de caja blanca realizada por cuatro auditores valida la criptografía central de URnetwork sin ningún fallo de temporización por canal lateral; los nueve problemas de protocolo y de red identificados se han resuelto y Cure53 los ha verificado de nuevo.',
+            cta: 'Leer el comunicado',
+            ctaEnglish: 'Leer el comunicado (en inglés)'
+        },
         // the card for the research report (an English page, so the link says so)
         report: {
             tag: 'Informe',
@@ -564,10 +573,9 @@ operators: {
             intro: 'Auditorías de pares del protocolo y sus implementaciones.',
             tag: 'Auditoría de pares',
             items: [
-                { id: 'cure53-2026', pending: true, name: 'Auditoría de cifrado 2026', firm: 'Cure53',
-                  tag: 'Programada', status: 'Programada para noviembre – diciembre de 2026',
-                  scope: 'Alcance: diseño del cifrado y corrección de la implementación.',
-                  note: 'Los resultados serán publicados por UR y Cure53.' },
+                { id: 'cure53-2026', name: 'Auditoría de cifrado 2026', firm: 'Cure53',
+                  status: 'Completada en noviembre de 2026',
+                  scope: 'Alcance: diseño del cifrado y corrección de la implementación.' },
                 { id: 'masa-l2-2025', name: 'MASA L2 2025', firm: 'Leviathan Security Group',
                   status: 'Completada en mayo de 2025' }
             ]

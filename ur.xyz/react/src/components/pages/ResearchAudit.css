@@ -1,0 +1,36 @@
+/* ResearchAudit.css — /research/audit (pages/ResearchAudit.jsx).
+ *
+ * The site's one centered column (Section.css): a long-form release set for
+ * reading. The site bundles every component's CSS into one sheet, so
+ * everything here is scoped under .ra-page or carries the ra- prefix.
+ * Logical properties throughout: the page ships in Arabic. */
+
+.ra-page {
+    --ra-line: rgba(214, 230, 244, 0.22);
+    --ra-muted: rgba(214, 230, 244, 0.7);
+    position: relative;
+}
+.ra-page #audit.section { border-top: 0; padding-top: 88px; }
+@media (max-width: 768px) { .ra-page #audit.section { padding-top: 56px; } }
+
+.ra-page .ra-title { max-width: 30ch; }
+
+.ra-page .ra-body { max-width: 720px; font-size: 1.02rem; line-height: 1.72; }
+.ra-page .ra-body p { margin: 0 0 1.1em; }
+.ra-page .ra-body strong { color: var(--brand-white); font-weight: 400; }
+.ra-page .ra-body a { color: var(--brand-white); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ra-page .ra-body a:hover { color: var(--brand-ur); }
+.ra-page .ra-body a:focus-visible { outline: 2px solid var(--brand-ur); outline-offset: 3px; border-radius: 2px; }
+
+.ra-page .ra-body .ra-kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ra-muted); }
+.ra-page .ra-body .ra-subtitle { font-size: 1.12rem; line-height: 1.62; color: var(--brand-white); margin-bottom: 1.6em; }
+
+.ra-quote { margin: 0 0 1.4em; padding-block: 4px; padding-inline: 20px 0; border-inline-start: 2px solid var(--ra-line); }
+.ra-page .ra-body .ra-quote p { margin: 0 0 0.6em; color: var(--brand-white); }
+.ra-page .ra-body .ra-quote p:last-child { margin-bottom: 0; }
+.ra-page .ra-body .ra-quote .ra-translation,
+.ra-page .ra-body .ra-quote .ra-attribution { color: var(--ra-muted); }
+.ra-translation-label { color: var(--brand-white); }
+
+.ra-page .ra-body .ra-report { margin-top: 1.6em; }
+.ra-page .ra-h2 { margin: 2.2em 0 0.6em; font-size: 1.25rem; font-weight: 400; line-height: 1.35; color: var(--brand-white); }

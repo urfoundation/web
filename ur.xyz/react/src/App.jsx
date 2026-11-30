@@ -29,6 +29,7 @@ import CtfCountryPage from './components/pages/CtfCountry';
 import DashboardPage from './components/pages/Dashboard';
 import ResearchReportPage from './components/pages/ResearchReport';
 import ResearchMethodologyPage from './components/pages/ResearchMethodology';
+import ResearchAuditPage from './components/pages/ResearchAudit';
 import { useRoute } from './router';
 import { useLanguage } from './i18n';
 
@@ -60,6 +61,8 @@ const SECTION_COMPONENTS = {
     'research-report': ResearchReportPage,
     // the research methodology, /research/methodology
     'research-methodology': ResearchMethodologyPage,
+    // the security audit release, /research/audit
+    'research-audit': ResearchAuditPage,
 };
 
 /**

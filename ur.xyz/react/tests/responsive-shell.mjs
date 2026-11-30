@@ -30,7 +30,7 @@ const ROOT = path.join(ASTRO_DIR, 'build', UR_ENV);
 // /ctf: the 249-country grid; /ctf/vc and /ctf/gs: the longest country names.
 // /dashboard in every language (and so its Arabic and German samples).
 const DASHBOARD = SITE_LANG_CODES.map((lang) => (lang === 'en' ? '/dashboard' : `/${lang}/dashboard`));
-const ROUTES = [...new Set(['/build', '/about', '/investors', '/reserve', '/mainnet', '/ctf', '/ctf/ke', '/ctf/vc', '/ctf/gs', '/research/2026-q3-report', '/research/methodology', '/', '/operators', '/miners', '/validators', '/research', '/docs', '/docs/operator', '/docs/miner',
+const ROUTES = [...new Set(['/build', '/about', '/investors', '/reserve', '/mainnet', '/ctf', '/ctf/ke', '/ctf/vc', '/ctf/gs', '/research/2026-q3-report', '/research/methodology', '/research/audit', '/', '/operators', '/miners', '/validators', '/research', '/docs', '/docs/operator', '/docs/miner',
     // a page of each localized page group, in Arabic and German (localized-samples.mjs)
     ...localizedSamples(['ar', 'de']), ...DASHBOARD])];
 const DASHBOARD_TABS = ['overview', 'network', 'providers', 'subnet', 'more', 'method'];

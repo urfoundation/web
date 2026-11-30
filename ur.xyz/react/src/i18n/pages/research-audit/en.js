@@ -17,7 +17,7 @@ export default {
     quote1Translation: "\"The underlying cryptographic primitives, key sizes, and random number generation are astutely configured. Furthermore, custom constructions meet their documented design goals, while side-channel testing across cryptographic implementations did not yield any timing flaws.\"",
     concluding: "In its concluding assessment of the codebase, Cure53 further noted:",
     quote2Translation: "\"Algorithm selection and intended construction behavior are evidently understood by the in-house team.\"",
-    findings: "Consistent with the goals of an adversarial white-box assessment, Cure53 identified nine exploitable vulnerabilities across higher-level connection management, egress filtering, and resource handling. Working closely with Cure53 through live reporting, the URnetwork engineering team resolved every finding, and Cure53 independently verified that all nine issues have been fixed and no longer exist. The latest published releases carry all fixes.",
+    findings: "Consistent with the goals of an adversarial white-box assessment, Cure53 identified nine exploitable vulnerabilities across higher-level connection management, egress filtering, and resource handling. Working closely with Cure53 through live reporting, the URnetwork engineering team resolved every finding, and Cure53 independently verified that all nine issues have been fixed and no longer exist.",
     colwellQuote: "“We built URnetwork to deliver on the promise of everyday encryption for everyone. This audit is an important step for us to continue to show our transparency and strengthen our development process.”",
     colwellAttribution: "— Brien Colwell, Developer",
     report: "The full Cure53 audit report is available at {link}.",

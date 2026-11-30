@@ -1,11 +1,12 @@
 sn: 25
 # the alpha must be deposited as demand deposits per block (7 days)
 #
-# From epoch 7, an operator deposits 0.010437 alpha per GiB and 0.005218 alpha per
-# active user of the epoch before, signed below. When it was set that was $0.01 per
-# GiB and $0.005 per user, at $0.958 per alpha. Every tier pays the same (an
-# operator pays the best tier whose staked-alpha threshold it meets; the 0 tier
-# applies to everyone).
+# From epoch 9, an operator deposits 0.010437 alpha per GiB and 0.005218 alpha per
+# active user of the epoch before, signed below, the same price as from epoch 7. Epoch 8
+# alone is at zero price, signed below as a bridge: with no usage statement for epoch 7,
+# epoch 8's deposit could not be priced. When the price was set it was $0.01 per GiB and
+# $0.005 per user, at $0.958 per alpha. Every tier pays the same (an operator pays the
+# best tier whose staked-alpha threshold it meets; the 0 tier applies to everyone).
 tiered_per_block_demand_deposits:
   0:
     alpha_per_gib: 0.010437
@@ -17,6 +18,26 @@ signed_schedule:
   7:
     epoch_cap_alpha: 3000
     signature: "0x60ab8746c64a78773c0dadc3be500d0601b009432ce701bab7fc64e535c6528a2d930d8f6c457976061189b9254236fe525a42f4fe4439676adecc53eb5ceb2e1c"
+    tiers:
+      0:
+        alpha_per_gib: 0.010437
+        alpha_per_user: 0.005218
+      1000:
+        alpha_per_gib: 0.010437
+        alpha_per_user: 0.005218
+  8:
+    epoch_cap_alpha: 3000
+    signature: "0x4fa89fbe703b2ecea57a64f55bbc971a3087763929afbc83dc47e7a7d435e3af2c75502c2298b93ebbf0d7eb132e4bde549ef87760f62b070e23ebed86d59e081c"
+    tiers:
+      0:
+        alpha_per_gib: 0
+        alpha_per_user: 0
+      1000:
+        alpha_per_gib: 0
+        alpha_per_user: 0
+  9:
+    epoch_cap_alpha: 3000
+    signature: "0x4779099f3a435f9f06c6b9a8eebdb172cd40491ffd169af735ee2f68d11665f114e2e034de7e5d044170c19d76050a22ca5b96fc1a5d9bf0436544a10614f6f01b"
     tiers:
       0:
         alpha_per_gib: 0.010437

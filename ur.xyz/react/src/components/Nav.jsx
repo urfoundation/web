@@ -155,7 +155,7 @@ export default function Nav({ disclaimerVisible, activeRoute, aboutHref }) {
     const detectedRoute = useRoute();
     const route = activeRoute ? { name: activeRoute, slug: null } : detectedRoute;
     // a research report or the methodology is a page of the research section: the link shows it
-    const inResearch = route.name === 'research' || route.name === 'research-report' || route.name === 'research-methodology';
+    const inResearch = route.name === 'research' || route.name === 'research-report' || route.name === 'research-methodology' || route.name === 'research-audit';
     const resolvedAboutHref = aboutHref ?? groupPageHref('/about', code);
     const buildHref = groupPageHref('/build', code);
     const investorsHref = groupPageHref('/investors', code);

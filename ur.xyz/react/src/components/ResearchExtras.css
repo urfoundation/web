@@ -1016,3 +1016,7 @@
     }
 
 }
+
+/* --- The security audit release's card (ResearchAuditCard), first under the
+       intro, in the report card's type; the report card follows it. --- */
+.research-report-card.research-audit-card { margin-bottom: 24px; }

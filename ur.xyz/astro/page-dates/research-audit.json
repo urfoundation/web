@@ -1,0 +1,29 @@
+{
+  "about": "The day each page of the ur.xyz page group research-audit (react/src/i18n/pages/research-audit/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
+  "pages": {
+    "/ar/research/audit": {
+      "fingerprint": "14f529194d41aeab",
+      "lastmod": "2026-11-30"
+    },
+    "/de/research/audit": {
+      "fingerprint": "e7d5c0901ba781d5",
+      "lastmod": "2026-11-30"
+    },
+    "/es/research/audit": {
+      "fingerprint": "43db0466f1566832",
+      "lastmod": "2026-11-30"
+    },
+    "/research/audit": {
+      "fingerprint": "8510971422a7655b",
+      "lastmod": "2026-11-30"
+    },
+    "/ru/research/audit": {
+      "fingerprint": "578e56c0d7d82ecb",
+      "lastmod": "2026-11-30"
+    },
+    "/zh/research/audit": {
+      "fingerprint": "7503be8c9292f6bb",
+      "lastmod": "2026-11-30"
+    }
+  }
+}

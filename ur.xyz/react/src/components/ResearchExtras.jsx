@@ -28,7 +28,9 @@ export const MASA_2025_AUDIT_URL = '/audits/masa-l2-2025.pdf';
 // the code the competition optimizes, linked from the card's body
 export const UR_CODE_URL = 'https://github.com/urnetwork';
 // the published report of each audit, by the item id in research.audits
-const AUDIT_REPORT_URLS = { 'masa-l2-2025': MASA_2025_AUDIT_URL };
+// Cure53's 2026 report, hosted on this site (pages/ResearchAudit.jsx)
+export const CURE53_2026_AUDIT_URL = '/audits/cure53-urn-01-2026-11.pdf';
+const AUDIT_REPORT_URLS = { 'cure53-2026': CURE53_2026_AUDIT_URL, 'masa-l2-2025': MASA_2025_AUDIT_URL };
 
 // The competition's preview art (public/apex-sim-latency.*), remapped from
 // its white ground to the site's #101010 and #F8F8F8 so it sits inside the
@@ -341,6 +343,25 @@ export function ResearchReportCard({ t, lang = 'en' }) {
             <span className="research-report-card-tag">{r.tag} · {r.date}</span>
             <h2 className="research-report-card-title">{r.title}</h2>
             <p className="research-report-card-body">{r.body}</p>
+            <span className="research-report-card-cta">{link.cta} <span aria-hidden="true">{goArrow(lang)}</span></span>
+        </a>
+    );
+}
+
+/**
+ * The security audit release's card, first under the page's intro: a link to
+ * /research/audit in the reader's language (cardLink), in the report card's type.
+ */
+export const RESEARCH_AUDIT_HREF = '/research/audit';
+
+export function ResearchAuditCard({ t, lang = 'en' }) {
+    const a = t.research.auditCard;
+    const link = cardLink(RESEARCH_AUDIT_HREF, lang, a);
+    return (
+        <a className="research-report-card research-audit-card" href={link.href}>
+            <span className="research-report-card-tag">{a.tag} · {a.date}</span>
+            <h2 className="research-report-card-title">{a.title}</h2>
+            <p className="research-report-card-body">{a.body}</p>
             <span className="research-report-card-cta">{link.cta} <span aria-hidden="true">{goArrow(lang)}</span></span>
         </a>
     );

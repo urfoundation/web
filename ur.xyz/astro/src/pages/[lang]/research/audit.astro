@@ -1,0 +1,12 @@
+---
+// /<lang>/research/audit — the security audit release in ru, ar, zh, de and
+// es, built while the research-audit group is localized
+// (react/src/i18n/pages/research-audit/group.js).
+import { localizedStaticPaths } from '../../../lib/route-localization.js';
+import ResearchAuditRoute from '../../../components/routes/ResearchAuditRoute.astro';
+
+export function getStaticPaths() {
+    return localizedStaticPaths('research-audit');
+}
+---
+<ResearchAuditRoute lang={Astro.params.lang} />

@@ -27,6 +27,7 @@ import investors from '../../../react/src/i18n/pages/investors/group.js';
 import mainnet from '../../../react/src/i18n/pages/mainnet/group.js';
 import notFound from '../../../react/src/i18n/pages/not-found/group.js';
 import price from '../../../react/src/i18n/pages/price/group.js';
+import researchAudit from '../../../react/src/i18n/pages/research-audit/group.js';
 import researchMethodology from '../../../react/src/i18n/pages/research-methodology/group.js';
 import researchReport from '../../../react/src/i18n/pages/research-report/group.js';
 import reserve from '../../../react/src/i18n/pages/reserve/group.js';
@@ -53,6 +54,7 @@ export const PAGE_GROUPS = Object.freeze({
     mainnet,
     'not-found': notFound,
     price,
+    'research-audit': researchAudit,
     'research-methodology': researchMethodology,
     'research-report': researchReport,
     reserve,

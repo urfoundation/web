@@ -783,7 +783,8 @@ test('extenders reached only over WebRTC: a milestone and a notice as the next s
 });
 
 test('the notices at the top run newest first, by the day each was posted', () => {
-    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): Top 200 bindings that land by November
+    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): epoch 7's missed root and epoch 8 at
+    // zero price as a bridge, of December 1, then Top 200 bindings that land by November
     // 29 counting for epoch 8, of November 27, then proxy slots counting like any other provider again, of
     // November 21, then Top 200 binding, of November 17, then the share of extenders reached
     // only over WebRTC, of November 16, then the providers without UDP or IPv6, of November 13, then the extender
@@ -792,6 +793,7 @@ test('the notices at the top run newest first, by the day each was posted', () =
     // other way round, so this order is the sort's. The notice of November 19, that a proxy slot showed no unit,
     // came off the top when it was withdrawn on November 21; its milestone keeps the record
     assert.deepEqual(mainnetNotices.map((n) => [n.id, n.date]), [
+        ['notice-epoch-7-root-epoch-8-zero-price', 'December 1, 2026'],
         ['notice-epoch-8-late-binding', 'November 27, 2026'],
         ['notice-proxy-slots-count-again', 'November 21, 2026'],
         ['notice-top200-binding-open', 'November 17, 2026'],
@@ -1128,9 +1130,9 @@ test('proxy slots count like any other provider again: a milestone and a notice,
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-proxy-slots-count-again');
     assert.ok(notice, 'the notice is listed');
-    // posted the day of the milestone, below the notice of November 27, and the full text in the sn repo is named by
-    // that day
-    assert.equal(mainnetNotices[1], notice);
+    // posted the day of the milestone, below the notices of December 1 and November 27, and the full text in the sn
+    // repo is named by that day
+    assert.equal(mainnetNotices[2], notice);
     assert.equal(notice.date, 'November 21, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 21));
     assert.equal(notice.title, 'Proxy slots count like any other provider again.');
@@ -1192,10 +1194,10 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
     assert.equal(Date.parse('2026-11-27T21:00:24Z') + (9_615_061 - 9_600_763) * SECONDS_PER_BLOCK * 1000, Date.parse('2026-11-29T20:40:00Z'));
     assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Fri Nov 27 · 18:33 → Sun Nov 29 · 20:40 UTC');
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, 'epoch-8');
-    // in date order: after the milestones at epoch 8's projected first block, before epoch 8's draw
+    // in date order: after the milestones at epoch 8's projected first block, before epoch 7's missed root
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf(milestone.id), ids.indexOf('measured-cohort-rotates-epoch-8') + 1);
-    assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('capture-the-flag-first-draw'));
+    assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('epoch-7-root-missed'));
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-27-epoch-8-late-binding.md';
     assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
     assert.equal(milestone.title, 'Top 200 bindings that land by November 29 count for epoch 8');
@@ -1206,8 +1208,9 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding');
     assert.ok(notice, 'the notice is listed');
-    // the newest, at the top: posted the day the window opened, and the full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[0], notice);
+    // below the notice of December 1: posted the day the window opened, and the full text in the sn repo is named by
+    // that day
+    assert.equal(mainnetNotices[1], notice);
     assert.equal(notice.date, 'November 27, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 27));
     assert.equal(notice.title, 'Top 200 bindings that land by November 29 count for epoch 8.');
@@ -1223,4 +1226,59 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
     // the rule moves when a binding counts, not amounts: no reward figure
     const words = [milestone.title, milestone.detail, notice.title, ...notice.paragraphs].join(' ');
     assert.doesNotMatch(words, /\d\s?%|\$\s?\d|\d\s?α|\balpha\b/i);
+});
+
+test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridge: a notice of December 1 and its two milestones', () => {
+    // the owner's text of November 30 (zero price for epoch 8 only, the price from epoch 9), posted dated December 1
+    // with the sn notice of that day: epoch 7 closed at block 9,600,031 with 175.65 α, and its root window, blocks
+    // 9,600,028 to 9,601,228 (November 27, 18:33 to 22:33 UTC), passed without a root
+    const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md';
+    const missed = events.find((e) => e.id === 'epoch-7-root-missed');
+    assert.ok(missed, 'the missed root is listed');
+    assert.equal(missed.status, 'done');
+    assert.equal(missed.date, '2026-11-27T22:33:24Z');
+    assert.equal(missed.title, "Epoch 7's root missed its window");
+    assert.ok(missed.detail.startsWith('Epoch 7 closed at block 9,600,031, capturing 175.65 α, but its payout root was not committed by block 9,601,228, the end of its window. '));
+    assert.deepEqual(missed.sources, [{ label: "Epoch 7's close", kind: 'evm_tx', ref: '0xd05d720c28e16f8425ee951cef825ae9a82846feb38897ff992545c9479e9424' }]);
+    const zero = events.find((e) => e.id === 'epoch-8-zero-price');
+    assert.ok(zero, 'the zero price is listed');
+    assert.equal(zero.status, 'done');
+    assert.equal(zero.date, '2026-12-01');
+    assert.equal(zero.title, 'Zero price for epoch 8 only; the price returns from epoch 9');
+    assert.match(zero.detail, / A second signed entry returns the epoch 7 price from epoch 9, and the operator's demand deposits resume from epoch 9\.$/);
+    assert.deepEqual(zero.sources, [
+        { label: 'The signed price sheet', kind: 'doc', ref: 'https://ur.xyz/price.yml' },
+        { label: 'The full notice in the sn repo', kind: 'doc', ref: fullText },
+    ]);
+    // in date order, in epoch 8: after the late-binding window, before epoch 8's draw
+    const ids = events.map((e) => e.id);
+    assert.equal(ids.indexOf('epoch-7-root-missed'), ids.indexOf('epoch-8-late-binding') + 1);
+    assert.equal(ids.indexOf('epoch-8-zero-price'), ids.indexOf('epoch-7-root-missed') + 1);
+    assert.equal(ids.indexOf('epoch-8-zero-price') + 1, ids.indexOf('capture-the-flag-first-draw'));
+    for (const id of ['epoch-7-root-missed', 'epoch-8-zero-price']) {
+        assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === id)).id, 'epoch-8', id);
+    }
+
+    const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-7-root-epoch-8-zero-price');
+    assert.ok(notice, 'the notice is listed');
+    // the newest, at the top, dated the day it was posted; its full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[0], notice);
+    assert.equal(notice.date, 'December 1, 2026');
+    assert.equal(noticeDay(notice), Date.UTC(2026, 11, 1));
+    assert.equal(notice.title, "Epoch 7's root missed its window. It is paid with epoch 8's root, and epoch 8 is at zero price as a bridge.");
+    assert.equal(notice.paragraphs.length, 9);
+    const [missedRoot, unaffected, funding, bridge, price, deposit, compensation, correction, forfeited] = notice.paragraphs;
+    assert.match(missedRoot, /^Epoch 7's payout root was not committed within its window, blocks 9,600,028 to 9,601,228, on November 27 from 18:33 to 22:33 UTC\. /);
+    assert.match(unaffected, / 9,513,759 on November 15 and 9,564,411 on November 22, /);
+    assert.match(funding, / Epoch 8 ends at block 9,650,428, due on December 4 at 18:33:24 UTC\. Its claims open once the validator has approved that root and the 14,400-block challenge period has passed\.$/);
+    assert.match(bridge, /^Epoch 8 is at zero price, as a bridge\. /);
+    assert.match(bridge, / A signed zero-price entry for epoch 8 only, published at ur\.xyz\/price\.yml, /);
+    assert.equal(price, "The price returns from epoch 9, with the same rates and cap as from epoch 7, in a second signed entry, and the operator's demand deposits resume from epoch 9.");
+    assert.match(deposit, /^The operator's demand deposit for epoch 7, the first priced epoch, did not land, /);
+    assert.match(compensation, / 3,000 α for each epoch \(the cap\), /);
+    assert.match(compensation, / For epoch 7 that is 1,292\.29 α: epoch 6's capture, 1,467\.95 α, less the 175\.65 α epoch 7 captured\. /);
+    assert.match(compensation, / This notice will say how each part was paid once it is paid\.$/);
+    assert.match(correction, /^Correction: the extender pool \(WHITEPAPER\.md §8\.6\) starts with epoch 9, not epoch 8 as earlier notices said\. /);
+    assert.equal(forfeited, 'No captured funding is forfeited: settlement v2 balances never expire, and a missed epoch is paid in a later root.');
+    assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
 });

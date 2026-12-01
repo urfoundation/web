@@ -551,6 +551,27 @@
       ]
     },
     {
+      "id": "epoch-7-root-missed",
+      "date": "2026-11-27T22:33:24Z",
+      "status": "done",
+      "title": "Epoch 7's root missed its window",
+      "detail": "Epoch 7 closed at block 9,600,031, capturing 175.65 α, but its payout root was not committed by block 9,601,228, the end of its window. Its funding stays in the v2 vault and is paid from epoch 7's own usage in epoch 8's root.",
+      "sources": [
+        { "label": "Epoch 7's close", "kind": "evm_tx", "ref": "0xd05d720c28e16f8425ee951cef825ae9a82846feb38897ff992545c9479e9424" }
+      ]
+    },
+    {
+      "id": "epoch-8-zero-price",
+      "date": "2026-12-01",
+      "status": "done",
+      "title": "Zero price for epoch 8 only; the price returns from epoch 9",
+      "detail": "A signed zero-price entry for epoch 8 at ur.xyz/price.yml, as a bridge: with no usage statement for epoch 7, epoch 8's deposit could not be priced, and the provider pool would have had no weight for all of epoch 8. The pool's weight returns about 1 to 2.5 hours after the entry goes live. A second signed entry returns the epoch 7 price from epoch 9, and the operator's demand deposits resume from epoch 9.",
+      "sources": [
+        { "label": "The signed price sheet", "kind": "doc", "ref": "https://ur.xyz/price.yml" },
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md" }
+      ]
+    },
+    {
       "id": "capture-the-flag-first-draw",
       "date": "2026-12-04T18:25:00Z/2026-12-04T22:25:00Z",
       "status": "planned",

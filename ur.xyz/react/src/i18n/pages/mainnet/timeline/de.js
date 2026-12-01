@@ -374,6 +374,21 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
+        'epoch-7-root-missed': {
+            title: 'Der Root von Epoche 7 hat sein Fenster verpasst',
+            detail: 'Epoche 7 wurde in Block 9.600.031 abgeschlossen und nahm 175,65 α auf, aber ihr Auszahlungs-Root wurde nicht bis Block 9.601.228, dem Ende ihres Fensters, festgeschrieben. Ihre Finanzierung bleibt im v2-Tresor und wird aus der eigenen Nutzung von Epoche 7 im Root von Epoche 8 ausgezahlt.',
+            sources: [
+                'Abschluss von Epoche 7',
+            ],
+        },
+        'epoch-8-zero-price': {
+            title: 'Preis null nur für Epoche 8; der Preis gilt ab Epoche 9 wieder',
+            detail: 'Ein signierter Eintrag mit Preis null für Epoche 8 unter ur.xyz/price.yml, als Überbrückung: Ohne Nutzungsaufstellung für Epoche 7 konnte die Einlage für Epoche 8 nicht bepreist werden, und der Provider-Pool hätte in der ganzen Epoche 8 kein Gewicht gehabt. Das Gewicht des Pools kehrt etwa 1 bis 2,5 Stunden zurück, nachdem der Eintrag live geht. Ein zweiter signierter Eintrag stellt ab Epoche 9 den Preis von Epoche 7 wieder her, und die Nachfrage-Einlagen des Betreibers werden ab Epoche 9 wieder aufgenommen.',
+            sources: [
+                'Das signierte Preisblatt',
+                'Die vollständige Mitteilung im sn-Repo',
+            ],
+        },
         'capture-the-flag-first-draw': {
             title: 'Zufallsauswahl und Root von Capture the Flag für Epoche 8',
             detail: 'Epoche 8 endet mit Block 9.650.428. Der Netzbetreiber schreibt seine Teilnehmerliste bis Block 9.651.028 fest, eine mindestens eine Minute später veröffentlichte drand-Runde wählt die Gewinner zufällig aus, und der Root von Capture the Flag wird zusammen mit dem des Provider-Pools bis Block 9.651.628 festgeschrieben. Ist die Zufallsauswahl bis dahin nicht fertig, schreibt der Betreiber für Epoche 8 keine Liste fest: Jeder Slot wird in den Topf seines Landes übertragen, und die ersten Gewinner werden in Epoche 9 zufällig ausgewählt.',

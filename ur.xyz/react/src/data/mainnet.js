@@ -142,7 +142,9 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that Top 200 bindings that land by
+// posted, the later first. So it shows that epoch 7's root missed its window,
+// that it is paid with epoch 8's root, and that epoch 8 is at zero price as a
+// bridge, of December 1, then that Top 200 bindings that land by
 // November 29 count for epoch 8, of November 27, then that proxy slots count
 // like any other provider again, of November 21, then Top 200 fleet binding
 // open on SN25, of
@@ -288,6 +290,23 @@ const NOTICES = [
             "It takes effect with the SN25 validator and the network operator's server releases that carry it, and work the validator measured before then keeps its score. To use the window, bind before block 9,615,061 with --valid_from_epoch 9.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-27-epoch-8-late-binding.md' },
+    },
+    {
+        id: 'notice-epoch-7-root-epoch-8-zero-price',
+        date: 'December 1, 2026',
+        title: "Epoch 7's root missed its window. It is paid with epoch 8's root, and epoch 8 is at zero price as a bridge.",
+        paragraphs: [
+            "Epoch 7's payout root was not committed within its window, blocks 9,600,028 to 9,601,228, on November 27 from 18:33 to 22:33 UTC. The network operator's server step that builds an epoch's ledger ran past its time limit twice. The fault is ours. A fix is under way, due before epoch 8's root window opens on December 4.",
+            "Epochs 5 and 6 are not affected. Their roots were committed and finalized at blocks 9,513,759 on November 15 and 9,564,411 on November 22, and they can be claimed.",
+            "Epoch 7's funding, 175.65 α captured when the epoch closed at block 9,600,031, stays in the v2 vault. Settlement v2 pays a missed epoch from its own usage in the next root, so epoch 7 is paid with epoch 8's root. Epoch 8 ends at block 9,650,428, due on December 4 at 18:33:24 UTC. Its claims open once the validator has approved that root and the 14,400-block challenge period has passed.",
+            "Epoch 8 is at zero price, as a bridge. Each epoch's deposit is priced from the previous epoch's usage statement, and epoch 7 can have none without a root in its window. Under the published rule the provider pool would then have had no weight for all of epoch 8, for a fault that is not the providers'. A signed zero-price entry for epoch 8 only, published at ur.xyz/price.yml, gives the pool its weight back for the rest of epoch 8, about 1 to 2.5 hours after the entry went live. It is an exception to the usual practice of publishing a price at least one epoch before it takes effect.",
+            "The price returns from epoch 9, with the same rates and cap as from epoch 7, in a second signed entry, and the operator's demand deposits resume from epoch 9.",
+            "The operator's demand deposit for epoch 7, the first priced epoch, did not land, so the provider pool had no weight for most of epoch 7. That is why epoch 7's funding is small.",
+            "The network operator is compensating providers for epochs 7 and 8 from its own funds, in alpha: an amount equal to the two demand deposits that were missed, 3,000 α for each epoch (the cap), and an amount equal to the provider pool's estimated emission share while it had no weight. For epoch 7 that is 1,292.29 α: epoch 6's capture, 1,467.95 α, less the 175.65 α epoch 7 captured. For epoch 8 it is epoch 6's capture per block, for each block from the start of epoch 8 until the weight returned. The deposit amounts and epoch 7's share are either added to epoch 8's funding and paid with epoch 8's root, shared by each provider's measured usage in epoch 8, or, if that can't be done in time, paid directly to each provider's payout wallet, shared by its measured usage in the epoch each part is for. Epoch 8's share is fixed once the block where the weight returned is known, and is paid directly or with a later payout. This notice will say how each part was paid once it is paid.",
+            "Correction: the extender pool (WHITEPAPER.md §8.6) starts with epoch 9, not epoch 8 as earlier notices said. Capture the flag does not start with epoch 8 or 9: its first epoch will be announced once its pool is registered on chain.",
+            "No captured funding is forfeited: settlement v2 balances never expire, and a missed epoch is paid in a later root.",
+        ],
+        link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md' },
     },
 ];
 

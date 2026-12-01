@@ -374,6 +374,21 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
+        'epoch-7-root-missed': {
+            title: 'La raíz de la época 7 no se registró dentro de su ventana',
+            detail: 'La época 7 se cerró en el bloque 9.600.031, captando 175,65 α, pero su raíz de pagos no se registró antes del bloque 9.601.228, el final de su ventana. Su financiación permanece en la bóveda v2 y se paga a partir del propio uso de la época 7 en la raíz de la época 8.',
+            sources: [
+                'Cierre de la época 7',
+            ],
+        },
+        'epoch-8-zero-price': {
+            title: 'Precio cero solo para la época 8; el precio vuelve desde la época 9',
+            detail: 'Una entrada firmada con precio cero para la época 8 en ur.xyz/price.yml, como puente: sin declaración de uso de la época 7, no se podía calcular el depósito de la época 8, y el pool de proveedores no habría tenido peso durante toda la época 8. El peso del pool vuelve entre 1 y 2,5 horas después de que la entrada entre en vigor. Una segunda entrada firmada recupera el precio de la época 7 desde la época 9, y los depósitos de demanda del operador se reanudan desde la época 9.',
+            sources: [
+                'La hoja de precios firmada',
+                'El aviso completo en el repositorio sn',
+            ],
+        },
         'capture-the-flag-first-draw': {
             title: 'Selección aleatoria y raíz de Captura la bandera de la época 8',
             detail: 'La época 8 termina en el bloque 9.650.428. El operador de red registra su lista de participantes antes del bloque 9.651.028, una ronda de drand publicada al menos un minuto después selecciona al azar a los ganadores, y la raíz de Captura la bandera se registra junto con la del pool de proveedores antes del bloque 9.651.628. Si la selección aleatoria no está lista para entonces, el operador no registra ninguna lista para la época 8: cada slot se traslada al fondo acumulado de su país, y los primeros ganadores se seleccionan al azar en la época 9.',

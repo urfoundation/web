@@ -508,9 +508,9 @@ test('titles fit 60 graphemes and descriptions 175 characters, and none repeats,
     }
     // the templates of SEO.md §2.2, longest first
     const byCode = MODELS.committed.byCode;
-    assert.equal(countryTitle(byCode.get('ke')), 'Earn crypto in Kenya: open slots and pots | UR');
+    assert.equal(countryTitle(byCode.get('ke')), 'Earn crypto in Kenya | UR');
     assert.equal(countryTitle(byCode.get('vc')), 'Earn crypto in Saint Vincent and the Grenadines | UR');
-    assert.equal(countryTitle(byCode.get('cd')), 'Earn crypto in the DR Congo: open slots and pots | UR');
+    assert.equal(countryTitle(byCode.get('cd')), 'Earn crypto in the DR Congo | UR');
 });
 
 test('the flags wave out of step as design.html staggers them: by the flag\'s place in its sprite, the same wherever it is shown', () => {

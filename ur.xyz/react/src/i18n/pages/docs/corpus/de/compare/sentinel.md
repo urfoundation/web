@@ -1,10 +1,10 @@
 ---
-title: UR-Miner vs. Sentinel-dVPN-Knoten im Vergleich | UR
+title: UR-Miner vs. Sentinel | UR
 description: Ein UR-Miner auf Bittensor SN25 neben einem Sentinel-dVPN-Knoten: was du betreibst, wie Belohnungen festgelegt werden, Auszahlung, Open Source, wessen Verkehr.
 published: 2026-11-18
 ---
 
-# UR-Miner vs. Sentinel-dVPN-Knoten
+# UR-Miner vs. Sentinel
 
 Fakten geprüft am 2026-11-18.
 
@@ -35,7 +35,7 @@ Die Verdienstseite von Sentinel beschreibt zwei Arten, bezahlt zu werden. Ein Ab
 - **Preise, die du festlegst:** Ein Knoten legt seine eigenen Preise pro GB und pro Stunde fest.
 - **Stündliche Auszahlungen:** Knotenbelohnungen werden jede Stunde ausgezahlt, ohne Schritt zum Beanspruchen.
 
-## Worauf du bei UR verzichtest
+## Worauf du verzichtest
 
 - Eine Einrichtung per Kommandozeile, offene Ports und eine signierte Bittensor-Wallet-Erklärung.
 - Beanspruchen nach dem Ende jeder Epoche, eingereicht mit einem Relayer-Schlüssel, der ein wenig TAO für Gas hält.

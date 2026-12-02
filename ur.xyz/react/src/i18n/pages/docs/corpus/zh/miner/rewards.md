@@ -17,7 +17,7 @@ description: 在 UR 上挖矿获得报酬。设置矿工收益所对应的收款
 
 请在设备首次启动（`provider setup`，或第一次 `provider start`）**之后**再设置钱包，因为声明中写明了那次启动所注册的设备。在此之前，`wallet challenge` 和 `wallet set` 会因 `claim/wallet credential not ready at …/.provider.jwt` 而失败。
 
-### 在钱包应用中签名（推荐）
+### 在钱包中签名（推荐）
 
 这样可以让你的 coldkey 密钥远离矿工。首先，请求获取声明：
 
@@ -41,7 +41,7 @@ provider wallet set '<coldkey_ss58>' \
 
 打印出的命令保留了你正在使用的运营商和设备，因此请复制它，而不要自己输入。
 
-### 在矿工上使用 seed 文件签名
+### 使用 seed 文件签名
 
 如果你有意把 coldkey 的 seed 保存在矿工所在的电脑上，矿工可以自行获取并签署声明：
 
@@ -54,13 +54,13 @@ provider wallet set '<coldkey_ss58>' \
 
 你也可以在矿工启动时设置钱包：`provider provide --wallet='<coldkey_ss58>' --coldkey_seed_file=/absolute/private/coldkey.seed`。如果设置失败，矿工会记录失败并继续运行，因此在依赖它之前请先查看日志。
 
-### 钱包何时开始获得收益
+### 何时开始获得收益
 
 奖励按**周期**计算。新的钱包设置从**下一个**周期开始生效，持续 65,536 个周期，因此请在你想获得收益的周期之前设置它，并在到期前续签。它永远不会改变更早奖励的去向。若要改为选择一个精确的范围，请同时向 `wallet challenge` 和 `wallet set` 传入 `--wallet-from-epoch=<epoch>` 和 `--wallet-through-epoch=<epoch>`；最早接受哪个周期仍由运营商决定。
 
 矿工会把每份已签名的声明保存在 `~/.urnetwork` 中的 `.provider.jwt.wallet-consent/history.json`。请把它和你的[备份](/docs/miner/run#back-up-your-miner)放在一起。如果发送声明时被中断，再次运行同一命令会发送同一份已签名的声明，即使 seed 已不在这台电脑上。
 
-每台需要获得收益的设备都需要自己的已签名钱包；多台设备可以使用同一个 coldkey。对于同一主机上的额外出口，请用 `--provider-jwt` 分别选择：请参阅[在一台主机上运行多个出口](/docs/miner/advanced#several-exits-on-one-host)。若要为所有列出的运营商只签名一次，请参阅[为所有列出的运营商只签名一次](/docs/miner/advanced#sign-once-for-every-listed-operator)。
+每台需要获得收益的设备都需要自己的已签名钱包；多台设备可以使用同一个 coldkey。对于同一主机上的额外出口，请用 `--provider-jwt` 分别选择：请参阅[单主机多个出口](/docs/miner/advanced#several-exits-on-one-host)。若要为所有列出的运营商只签名一次，请参阅[为所有运营商签名](/docs/miner/advanced#sign-once-for-every-listed-operator)。
 
 ## 奖励如何计算
 

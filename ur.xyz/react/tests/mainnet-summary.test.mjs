@@ -172,13 +172,13 @@ test('markers in one lane are far enough apart never to overlap', () => {
 });
 
 test('the text: what a screen reader reads, the key dates\' days and the legend', () => {
-    assert.equal(marker('fp2-modern-provider-gate').label, '7. Modern provider gate retired: modern providers are drawn first, Wed Nov 11 · 00:00 UTC, Done');
+    assert.equal(marker('fp2-modern-provider-gate').label, '7. Modern provider gate retired, Wed Nov 11 · 00:00 UTC, Done');
     assert.equal(marker('v2-contracts-deployed').label, '4. Settlement v2 contracts deployed, Fri Oct 23 · 05:55–07:51 UTC, Done');
     assert.equal(marker('first-v2-claim').label, '6. First settlement v2 claims, Sun Nov 8 · 19:10–19:11 UTC, Done');
     assert.equal(marker('v1-contracts-deployed').label, '1. Version 1 contracts deployed, Thu Oct 8 · 17:59–18:16 UTC, Done');
-    assert.equal(marker('settlement-v2-active').label, '5. Settlement v2 active: epoch 4 begins, Fri Oct 30 · ≈18:25 UTC, Done');
-    assert.equal(marker('demand-deposits-priced').label, '8. Signed price goes live: demand deposits from epoch 7, Fri Nov 20 · ≈18:25 UTC, Scheduled');
-    assert.equal(marker('capture-the-flag-epoch-8').label, '9. Capture the flag from epoch 8: ten slots in every country, Fri Nov 27 · ≈18:25 UTC, Scheduled');
+    assert.equal(marker('settlement-v2-active').label, '5. Settlement v2 active, Fri Oct 30 · ≈18:25 UTC, Done');
+    assert.equal(marker('demand-deposits-priced').label, '8. Signed price goes live, Fri Nov 20 · ≈18:25 UTC, Scheduled');
+    assert.equal(marker('capture-the-flag-epoch-8').label, '9. Capture the flag starts, Fri Nov 27 · ≈18:25 UTC, Scheduled');
     assert.deepEqual(model.markers.map((m) => m.day), ['Oct 8', 'Oct 9', 'Oct 11', 'Oct 23', 'Oct 30', 'Nov 8', 'Nov 11', 'Nov 20', 'Nov 27']);
     assert.deepEqual(model.markers.map((m) => m.dateTime), model.markers.map((m) => byId(m.id).date.split('/')[0]));
     const registration = model.spans[0];

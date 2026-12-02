@@ -27,7 +27,7 @@ description: Справочник майнера UR. Команды и пара�
 | `provider claim --epoch=<epoch> --rpc=<url>` | Проверить заявку на вознаграждение пула; добавьте `--key_file`, чтобы отправить её. См. [Получение вознаграждений](/docs/miner/rewards#claim-your-rewards). |
 | `provider network` (`choose_network`) | Показать действующего оператора. `provider network use <api_url> <connect_url>` выбирает другого, `provider network reset` возвращает оператора по умолчанию. |
 | `provider operators` | Перечислить операторов из опубликованного списка операторов и состояние вашего входа у каждого. |
-| `provider proxy add …` | Добавить выходные узлы SOCKS5. См. [Несколько выходных узлов на одном хосте](/docs/miner/advanced#several-exits-on-one-host). |
+| `provider proxy add …` | Добавить выходные узлы SOCKS5. См. [Несколько выходных узлов](/docs/miner/advanced#several-exits-on-one-host). |
 
 Команды для всех операторов, кошельков на hotkey, демонов получения и флотов верхнего уровня описаны на странице [Для опытных](/docs/miner/advanced).
 

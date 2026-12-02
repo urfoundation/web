@@ -2,11 +2,11 @@
 description: Ejecuta un operador de URnetwork con un solo binario, configura los recursos de PostgreSQL, Redis y Warp para main y opera el pipeline de recompensas de SN25.
 ---
 
-# Cómo convertirte en operador de red
+# Ser operador de red
 
 Un operador de red ejecuta los servidores de la red de privacidad UR: los servicios de API y Connect a los que se conectan los usuarios y los mineros, el endpoint `/verify` que recorren los validadores y el pipeline de épocas que liquida las recompensas de sus mineros en **Bittensor SN25 (netuid 25)**. Un operador trae sus propios usuarios y productos (las [apps de ur.io](https://ur.io/products) son las de un operador), deposita α como señal de demanda real respaldada por ingresos y, en cada época de liquidación, registra la lista de pagos Merkle que reparte su pool entre sus mineros. Informa del uso en el que se basa ese reparto, pero nunca custodia el α de nadie más: la bóveda de liquidación inmutable es la dueña del pool y cada minero reclama directamente de ella.
 
-El punto de entrada [`server/cli/all/main.go`](https://github.com/urnetwork/server/blob/main/cli/all/main.go) ejecuta juntos la API, Connect y el taskworker de producción. Despliegas un único ejecutable de operador; PostgreSQL, Redis, el almacenamiento de artefactos y el ingress TLS público siguen siendo servicios de apoyo. Para entender el mecanismo, lee el [litepaper](/docs/litepaper); para los otros roles, consulta [Cómo ejecutar un minero](/docs/miner) y [Cómo ejecutar un validador](/docs/validator).
+El punto de entrada [`server/cli/all/main.go`](https://github.com/urnetwork/server/blob/main/cli/all/main.go) ejecuta juntos la API, Connect y el taskworker de producción. Despliegas un único ejecutable de operador; PostgreSQL, Redis, el almacenamiento de artefactos y el ingress TLS público siguen siendo servicios de apoyo. Para entender el mecanismo, lee el [litepaper](/docs/litepaper); para los otros roles, consulta [Ejecutar un minero](/docs/miner) y [Ejecutar un validador](/docs/validator).
 
 ## Para quién es
 
@@ -21,7 +21,7 @@ Equipos que quieren gestionar un espacio de red: un despliegue del stack de serv
 - **Sondas de salida.** El taskworker del binario ejecuta shards de sondeo duraderos, configurados en `config/main/provider_egress_probe.yml`, que miden lo que realmente transporta la salida de cada minero.
 - **Un feed público de estadísticas** (`stats.json`) para que el directorio de operadores de ur.xyz pueda incluirte.
 
-## Paso 1: compila el binario único del operador
+## Paso 1: compila el binario
 
 Usa el código fuente actual de [`urnetwork/server`](https://github.com/urnetwork/server), con la versión de Go y las **revisiones exactas de los repositorios hermanos** que fija su [archivo de bloqueo de fuentes](https://github.com/urnetwork/server/blob/main/local/source-graph/lock.yml). El archivo de bloqueo actual usa Go 1.27.3. Sus checkouts hermanos son `connect`, `glog`, `sdk`, `proxy`, `goidenticons`, `userwireguard`, `warp`, `sn` y `gvisor`; `sn` viene de `urfoundation/sn`, y los demás, de `urnetwork`. Mantenlos junto a `server`: `go.mod` usa reemplazos relativos. Sigue las [instrucciones de compilación canónicas](https://github.com/urnetwork/server#canonical-build-sources) del repositorio al preparar ese árbol de código fuente.
 
@@ -36,7 +36,7 @@ GOWORK=off GOTOOLCHAIN=local CGO_ENABLED=0 \
 
 Copia `build/ur-operator` a `/usr/local/bin/ur-operator` en el servidor. Anota la revisión del código fuente del binario en el registro de tus versiones. Compila cada actualización con las revisiones de dependencias que selecciona esa revisión del servidor.
 
-## Paso 2: crea la estructura de Warp para main
+## Paso 2: crea la estructura Warp
 
 El ejecutable usa el mismo resolvedor que los servicios individuales del servidor. `WARP_ENV=main` selecciona el **entorno de despliegue**; `URNETWORK_ST_PROFILE=mainnet` selecciona por separado el **perfil de cadena**. Este ejemplo ejecuta el proceso con un usuario Unix dedicado, `urnetwork`, y con el HTTPS público terminado en un proxy inverso del mismo host.
 
@@ -127,7 +127,7 @@ routes:
 
 `config/main/settings.yml`, si existe, aporta los ajustes compartidos `all:` y los específicos de cada host, y después se aplican los de `site/settings.yml`, que los sustituyen. Guarda los secretos en el vault, no en un bloque `env_vars` de `settings.yml`: al arrancar, se escriben en el registro los ajustes combinados. Este ejemplo usa en los archivos del vault direcciones literales de PostgreSQL/Redis/RPC, así que no hacen falta `BRINGYOUR_POSTGRES_HOSTNAME`, `BRINGYOUR_REDIS_HOSTNAME` ni `BRINGYOUR_SUBTENSOR_HOSTNAME`. Solo hacen falta si tus recursos los interpolan explícitamente con `{{ env:NAME }}`.
 
-## Paso 3: configura PostgreSQL, Redis y el almacenamiento de artefactos
+## Paso 3: configura el almacenamiento
 
 Instala e inicia PostgreSQL y Redis como servicios independientes; la configuración local del repositorio del servidor usa PostgreSQL 18 y Redis 8. En un host con PostgreSQL instalado, crea la base de datos propia del operador y su rol propietario:
 
@@ -483,7 +483,7 @@ url_probe:
 
 Crea `vault/main/provider_egress.yml` con `ingest_secret: "<a separate random ingest secret>"`. Cada shard de sondeo activo crea su propia credencial y su propio crédito cuando se admite su ejecución; la tarea recurrente `ProberBootstrap` limpia las cuentas de los shards terminados después de una caída. Vuelve a ejecutar `ur-operator init-tasks` después de cambiar la configuración de los shards. Las sondas de producción actuales usan `url_probe`; los campos de tarea antiguos `full` y `blackhole` se mantienen por compatibilidad. Supervisa los resultados de las sondas y los reintentos en cola antes de admitir mineros: que la API sea accesible no demuestra que el tráfico de salida de los mineros se pueda usar.
 
-## Paso 8: publica tu feed de estadísticas y entra en el directorio
+## Paso 8: entra en el directorio
 
 El directorio de operadores de ur.xyz es el registro integrado en el sitio en `web/ur.xyz/react/src/lib/network.js` (`NETWORK_OPERATORS`): un operador se incluye añadiendo allí una entrada mediante una pull request, con su nombre, su sitio, el nombre de su app, las URLs de su panel y de GitHub, sus fichas en las tiendas de apps y su `statsUrl`. El sitio lee los totales en vivo de cada feed de la lista en el navegador del visitante, así que el feed debe ser JSON público con exactamente un `Access-Control-Allow-Origin` (`*` o un origen reflejado que incluya `https://ur.xyz`):
 
@@ -512,7 +512,7 @@ El directorio de operadores de ur.xyz es el registro integrado en el sitio en `w
 
 `epoch` es la época de liquidación actual, `epoch_start` y `epoch_end` son sus límites en segundos Unix, y `epoch_start_block` y `epoch_end_block` son sus límites en bloques de la cadena: en mainnet, la época n ≥ 1 va desde el bloque 9.247.228 + (n − 1) × 50.400 durante 50.400 bloques, y un límite que la cadena aún no ha alcanzado se proyecta a 12 segundos por bloque. Los acumuladores corresponden a esa época, y `prev_*`, a la anterior (omítelos cuando no haya ninguna época terminada). `block` es un alias obsoleto igual a `epoch`. El sitio interpreta un feed sin `epoch` como el formato antiguo, cuyas ventanas no eran épocas de liquidación: entonces usa su propio reloj de épocas y no muestra ninguna de las cifras por ventana de ese feed. `alpha_usd` es el precio de α que observas (el sitio toma la media entre los operadores), y `countries` es informativo. Los campos que faltan se interpretan como null, nunca como cero.
 
-## Qué hace el servidor en cada época
+## Tareas del servidor por época
 
 Una vez que `st.yml` está presente, el taskworker ejecuta el pipeline por sí solo; nada de esto necesita a un operador frente al teclado:
 
@@ -541,7 +541,7 @@ bringyourctl st finalize --epoch=<epoch>
 
 Un depósito manual con `--alpha_rao` sigue limitado por `deposit_epoch_cap_rao`. La convicción voluntaria (`addConviction`, la misma vía de un solo sentido, que sube tu nivel sin contar como demanda) no tiene tarea en el servidor; es una transacción de tu firmante de depósitos.
 
-## ¿Cómo se mide y se le paga a un operador de red?
+## Medición y pago
 
 La emisión del pool de un operador pertenece a sus mineros, y la bóveda de liquidación paga el importe capturado realizado según la raíz del operador. A los proveedores se les paga **momentum**: la parte de la asignación nativa para mineros que se usa ahora para impulsar la red, repartida entre los pools de los operadores y las flotas del nivel superior. El momentum es del 10 % en el lanzamiento. La [Network Capacity Reserve](/reserve), el multisig 2 de 3 `ur-reserve`, recibe el resto: emisiones de los mineros × (1 − momentum). Su parte no es fija; recibe menos a medida que crece el momentum. Son objetivos de enrutamiento sujetos al consenso nativo y al comportamiento del runtime, no pagos fijos garantizados. La reserva nativa es independiente del sumidero de depósitos inmutable y de los saldos de reclamaciones de la bóveda de liquidación. Consulta la [asignación nativa de la reserva](https://github.com/urfoundation/sn/blob/main/mainnet/TREASURY-EMISSIONS.md). Los ingresos de tu operador vienen de tu propio negocio; la subred paga a los mineros por transportar ese tráfico.
 

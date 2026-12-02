@@ -129,7 +129,7 @@ export default {
 
     actions: {
         headline: '主网已上线！',
-        title: '矿工需要做什么',
+        title: '矿工要做什么',
         steps: [
             {
                 title: '安装新版矿工程序。',

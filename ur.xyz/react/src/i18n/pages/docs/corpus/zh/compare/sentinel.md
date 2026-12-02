@@ -1,14 +1,14 @@
 ---
-title: UR 矿工与 Sentinel dVPN 节点对比 | UR
+title: UR 矿工与 Sentinel | UR
 description: 将 Bittensor SN25 上的 UR 矿工与 Sentinel dVPN 节点对比：你运行什么、奖励如何确定、支付、开源以及你承载谁的流量。
 published: 2026-11-18
 ---
 
-# UR 矿工与 Sentinel dVPN 节点对比
+# UR 矿工与 Sentinel 对比
 
 事实核查于 2026-11-18。
 
-本页只比较机制：不提供任一网络的收益数字、预测或代币价格。Sentinel 的事实来自 [Sentinel 节点文档](https://docs.sentinel.co/dvpn-nodes)、其[运行要求](https://docs.sentinel.co/dvpn-nodes/setup/requirements)、其[收益页面](https://docs.sentinel.co/dvpn-nodes/earnings)和[节点代码仓库](https://github.com/sentinel-official/dvpn-node)。关于 UR 的事实来自[如何运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。另请参阅[所有网络对比](/docs/compare)。[UR 矿工的要求与设置](/miners)汇总在一页中。
+本页只比较机制：不提供任一网络的收益数字、预测或代币价格。Sentinel 的事实来自 [Sentinel 节点文档](https://docs.sentinel.co/dvpn-nodes)、其[运行要求](https://docs.sentinel.co/dvpn-nodes/setup/requirements)、其[收益页面](https://docs.sentinel.co/dvpn-nodes/earnings)和[节点代码仓库](https://github.com/sentinel-official/dvpn-node)。关于 UR 的事实来自[运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。另请参阅[所有网络对比](/docs/compare)。[UR 矿工的要求与设置](/miners)汇总在一页中。
 
 ## 并列对比
 
@@ -35,7 +35,7 @@ Sentinel 的收益页面描述了两种获得报酬的方式。订阅计划将�
 - **由你定价：** 节点自行设定按 GB 和按小时的价格。
 - **每小时支付：** 节点奖励每小时发放，无需领取步骤。
 
-## 选择 UR 你要放弃什么
+## 你要放弃什么
 
 - 命令行设置、开放端口，以及一份签名的 Bittensor 钱包声明。
 - 每个周期结束后领取，并使用持有少量 TAO 用作 gas 的中继密钥提交。

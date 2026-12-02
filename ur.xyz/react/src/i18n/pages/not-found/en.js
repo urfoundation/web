@@ -9,7 +9,7 @@ export default {
         description: 'This page does not exist.',
     },
     // the page's h1
-    title: 'This page does not exist.',
+    title: 'Page not found.',
     // the line under it
     lede: 'The link may be out of date, or the page may have moved.',
     // the link to the home page of the page's language

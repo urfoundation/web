@@ -23,9 +23,9 @@ export default {
     },
 
     meta: {
-        hubTitle: 'Gana cripto compartiendo tu internet en 249 países | UR',
+        hubTitle: 'Gana compartiendo internet | UR',
         countryTitle: {
-            full: 'Gana cripto {in}: slots abiertos y fondos | UR',
+            full: 'Gana cripto {in} | UR',
             plain: 'Gana cripto {in} | UR',
             short: 'Gana cripto {inShort} | UR',
         },
@@ -522,7 +522,7 @@ export default {
 
     country: {
         crumbs: 'Ruta de navegación',
-        h1: 'Gana cripto {in} con tu conexión a internet',
+        h1: 'Gana cripto {in}',
         mission: 'Cinco slots de proveedor y cinco de extensor {in} cada época (una semana)',
         missionMany: {
             one: '{count} slot de proveedor y {count} de extensor {in} cada época (una semana)',
@@ -542,7 +542,7 @@ export default {
     },
 
     network: {
-        title: '{name} en la red',
+        title: 'Estado de la red',
         rank: 'Al final del {day}, el panel de la red contó {providers} en línea {in}: <b>el n.º {rank} de {of}</b> entre los países donde contó alguno, que en total tenían {total}.',
         change: 'Una semana antes contó {week} allí, y cuatro semanas antes, {month}.',
         changeWeek: 'Una semana antes contó {week} allí.',
@@ -558,7 +558,7 @@ export default {
     },
 
     countryFaq: {
-        title: 'Preguntas sobre cómo ganar dinero {in}',
+        title: 'Preguntas',
         earnQ: '¿Se puede ganar dinero {in} compartiendo tu internet?',
         earnDrawn: 'Sí, en pequeñas cantidades. {worth}, y los fondos acumulados {in} son de <b>{p} α</b> para proveedores y <b>{x} α</b> para extensores. Cada ganador se lleva su slot y una quinta parte del fondo de su rol. La época pasada: {pe}; {xe}{took}. Las recompensas se pagan en alpha, cuyo valor cambia, y nada está garantizado.',
         took: '; sus ganadores se llevaron {amount} α',
@@ -596,7 +596,7 @@ export default {
     },
 
     og: {
-        title: 'Gana cripto compartiendo tu internet en 249 países',
+        title: 'Gana compartiendo internet',
         prelaunch: 'Desde la época {first} · {day}',
         first: 'Época {epoch} · primera selección aleatoria ≈ {draw}',
         drawing: 'Selección aleatoria de la época {first} en curso',

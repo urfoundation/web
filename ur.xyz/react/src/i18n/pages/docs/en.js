@@ -15,7 +15,7 @@ export default {
     },
     // the docs landing, /docs
     index: {
-        title: 'Miner, Validator and Network Operator Guides | UR',
+        title: 'UR Guides | UR',
         description: 'How to run a miner or a validator on Bittensor SN25 and become a network operator, one guide per role, plus the UR litepaper. Each is also served as markdown.',
         breadcrumb: 'Docs',
         name: 'UR documentation',

@@ -134,7 +134,7 @@ export default {
             committed: 'Zugesagt',
             unallocated: 'Nicht zugewiesen',
         },
-        heading: 'Wohin die Miner-Zuteilung fließt',
+        heading: 'Die Miner-Zuteilung',
         emission: {
             title: 'SN25-Emission',
             owner: 'Subnet-Eigentümer',

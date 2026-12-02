@@ -3,7 +3,7 @@
 export default {
     types: {
         kicker: '02 / Tipos de programa',
-        title: 'Lo que paga la reserva.',
+        title: 'Lo que paga.',
         sub: 'Los programas compran servicios a los proveedores, no equipos.',
         verifiedBy: 'Verificado por',
         paidAs: 'Se paga como',

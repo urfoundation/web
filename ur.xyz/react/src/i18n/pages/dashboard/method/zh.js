@@ -2,7 +2,7 @@
 export default {
     headings: {
         usersPerEpoch: "每周期用户",
-        networksAndSignups: "网络与净新增网络",
+        networksAndSignups: "网络与净增长",
         hourlyDataCarried: "每小时承载数据量",
         countriesAndCities: "国家与城市",
         change: "变化",

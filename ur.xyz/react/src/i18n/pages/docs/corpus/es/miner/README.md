@@ -2,7 +2,7 @@
 description: Empieza a minar en UR en pocos pasos. Qué hace un minero, qué necesitas, un inicio rápido y dónde está cada parte de la guía del minero.
 ---
 
-# Cómo ejecutar un minero
+# Ejecutar un minero
 
 > **Si `provider setup` o `provider service install` configuraron el servicio en segundo plano de tu minero, actualízalo a mano una vez.** Desde la versión 2026.10.22, estos mineros no se han actualizado solos, ni en Linux, ni en macOS, ni en Windows. El actualizador del minero aceptaba versiones escritas como `2026.10.27-1083160450`, pero las versiones publicadas llevan el sello `2026.10.27+1083160450`, así que cada versión se tomaba a sí misma por una compilación de desarrollo:
 >
@@ -39,7 +39,7 @@ Esta página te lleva de cero a un minero en funcionamiento. El resto de la guí
 
 Para los otros roles, consulta [Ejecutar un validador](/docs/validator) y [Ejecutar un operador de red](/docs/operator).
 
-## ¿Cómo se le paga a un minero de UR?
+## Cómo cobran los mineros
 
 La mayoría de los mineros se unen al **pool** de un operador. No necesitas tu propio registro en Bittensor: inicias sesión con el operador, tu minero se registra a sí mismo como dispositivo y las recompensas del pool se pagan a la wallet de Bittensor que elijas. Las flotas grandes pueden, en cambio, reclamar su propio UID de minero; consulta [el nivel superior](/docs/miner/advanced#claim-your-own-miner-uid-head-tier).
 
@@ -56,7 +56,7 @@ your Bittensor coldkey (α, $UR)
 ## Qué necesitas
 
 - **Una computadora con Linux, macOS o Windows que permanezca en línea.** Sirven un PC doméstico, un servidor o una Raspberry Pi 2 o posterior. En Windows el minero funciona mientras tengas la sesión iniciada.
-- **Una dirección pública de internet estable por minero.** Para ejecutar más de una salida desde un host, consulta [Varias salidas en un mismo host](/docs/miner/advanced#several-exits-on-one-host).
+- **Una dirección pública de internet estable por minero.** Para ejecutar más de una salida desde un host, consulta [Varias salidas por host](/docs/miner/advanced#several-exits-on-one-host).
 - **Puertos abiertos para el extensor.** El minero también ejecuta un extensor, que gana una parte de cada contrato que transporta. Necesita el puerto TCP 443 entrante; se recomiendan los puertos UDP 443 y 4053, y el UDP 53 es opcional. En Linux también necesita permiso para escuchar en el puerto 443. Consulta [Ejecutar un extensor](/docs/miner/extender).
 - **Una cuenta con un operador de red.** El minero usa el operador predeterminado, `bringyour.com`, a menos que [elijas otro](/docs/miner/run#choose-an-operator). Obtendrás de tu cuenta un **código de autorización** (auth code) para iniciar la sesión del minero.
 - **Una dirección de wallet de Bittensor (coldkey)** para tus recompensas. Es una dirección ss58 que empieza por `5`. Puedes firmar por ella en otro dispositivo; su secreto nunca tiene que estar en el minero.
@@ -124,7 +124,7 @@ Copia la carpeta `~/.urnetwork` en algún lugar privado. Contiene la identidad d
 
 Eso es todo. Las recompensas se cuentan por época de liquidación, alrededor de una semana en mainnet, y se reclaman una vez cerrada la época: consulta [Cobrar](/docs/miner/rewards). Si algo no funcionó, consulta [Solución de problemas](/docs/miner/troubleshooting).
 
-### Paso a paso en lugar de setup
+### Paso a paso
 
 `provider setup` ejecuta estos comandos por ti. Para hacerlo a mano:
 
@@ -137,6 +137,6 @@ provider service install          # in a second terminal, after Ctrl-C in the fi
 
 `provider wallet challenge` imprime un mensaje para firmar; luego ejecuta, con tu firma, el comando `provider wallet set` que imprime. [Cobrar](/docs/miner/rewards#set-your-payout-wallet) lo explica. `login`, `start` y `network` son los mismos comandos que `auth`, `provide` y `choose_network`.
 
-## De dónde viene esta guía
+## Fuentes de la guía
 
 Esta guía sigue la [implementación de `sn/miner`](https://github.com/urfoundation/sn/tree/main/miner) actual y su [punto de entrada `cli/miner`](https://github.com/urfoundation/sn/tree/main/cli/miner). Muchas de sus partes se pulen en conversaciones [en nuestro Discord](https://discord.gg/urnetwork), que es también el lugar para pedir ayuda.

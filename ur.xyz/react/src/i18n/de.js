@@ -90,14 +90,14 @@ export default {
         intro: 'UR (SN25) ist ein quelloffenes, auf Bittensor aufgebautes Datenschutznetzwerk. Das Subnet belohnt Menschen, die dazu beitragen. Betreiber führen Server aus und hinterlegen Alpha für den Datenverkehr, den sie bedienen. Miner transportieren verschlüsselten Datenverkehr und erhalten Emissionen. Validatoren vermessen das Netzwerk erneut, prüfen die Genauigkeit und erhalten Emissionen.',
         diagramAria: 'So funktioniert das UR-Netzwerk',
         rolesEyebrow: 'Am Netzwerk teilnehmen',
-        rolesTitle: 'Drei Rollen. Ein vermessenes Netzwerk.',
+        rolesTitle: 'Drei Rollen, ein Netzwerk',
         roles: {
             operators: { name: 'Betreiber', body: 'Betreiber führen die Datenschutzserver und den Verifizierungsendpunkt aus. Sie hinterlegen Einlagen für den bereits bedienten Datenverkehr, signieren jeden vermessenen Pfad mit und bestätigen die Auszahlungsliste, die Belohnungen unter ihren Minern aufteilt. Einlagen fließen in eine Reserve; Betreiber verwahren niemals fremde Mittel.', explore: 'Betreiber entdecken' },
             miners: { name: 'Miner', body: 'Miner transportieren den Datenverkehr. Sie betreiben Nodes, die verschlüsselten Datenverkehr für einen oder mehrere Betreiber routen, und werden aus den Subnet-Emissionen für den transportierten Datenverkehr bezahlt und, in den Top-Flotten, für die routbaren IPs, die sie verfügbar halten.', bodyLink: 'So minst du SN25', explore: 'Miner entdecken' },
             validators: { name: 'Validatoren', body: 'Validatoren vermessen das Netzwerk erneut. Sie führen das Routing-Verifizierungsprotokoll aus und bewerten jeden Betreiber-Pool nach Nachfrage und gemessener Qualität. Für genaue Bewertungen erhalten sie Subnet-Emissionen.', explore: 'Validatoren entdecken' }
         },
         whitepaperCta: 'Weitere Details stehen im Litepaper',
-        metaTitle: 'UR (SN25): Dezentrales Datenschutznetzwerk auf Bittensor',
+        metaTitle: 'UR (SN25): Dezentrales Datenschutznetzwerk',
         metaDescription: 'UR ist ein offenes, dezentrales Datenschutznetz auf Bittensor SN25: Miner tragen verschlüsselten Verkehr, Validatoren messen ihn, Betreiber bringen Nachfrage.'
     },
 
@@ -220,10 +220,10 @@ operators: {
         title:   'Die Betreiber, die das Netzwerk betreiben.',
         intro:   'Netzbetreiber betreiben die Datenschutzserver und den Verifizierungsendpunkt. Ein Betreiber zahlt als umsatzgedecktes Signal echter Nachfrage in das Subnet ein, führt das Routing-Verifizierungsprotokoll aus, das jeden gemessenen Pfad mitsigniert, und legt die Auszahlungsliste fest, die seine Belohnungen auf die ihm zugeordneten Miner aufteilt. Betreiber melden die Nutzung, nach der sich die Belohnungen richten, verwahren aber niemals fremde Gelder.',
         cta: 'Netzbetreiber werden',
-        metaTitle: 'UR-Netzbetreiber: Datenschutzserver auf SN25 | UR',
+        metaTitle: 'SN25-Netzbetreiber | UR',
         metaDescription: 'Netzbetreiber betreiben UR-Datenschutzserver und /verify, hinterlegen Alpha als umsatzgedecktes Nachfragesignal und melden die Nutzung ihrer Miner.',
         guide: {
-            title: 'Was betreibt ein Netzbetreiber?',
+            title: 'Was Betreiber ausführen',
             items: [
                 {
                     title: 'Was betreibst du?',
@@ -275,10 +275,10 @@ operators: {
         globeLabels: { provider: 'Provider', extender: 'Extender', miner: 'Miner' },
         simCaption: 'Miner konkurrieren um die meisten einzigartigen IPs, die zuverlässig im Netzwerk verfügbar sind. Top-Miner werden in einen eigenen UID-Slot befördert.',
         cta: 'Miner werden',
-        metaTitle: 'Mining auf Bittensor SN25: UR-Miner werden | UR',
+        metaTitle: 'Mining auf Bittensor SN25 | UR',
         metaDescription: 'So minst du Bittensor SN25 als UR-Miner: was du betreibst, die Hardware, Installation für Linux, macOS und Windows, wie Belohnungen entstehen, Fehlerhilfe.',
         guide: {
-            title: 'Wie fängst du mit dem Mining auf SN25 an?',
+            title: 'Mit dem Mining anfangen',
             compared: { label: 'Im Vergleich mit', links: [{ label: 'Mysterium', href: '/docs/compare/mysterium' }, { label: 'Grass', href: '/docs/compare/grass' }, { label: 'Sentinel', href: '/docs/compare/sentinel' }, { label: 'Orchid', href: '/docs/compare/orchid' }, { label: 'alle Netzwerke zum Teilen von Bandbreite', href: '/docs/compare' }] },
             items: [
                 {
@@ -346,10 +346,10 @@ operators: {
         intro:   'Validatoren sind unabhängig. Jeder setzt sein eigenes UR ein und führt das Routing-Verifizierungsprotokoll aus — dabei durchläuft er fortlaufend vom Betreiber zugewiesene Ketten von Minern, um Echtzeit-Transit nachzuweisen und zu messen, welche Miner die schwächsten Glieder sind. Diese Messung ist das zentrale Signal, für das das Netzwerk zahlt, und Validatoren verdienen native Dividenden dafür, sie genau zu erzeugen.',
         simCaption: 'Validatoren testen die verfügbare IP-Fläche und stufen Miner nach Zuverlässigkeit ein.',
         cta: 'Validator werden',
-        metaTitle: 'UR-SN25-Validatoren: Netzwerk messen, verdienen | UR',
+        metaTitle: 'Bittensor-SN25-Validatoren | UR',
         metaDescription: 'UR-Validatoren setzen eigenes UR ein, durchlaufen zugewiesene Miner-Ketten, belegen Echtzeit-Transit und verdienen Bittensor-Dividenden für genaue Wertung.',
         guide: {
-            title: 'Wie betreibst du einen Validator auf SN25?',
+            title: 'Einen Validator betreiben',
             items: [
                 {
                     title: 'Was betreibst du?',
@@ -374,14 +374,14 @@ operators: {
             ]
         },
         scoring: {
-            title: 'Was ist an der Bewertung von SN25 anders?',
+            title: 'Bewertung in SN25',
             items: [
                 {
-                    title: 'Transitnachweis statt Selbstauskunft',
+                    title: 'Transitnachweis',
                     body: 'Ein Validator durchläuft von Betreibern zugewiesene Miner-Ketten und bewahrt für jeden abgeschlossenen Hop einen signierten, selbstbeweisenden Datensatz auf. Eine Bewertung beruht also auf Verkehr, der wirklich getragen wurde, und jeder kann den Nachweis prüfen.'
                 },
                 {
-                    title: 'Pools nach Nachfrage und Qualität, Flotten nach Breite',
+                    title: 'Pools und Flotten',
                     body: 'In jedem Zyklus bewertet ein Validator den Pool jedes Betreibers nach Nachfrage und gemessener Qualität und reiht die Top-Flotten danach, wie viele verschiedene, routbare Exit-IPs sie bedienen, nicht nach Verkehrsmenge. Solange der veröffentlichte Satz 0 ist, erhält jeder Pool die gleiche Nachfrage, sodass allein die gemessene Qualität den Pool-Kanal steuert.'
                 },
                 {
@@ -409,7 +409,7 @@ operators: {
     research: {
         eyebrow: 'Forschung',
         title:   'Offene Algorithmen, offene Daten.',
-        metaTitle: 'Forschung: Offene Algorithmen, Daten und Audits | UR',
+        metaTitle: 'Offene Forschung | UR',
         metaDescription: 'Offene UR-Forschung: Routing-, Zuordnungs-, Übertragungs- und Belohnungsalgorithmen mit Quellcode und anonymen Daten, der Apex-SN1-Wettbewerb und Audits.',
         minersLink: 'Einen UR-Miner auf SN25 betreiben: was er braucht und wie er bezahlt wird',
         intro:   'Das Protokoll ist ein dezentral-natives Multi-IP-, Multi-Transport-System, das auf Millionen von Minern pro Netzbetreiber skalieren soll. Jeder Algorithmenbereich unten ist mit seinem Quellcode und, wo zutreffend, mit anonymisierten Datensätzen für unabhängige Analyse veröffentlicht.',
@@ -543,7 +543,7 @@ operators: {
             results: {
                 progressLabel: 'Fortschritt des Wettbewerbs',
                 progress: '{done} von {total} Epochen abgeschlossen',
-                title: 'Nettoverbesserung seit dem Start',
+                title: 'Nettoverbesserung',
                 comparison: 'Epochen 1 bis {epoch}: die Änderung jedes Gewinners, verkettet ab der Start-Baseline',
                 asOf: 'Stand: {date}',
                 lower: '{value} % niedriger',

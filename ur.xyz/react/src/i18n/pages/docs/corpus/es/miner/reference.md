@@ -27,7 +27,7 @@ Los nombres entre paréntesis son otros nombres del mismo comando.
 | `provider claim --epoch=<epoch> --rpc=<url>` | Comprueba una reclamación de recompensas del pool; añade `--key_file` para enviarla. Consulta [Reclamar tus recompensas](/docs/miner/rewards#claim-your-rewards). |
 | `provider network` (`choose_network`) | Muestra el operador vigente. `provider network use <api_url> <connect_url>` elige otro, `provider network reset` vuelve al predeterminado. |
 | `provider operators` | Enumera los operadores de la lista de operadores publicada y tu estado de inicio de sesión con cada uno. |
-| `provider proxy add …` | Añade salidas SOCKS5. Consulta [Varias salidas en un mismo host](/docs/miner/advanced#several-exits-on-one-host). |
+| `provider proxy add …` | Añade salidas SOCKS5. Consulta [Varias salidas por host](/docs/miner/advanced#several-exits-on-one-host). |
 
 Los comandos para todos los operadores, las wallets de hotkey, los daemons de reclamaciones y las flotas del nivel superior están en la página [Avanzado](/docs/miner/advanced).
 

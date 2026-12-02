@@ -1,5 +1,5 @@
 ---
-title: UR-Miner vs. Grass im Vergleich | UR
+title: UR-Miner vs. Grass | UR
 description: Ein UR-Miner auf Bittensor SN25 neben Grass: was du betreibst, wie Belohnungen festgelegt werden, Auszahlung, Open Source, wessen Verkehr, welche Daten.
 published: 2026-11-18
 ---
@@ -35,7 +35,7 @@ Die Bedingungen von Grass sagen, Belohnungen hängen von Verfügbarkeit, Qualit�
 - **Keine Kommandozeile, keine Ports:** Die Bedingungen von Grass beschreiben keine Server-Einrichtung.
 - **Eine Wahl des Werts:** Belohnungen können neben Grass-Token auch USDC umfassen.
 
-## Worauf du bei UR verzichtest
+## Worauf du verzichtest
 
 - Eine Einrichtung per Kommandozeile, offene Ports und eine signierte Bittensor-Wallet-Erklärung.
 - Beanspruchen nach dem Ende jeder Epoche, eingereicht mit einem Relayer-Schlüssel, der ein wenig TAO für Gas hält.

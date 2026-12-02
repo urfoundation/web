@@ -56,7 +56,7 @@ export default {
             metaDescription: 'Wir stellen die Network Capacity Reserve vor, die überschüssige Emissionen zurückbehält, um die Kapazität zu finanzieren, die die Betreiber von UR benötigen.',
         },
         'apex-competition': {
-            title: 'Routing-Wettbewerb UR x Apex',
+            title: 'Apex-Routing-Wettbewerb',
             headline: 'UR (SN25) startet offenen Wettbewerb auf Apex (SN1)',
             summary: 'Ein offener Wettbewerb auf Apex (SN1), betrieben von Macrocosmos, zur Verbesserung der Routing- und Provider-Zuordnungsalgorithmen hinter dem UR-Netzwerk.',
             description: 'UR (SN25) öffnet sein Routing- und Provider-Zuordnungsproblem für die Forschungsgemeinschaft von Bittensor, mit einem offenen Wettbewerb auf Apex (SN1), betrieben von Macrocosmos.',

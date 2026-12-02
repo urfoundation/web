@@ -1,8 +1,8 @@
 ---
-title: "UR-Litepaper: Datenschutznetzwerk, koordiniert auf Bittensor"
+title: "UR-Litepaper"
 description: "So funktioniert UR: ein dezentrales Datenschutznetzwerk auf Bittensor SN25 — Miner tragen verschlüsselten Verkehr, Validatoren messen ihn, Betreiber bringen die Nachfrage."
 ---
-# Ein Datenschutznetzwerk, koordiniert auf Bittensor
+# Das UR-Litepaper
 
 > Besitze deine Privatsphäre. Besitze das Netzwerk.
 

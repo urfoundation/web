@@ -60,7 +60,7 @@ export default {
     entries: {
         'e-aug-24': {
             date: '24. Aug.',
-            title: 'Speicher- und Geschwindigkeitseinstellungen auf Mobilgeräten gemeinsam neu austarieren',
+            title: 'Mobile Einstellungen neu austarieren',
             meters: {
                 load: {
                     baseline: 'gebündelte Low-Bar-Baseline',
@@ -68,10 +68,10 @@ export default {
                 },
             },
         },
-        'e-aug-24-2': { date: '24. Aug.', title: 'Prüfen, ob der Server langsamer geworden ist' },
+        'e-aug-24-2': { date: '24. Aug.', title: 'Servergeschwindigkeit prüfen' },
         'e-aug-24-3': {
             date: '24. Aug.',
-            title: 'Den Engpass mit tieferen Sequenz-Queues finden',
+            title: 'Tiefere Sequenz-Queues testen',
             meters: {
                 load: {
                     baseline: 'explizite H1-Kontrolle',
@@ -81,7 +81,7 @@ export default {
         },
         'e-aug-25': {
             date: '25. Aug.',
-            title: 'Die Pakete eines Providers als eine Gruppe senden',
+            title: 'Provider-Pakete gruppieren',
             meters: {
                 path: [
                     { l: 'Gruppiertes Senden beim Provider', t: '2,81×' },
@@ -91,7 +91,7 @@ export default {
         },
         'e-aug-25-2': {
             date: '25. Aug.',
-            title: 'Fertige H1-Frames ohne Warten schreiben',
+            title: 'Fertige Frames sofort schreiben',
             meters: {
                 path: [
                     { l: 'H1-Writes mit Ready-Drain', t: '+85,2%' },
@@ -100,7 +100,7 @@ export default {
         },
         'e-aug-25-3': {
             date: '25. Aug.',
-            title: 'H1-Übergaben unter Last nicht mehr verlieren',
+            title: 'Verlorene H1-Übergaben verhindern',
             meters: {
                 load: {
                     points: ['Telefon, exakter Provider'],
@@ -111,7 +111,7 @@ export default {
         },
         'e-aug-25-26': {
             date: '25.–26. Aug.',
-            title: 'Gehaltenen Speicher getrennt von Daten im Flug zählen',
+            title: 'Gehaltenen Speicher getrennt zählen',
             meters: {
                 path: [
                     { l: 'ACK-Buchführung', t: 'etwa 44 → 20 ns/op' },
@@ -123,7 +123,7 @@ export default {
         },
         'e-aug-26-27': {
             date: '26.–27. Aug.',
-            title: 'Sich von vergifteten Exits erholen und gesündere Provider wählen',
+            title: 'Gesündere Provider wählen',
             meters: {
                 load: {
                     points: ['öffentliche Route, nach Behebung'],
@@ -136,7 +136,7 @@ export default {
         },
         'e-aug-27': {
             date: '27. Aug.',
-            title: 'UDP-Bereitschaft und Leerlaufbehandlung auf Providern gemeinsam nutzen',
+            title: 'UDP-Verarbeitung gemeinsam nutzen',
             meters: {
                 path: [
                     { l: 'UDP-Roundtrips beim Provider', t: '+10,4%' },
@@ -149,7 +149,7 @@ export default {
         'e-sep-4': { date: '4. Sept.', title: 'Die eingehende TCP-Übergabe begrenzen' },
         'e-sep-9-11': {
             date: '9.–11. Sept.',
-            title: 'Den Flight-Gate-Kollaps auf gemischten Routen beseitigen',
+            title: 'Flight-Gate-Kollaps beseitigen',
             meters: { fixed: 'Flight-Gate-Kollaps auf gemischten Routen' },
         },
         'e-sep-12-13': {
@@ -157,10 +157,10 @@ export default {
             title: 'Retransmission-Stürme stoppen',
             meters: { fixed: 'Stürme von Retransmission-Timeouts' },
         },
-        'e-sep-13': { date: '13. Sept.', title: 'Socket-Puffer der Provider an das Kernel-Autotuning anpassen' },
+        'e-sep-13': { date: '13. Sept.', title: 'An das Kernel-Autotuning anpassen' },
         'e-sep-14': {
             date: '14. Sept.',
-            title: 'Lieferfenster an das tatsächlich Gelieferte anpassen',
+            title: 'Fenster nach Lieferung bemessen',
             meters: {
                 path: [
                     { l: 'An der Lieferung bemessene Fenster', t: 'gepaartes Verhältnis 1,233' },
@@ -169,27 +169,27 @@ export default {
         },
         'e-sep-14-19': {
             date: '14.–19. Sept.',
-            title: 'Budgets mit dem Ziel skalieren und eine gemeinsame Abrechnungswurzel nutzen',
+            title: 'Budgets mit dem Ziel skalieren',
         },
         'e-sep-16-17': {
             date: '16.–17. Sept.',
-            title: 'Mit adaptiven Fenstern Durchsatz der Gigabit-Klasse erreichen',
+            title: 'Adaptive Fenster der Gigabit-Klasse',
             meters: {
                 path: [
                     { l: 'Adaptive Fenster (Modell)', t: '≈4,73×' },
                 ],
             },
         },
-        'e-sep-17': { date: '17. Sept.', title: 'Für jeden Dienst einen kompakten Lieferverlauf wählen' },
+        'e-sep-17': { date: '17. Sept.', title: 'Kompakte Lieferverläufe' },
         'e-sep-20': {
             date: '20. Sept.',
-            title: 'Durch Überlast blockierte P2P-Sendungen als Dienstnachweis zählen',
+            title: 'Blockierte P2P-Sendungen zählen',
             meters: { fixed: 'P2P-Zulassungen mit festem Angebot' },
         },
-        'e-sep-20-2': { date: '20. Sept.', title: 'Niedrigere Soft Limits für den Go-Speicher verwerfen' },
+        'e-sep-20-2': { date: '20. Sept.', title: 'Niedrigere Speicherlimits verwerfen' },
         'e-sep-19-21': {
             date: '19.–21. Sept.',
-            title: 'Ein Telefonlauf besteht eine eingegrenzte 24-MiB-Prüfung',
+            title: 'Eingegrenzte Speicherprüfung am Telefon',
             meters: {
                 load: {
                     points: ['eingegrenzter Telefonlauf'],
@@ -201,7 +201,7 @@ export default {
         },
         'e-sep-21': {
             date: '21. Sept.',
-            title: 'Pro Paket weniger allozieren und mobile Log-Puffer verkleinern',
+            title: 'Pro Paket weniger allozieren',
             meters: {
                 path: [
                     { l: 'Anhängen an eine bestehende Gruppe', t: '49,33 → 23,88 ns/op' },
@@ -213,7 +213,7 @@ export default {
         },
         'e-sep-22': {
             date: '22. Sept.',
-            title: 'H1+: ein schlankerer Carrier innerhalb von H1',
+            title: 'H1+: ein schlankerer Carrier',
             meters: {
                 path: [
                     { l: 'H1+-Carrier', t: '1,19–1,36×' },
@@ -222,7 +222,7 @@ export default {
         },
         'e-sep-22-2': {
             date: '22. Sept.',
-            title: 'Einzelnen Frames im Framer einen schnelleren Pfad geben',
+            title: 'Schnellerer Pfad für Einzelframes',
             meters: {
                 path: [
                     { l: 'Framer-Pfad für einzelne Frames', t: '2,02×' },
@@ -231,7 +231,7 @@ export default {
         },
         'e-sep-22-23': {
             date: '22.–23. Sept.',
-            title: 'Geräte-RPC über FramerXL führen, dann Deskriptoren wiederverwenden',
+            title: 'Geräte-RPC über FramerXL',
             meters: {
                 path: [
                     { l: 'Geräte-RPC über FramerXL', t: '+32,31%' },
@@ -241,23 +241,23 @@ export default {
         'e-sep-22-3': { date: '22. Sept.', title: 'SIMD-WebSocket-Maskierung ausprobieren' },
         'e-sep-23': {
             date: '23. Sept.',
-            title: 'Kurze Bursts direkt abfertigen und eine zu optimistische Schätzung korrigieren',
+            title: 'Kurze Bursts direkt abfertigen',
         },
-        'e-sep-25-26': { date: '25.–26. Sept.', title: 'Kürzere Retransmission-Obergrenzen und UDP ohne ACKs testen' },
-        'e-sep-30': { date: '30. Sept.', title: 'Größere Speicherprofile übernehmen und frühe Android-Trims stoppen' },
+        'e-sep-25-26': { date: '25.–26. Sept.', title: 'Kürzere Retransmission-Obergrenzen testen' },
+        'e-sep-30': { date: '30. Sept.', title: 'Größere Speicherprofile übernehmen' },
         'e-oct-2-5': {
             date: '2.–5. Okt.',
-            title: 'Die Custody in der NAT-Stufe reparieren, damit Uploads abschließen',
+            title: 'Custody der NAT-Stufe reparieren',
             meters: { fixed: 'Uploads in der NAT-Stufe' },
         },
-        'e-oct-7-10': { date: '7.–10. Okt.', title: 'Reparieren, wie belasteter H1-Verkehr gemessen wird' },
+        'e-oct-7-10': { date: '7.–10. Okt.', title: 'H1-Messung unter Last reparieren' },
         'e-oct-14': {
             date: '14. Okt.',
-            title: 'Jedem Speicherbesitzer auf dem Gerät eine eigene Low-Memory-Richtlinie geben',
+            title: 'Low-Memory-Richtlinie je Besitzer',
         },
         'e-oct-16-18': {
             date: '16.–18. Okt.',
-            title: 'H1-Speicherangaben korrigieren und die Zulassung allokationsfrei machen',
+            title: 'H1-Speicherangaben korrigieren',
             meters: {
                 memory: [
                     { l: 'Allokation bei abgebrochenem Write', t: '128 → 16 B' },
@@ -266,7 +266,7 @@ export default {
         },
         'e-oct-19': {
             date: '19. Okt.',
-            title: 'Beendete Reader im TCP von gVisor freigeben',
+            title: 'Beendete gVisor-Reader freigeben',
             meters: {
                 memory: [
                     { l: 'Veralteter TCP-Reader freigegeben', t: '7,86 → 0,54 MiB' },
@@ -275,17 +275,17 @@ export default {
         },
         'e-oct-20-21': {
             date: '20.–21. Okt.',
-            title: 'Verhindern, dass ausgelastete Kanäle und nativer Input einander blockieren',
+            title: 'Blockaden zwischen Kanal und Input verhindern',
         },
         'e-oct-21': {
             date: '21. Okt.',
-            title: 'Zusätzliches Pacing in der Anwendung abschalten',
+            title: 'Zusätzliches Pacing abschalten',
             meters: { fixed: 'Browsing-Test mit 100 Seiten' },
         },
-        'e-oct-21-23': { date: '21.–23. Okt.', title: 'Die Provider-Suche drosseln, statt blind zu wiederholen' },
+        'e-oct-21-23': { date: '21.–23. Okt.', title: 'Provider-Suche drosseln' },
         'e-oct-22': {
             date: '22. Okt.',
-            title: 'Einzelne gehostete Zellen mit Telefonprofil prüfen',
+            title: 'Gehostete Telefonprofile prüfen',
             meters: {
                 bulk: {
                     points: [
@@ -297,7 +297,7 @@ export default {
         },
         'e-oct-24': {
             date: '24. Okt.',
-            title: 'Provider nach Dienstgesundheit wählen und die SYN-Custody korrigieren',
+            title: 'Provider-Gesundheit und SYN-Custody',
             meters: { fixed: 'SDK100-Seiten unter 5 s' },
         },
         'e-oct-24-2': {
@@ -476,10 +476,10 @@ export default {
         glance: 'Auf einen Blick',
         kpiNote: 'Jede Zahl gehört zu ihrer eigenen Workload. Sie lassen sich nicht zu einer Beschleunigung der App addieren oder multiplizieren, und der Bericht behauptet keine solche.',
         kpiNoteLink: 'Warum es keine einzelne Zahl gibt',
-        entriesByDate: { one: 'Der {count} Eintrag, nach Datum', other: 'Die {count} Einträge, nach Datum' },
+        entriesByDate: { one: 'Der {count} Eintrag', other: 'Die {count} Einträge' },
         legendAria: 'Markierungen',
         why: 'Warum es zählt',
-        openLink: 'Was noch nicht gezeigt ist',
+        openLink: 'Noch nicht gezeigt',
     },
     months: {
         aug: { name: 'August', label: 'Aug.' },
@@ -513,7 +513,7 @@ export default {
     },
     milestone: {
         changed: 'Was sich geändert hat',
-        impact: 'Erfasste Wirkung und Stärke der Belege',
+        impact: 'Wirkung und Belege',
         experiment: 'Experiment',
         result: 'Vorher → nachher',
         establishes: 'Was es belegt',
@@ -529,7 +529,7 @@ export default {
     },
     end: {
         eyebrow: 'Von Anfang bis Ende',
-        title: 'Wie weit jede Art von Verbesserung reichte',
+        title: 'Verbesserungen nach Art',
         intro: 'Die eigenen Schätzungen des Berichts, Achse für Achse, mit der Konfidenz, die jede verdient.',
         confidence: 'Konfidenz',
         inReport: 'Im Bericht',
@@ -540,7 +540,7 @@ export default {
     },
     methods: {
         eyebrow: 'Methoden',
-        title: 'Wie geforscht wurde',
+        title: 'Forschungsmethoden',
         intro: 'Das Programm bewegte sich vom explorativen Tuning hin zu Tests, die konkurrierende Ursachen auseinanderhalten. Jede Methode hat eine kurze schematische Animation, und das Beispiel daneben stammt aus der Zeitleiste.',
         seenIn: 'Zu sehen in',
         seen: '{date}: {title}',
@@ -549,19 +549,19 @@ export default {
     },
     instruments: {
         eyebrow: 'Instrumente',
-        title: 'Was sich an den Tests selbst geändert hat',
+        title: 'Änderungen an den Tests',
         intro: 'Die Testabdeckung hat sich deutlich verbessert, auch dort, wo die Performance noch offen ist.',
         inReport: 'Im Bericht',
     },
     open: {
         eyebrow: 'Offene Fragen',
-        title: 'Was noch nicht gezeigt ist',
+        title: 'Noch nicht gezeigt',
         intro: 'Eine kumulative Verbesserung der App-Geschwindigkeit oder der Akkulaufzeit wird nicht behauptet. Dies sind die Lücken, die die nächste Qualifizierung schließen muss.',
         latest: 'Das neueste Ergebnis, zusammengefasst',
     },
     glossary: {
         eyebrow: 'Glossar',
-        title: 'Begriffe in diesem Bericht',
+        title: 'Begriffe',
         source: 'Quelle: {link}, im Repository urnetwork/connect.',
         sourceNote: 'Seine Texte sind hier aus dem Englischen übersetzt; jede Zahl ist unverändert und ungerundet daraus übernommen; Prozentwerte und Verhältnisse stehen nur dort, wo der Bericht sie nennt.',
         updated: 'Aktualisiert am {date}.',

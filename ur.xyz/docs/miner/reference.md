@@ -27,7 +27,7 @@ Names in brackets are other names for the same command.
 | `provider claim --epoch=<epoch> --rpc=<url>` | Check a pool reward claim; add `--key_file` to submit it. See [Claim your rewards](/docs/miner/rewards#claim-your-rewards). |
 | `provider network` (`choose_network`) | Show the operator in effect. `provider network use <api_url> <connect_url>` chooses another, `provider network reset` goes back to the default. |
 | `provider operators` | List the operators in the published operator list and your sign-in state with each. |
-| `provider proxy add …` | Add SOCKS5 exits. See [Several exits on one host](/docs/miner/advanced#several-exits-on-one-host). |
+| `provider proxy add …` | Add SOCKS5 exits. See [Multiple exits per host](/docs/miner/advanced#several-exits-on-one-host). |
 
 The commands for every operator, hotkey wallets, the claim daemons and head-tier fleets are on the [Advanced](/docs/miner/advanced) page.
 

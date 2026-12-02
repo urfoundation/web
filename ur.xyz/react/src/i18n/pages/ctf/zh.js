@@ -23,9 +23,9 @@ export default {
     },
 
     meta: {
-        hubTitle: '在 249 个国家和地区共享网络，赚取加密货币 | UR',
+        hubTitle: '共享网络赚取收益 | UR',
         countryTitle: {
-            full: '{in}赚取加密货币：开放槽位与累积池 | UR',
+            full: '{in}赚取加密货币 | UR',
             plain: '{in}赚取加密货币 | UR',
             short: '{inShort}赚取加密货币 | UR',
         },
@@ -394,7 +394,7 @@ export default {
 
     country: {
         crumbs: '面包屑导航',
-        h1: '{in}用你的网络连接赚取加密货币',
+        h1: '{in}赚取加密货币',
         mission: '{name}每个周期（一周）有五个提供者槽位和五个扩展器槽位',
         missionMany: { other: '{name}每个周期（一周）有 {count} 个提供者槽位和 {count} 个扩展器槽位' },
         answer: '{in}使用矿工程序或免费的 URnetwork 应用，以提供者或扩展器的身份挖矿，就有机会赢得每周的加密货币奖励。',
@@ -410,7 +410,7 @@ export default {
     },
 
     network: {
-        title: '{name}在网络中',
+        title: '网络状况',
         rank: '网络数据面板显示，{day}结束时{name}有 {providers}在线：在统计到提供者的 {of} 个国家和地区中<b>排第 {rank} 位</b>，这些国家和地区合计 {total}。',
         change: '一周前那里统计到 {week}，四周前为 {month}。',
         changeWeek: '一周前那里统计到 {week}。',
@@ -422,7 +422,7 @@ export default {
     },
 
     countryFaq: {
-        title: '关于{in}赚钱的常见问题',
+        title: '常见问题',
         earnQ: '{in}能通过共享你的互联网赚钱吗？',
         earnDrawn: '可以，但金额不大。{worth}，{name}结转的累积池为提供者 <b>{p} α</b>、扩展器 <b>{x} α</b>。每位获胜者获得自己的槽位和所属角色累积池的五分之一。上个周期，{pe}，{xe}{took}。奖励以 alpha 支付，其价值会变化，一切都没有保证。',
         took: '，获胜者共获得 {amount} α',
@@ -452,7 +452,7 @@ export default {
     },
 
     og: {
-        title: '在 249 个国家和地区共享网络，赚取加密货币',
+        title: '共享网络赚取收益',
         prelaunch: '自周期 {first} 起 · {day}',
         first: '周期 {epoch} · 首次随机选取 ≈ {draw}',
         drawing: '周期 {first} 的随机选取进行中',

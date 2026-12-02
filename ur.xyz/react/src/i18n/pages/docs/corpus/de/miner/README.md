@@ -2,7 +2,7 @@
 description: Starte das Mining auf UR in wenigen Schritten. Was ein Miner tut, was du brauchst, ein Schnellstart und wo du jeden Teil des Miner-Leitfadens findest.
 ---
 
-# So betreibst du einen Miner
+# Einen Miner betreiben
 
 > **Wenn `provider setup` oder `provider service install` den Hintergrunddienst deines Miners eingerichtet hat, aktualisiere ihn einmal von Hand.** Seit Release 2026.10.22 haben sich diese Miner nicht selbst aktualisiert, weder unter Linux noch unter macOS oder Windows. Das Update-Programm des Miners akzeptierte Versionen in der Form `2026.10.27-1083160450`, Releases sind aber als `2026.10.27+1083160450` gestempelt, sodass sich jedes Release für einen Entwicklungs-Build hielt:
 >
@@ -39,7 +39,7 @@ Diese Seite bringt dich von null zu einem laufenden Miner. Der Rest des Miner-Le
 
 Für die anderen Rollen siehe [Einen Validator betreiben](/docs/validator) und [Netzbetreiber werden](/docs/operator).
 
-## Wie wird ein UR-Miner bezahlt?
+## Wie Miner bezahlt werden
 
 Die meisten Miner treten dem **Pool** eines Betreibers bei. Du brauchst keine eigene Bittensor-Registrierung: Du meldest dich beim Betreiber an, dein Miner registriert sich selbst als Gerät, und die Belohnungen des Pools werden an die Bittensor-Wallet gezahlt, die du wählst. Große Flotten können stattdessen ihre eigene Miner-UID beanspruchen; siehe [die Spitzenstufe](/docs/miner/advanced#claim-your-own-miner-uid-head-tier).
 
@@ -56,7 +56,7 @@ your Bittensor coldkey (α, $UR)
 ## Was du brauchst
 
 - **Einen Linux-, macOS- oder Windows-Computer, der online bleibt.** Ein Heim-PC, ein Server oder ein Raspberry Pi 2 oder neuer funktionieren. Unter Windows läuft der Miner, solange du angemeldet bist.
-- **Eine stabile öffentliche Internetadresse pro Miner.** Um mehr als einen Exit von einem Host zu betreiben, siehe [Mehrere Exits auf einem Host](/docs/miner/advanced#several-exits-on-one-host).
+- **Eine stabile öffentliche Internetadresse pro Miner.** Um mehr als einen Exit von einem Host zu betreiben, siehe [Mehrere Exits pro Host](/docs/miner/advanced#several-exits-on-one-host).
 - **Offene Ports für den Extender.** Der Miner betreibt auch einen Extender, der einen Anteil an jedem Vertrag verdient, den er trägt. Er braucht eingehenden TCP-Port 443; die UDP-Ports 443 und 4053 werden empfohlen, UDP 53 ist optional. Unter Linux braucht er außerdem die Erlaubnis, auf Port 443 zu lauschen. Siehe [Einen Extender betreiben](/docs/miner/extender).
 - **Ein Konto bei einem Netzbetreiber.** Der Miner nutzt den Standardbetreiber `bringyour.com`, sofern du nicht [einen anderen wählst](/docs/miner/run#choose-an-operator). Von deinem Konto bekommst du einen **Auth-Code**, um den Miner anzumelden.
 - **Eine Bittensor-Wallet-Adresse (Coldkey)** für deine Belohnungen. Das ist eine ss58-Adresse, die mit `5` beginnt. Du kannst auf einem anderen Gerät für sie signieren; ihr Geheimnis muss nie auf dem Miner liegen.
@@ -124,7 +124,7 @@ Kopiere den Ordner `~/.urnetwork` an einen privaten Ort. Er enthält die Identit
 
 Das war's. Belohnungen werden pro Settlement-Epoche gezählt, im Mainnet etwa eine Woche, und nach dem Ende der Epoche beansprucht: siehe [Bezahlt werden](/docs/miner/rewards). Wenn etwas nicht funktioniert hat, siehe [Fehlerbehebung](/docs/miner/troubleshooting).
 
-### Schritt für Schritt statt Setup
+### Schritt für Schritt
 
 `provider setup` führt diese Befehle für dich aus. Um es von Hand zu erledigen:
 
@@ -137,6 +137,6 @@ provider service install          # in a second terminal, after Ctrl-C in the fi
 
 `provider wallet challenge` gibt eine zu signierende Nachricht aus; führe dann den `provider wallet set`-Befehl aus, den er ausgibt, mit deiner Signatur. [Bezahlt werden](/docs/miner/rewards#set-your-payout-wallet) erklärt das. `login`, `start` und `network` sind dieselben Befehle wie `auth`, `provide` und `choose_network`.
 
-## Woher dieser Leitfaden stammt
+## Quellen dieses Leitfadens
 
 Dieser Leitfaden folgt der aktuellen [`sn/miner`-Implementierung](https://github.com/urfoundation/sn/tree/main/miner) und ihrem [`cli/miner`-Einstiegspunkt](https://github.com/urfoundation/sn/tree/main/cli/miner). Viele Teile davon werden in Gesprächen [auf unserem Discord](https://discord.gg/urnetwork) verfeinert, wo du auch um Hilfe bitten kannst.

@@ -16,10 +16,10 @@ export default {
     },
     discipline: {
         eyebrow: 'La disciplina',
-        title: 'Un cambio solo cuenta si supera el ruido medido',
+        title: 'Superar el ruido medido',
         rules: [
             {
-                title: 'Comparar con una línea base congelada',
+                title: 'Una línea base congelada',
                 body: 'Cada cambio se ejecuta contra una línea base fija, un factor a la vez, con el código anterior como control.',
             },
             {
@@ -34,7 +34,7 @@ export default {
     },
     outputs: {
         eyebrow: 'Dos resultados',
-        title: 'Una red mejor y un instrumento mejor',
+        title: 'Mejor red, mejor instrumento',
         body: 'Cada ciclo recorre las mismas cinco etapas y tiene dos resultados. Cuando un cambio conservado se convierte en la nueva línea base, la red mejora. Cuando lo que el ciclo aprende sobre sus propias mediciones cambia cómo se juzga el siguiente cambio, el instrumento mejora.',
         figure: 'Cinco etapas, Línea base, Cambio, Medir, Juzgar y Registrar, con dos vías de vuelta: el resultado de Registrar a Línea base y el proceso de Registrar a Medir.',
         stages: [
@@ -71,7 +71,7 @@ export default {
     },
     agents: {
         eyebrow: 'Agentes en el ciclo',
-        title: 'Los agentes hacen buena parte del trabajo',
+        title: 'El trabajo de los agentes',
         body: 'Los agentes operan los ciclos junto al equipo. Cada arreglo deja tras de sí una prueba determinista, para que una regresión no pueda volver en silencio.',
         roles: [
             {
@@ -94,7 +94,7 @@ export default {
         loops: {
             lab: {
                 tag: 'Ciclo 1 · El laboratorio · cada cambio',
-                title: 'Cada cambio, en redes sintéticas con semilla fija',
+                title: 'Redes sintéticas con semilla',
                 body: 'PERFVAR hace pasar la pila real de Connect, desde TUN y el NAT del proveedor hasta cada portador de producción, por redes sintéticas con semilla fija. Un fallo se repite en el mismo tick, de modo que un arreglo puede demostrarse frente al código anterior. LOWBAR, MEMSTEADY y una carga de navegación de 100 páginas llevan las mismas reglas a los enlaces débiles, a los presupuestos de memoria de los teléfonos y a páginas reales.',
                 facts: [
                     { v: '39', l: 'cambios medidos, 24 ago – 24 oct 2026' },
@@ -114,7 +114,7 @@ export default {
             },
             competition: {
                 tag: 'Ciclo 2 · La competencia · semanal',
-                title: 'El ganador de cada semana se convierte en la línea base que todos deben superar',
+                title: 'El ganador fija la base',
                 body: 'La Competencia de algoritmos de latencia simulada en Apex (Bittensor SN1) abre el enrutamiento y el emparejamiento a investigadores externos. Un simulador fijo puntúa cada envío en una flota determinista frente a un control congelado de nueve ejecuciones, y ningún envío puede tocar el evaluador. Un ganador aprobado se convierte en la línea base de la siguiente época, con un margen que nunca se relaja.',
                 facts: [
                     { v: '6', l: 'épocas semanales desde el {date}' },
@@ -132,7 +132,7 @@ export default {
             },
             field: {
                 tag: 'Ciclo 3 · El campo · trimestral',
-                title: 'Medir la red donde la gente realmente la usa',
+                title: 'Medir el uso real',
                 body: 'Friends of the Network coloca pequeños nodos de investigación en las propias conexiones de los voluntarios: Wi-Fi doméstico, Ethernet, red móvil 4G/5G y satélite. Cada nodo ejecuta compilaciones de prueba PERFVAR de la pila de Connect e informa a un edge de investigación central, de modo que las mediciones de enlaces reales vuelven al laboratorio.',
                 facts: [
                     { v: '10 nov', l: 'primeros anfitriones avisados por correo' },
@@ -145,7 +145,7 @@ export default {
     },
     publication: {
         eyebrow: 'Publicación',
-        title: 'Resultados cada trimestre, rechazos incluidos',
+        title: 'Todos los resultados, cada trimestre',
         body: 'Los resultados se publican al menos cada trimestre aquí, en ur.xyz/research. El informe de agosto–octubre de 2026 reunió en una cronología los 39 cambios medidos, incluidos los 4 mixtos y los 3 rechazados.',
         cta: 'Leer el informe de agosto–octubre de 2026',
     },

@@ -24,7 +24,7 @@ export default {
 
     settlement: {
         eyebrow: 'Abrechnung',
-        title: 'Version 1, dann Settlement v2',
+        title: 'Settlement-Versionen',
         paragraphs: [
             'SN25 bezahlt Provider nach Auszahlungsepochen. Das sind die Abrechnungsepochen von UR, nicht das 72-minütige Tempo der Chain: Epoche 0 dauerte einen Tag, und jede spätere Epoche dauert 7 Tage (50.400 Blöcke).',
             'Version 1 startete am 8. Oktober und rechnet die Epochen 1 bis 3 ab. Sie bezahlt nur die Provider, die der Validator gemessen hat, und diese Messung ist auf etwa 1.500 Provider pro Epoche begrenzt, sodass die meisten Miner keinen Anteil aus Version 1 erhalten.',

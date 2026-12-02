@@ -1,8 +1,8 @@
 ---
-title: "Litepaper de UR: red de privacidad coordinada en Bittensor"
+title: "Litepaper de UR"
 description: "Cómo funciona UR, la red de privacidad descentralizada en Bittensor SN25: los mineros llevan tráfico cifrado, los validadores lo miden y los operadores traen la demanda."
 ---
-# Una red de privacidad, coordinada en Bittensor
+# El litepaper de UR
 
 > Posee tu privacidad. Posee la red.
 

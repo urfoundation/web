@@ -227,6 +227,6 @@ volumes:
 
 `docker exec urnetwork bringyour-provider status` 会显示它是否已登录并已连接；`docker exec urnetwork bringyour-provider doctor` 还会检查状态目录在容器删除后是否仍然保留，以及 DNS、连接和时钟，并在有更新的版本发布时告诉你。扩展器需要发布容器的端口；参见[运行扩展器](/docs/miner/extender#docker)。容器从不自行更新；参见[更新](/docs/miner/updates#docker)。
 
-## 来自运营商的二进制文件
+## 运营商的二进制文件
 
 你也可以运行由你的运营商从同一版本源代码构建的 `provider` 二进制文件。

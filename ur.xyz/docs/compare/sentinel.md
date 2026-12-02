@@ -1,14 +1,14 @@
 ---
-title: UR Miner vs Sentinel dVPN Node, Compared | UR
+title: UR Miner vs Sentinel | UR
 description: A UR miner on Bittensor SN25 beside a Sentinel dVPN node: what you run, how rewards are set, payout, open source and whose traffic you carry.
 published: 2026-11-18
 ---
 
-# UR miner vs Sentinel dVPN node
+# UR miner vs Sentinel
 
 Facts checked 2026-11-18.
 
-This page compares mechanisms only: no earnings figures, projections or token prices for either network. Sentinel facts come from the [Sentinel node docs](https://docs.sentinel.co/dvpn-nodes), its [requirements](https://docs.sentinel.co/dvpn-nodes/setup/requirements), its [earnings page](https://docs.sentinel.co/dvpn-nodes/earnings) and the [node repository](https://github.com/sentinel-official/dvpn-node). UR facts come from [How to run a miner](/docs/miner), [Get paid for mining](/docs/miner/rewards) and [Research methodology](/research/methodology). See also [all networks compared](/docs/compare). The [UR miner requirements and setup](/miners) are summed up on one page.
+This page compares mechanisms only: no earnings figures, projections or token prices for either network. Sentinel facts come from the [Sentinel node docs](https://docs.sentinel.co/dvpn-nodes), its [requirements](https://docs.sentinel.co/dvpn-nodes/setup/requirements), its [earnings page](https://docs.sentinel.co/dvpn-nodes/earnings) and the [node repository](https://github.com/sentinel-official/dvpn-node). UR facts come from [Run a miner](/docs/miner), [Get paid for mining](/docs/miner/rewards) and [Research methodology](/research/methodology). See also [all networks compared](/docs/compare). The [UR miner requirements and setup](/miners) are summed up on one page.
 
 ## Side by side
 
@@ -35,7 +35,7 @@ Sentinel's earnings page describes two ways to be paid. A subscription plan lock
 - **Prices you set:** a node sets its own per-GB and per-hour prices.
 - **Hourly payouts:** node rewards are paid out every hour, with no claim step.
 
-## What you give up with UR
+## What you give up
 
 - A command-line setup, open ports and a signed Bittensor wallet statement.
 - Claims after each epoch closes, submitted with a relayer key that holds a little TAO for gas.

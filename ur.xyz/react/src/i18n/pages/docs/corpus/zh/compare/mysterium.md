@@ -1,14 +1,14 @@
 ---
-title: UR 矿工与 Mysterium 节点对比 | UR
+title: UR 矿工与 Mysterium | UR
 description: 将 Bittensor SN25 上的 UR 矿工与 Mysterium 节点对比：你运行什么、奖励如何确定、支付、开源、你承载谁的流量以及你的数据。
 published: 2026-11-18
 ---
 
-# UR 矿工与 Mysterium 节点对比
+# UR 矿工与 Mysterium 对比
 
 事实核查于 2026-11-18。
 
-本页只比较机制：不提供任一网络的收益数字、预测或代币价格。Mysterium 的事实来自 [mysterium.network](https://mysterium.network/)、[MystNodes](https://mystnodes.com/)、[MystNodes 条款](https://mystnodes.com/legal/terms-and-conditions)和[节点代码仓库](https://github.com/mysteriumnetwork/node)。关于 UR 的事实来自[如何运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。另请参阅[所有网络对比](/docs/compare)。UR 这一方的全貌见[如何在 UR 上挖矿](/miners)。
+本页只比较机制：不提供任一网络的收益数字、预测或代币价格。Mysterium 的事实来自 [mysterium.network](https://mysterium.network/)、[MystNodes](https://mystnodes.com/)、[MystNodes 条款](https://mystnodes.com/legal/terms-and-conditions)和[节点代码仓库](https://github.com/mysteriumnetwork/node)。关于 UR 的事实来自[运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。另请参阅[所有网络对比](/docs/compare)。UR 这一方的全貌见[如何在 UR 上挖矿](/miners)。
 
 ## 并列对比
 
@@ -36,7 +36,7 @@ MystNodes 表示，奖励取决于节点共享的带宽量、保持在线的稳�
 - **明确的许可证：** 节点代码仓库采用 GPL-3.0。
 - **关于法律责任的书面立场：** 其条款直接说明了出口节点的法律责任。
 
-## 选择 UR 你要放弃什么
+## 你要放弃什么
 
 - 命令行设置、开放端口，以及一份签名的 Bittensor 钱包声明。
 - 每个周期结束后领取，并使用持有少量 TAO 用作 gas 的中继密钥提交。

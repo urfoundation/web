@@ -17,7 +17,7 @@ La forma más sencilla es el paso de pago de [`provider setup`](/docs/miner#2-ru
 
 Configura la wallet **después** del primer inicio del dispositivo (`provider setup`, o el primer `provider start`), porque la declaración nombra el dispositivo que ese inicio registra. Antes de eso, `wallet challenge` y `wallet set` fallan con `claim/wallet credential not ready at …/.provider.jwt`.
 
-### Firmar en tu app de wallet (recomendado)
+### Firmar en la wallet (recomendado)
 
 Así el secreto de tu coldkey se queda fuera del minero. Primero, pide la declaración:
 
@@ -41,7 +41,7 @@ Lo que debe cumplir la firma:
 
 El comando impreso conserva el operador y el dispositivo que estás usando, así que cópialo en lugar de escribir el tuyo.
 
-### Firmar con un archivo de seed en el minero
+### Firmar con archivo de seed
 
 Si guardas a propósito la seed de la coldkey en la computadora del minero, el minero puede obtener y firmar la declaración por sí mismo:
 
@@ -54,13 +54,13 @@ El archivo debe existir ya, pertenecerte, ser privado (por ejemplo con modo `060
 
 También puedes configurar la wallet al iniciar el minero: `provider provide --wallet='<coldkey_ss58>' --coldkey_seed_file=/absolute/private/coldkey.seed`. Si eso falla, el minero registra el fallo y sigue funcionando, así que revisa el registro antes de confiar en ello.
 
-### Cuándo empieza a ganar la wallet
+### Cuándo empieza a ganar
 
 Las recompensas se cuentan por **épocas**. Una nueva configuración de wallet empieza en la **siguiente** época y dura 65.536 épocas, así que configúrala antes de la época en la que quieras ganar y renuévala antes de que caduque. Nunca cambia adónde van las recompensas anteriores. Para elegir en cambio un rango exacto, pasa tanto `--wallet-from-epoch=<epoch>` como `--wallet-through-epoch=<epoch>` a `wallet challenge` y `wallet set`; el operador sigue decidiendo la época más temprana que acepta.
 
 El minero guarda cada declaración firmada en `.provider.jwt.wallet-consent/history.json` dentro de `~/.urnetwork`. Guárdalo con tu [copia de seguridad](/docs/miner/run#back-up-your-miner). Si el envío de una declaración se interrumpe, volver a ejecutar el mismo comando envía la misma declaración firmada, aunque la seed ya no esté en la computadora.
 
-Cada dispositivo que deba ganar necesita su propia wallet firmada; varios dispositivos pueden usar la misma coldkey. Para salidas adicionales en un mismo host, selecciona cada una con `--provider-jwt`: consulta [Varias salidas en un mismo host](/docs/miner/advanced#several-exits-on-one-host). Para firmar una sola vez para todos los operadores de la lista, consulta [Firmar una vez para todos los operadores de la lista](/docs/miner/advanced#sign-once-for-every-listed-operator).
+Cada dispositivo que deba ganar necesita su propia wallet firmada; varios dispositivos pueden usar la misma coldkey. Para salidas adicionales en un mismo host, selecciona cada una con `--provider-jwt`: consulta [Varias salidas por host](/docs/miner/advanced#several-exits-on-one-host). Para firmar una sola vez para todos los operadores de la lista, consulta [Firmar para todos los operadores](/docs/miner/advanced#sign-once-for-every-listed-operator).
 
 ## Cómo se cuentan las recompensas
 

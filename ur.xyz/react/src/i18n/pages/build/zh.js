@@ -1,7 +1,7 @@
 // /build in Simplified Chinese: the translation of en.js beside it (same keys).
 export default {
     meta: {
-        title: '在 UR 上构建：网络运营商的机会 | UR',
+        title: '在 UR 上构建 | UR',
         description: '以网络运营商身份在 UR 上构建产品：共享的住宅网络容量、实测的服务质量，以及 SN25 激励层。',
         breadcrumb: '在 UR 上构建',
     },
@@ -47,7 +47,7 @@ export default {
     },
 
     section: {
-        v12: { number: '网络运营商模型', title: '看见产品之下的网络。', copy: '从六个示例产品中选择一个，然后揭示其界面之下的提供者网络和子网基础。每个示例都展示了构建者使用同一套共享基础设施的一种可能方式。', meta: 'UR / 一个产品 · 两个共享平面' },
+        v12: { number: '网络运营商模型', title: '看见底层网络。', copy: '从六个示例产品中选择一个，然后揭示其界面之下的提供者网络和子网基础。每个示例都展示了构建者使用同一套共享基础设施的一种可能方式。', meta: 'UR / 一个产品 · 两个共享平面' },
         v11: { number: '六个起点', title: '什么可以运行在 UR 上？', copy: '选择一个示例，查看建立在同一提供者网络和 SN25 基础之上的示意性产品界面。这六个示例是给构建者的灵感，而不是这套基础设施所能支持的上限。', meta: 'UR / 在共享基础设施上构建' },
         models: {
             chassis: { number: '05 / 交换机箱', title: '打开网络运营商。', copy: '机箱把整个架构变成一台连贯的机器。打开它，即可把面向客户的产品与运营商、子网访问、验证、矿工市场和住宅供给分开。', meta: 'UR / 网络运营商交换' },
@@ -178,7 +178,7 @@ export default {
         storyOpportunity: '01 / 机会',
         storyWhyUr: '02 / 为什么是 UR',
         storyOwns: '03 / 运营商负责',
-        storyOwnsTitle: '仍由运营商负责的部分',
+        storyOwnsTitle: '运营商的职责',
         storyTheOpportunity: '01 / 机会',
         storyWhySn25: '03 / 为什么是 SN25',
         railKicker: '众多可能之一',
@@ -192,25 +192,25 @@ export default {
         examples: '灵感示例',
         nextExample: '下一个示例 →',
         chapterOpportunity: '01 / 机会',
-        chapterOpportunityTitle: '产品可以成为什么',
+        chapterOpportunityTitle: '产品机会',
         potentialCustomer: '潜在客户',
         problem: '问题',
         proposition: '产品价值主张',
         chapterInUse: '02 / 实际使用',
-        chapterInUseTitle: '需求如何到达网络',
+        chapterInUseTitle: '需求接入网络',
         scenario: '具体使用场景',
-        path: '需求如何在网络中流动',
+        path: '需求的路径',
         chapterBoundary: '03 / 边界',
-        chapterBoundaryTitle: '你构建的部分。SN25 提供的部分。',
+        chapterBoundaryTitle: '运营商与 SN25 的分工',
         operatorOwns: '运营商负责的部分',
         urSupplies: 'UR / SN25 提供的部分',
-        valueExchange: '价值交换发生在哪里',
-        constraints: '重要约束与待解问题',
+        valueExchange: '价值交换',
+        constraints: '约束与待解问题',
     },
 
     proof: {
         eyebrow: '已经上线 / BRINGYOUR',
-        title: 'BringYour 是第一个网络运营商。',
+        title: '第一个网络运营商',
         body: [
             '它的第一个产品 URnetwork 是一款面向消费者的 VPN，支持移动端、桌面端和浏览器。BringYour 掌握产品体验和客户关系；UR 提供驱动它的网络。',
             'URnetwork 拥有超过 35 万月活跃用户。这表明该模式已在消费级规模上运转：运营商的需求通过共享的提供者容量完成路由。',
@@ -225,22 +225,22 @@ export default {
 
     flows: {
         eyebrow: '共享基础的三条路径',
-        title: '一个需求信号，三种网络响应。',
+        title: '一个信号，三种响应',
         cards: [
-            { label: '01 / 流量', title: '客户需求变成经过路由的服务', body: '运营商完成身份验证并执行产品策略。SN25 协调一条经过测量的路径，穿过矿工容量和住宅入口或出口。', path: '产品 → 运营商 → 矿工路径 → 提供者出口' },
-            { label: '02 / 质量', title: '验证者独立测试路径', body: '验证者遍历运营商指定的链，测量在线时间、传输和中转证明。这个质量信号会影响共识。', path: '验证者探测 → 测得的质量 → UID 评分' },
-            { label: '03 / 经济', title: '需求与奖励保持为分开的资金流', body: '运营商的存款进入子网储备。Bittensor 的发行根据经测量的有效服务奖励矿工和验证者；存款不会作为支付转发给矿工。', path: '运营商存款 → 储备 · 发行 → 经测量的供给' },
+            { label: '01 / 流量', title: '需求变成路由服务', body: '运营商完成身份验证并执行产品策略。SN25 协调一条经过测量的路径，穿过矿工容量和住宅入口或出口。', path: '产品 → 运营商 → 矿工路径 → 提供者出口' },
+            { label: '02 / 质量', title: '验证者测试路径', body: '验证者遍历运营商指定的链，测量在线时间、传输和中转证明。这个质量信号会影响共识。', path: '验证者探测 → 测得的质量 → UID 评分' },
+            { label: '03 / 经济', title: '需求与奖励分开', body: '运营商的存款进入子网储备。Bittensor 的发行根据经测量的有效服务奖励矿工和验证者；存款不会作为支付转发给矿工。', path: '运营商存款 → 储备 · 发行 → 经测量的供给' },
         ],
     },
 
     responsibility: {
         eyebrow: '共享基础设施 / 独立产品',
         eyebrowV11: '共享的基础，而不是现成的业务',
-        title: '使用网络的理由由你来构建。',
+        title: '理由由你构建。',
         body: 'SN25 是 UR 在 Bittensor 上的子网：位于提供者网络之下的协调与激励层。它为构建者提供可依托的基础设施，但不替他们决定客户产品应该是什么。',
         operator: {
             label: '网络运营商带来',
-            title: '产品与客户关系',
+            title: '产品与客户',
             body: '产品体验、品牌、用户、身份、计费、策略、支持、合规，以及产生网络需求的商业理由。',
             bodyV11: '产品体验、品牌、用户、身份、计费、策略、支持，以及产生网络需求的商业理由。',
         },

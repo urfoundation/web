@@ -10,7 +10,7 @@
 export default {
     headings: {
         usersPerEpoch: 'Users per epoch',
-        networksAndSignups: 'Networks and net new networks',
+        networksAndSignups: 'Networks and net growth',
         hourlyDataCarried: 'Hourly data carried',
         countriesAndCities: 'Countries and cities',
         change: 'Change',

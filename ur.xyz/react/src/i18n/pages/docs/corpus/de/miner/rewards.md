@@ -17,7 +17,7 @@ Am einfachsten ist der Auszahlungsschritt von [`provider setup`](/docs/miner#2-r
 
 Lege die Wallet **nach** dem ersten Start des Geräts fest (`provider setup` oder das erste `provider start`), weil die Erklärung das Gerät nennt, das dieser Start registriert. Vorher schlagen `wallet challenge` und `wallet set` mit `claim/wallet credential not ready at …/.provider.jwt` fehl.
 
-### In deiner Wallet-App signieren (empfohlen)
+### In der Wallet-App signieren (empfohlen)
 
 So bleibt das Geheimnis deines Coldkeys vom Miner fern. Fordere zuerst die Erklärung an:
 
@@ -41,7 +41,7 @@ Was für die Signatur gilt:
 
 Der ausgegebene Befehl behält den Betreiber und das Gerät, die du verwendest, also kopiere ihn, statt einen eigenen zu tippen.
 
-### Mit einer Seed-Datei auf dem Miner signieren
+### Mit Seed-Datei signieren
 
 Wenn du den Seed des Coldkeys bewusst auf dem Computer des Miners aufbewahrst, kann der Miner die Erklärung selbst abrufen und signieren:
 
@@ -54,13 +54,13 @@ Die Datei muss bereits existieren, dir gehören, privat sein (zum Beispiel Modus
 
 Du kannst die Wallet auch beim Start des Miners festlegen: `provider provide --wallet='<coldkey_ss58>' --coldkey_seed_file=/absolute/private/coldkey.seed`. Schlägt das fehl, protokolliert der Miner den Fehler und läuft weiter, also prüfe das Log, bevor du dich darauf verlässt.
 
-### Wann die Wallet zu verdienen beginnt
+### Wann das Verdienen beginnt
 
 Belohnungen werden in **Epochen** gezählt. Eine neue Wallet-Einstellung beginnt mit der **nächsten** Epoche und gilt für 65.536 Epochen, also lege sie vor der Epoche fest, in der du verdienen willst, und erneuere sie, bevor sie ausläuft. Sie ändert nie, wohin frühere Belohnungen gehen. Um stattdessen einen genauen Bereich zu wählen, übergib sowohl `--wallet-from-epoch=<epoch>` als auch `--wallet-through-epoch=<epoch>` an `wallet challenge` und `wallet set`; die früheste Epoche, die er akzeptiert, bestimmt weiterhin der Betreiber.
 
 Der Miner bewahrt jede signierte Erklärung in `.provider.jwt.wallet-consent/history.json` im Ordner `~/.urnetwork` auf. Bewahre sie mit deinem [Backup](/docs/miner/run#back-up-your-miner) auf. Wird das Senden einer Erklärung unterbrochen und führst du denselben Befehl erneut aus, sendet er dieselbe signierte Erklärung, selbst wenn der Seed nicht mehr auf dem Computer ist.
 
-Jedes Gerät, das verdienen soll, braucht seine eigene signierte Wallet; mehrere Geräte können denselben Coldkey verwenden. Für zusätzliche Exits auf einem Host wähle jeden mit `--provider-jwt` aus: siehe [Mehrere Exits auf einem Host](/docs/miner/advanced#several-exits-on-one-host). Um einmal für jeden gelisteten Betreiber zu signieren, siehe [Einmal für jeden gelisteten Betreiber signieren](/docs/miner/advanced#sign-once-for-every-listed-operator).
+Jedes Gerät, das verdienen soll, braucht seine eigene signierte Wallet; mehrere Geräte können denselben Coldkey verwenden. Für zusätzliche Exits auf einem Host wähle jeden mit `--provider-jwt` aus: siehe [Mehrere Exits pro Host](/docs/miner/advanced#several-exits-on-one-host). Um einmal für jeden gelisteten Betreiber zu signieren, siehe [Für alle Betreiber signieren](/docs/miner/advanced#sign-once-for-every-listed-operator).
 
 ## Wie Belohnungen gezählt werden
 

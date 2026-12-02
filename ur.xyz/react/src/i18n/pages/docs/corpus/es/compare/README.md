@@ -1,5 +1,5 @@
 ---
-title: Redes para compartir ancho de banda para mineros | UR
+title: Redes para compartir ancho de banda | UR
 description: Un minero de UR frente a Mysterium, Grass, Sentinel, Orchid, Honeygain y Pawns.app: qué ejecutas, recompensas, pago, código abierto y consentimiento.
 published: 2026-11-18
 ---
@@ -10,7 +10,7 @@ Datos comprobados el 2026-11-18.
 
 Esta página pone un minero de UR (Bittensor SN25) junto a otras redes que pagan a las personas por compartir una conexión o ejecutar un nodo. Solo compara mecanismos. No da cifras de ganancias, proyecciones, rendimientos ni precios de tokens de ninguna red, incluida UR. Cada fila procede del propio sitio, la documentación, los términos o el repositorio del proyecto, enlazados en su página. Cuando las páginas de un proyecto no dicen algo, la tabla indica "no documentado".
 
-Para UR, cada dato procede de [Cómo ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). La [página de los mineros de UR](/miners) explica el rol de UR en un solo lugar.
+Para UR, cada dato procede de [Ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). La [página de los mineros de UR](/miners) explica el rol de UR en un solo lugar.
 
 ## De un vistazo
 
@@ -38,7 +38,7 @@ Para UR, cada dato procede de [Cómo ejecutar un minero](/docs/miner), [Cobra po
 
 Honeygain y Pawns.app no tienen página propia aquí. Sus datos proceden de los [términos de Honeygain](https://www.honeygain.com/terms-of-use/) y su [política de privacidad](https://www.honeygain.com/privacy-policy/), y de los [términos de Pawns.app](https://pawns.app/terms-of-use/) y su [política de privacidad](https://pawns.app/privacy-policy/).
 
-## A qué renuncias con UR
+## A qué renuncias
 
 - **La configuración se hace en la línea de comandos.** Instalas un programa, abres puertos y firmas una declaración con una wallet de Bittensor. Las redes basadas en apps piden menos.
 - **Necesitas una coldkey de Bittensor, y reclamar lleva pasos.** Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después de que la época se cierra, con una clave de relayer que guarda un poco de TAO para el gas.

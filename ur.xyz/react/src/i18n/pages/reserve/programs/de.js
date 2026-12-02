@@ -4,7 +4,7 @@
 export default {
     types: {
         kicker: '02 / Programmtypen',
-        title: 'Wofür die Reserve zahlt.',
+        title: 'Was sie bezahlt.',
         sub: 'Programme kaufen bei Providern Dienstleistungen ein, keine Ausrüstung.',
         verifiedBy: 'Verifiziert durch',
         paidAs: 'Vergütung',

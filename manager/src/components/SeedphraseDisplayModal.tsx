@@ -58,7 +58,7 @@ const SeedphraseDisplayModal: React.FC<SeedphraseDisplayModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-ur-black/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-9999 flex items-center justify-center bg-ur-black/80 backdrop-blur-xs p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="seedphrase-modal-title"
@@ -85,7 +85,7 @@ const SeedphraseDisplayModal: React.FC<SeedphraseDisplayModalProps> = ({
           )}
 
           <div className="bg-ur-coral/10 border border-ur-coral/40 rounded-lg p-4 flex items-start gap-3">
-            <ShieldAlert size={18} className="text-ur-coral mt-0.5 flex-shrink-0" />
+            <ShieldAlert size={18} className="text-ur-coral mt-0.5 shrink-0" />
             <div className="text-xs text-ur-gray space-y-1">
               <p className="text-ur-coral font-medium">
                 This phrase is the key to your account.
@@ -104,7 +104,7 @@ const SeedphraseDisplayModal: React.FC<SeedphraseDisplayModalProps> = ({
                 key={`${i}-${word}`}
                 className="flex items-baseline gap-2 bg-ur-raised border border-ur-border rounded-lg px-3 py-2"
               >
-                <span className="text-xs text-ur-gray-dark font-mono w-5 text-right flex-shrink-0">
+                <span className="text-xs text-ur-gray-dark font-mono w-5 text-right shrink-0">
                   {i + 1}
                 </span>
                 <span className="text-sm text-ur-white font-mono break-all">
@@ -137,7 +137,7 @@ const SeedphraseDisplayModal: React.FC<SeedphraseDisplayModalProps> = ({
               type="checkbox"
               checked={hasAcknowledged}
               onChange={(e) => setHasAcknowledged(e.target.checked)}
-              className="mt-0.5 accent-ur-blue w-4 h-4 flex-shrink-0"
+              className="mt-0.5 accent-ur-blue w-4 h-4 shrink-0"
             />
             <span className="text-sm text-ur-gray">
               I have written down or securely saved my seed phrase. I

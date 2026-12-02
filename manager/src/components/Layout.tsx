@@ -187,7 +187,7 @@ const Layout: React.FC = () => {
 								<button
 									onClick={logout}
 									disabled={isLoggingOut || isTransitioning}
-									className={`flex items-center space-x-1 md:space-x-2 font-pixel text-base px-3 md:px-4 py-2 rounded-ur transition-colors duration-100 border flex-shrink-0 ${
+									className={`flex items-center space-x-1 md:space-x-2 font-pixel text-base px-3 md:px-4 py-2 rounded-ur transition-colors duration-100 border shrink-0 ${
 										isLoggingOut || isTransitioning
 											? "bg-transparent text-ur-gray-dark border-ur-border cursor-not-allowed opacity-60"
 											: "bg-transparent text-ur-gray-dark border-ur-gray-dark hover:bg-ur-tint hover:text-ur-gray"
@@ -206,7 +206,7 @@ const Layout: React.FC = () => {
 					</div>
 				</header>
 			)}
-			<main className="flex-grow container mx-auto px-4 py-8">
+			<main className="grow container mx-auto px-4 py-8">
 				{isAuthenticated && hidesDashboard && (
 					<Routes>
 						<Route path="/login-extension" element={<LoginExtension />} />
@@ -357,7 +357,7 @@ const Layout: React.FC = () => {
 				onConfirm={confirmSwitch}
 				title="Switch accounts?"
 			>
-				<p className="text-ur-gray break-words">
+				<p className="text-ur-gray wrap-break-word">
 					This link signs in to{" "}
 					<span className="font-medium text-ur-white">{pendingSwitch?.linkNetwork}</span>.
 					You are signed in to{" "}

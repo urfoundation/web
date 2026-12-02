@@ -95,14 +95,14 @@ const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
   if (!portalRoot) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] bg-ur-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn overflow-visible">
+    <div className="fixed inset-0 z-9999 bg-ur-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn overflow-visible">
       <div
         ref={modalRef}
         className="bg-ur-panel rounded-ur shadow-ur-flat max-w-md w-full mx-auto animate-scaleIn border border-ur-border"
       >
         <div className="flex items-start justify-between p-6 border-b border-ur-border">
           <div className="flex items-center space-x-3">
-            <div className="flex-shrink-0 p-2 bg-ur-coral rounded-lg">
+            <div className="shrink-0 p-2 bg-ur-coral rounded-lg">
               <Trash2 size={20} className="text-ur-black" />
             </div>
             <h3 className="text-lg font-medium text-ur-white">Delete Account</h3>
@@ -110,7 +110,7 @@ const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
           {step !== "loading" && (
             <button
               onClick={onClose}
-              className="text-ur-gray hover:text-ur-white focus:outline-none focus:text-ur-white transition-colors p-1 rounded-lg hover:bg-ur-raised"
+              className="text-ur-gray hover:text-ur-white focus:outline-hidden focus:text-ur-white transition-colors p-1 rounded-lg hover:bg-ur-raised"
             >
               <X size={20} />
             </button>
@@ -121,7 +121,7 @@ const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
           {step === "warning" && (
             <>
               <div className="flex items-start gap-3 p-4 bg-ur-coral/10 border border-ur-coral/40 rounded-lg mb-5">
-                <AlertTriangle size={20} className="text-ur-coral flex-shrink-0 mt-0.5" />
+                <AlertTriangle size={20} className="text-ur-coral shrink-0 mt-0.5" />
                 <div>
                   <p className="text-ur-coral font-medium text-sm mb-1">This action is permanent and cannot be undone</p>
                   <p className="text-ur-coral/80 text-sm">Deleting your account will immediately and permanently remove:</p>
@@ -136,7 +136,7 @@ const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
                   "All associated billing history and wallet balance",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-ur-gray">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-ur-coral flex-shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-ur-coral shrink-0" />
                     {item}
                   </li>
                 ))}
@@ -169,7 +169,7 @@ const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
                 value={confirmInput}
                 onChange={(e) => setConfirmInput(e.target.value)}
                 placeholder="Type DELETE to confirm"
-                className="w-full bg-ur-raised border border-ur-border focus:border-ur-coral focus:ring-1 focus:ring-ur-coral text-ur-white placeholder-ur-gray-dark rounded-lg px-4 py-2.5 mb-5 outline-none transition-colors font-mono"
+                className="w-full bg-ur-raised border border-ur-border focus:border-ur-coral focus:ring-1 focus:ring-ur-coral text-ur-white placeholder-ur-gray-dark rounded-lg px-4 py-2.5 mb-5 outline-hidden transition-colors font-mono"
                 autoFocus
               />
 
@@ -230,7 +230,7 @@ const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
           {step === "error" && (
             <>
               <div className="flex items-start gap-3 p-4 bg-ur-coral/10 border border-ur-coral/40 rounded-lg mb-5">
-                <AlertTriangle size={20} className="text-ur-coral flex-shrink-0 mt-0.5" />
+                <AlertTriangle size={20} className="text-ur-coral shrink-0 mt-0.5" />
                 <div>
                   <p className="text-ur-coral font-medium text-sm mb-1">Deletion failed</p>
                   <p className="text-ur-coral/80 text-sm">{errorMessage || "An unexpected error occurred. Please try again."}</p>

@@ -59,19 +59,19 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
   if (!portalRoot) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] bg-ur-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn overflow-visible">
+    <div className="fixed inset-0 z-9999 bg-ur-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn overflow-visible">
       <div
         ref={modalRef}
         className="bg-ur-panel rounded-ur shadow-ur-flat max-w-md w-full mx-auto animate-scaleIn border border-ur-border"
       >
         <div className="flex items-start justify-between p-6 border-b border-ur-border">
           <div className="flex items-center space-x-3">
-            {icon && <div className="flex-shrink-0">{icon}</div>}
+            {icon && <div className="shrink-0">{icon}</div>}
             <h3 className="text-lg font-medium text-ur-white">{title}</h3>
           </div>
           <button
             onClick={onClose}
-            className="text-ur-gray hover:text-ur-white focus:outline-none focus:text-ur-white transition-colors p-1 rounded-lg hover:bg-ur-raised"
+            className="text-ur-gray hover:text-ur-white focus:outline-hidden focus:text-ur-white transition-colors p-1 rounded-lg hover:bg-ur-raised"
             disabled={isLoading && disableOnLoading}
           >
             <X size={20} />

@@ -63,7 +63,7 @@ const ClientCard: React.FC<ClientCardProps> = ({ client, onClientRemoved, isInGr
             <h3 className="font-medium text-ur-white truncate flex-1 min-w-0 overflow-hidden" title={client.device_name || client.client_id}>
               {client.device_name || 'Unnamed Device'}
             </h3>
-            <div className="flex items-center space-x-2 flex-shrink-0">
+            <div className="flex items-center space-x-2 shrink-0">
               {isConnected ? (
                 <Wifi size={16} className="text-ur-green" />
               ) : (
@@ -83,7 +83,7 @@ const ClientCard: React.FC<ClientCardProps> = ({ client, onClientRemoved, isInGr
         <div className="p-4">
           <div className="space-y-3">
             <div className="flex items-start gap-3">
-              <Cpu size={16} className="text-ur-blue-light mt-0.5 flex-shrink-0" />
+              <Cpu size={16} className="text-ur-blue-light mt-0.5 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-ur-gray">Device ID</p>
                 <p className="text-sm font-medium text-ur-white font-mono break-all">{client.device_id}</p>
@@ -91,7 +91,7 @@ const ClientCard: React.FC<ClientCardProps> = ({ client, onClientRemoved, isInGr
             </div>
             
             <div className="flex items-start gap-3">
-              <Calendar size={16} className="text-ur-pink mt-0.5 flex-shrink-0" />
+              <Calendar size={16} className="text-ur-pink mt-0.5 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-ur-gray">Created</p>
                 <p className="text-sm text-ur-white">{formatDate(client.create_time)}</p>
@@ -99,7 +99,7 @@ const ClientCard: React.FC<ClientCardProps> = ({ client, onClientRemoved, isInGr
             </div>
             
             <div className="flex items-start gap-3">
-              <Clock size={16} className="text-ur-yellow-light mt-0.5 flex-shrink-0" />
+              <Clock size={16} className="text-ur-yellow-light mt-0.5 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-ur-gray">Last Authentication</p>
                 <p className="text-sm text-ur-white">{formatDate(client.auth_time)}</p>
@@ -118,7 +118,7 @@ const ClientCard: React.FC<ClientCardProps> = ({ client, onClientRemoved, isInGr
                 <p><span className="text-ur-gray">Client ID:</span> <span className="text-ur-white font-mono break-all">{client.client_id}</span></p>
                 <p><span className="text-ur-gray">Network ID:</span> <span className="text-ur-white font-mono break-all">{client.network_id}</span></p>
                 <p><span className="text-ur-gray">Description:</span> <span className="text-ur-white">{client.description || 'N/A'}</span></p>
-                <p><span className="text-ur-gray">Device Spec:</span> <span className="text-ur-white break-words">{client.device_spec || 'N/A'}</span></p>
+                <p><span className="text-ur-gray">Device Spec:</span> <span className="text-ur-white wrap-break-word">{client.device_spec || 'N/A'}</span></p>
               </div>
               
               {client.resident && (
@@ -137,7 +137,7 @@ const ClientCard: React.FC<ClientCardProps> = ({ client, onClientRemoved, isInGr
                   <h5 className="text-xs font-medium text-ur-gray mb-2">Connections ({client.connections.length})</h5>
                   <div className="space-y-2 text-xs max-h-24 overflow-y-auto">
                     {client.connections.map((conn, index) => (
-                      <div key={index} className="p-2 bg-ur-black rounded border border-ur-border">
+                      <div key={index} className="p-2 bg-ur-black rounded-sm border border-ur-border">
                         <p><span className="text-ur-gray">ID:</span> <span className="text-ur-white font-mono break-all">{conn.connection_id.substring(0, 8)}...</span></p>
                         <p><span className="text-ur-gray">Host:</span> <span className="text-ur-white">{conn.connection_host}</span></p>
                       </div>

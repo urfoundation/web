@@ -507,7 +507,7 @@ const AccountSettingsSection: React.FC = () => {
             <div className="mt-6 space-y-4">
               {authCodeResponse.error ? (
                 <div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
-                  <AlertCircle size={20} className="text-ur-coral mt-0.5 flex-shrink-0" />
+                  <AlertCircle size={20} className="text-ur-coral mt-0.5 shrink-0" />
                   <div>
                     <h4 className="font-medium text-ur-coral">Error generating authentication code</h4>
                     <p className="text-ur-coral text-sm mt-1">{authCodeResponse.error.message}</p>
@@ -527,13 +527,13 @@ const AccountSettingsSection: React.FC = () => {
 
                   <div className="space-y-3">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                      <div className="bg-ur-blue/10 p-3 rounded border border-ur-blue/40">
+                      <div className="bg-ur-blue/10 p-3 rounded-sm border border-ur-blue/40">
                         <div className="text-ur-green">Duration</div>
                         <div className="text-ur-white font-medium">
                           {formatDuration(authCodeResponse.duration_minutes || durationMinutes)}
                         </div>
                       </div>
-                      <div className="bg-ur-blue/10 p-3 rounded border border-ur-blue/40">
+                      <div className="bg-ur-blue/10 p-3 rounded-sm border border-ur-blue/40">
                         <div className="text-ur-green">Uses Remaining</div>
                         <div className="text-ur-white font-medium">
                           {authCodeResponse.uses || uses} time{(authCodeResponse.uses || uses) !== 1 ? 's' : ''}
@@ -692,7 +692,7 @@ const AccountSettingsSection: React.FC = () => {
                 aria-checked={enableWg}
                 onClick={() => setEnableWg(!enableWg)}
                 disabled={isGeneratingAuthClient}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ur-blue focus:ring-offset-2 focus:ring-offset-ur-black ${
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-hidden focus:ring-2 focus:ring-ur-blue focus:ring-offset-2 focus:ring-offset-ur-black ${
  enableWg ? 'bg-ur-blue' : 'bg-ur-hover'
  } ${isGeneratingAuthClient ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
               >
@@ -778,7 +778,7 @@ const AccountSettingsSection: React.FC = () => {
                           type="checkbox"
                           checked={lockCallerIp}
                           onChange={(e) => setLockCallerIp(e.target.checked)}
-                          className="w-4 h-4 bg-ur-raised border-ur-border rounded focus:ring-2 focus:ring-ur-blue"
+                          className="w-4 h-4 bg-ur-raised border-ur-border rounded-sm focus:ring-2 focus:ring-ur-blue"
                           disabled={isGeneratingAuthClient}
                         />
                         <span className="text-sm text-ur-gray">Lock Caller IP</span>
@@ -792,7 +792,7 @@ const AccountSettingsSection: React.FC = () => {
                           type="checkbox"
                           checked={httpsRequireAuth}
                           onChange={(e) => setHttpsRequireAuth(e.target.checked)}
-                          className="w-4 h-4 bg-ur-raised border-ur-border rounded focus:ring-2 focus:ring-ur-blue"
+                          className="w-4 h-4 bg-ur-raised border-ur-border rounded-sm focus:ring-2 focus:ring-ur-blue"
                           disabled={isGeneratingAuthClient}
                         />
                         <span className="text-sm text-ur-gray">HTTPS Require Auth</span>
@@ -846,23 +846,23 @@ const AccountSettingsSection: React.FC = () => {
                   <div className="bg-ur-raised/30 rounded-lg p-3 border border-ur-border/50 space-y-1.5">
                     <p className="text-xs font-medium text-ur-gray mb-2">When enabled, the response will include:</p>
                     <div className="flex items-center gap-2 text-xs text-ur-gray">
-                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue flex-shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue shrink-0" />
                       WireGuard proxy port number
                     </div>
                     <div className="flex items-center gap-2 text-xs text-ur-gray">
-                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue flex-shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue shrink-0" />
                       Client key pair (private + public)
                     </div>
                     <div className="flex items-center gap-2 text-xs text-ur-gray">
-                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue flex-shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue shrink-0" />
                       Assigned IPv4 address for the tunnel
                     </div>
                     <div className="flex items-center gap-2 text-xs text-ur-gray">
-                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue flex-shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue shrink-0" />
                       Server public key for peer configuration
                     </div>
                     <div className="flex items-center gap-2 text-xs text-ur-gray">
-                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue flex-shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-ur-blue shrink-0" />
                       Ready-to-import .conf file contents
                     </div>
                   </div>
@@ -965,7 +965,7 @@ const AccountSettingsSection: React.FC = () => {
                             type="checkbox"
                             checked={bestAvailable}
                             onChange={(e) => setBestAvailable(e.target.checked)}
-                            className="w-4 h-4 bg-ur-raised border-ur-border rounded focus:ring-2 focus:ring-ur-blue"
+                            className="w-4 h-4 bg-ur-raised border-ur-border rounded-sm focus:ring-2 focus:ring-ur-blue"
                             disabled={isGeneratingAuthClient}
                           />
                           <span className="text-sm text-ur-gray">Best Available</span>
@@ -1135,7 +1135,7 @@ const AccountSettingsSection: React.FC = () => {
             <div className="mt-6 space-y-4">
               {authClientResponse.error ? (
                 <div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
-                  <AlertCircle size={20} className="text-ur-coral mt-0.5 flex-shrink-0" />
+                  <AlertCircle size={20} className="text-ur-coral mt-0.5 shrink-0" />
                   <div>
                     <h4 className="font-medium text-ur-coral">Error generating auth client</h4>
                     <p className="text-ur-coral text-sm mt-1">{authClientResponse.error.message}</p>
@@ -1281,13 +1281,13 @@ const AccountSettingsSection: React.FC = () => {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="bg-ur-blue/10 p-3 rounded border border-ur-blue/40">
+                      <div className="bg-ur-blue/10 p-3 rounded-sm border border-ur-blue/40">
                         <div className="text-ur-green text-sm">Instance ID</div>
                         <div className="text-ur-white font-medium text-sm font-mono break-all">
                           {authClientResponse.proxy_config_result.instance_id}
                         </div>
                       </div>
-                      <div className="bg-ur-blue/10 p-3 rounded border border-ur-blue/40">
+                      <div className="bg-ur-blue/10 p-3 rounded-sm border border-ur-blue/40">
                         <div className="text-ur-green text-sm">Keepalive (seconds)</div>
                         <div className="text-ur-white font-medium">
                           {authClientResponse.proxy_config_result.keepalive_seconds}
@@ -1332,7 +1332,7 @@ const AccountSettingsSection: React.FC = () => {
                                 {copiedFields['WG Client Public Key'] ? 'Copied!' : 'Copy'}
                               </button>
                             </div>
-                            <div className="bg-ur-black px-3 py-2 rounded border border-ur-border font-mono text-xs break-all text-ur-blue-light select-all">
+                            <div className="bg-ur-black px-3 py-2 rounded-sm border border-ur-border font-mono text-xs break-all text-ur-blue-light select-all">
                               {authClientResponse.proxy_config_result.wg_config.client_public_key}
                             </div>
                           </div>
@@ -1343,7 +1343,7 @@ const AccountSettingsSection: React.FC = () => {
                               <div className="flex items-center gap-2">
                                 <button
                                   onClick={() => setShowWgPrivateKey(!showWgPrivateKey)}
-                                  className="flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-ur-raised text-ur-gray hover:bg-ur-hover border border-ur-border transition-all duration-200"
+                                  className="flex items-center gap-1 px-2 py-0.5 rounded-sm text-xs bg-ur-raised text-ur-gray hover:bg-ur-hover border border-ur-border transition-all duration-200"
                                 >
                                   {showWgPrivateKey ? <EyeOff size={12} /> : <Eye size={12} />}
                                   {showWgPrivateKey ? 'Hide' : 'Show'}
@@ -1361,7 +1361,7 @@ const AccountSettingsSection: React.FC = () => {
                                 </button>
                               </div>
                             </div>
-                            <div className="bg-ur-black px-3 py-2 rounded border border-ur-border font-mono text-xs break-all text-ur-blue-light select-all">
+                            <div className="bg-ur-black px-3 py-2 rounded-sm border border-ur-border font-mono text-xs break-all text-ur-blue-light select-all">
                               {showWgPrivateKey
                                 ? authClientResponse.proxy_config_result.wg_config.client_private_key
                                 : '•'.repeat(44)}
@@ -1384,7 +1384,7 @@ const AccountSettingsSection: React.FC = () => {
                                 {copiedFields['WG Proxy Public Key'] ? 'Copied!' : 'Copy'}
                               </button>
                             </div>
-                            <div className="bg-ur-black px-3 py-2 rounded border border-ur-border font-mono text-xs break-all text-ur-blue-light select-all">
+                            <div className="bg-ur-black px-3 py-2 rounded-sm border border-ur-border font-mono text-xs break-all text-ur-blue-light select-all">
                               {authClientResponse.proxy_config_result.wg_config.proxy_public_key}
                             </div>
                           </div>

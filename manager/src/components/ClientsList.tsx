@@ -170,8 +170,8 @@ const ClientsList: React.FC<ClientsListProps> = ({
 										</p>
 									</div>
 								</div>
-								<div className="flex items-center gap-3 flex-shrink-0 overflow-hidden">
-									<div className="text-right flex-shrink-0">
+								<div className="flex items-center gap-3 shrink-0 overflow-hidden">
+									<div className="text-right shrink-0">
 										<div className="text-sm font-medium text-ur-white">
 											{totalClients} client
 											{totalClients !== 1 ? "s" : ""}
@@ -181,7 +181,7 @@ const ClientsList: React.FC<ClientsListProps> = ({
 										</div>
 									</div>
 									<div
-										className={`px-3 py-1 rounded-full text-xs font-medium flex-shrink-0 ${
+										className={`px-3 py-1 rounded-full text-xs font-medium shrink-0 ${
 											connectedCount > 0
 												? "bg-ur-green/10 text-ur-green border border-ur-green"
 												: "bg-ur-coral/10 text-ur-coral border border-ur-coral"

@@ -135,14 +135,14 @@ const ProvidersSection: React.FC = () => {
       <div className="bg-ur-raised px-4 py-3 border-b border-ur-border">
         <div className="flex items-center justify-between">
           <span
-            className="w-4 h-4 rounded-full flex-shrink-0 mr-2"
+            className="w-4 h-4 rounded-full shrink-0 mr-2"
             style={{ backgroundColor: getColorHex(location.country_code || location.name) }}
             aria-hidden
           />
           <h3 className="font-medium text-ur-white truncate flex-1" title={location.name}>
             {location.name}
           </h3>
-          <span className="bg-ur-pink/10 text-ur-pink text-xs font-medium px-2 py-1 rounded border border-ur-pink/40">
+          <span className="bg-ur-pink/10 text-ur-pink text-xs font-medium px-2 py-1 rounded-sm border border-ur-pink/40">
             {location.provider_count} Providers
           </span>
         </div>
@@ -150,7 +150,7 @@ const ProvidersSection: React.FC = () => {
       <div className="p-4">
         <div className="space-y-3">
           <div className="flex items-start gap-3">
-            <Users size={16} className="text-ur-pink mt-0.5 flex-shrink-0" />
+            <Users size={16} className="text-ur-pink mt-0.5 shrink-0" />
             <div>
               <p className="text-sm text-ur-gray">Provider Count</p>
               <p className="text-sm font-medium text-ur-pink">{location.provider_count || 0}</p>
@@ -159,7 +159,7 @@ const ProvidersSection: React.FC = () => {
           
           {location.region && (
             <div className="flex items-start gap-3">
-              <Globe size={16} className="text-ur-yellow-light mt-0.5 flex-shrink-0" />
+              <Globe size={16} className="text-ur-yellow-light mt-0.5 shrink-0" />
               <div>
                 <p className="text-sm text-ur-gray">Region</p>
                 <p className="text-sm text-ur-white">{location.region}</p>
@@ -169,7 +169,7 @@ const ProvidersSection: React.FC = () => {
           
           {location.country_code && (
             <div className="flex items-start gap-3">
-              <Globe size={16} className="text-ur-coral mt-0.5 flex-shrink-0" />
+              <Globe size={16} className="text-ur-coral mt-0.5 shrink-0" />
               <div>
                 <p className="text-sm text-ur-gray">Country Code</p>
                 <p className="text-sm text-ur-white font-mono">{location.country_code}</p>
@@ -225,13 +225,13 @@ const ProvidersSection: React.FC = () => {
           value={searchQuery}
           onChange={handleSearchChange}
           placeholder="Search locations (minimum 2 characters)..."
-          className="block w-full pl-10 pr-3 py-3 bg-ur-panel border border-ur-border rounded-lg text-ur-white placeholder-ur-gray-dark focus:outline-none focus:ring-2 focus:ring-ur-pink focus:border-ur-pink transition-all duration-200"
+          className="block w-full pl-10 pr-3 py-3 bg-ur-panel border border-ur-border rounded-lg text-ur-white placeholder-ur-gray-dark focus:outline-hidden focus:ring-2 focus:ring-ur-pink focus:border-ur-pink transition-all duration-200"
         />
       </div>
 
       {error && (
         <div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
-          <AlertCircle size={20} className="text-ur-coral mt-0.5 flex-shrink-0" />
+          <AlertCircle size={20} className="text-ur-coral mt-0.5 shrink-0" />
           <div>
             <h3 className="font-medium text-ur-coral">Error loading locations</h3>
             <p className="text-ur-coral">{error}</p>
@@ -243,7 +243,7 @@ const ProvidersSection: React.FC = () => {
         <div className="flex justify-center py-12">
           <div className="relative">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-ur-border border-t-ur-pink"></div>
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-ur-pink/20 to-ur-blue/20 animate-pulse"></div>
+            <div className="absolute inset-0 rounded-full bg-linear-to-r/srgb from-ur-pink/20 to-ur-blue/20 animate-pulse"></div>
           </div>
         </div>
       ) : (
@@ -272,7 +272,7 @@ const ProvidersSection: React.FC = () => {
                 {devices.slice(0, 20).map((device) => (
                   <div key={device.client_id} className="bg-ur-panel rounded-lg p-4 border border-ur-border hover:border-ur-border transition-colors">
                     <div className="flex items-center gap-3">
-                      <Users size={16} className="text-ur-green flex-shrink-0" />
+                      <Users size={16} className="text-ur-green shrink-0" />
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-ur-white truncate" title={device.device_name}>
                           {device.device_name || 'Unnamed Device'}

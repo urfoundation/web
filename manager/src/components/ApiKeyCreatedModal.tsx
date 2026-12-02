@@ -66,14 +66,14 @@ const ApiKeyCreatedModal: React.FC<ApiKeyCreatedModalProps> = ({
   if (!portalRoot) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] bg-ur-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn overflow-visible">
+    <div className="fixed inset-0 z-9999 bg-ur-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn overflow-visible">
       <div
         ref={modalRef}
         className="bg-ur-panel rounded-ur shadow-ur-flat max-w-lg w-full mx-auto animate-scaleIn border border-ur-border"
       >
         <div className="flex items-start justify-between p-6 border-b border-ur-border">
           <div className="flex items-center space-x-3">
-            <div className="flex-shrink-0 p-2 bg-ur-green rounded-lg">
+            <div className="shrink-0 p-2 bg-ur-green rounded-lg">
               <Key size={20} className="text-ur-black" />
             </div>
             <h3 className="text-lg font-medium text-ur-white">
@@ -82,7 +82,7 @@ const ApiKeyCreatedModal: React.FC<ApiKeyCreatedModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-ur-gray hover:text-ur-white focus:outline-none focus:text-ur-white transition-colors p-1 rounded-lg hover:bg-ur-raised"
+            className="text-ur-gray hover:text-ur-white focus:outline-hidden focus:text-ur-white transition-colors p-1 rounded-lg hover:bg-ur-raised"
           >
             <X size={20} />
           </button>
@@ -92,7 +92,7 @@ const ApiKeyCreatedModal: React.FC<ApiKeyCreatedModalProps> = ({
           <div className="flex items-start gap-3 p-4 bg-ur-yellow-light/10 border border-ur-yellow-light/30 rounded-lg">
             <AlertTriangle
               size={20}
-              className="text-ur-yellow-light flex-shrink-0 mt-0.5"
+              className="text-ur-yellow-light shrink-0 mt-0.5"
             />
             <div>
               <p className="text-ur-yellow-light font-medium text-sm mb-1">

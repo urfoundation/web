@@ -102,7 +102,7 @@ const LeaderboardSection: React.FC = () => {
         <div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
           <AlertCircle
             size={20}
-            className="text-ur-coral mt-0.5 flex-shrink-0"
+            className="text-ur-coral mt-0.5 shrink-0"
           />
           <div>
             <h3 className="font-medium text-ur-coral">
@@ -117,7 +117,7 @@ const LeaderboardSection: React.FC = () => {
         <div className="flex justify-center py-12">
           <div className="relative">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-ur-border border-t-ur-yellow-light"></div>
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-ur-yellow-light/20 to-ur-green/20 animate-pulse"></div>
+            <div className="absolute inset-0 rounded-full bg-linear-to-r/srgb from-ur-yellow-light/20 to-ur-green/20 animate-pulse"></div>
           </div>
         </div>
       ) : (
@@ -182,7 +182,7 @@ const LeaderboardSection: React.FC = () => {
                       key={entry.network_id}
                       className={`transition-colors ${
  ranking?.leaderboard_rank === index + 1
- ? "bg-ur-blue/15 border-l-4 border-ur-blue"
+ ? "bg-ur-blue/15 border-l-4 border-l-ur-blue"
                           : "hover:bg-ur-raised/50"
                       }`}
                     >

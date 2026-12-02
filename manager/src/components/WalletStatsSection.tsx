@@ -829,7 +829,7 @@ const WalletStatsSection: React.FC = () => {
                     type="checkbox"
                     checked={settings.isAutoRefreshEnabled}
                     onChange={(e) => updateSettings({ isAutoRefreshEnabled: e.target.checked })}
-                    className="rounded border-ur-border bg-ur-raised text-ur-green focus:ring-ur-green focus:ring-offset-ur-black"
+                    className="rounded-sm border-ur-border bg-ur-raised text-ur-green focus:ring-ur-green focus:ring-offset-ur-black"
                   />
                   <span className="text-sm font-medium text-ur-white">Enable Auto Refresh</span>
                 </label>
@@ -880,7 +880,7 @@ const WalletStatsSection: React.FC = () => {
                     type="checkbox"
                     checked={settings.showDataPoints}
                     onChange={(e) => updateSettings({ showDataPoints: e.target.checked })}
-                    className="rounded border-ur-border bg-ur-raised text-ur-green focus:ring-ur-green focus:ring-offset-ur-black"
+                    className="rounded-sm border-ur-border bg-ur-raised text-ur-green focus:ring-ur-green focus:ring-offset-ur-black"
                   />
                   <span className="text-sm font-medium text-ur-white">Show Data Points</span>
                 </label>
@@ -929,7 +929,7 @@ const WalletStatsSection: React.FC = () => {
 
         {error && (
           <div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
-            <AlertCircle size={20} className="text-ur-coral mt-0.5 flex-shrink-0" />
+            <AlertCircle size={20} className="text-ur-coral mt-0.5 shrink-0" />
             <div>
               <h3 className="font-medium text-ur-coral">Error loading wallet stats</h3>
               <p className="text-ur-coral">{error}</p>
@@ -939,7 +939,7 @@ const WalletStatsSection: React.FC = () => {
 
         {!networkUser && !isLoading && (
           <div className="bg-ur-yellow-light/10 border border-ur-yellow-light/40 p-4 rounded-ur flex items-start gap-3">
-            <AlertCircle size={20} className="text-ur-yellow-light mt-0.5 flex-shrink-0" />
+            <AlertCircle size={20} className="text-ur-yellow-light mt-0.5 shrink-0" />
             <div>
               <h3 className="font-medium text-ur-yellow-light">User Information Required</h3>
               <p className="text-ur-yellow-light">Loading user information to enable wallet stats tracking...</p>
@@ -951,7 +951,7 @@ const WalletStatsSection: React.FC = () => {
           <div className="flex justify-center py-12">
             <div className="relative">
               <div className="animate-spin rounded-full h-16 w-16 border-4 border-ur-border border-t-ur-green"></div>
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-ur-green/20 to-ur-blue/20 animate-pulse"></div>
+              <div className="absolute inset-0 rounded-full bg-linear-to-r/srgb from-ur-green/20 to-ur-blue/20 animate-pulse"></div>
             </div>
           </div>
         ) : (
@@ -1034,7 +1034,7 @@ const WalletStatsSection: React.FC = () => {
                   </thead>
                   <tbody className="bg-ur-panel divide-y divide-ur-border">
                     {servedRows.map((row) => (
-                      <tr key={`${row.open ? 'open' : 'finalized'}-${row.epoch}`} className={row.open ? 'bg-ur-blue/10 border-l-4 border-ur-blue' : 'hover:bg-ur-raised/50'}>
+                      <tr key={`${row.open ? 'open' : 'finalized'}-${row.epoch}`} className={row.open ? 'bg-ur-blue/10 border-l-4 border-l-ur-blue' : 'hover:bg-ur-raised/50'}>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-ur-white">
                           {row.open ? `${row.epoch} (open)` : row.epoch}
                         </td>
@@ -1097,7 +1097,7 @@ const WalletStatsSection: React.FC = () => {
                           type="checkbox"
                           checked={showReliabilityWeight}
                           onChange={(e) => setShowReliabilityWeight(e.target.checked)}
-                          className="rounded border-ur-border bg-ur-raised text-ur-blue-light focus:ring-ur-blue focus:ring-offset-ur-black"
+                          className="rounded-sm border-ur-border bg-ur-raised text-ur-blue-light focus:ring-ur-blue focus:ring-offset-ur-black"
                         />
                         <span className="text-sm text-ur-blue-light">Reliability Weight</span>
                       </label>
@@ -1106,7 +1106,7 @@ const WalletStatsSection: React.FC = () => {
                           type="checkbox"
                           checked={showWeightedClients}
                           onChange={(e) => setShowWeightedClients(e.target.checked)}
-                          className="rounded border-ur-border bg-ur-raised text-ur-green focus:ring-ur-green focus:ring-offset-ur-black"
+                          className="rounded-sm border-ur-border bg-ur-raised text-ur-green focus:ring-ur-green focus:ring-offset-ur-black"
                         />
                         <span className="text-sm text-ur-green">Weighted Clients</span>
                       </label>
@@ -1115,7 +1115,7 @@ const WalletStatsSection: React.FC = () => {
                           type="checkbox"
                           checked={showTotalClients}
                           onChange={(e) => setShowTotalClients(e.target.checked)}
-                          className="rounded border-ur-border bg-ur-raised text-ur-yellow-light focus:ring-ur-blue focus:ring-offset-ur-black"
+                          className="rounded-sm border-ur-border bg-ur-raised text-ur-yellow-light focus:ring-ur-blue focus:ring-offset-ur-black"
                         />
                         <span className="text-sm text-ur-yellow-light">Total Clients</span>
                       </label>
@@ -1161,7 +1161,7 @@ const WalletStatsSection: React.FC = () => {
                   </thead>
                   <tbody className="bg-ur-panel divide-y divide-ur-border">
                     {statsHistory.map((entry, index) => (
-                      <tr key={entry.id} className={index === 0 ? 'bg-ur-green/10 border-l-4 border-ur-green' : 'hover:bg-ur-raised/50'}>
+                      <tr key={entry.id} className={index === 0 ? 'bg-ur-green/10 border-l-4 border-l-ur-green' : 'hover:bg-ur-raised/50'}>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-ur-gray">
                           {formatDateTime(entry.created_at)}
                         </td>

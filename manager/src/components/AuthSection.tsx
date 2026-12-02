@@ -187,7 +187,7 @@ const AuthSection: React.FC = () => {
 						<div className="absolute inset-0 bg-ur-black/20"></div>
 						<div className="relative z-10">
 							<div className="flex justify-center mb-4">
-								<div className="bg-white/20 backdrop-blur-sm p-4 rounded-full border border-white/30 animate-float">
+								<div className="bg-white/20 backdrop-blur-xs p-4 rounded-full border border-white/30 animate-float">
 									<KeyRound size={32} className="text-ur-white" />
 								</div>
 							</div>
@@ -204,7 +204,7 @@ const AuthSection: React.FC = () => {
 						<div className="flex justify-center py-8">
 							<div className="relative">
 								<div className="animate-spin rounded-full h-16 w-16 border-4 border-ur-border border-t-ur-blue"></div>
-								<div className="absolute inset-0 rounded-full bg-gradient-to-r from-ur-blue/20 to-ur-blue/20 animate-pulse"></div>
+								<div className="absolute inset-0 rounded-full bg-linear-to-r/srgb from-ur-blue/20 to-ur-blue/20 animate-pulse"></div>
 							</div>
 						</div>
 						<div className="text-center">
@@ -225,7 +225,7 @@ const AuthSection: React.FC = () => {
 					<div className="absolute inset-0 bg-ur-black/20"></div>
 					<div className="relative z-10">
 						<div className="flex justify-center mb-4">
-							<div className="bg-white/20 backdrop-blur-sm p-4 rounded-full border border-white/30 transition-all duration-300 hover:scale-110">
+							<div className="bg-white/20 backdrop-blur-xs p-4 rounded-full border border-white/30 transition-all duration-300 hover:scale-110">
 								<div key={iconKey} className="animate-iconMorph">
 									{headerIcon()}
 								</div>
@@ -513,7 +513,7 @@ const AuthSection: React.FC = () => {
 												: "bg-[#9945FF]/10 border-[#9945FF]/40 hover:bg-[#9945FF]/25 hover:border-[#9945FF]/70 active:scale-[0.98]"
 										}`}
 									>
-										<div className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#9945FF] flex items-center justify-center">
+										<div className="shrink-0 w-8 h-8 rounded-lg bg-[#9945FF] flex items-center justify-center">
 											{walletLoading === "phantom" ? (
 												<svg className="animate-spin h-4 w-4 text-ur-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
 													<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
@@ -536,7 +536,7 @@ const AuthSection: React.FC = () => {
 											</span>
 										</div>
 										{!isPhantomAvailable && (
-											<span className="text-xs text-ur-gray-dark flex-shrink-0">Not found</span>
+											<span className="text-xs text-ur-gray-dark shrink-0">Not found</span>
 										)}
 									</button>
 
@@ -553,7 +553,7 @@ const AuthSection: React.FC = () => {
 												: "bg-[#FC7227]/10 border-[#FC7227]/40 hover:bg-[#FC7227]/25 hover:border-[#FC7227]/70 active:scale-[0.98]"
 										}`}
 									>
-										<div className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#FC7227] flex items-center justify-center">
+										<div className="shrink-0 w-8 h-8 rounded-lg bg-[#FC7227] flex items-center justify-center">
 											{walletLoading === "solflare" ? (
 												<svg className="animate-spin h-4 w-4 text-ur-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
 													<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
@@ -576,7 +576,7 @@ const AuthSection: React.FC = () => {
 											</span>
 										</div>
 										{!isSolflareAvailable && (
-											<span className="text-xs text-ur-gray-dark flex-shrink-0">Not found</span>
+											<span className="text-xs text-ur-gray-dark shrink-0">Not found</span>
 										)}
 									</button>
 								</div>

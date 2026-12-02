@@ -164,7 +164,7 @@ const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-ur-black/70 backdrop-blur-sm p-4 overflow-visible"
+      className="fixed inset-0 z-9999 flex items-center justify-center bg-ur-black/70 backdrop-blur-xs p-4 overflow-visible"
       onClick={handleBackdropClick}
       onKeyDown={handleKeyDown}
       role="dialog"
@@ -203,7 +203,7 @@ const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({
               value={searchQuery}
               onChange={handleSearchChange}
               placeholder="Search locations (minimum 2 characters)..."
-              className="block w-full pl-10 pr-3 py-3 bg-ur-raised border border-ur-border rounded-lg text-ur-white placeholder-ur-gray-dark focus:outline-none focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all duration-200"
+              className="block w-full pl-10 pr-3 py-3 bg-ur-raised border border-ur-border rounded-lg text-ur-white placeholder-ur-gray-dark focus:outline-hidden focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all duration-200"
               autoFocus
             />
           </div>
@@ -256,14 +256,14 @@ const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2 min-w-0 flex-1">
                           <span
-                            className="w-3.5 h-3.5 rounded-full flex-shrink-0"
+                            className="w-3.5 h-3.5 rounded-full shrink-0"
                             style={{ backgroundColor: getColorHex(location.country_code || location.name) }}
                             aria-hidden
                           />
                           <h3 className="font-medium text-ur-white truncate" title={location.name}>
                             {location.name}
                           </h3>
-                          <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded flex-shrink-0 ${
+                          <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded shrink-0 ${
  location.location_type === 'city'
  ? 'bg-ur-blue/15 text-ur-blue-light border border-ur-blue/40'
  : location.location_type === 'region'
@@ -273,14 +273,14 @@ const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({
                             {location.location_type}
                           </span>
                         </div>
-                        <span className="bg-ur-green/10 text-ur-green text-xs font-medium px-2 py-1 rounded border border-ur-green/40 ml-2 flex-shrink-0">
+                        <span className="bg-ur-green/10 text-ur-green text-xs font-medium px-2 py-1 rounded-sm border border-ur-green/40 ml-2 shrink-0">
                           {location.provider_count}
                         </span>
                       </div>
 
                       <div className="space-y-2">
                         <div className="flex items-center gap-2">
-                          <Users size={14} className="text-ur-green flex-shrink-0" />
+                          <Users size={14} className="text-ur-green shrink-0" />
                           <div>
                             <p className="text-xs text-ur-gray">Provider Count</p>
                             <p className="text-xs font-medium text-ur-green">{location.provider_count || 0}</p>
@@ -289,7 +289,7 @@ const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({
 
                         {location.country_code && (
                           <div className="flex items-center gap-2">
-                            <Globe size={14} className="text-ur-coral flex-shrink-0" />
+                            <Globe size={14} className="text-ur-coral shrink-0" />
                             <div>
                               <p className="text-xs text-ur-gray">Country Code</p>
                               <p className="text-xs text-ur-white font-mono">{location.country_code.toUpperCase()}</p>
@@ -299,7 +299,7 @@ const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({
 
                         {location.region && (
                           <div className="flex items-center gap-2">
-                            <Globe size={14} className="text-ur-yellow-light flex-shrink-0" />
+                            <Globe size={14} className="text-ur-yellow-light shrink-0" />
                             <div>
                               <p className="text-xs text-ur-gray">Region</p>
                               <p className="text-xs text-ur-white">{location.region}</p>

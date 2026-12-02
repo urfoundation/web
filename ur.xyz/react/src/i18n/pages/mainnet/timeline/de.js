@@ -391,7 +391,7 @@ export default {
         },
         'compensation-in-v2-vault': {
             title: 'Die Entschädigung für die verpassten Einlagen und den Anteil von Epoche 7 liegt im v2-Tresor',
-            detail: 'Der Netzbetreiber hat am 30. November und am 2. Dezember 7.292,39 α aus eigenen Mitteln in den v2-Tresor übertragen, in den Blöcken 9.622.438 bis 9.630.768: 3.000 α für jede der beiden verpassten Nachfrage-Einlagen, der Epochen 7 und 8, 1.292,29 α für den entgangenen Anteil des Provider-Pools in Epoche 7 und 0,1 α zum Ausgleich von Rundungen. Der entgangene Anteil von Epoche 8 ist noch nicht enthalten: Er steht fest, sobald der Block bekannt ist, in dem das Gewicht des Pools zurückkehrte.',
+            detail: 'Der Netzbetreiber hat am 30. November und am 2. Dezember 7.292,39 α aus eigenen Mitteln in den v2-Tresor übertragen: 3.000 α für jede verpasste Nachfrage-Einlage, der Epochen 7 und 8, 1.292,29 α für den entgangenen Pool-Anteil von Epoche 7 und 0,1 α für Rundungen. Der entgangene Anteil von Epoche 8 steht noch nicht fest.',
             sources: [
                 'vault2',
                 '6.000 α an den Tresor übertragen, Block 9.622.438',
@@ -403,7 +403,7 @@ export default {
         },
         'compensation-epoch-8-funding': {
             title: 'Die Entschädigung wird der Finanzierung von Epoche 8 hinzugefügt',
-            detail: 'Der Governance-Safe hat diese Änderung am 30. November in Block 9.622.426 über den öffentlichen 72-Stunden-Timelock eingeplant. Sie kann ab dem 3. Dezember um 21:13 UTC ausgeführt werden, bevor Epoche 8 abgeschlossen wird, und fügt die verpassten Einlagen und den Anteil von Epoche 7 der Finanzierung von Epoche 8 hinzu. Der Root von Epoche 8 zahlt sie dann aus, aufgeteilt nach der gemessenen Nutzung jedes Providers in Epoche 8, und die Claims öffnen, sobald der Validator diesen Root genehmigt hat und die Anfechtungsfrist von 14.400 Blöcken verstrichen ist. Wird die Änderung nicht rechtzeitig ausgeführt, werden die Einlagen und der Anteil stattdessen direkt an die Auszahlungs-Wallet jedes Providers gezahlt.',
+            detail: 'Der Governance-Safe hat diese Änderung am 30. November über den öffentlichen 72-Stunden-Timelock eingeplant. Sie kann ab dem 3. Dezember um 21:13 UTC ausgeführt werden, bevor Epoche 8 abgeschlossen wird. Der Root von Epoche 8 zahlt dann die verpassten Einlagen und den Anteil von Epoche 7 aus, aufgeteilt nach der gemessenen Nutzung jedes Providers in Epoche 8; wird die Änderung nicht rechtzeitig ausgeführt, werden sie direkt an die Auszahlungs-Wallet jedes Providers gezahlt.',
             sources: [
                 'Über den Governance-Safe eingeplant, Block 9.622.426',
                 'Timelock',

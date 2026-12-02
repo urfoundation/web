@@ -1312,9 +1312,7 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     assert.equal(vault.date, '2026-12-02T01:01:24Z');
     assert.equal(shown(vault), 'Wed Dec 2 · 01:01 UTC');
     assert.equal(vault.title, "Compensation for the missed deposits and epoch 7's share is in the v2 vault");
-    assert.ok(vault.detail.startsWith(`The network operator moved ${alpha(deposits + share7 + margin)} of its own into the settlement v2 vault on November 30 and December 2, in blocks 9,622,438 to 9,630,768: `));
-    assert.ok(vault.detail.includes(` 3,000 α for each of the two missed demand deposits, of epochs 7 and 8, ${alpha(share7)} for the provider pool's lost share in epoch 7, and 0.1 α to cover rounding. `));
-    assert.match(vault.detail, / Epoch 8's lost share is not part of it yet: it is fixed once the block where the pool's weight returned is known\.$/);
+    assert.equal(vault.detail, `The network operator moved ${alpha(deposits + share7 + margin)} of its own into the settlement v2 vault on November 30 and December 2: 3,000 α for each missed demand deposit, of epochs 7 and 8, ${alpha(share7)} for epoch 7's lost pool share, and 0.1 α for rounding. Epoch 8's lost share is not fixed yet.`);
     // the vault is the one deployed with settlement v2; the four transactions, listed apart from it
     const vault2 = byId('v2-contracts-deployed').sources.find((s) => s.label === 'vault2');
     assert.deepEqual(vault.sources, [
@@ -1336,10 +1334,10 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     assert.equal(shown(funding), 'Thu Dec 3 · 21:13 UTC');
     assert.ok(Date.parse(funding.date) < Date.parse(mainnetEpochs.at(-1).end.time), 'ready before epoch 8 ends');
     assert.equal(funding.title, "The compensation is added to epoch 8's funding");
-    assert.match(funding.detail, /^The governance Safe scheduled this change through the 72-hour public timelock on November 30, at block 9,622,426\. /);
-    assert.match(funding.detail, / It can be executed from December 3 at 21:13 UTC, before epoch 8 closes, and adds the missed deposits and epoch 7's share to epoch 8's funding\. /);
-    assert.match(funding.detail, / Epoch 8's root then pays them, shared by each provider's measured usage in epoch 8, and claims open once the validator has approved that root and the 14,400-block challenge period has passed\. /);
-    assert.match(funding.detail, / If it is not executed in time, they are paid directly to each provider's payout wallet instead\.$/);
+    assert.match(funding.detail, /^The governance Safe scheduled this change through the 72-hour public timelock on November 30\. /);
+    assert.match(funding.detail, / It can be executed from December 3 at 21:13 UTC, before epoch 8 closes\. /);
+    assert.match(funding.detail, / Epoch 8's root then pays the missed deposits and epoch 7's share, shared by each provider's measured usage in epoch 8; /);
+    assert.match(funding.detail, /; if it is not executed in time, they are paid directly to each provider's payout wallet\.$/);
     const timelock = byId('settlement-v2-timelock').sources.find((s) => s.label === 'Timelock');
     assert.deepEqual(funding.sources, [
         { label: 'Scheduled through the governance Safe, block 9,622,426', kind: 'evm_tx', ref: '0x157850b0401f87d3e039fc1567f603ba14eaa4afb1e7d05950646580452aa513' },
@@ -1361,9 +1359,8 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     // the notice of December 1 says the same in its update of December 2, its last paragraph
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-7-root-epoch-8-zero-price');
     const update = notice.paragraphs.at(-1);
-    assert.ok(update.startsWith(`Update, December 2: the network operator has moved ${alpha(deposits + share7 + margin)} of its own into the settlement v2 vault, on November 30 and December 2: the two missed demand deposits, 3,000 α each, epoch 7's share, ${alpha(share7)}, and 0.1 α to cover rounding. `));
-    assert.match(update, / A change scheduled through the 72-hour public timelock adds the deposits and epoch 7's share to epoch 8's funding\. /);
-    assert.match(update, / It can be executed from December 3 at 21:13 UTC, before epoch 8 closes, and epoch 8's root then pays them, shared by each provider's measured usage in epoch 8\. /);
+    assert.ok(update.startsWith(`Update, December 2: the network operator has moved ${alpha(deposits + share7 + margin)} of its own into the settlement v2 vault: the two missed demand deposits, 3,000 α each, epoch 7's share, ${alpha(share7)}, and 0.1 α for rounding. `));
+    assert.match(update, / A change through the 72-hour public timelock, executable from December 3 at 21:13 UTC, adds the deposits and epoch 7's share to epoch 8's funding, and epoch 8's root then pays them by each provider's measured usage in epoch 8\. /);
     assert.match(update, / Epoch 8's share is not fixed yet\.$/);
 
     // plain words: no cost, no price of alpha and none of the words kept out of public text

@@ -391,7 +391,7 @@ export default {
         },
         'compensation-in-v2-vault': {
             title: 'La compensación por los depósitos que faltaron y la parte de la época 7 está en la bóveda v2',
-            detail: 'El operador de red transfirió 7292,39 α propios a la bóveda v2 el 30 de noviembre y el 2 de diciembre, en los bloques 9.622.438 a 9.630.768: 3000 α por cada uno de los dos depósitos de demanda que faltaron, de las épocas 7 y 8, 1292,29 α por la parte perdida del pool de proveedores en la época 7, y 0,1 α para cubrir el redondeo. La parte perdida de la época 8 aún no está incluida: queda fijada cuando se conozca el bloque en el que volvió el peso del pool.',
+            detail: 'El operador de red transfirió 7292,39 α propios a la bóveda v2 el 30 de noviembre y el 2 de diciembre: 3000 α por cada depósito de demanda que faltó, de las épocas 7 y 8, 1292,29 α por la parte perdida del pool en la época 7, y 0,1 α para el redondeo. La parte perdida de la época 8 aún no está fijada.',
             sources: [
                 'vault2',
                 '6000 α transferidos a la bóveda, bloque 9.622.438',
@@ -403,7 +403,7 @@ export default {
         },
         'compensation-epoch-8-funding': {
             title: 'La compensación se añade a la financiación de la época 8',
-            detail: 'El Safe de gobernanza programó este cambio a través del timelock público de 72 horas el 30 de noviembre, en el bloque 9.622.426. Puede ejecutarse desde el 3 de diciembre a las 21:13 UTC, antes del cierre de la época 8, y añade los depósitos que faltaron y la parte de la época 7 a la financiación de la época 8. Después, la raíz de la época 8 los paga, repartidos según el uso medido de cada proveedor en la época 8, y las reclamaciones se abren cuando el validador haya aprobado esa raíz y haya pasado el período de impugnación de 14.400 bloques. Si no se ejecuta a tiempo, los depósitos y la parte se pagan directamente a la wallet de pago de cada proveedor.',
+            detail: 'El Safe de gobernanza programó este cambio a través del timelock público de 72 horas el 30 de noviembre. Puede ejecutarse desde el 3 de diciembre a las 21:13 UTC, antes del cierre de la época 8. Después, la raíz de la época 8 paga los depósitos que faltaron y la parte de la época 7, repartidos según el uso medido de cada proveedor en la época 8; si no se ejecuta a tiempo, se pagan directamente a la wallet de pago de cada proveedor.',
             sources: [
                 'Programado a través del Safe de gobernanza, bloque 9.622.426',
                 'Timelock',

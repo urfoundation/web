@@ -106,6 +106,7 @@ async function safeJsonParse<T>(response: Response): Promise<T> {
       return JSON.parse(text) as T;
     } catch (error) {
       console.error('JSON parse error:', error);
+      // eslint-disable-next-line preserve-caught-error -- ES2020's Error takes no cause
       throw new Error('Failed to parse response as JSON');
     }
   }

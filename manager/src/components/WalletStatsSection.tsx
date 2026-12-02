@@ -580,6 +580,8 @@ const WalletStatsSection: React.FC = () => {
         callbacks: {
           label: function(context) {
             const value = context.parsed.y;
+            // chart.js types a gap in the line as null; it has no value
+            if (value === null) return `${context.dataset.label}`;
             return `${context.dataset.label}: ${value.toFixed(2)}`;
           },
         },
@@ -665,6 +667,8 @@ const WalletStatsSection: React.FC = () => {
         callbacks: {
           label: function(context) {
             const value = context.parsed.y;
+            // chart.js types a gap in the line as null; it has no value
+            if (value === null) return `${context.dataset.label}`;
             return `${context.dataset.label}: ${formatMBValue(value)}`;
           },
         },

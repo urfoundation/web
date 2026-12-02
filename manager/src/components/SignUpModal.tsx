@@ -194,7 +194,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 
 		setWalletLoading(walletType);
 
-		let payload: WalletAuthPayload | null = null;
+		let payload: WalletAuthPayload | null;
 		try {
 			payload = await connectAndSign(walletType);
 		} catch (err) {

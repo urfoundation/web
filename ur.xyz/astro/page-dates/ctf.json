@@ -2,3532 +2,3532 @@
   "about": "The day each page of the ur.xyz page group ctf (react/src/i18n/pages/ctf/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/ar/ctf": {
-      "fingerprint": "f4eed88daa4b39cf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "09f5ec1e1b446f8f",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ad": {
-      "fingerprint": "a4cffa6b924016c5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "244e81db88ba207b",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ae": {
-      "fingerprint": "ee1983d8ec2086bf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0628b929f3064804",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/af": {
-      "fingerprint": "3a4a7dcad94501e3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "316752ef6fe0feb1",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ag": {
-      "fingerprint": "9dcf2976ead40536",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b8413da1286d4730",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/al": {
-      "fingerprint": "fa96150ee6b917f4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4091b98cb6bf97dd",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/am": {
-      "fingerprint": "bdbb927330e7606a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6c1b08fec0330c60",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ar": {
-      "fingerprint": "1fcf9a1fe4540124",
-      "lastmod": "2026-11-18"
+      "fingerprint": "95dcbdb0249bc2f7",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/at": {
-      "fingerprint": "8a04008827ab8727",
-      "lastmod": "2026-11-18"
+      "fingerprint": "45975358af1957f3",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/au": {
-      "fingerprint": "73d5f25007847508",
-      "lastmod": "2026-11-18"
+      "fingerprint": "18319dea96034f0e",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/az": {
-      "fingerprint": "f360b22c6f69e1bd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c6ba8742337f6e4d",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ba": {
-      "fingerprint": "b13dcba99af8ba07",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f3652ad4e70bab2f",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/bd": {
-      "fingerprint": "e3eef274bc78a215",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4c5802528509b06b",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/be": {
-      "fingerprint": "4b0e42ce12b165f7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8d9cb42515032665",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/bg": {
-      "fingerprint": "b9c0a74168be8939",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f69cab01ab01f759",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/bh": {
-      "fingerprint": "eca38a10e1516343",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4121f789722d3785",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/bi": {
-      "fingerprint": "d3c56d35ceb09193",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d5663ecb40128807",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/bm": {
-      "fingerprint": "8d3fbfb4b5dd6337",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a574767441530947",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/bo": {
-      "fingerprint": "9e7bad8a9f2cc05e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "89701746cdd05322",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/br": {
-      "fingerprint": "4c7475c0f940555b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5a75d76579b2ef70",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/bs": {
-      "fingerprint": "c86fa669d74cdb9c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6b0ebc174fbb2de7",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/bw": {
-      "fingerprint": "b3ec804381718569",
-      "lastmod": "2026-11-18"
+      "fingerprint": "60d227e0243c2c66",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/by": {
-      "fingerprint": "dec3e728cdf75899",
-      "lastmod": "2026-11-18"
+      "fingerprint": "044e0e6ca094c1e6",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ca": {
-      "fingerprint": "1aafb4079e4afe68",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4cf7ee8321c794a6",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/cd": {
-      "fingerprint": "8a2125079e06e1d8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "211e3177fb0e2f89",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ch": {
-      "fingerprint": "c22b39db9003fc8a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1c1439b4e711bc07",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/cl": {
-      "fingerprint": "1a75a736759358f3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4b93bfca8aa6ee7e",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/cm": {
-      "fingerprint": "0bb293e027724407",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3aa871586f07319a",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/cn": {
-      "fingerprint": "b88f79c46a0e34d9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9048fc4e9ec1b83b",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/co": {
-      "fingerprint": "a6f271a6ea5508af",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b41c592c8da89900",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/cr": {
-      "fingerprint": "7f1444b4809c096a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4e097aa200300003",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/cu": {
-      "fingerprint": "d2c3663cc2b4e47b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8879403e7a250135",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/cy": {
-      "fingerprint": "014a04bc2a08a550",
-      "lastmod": "2026-11-18"
+      "fingerprint": "942a6230755be09a",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/cz": {
-      "fingerprint": "dc095afde1087961",
-      "lastmod": "2026-11-18"
+      "fingerprint": "72504ab0209581dc",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/de": {
-      "fingerprint": "b7766b62ae8670d3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e38cd8bff8f39224",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/dk": {
-      "fingerprint": "5d67b18ca68c6a91",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6dba15e602e04f5e",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/do": {
-      "fingerprint": "06223b13914704ff",
-      "lastmod": "2026-11-18"
+      "fingerprint": "65be72c00d783013",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/dz": {
-      "fingerprint": "f9887d4d36bece37",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1a3a6451a39c7104",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ec": {
-      "fingerprint": "8c0f2c3f44ac3d81",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d2690f94f7aec5a5",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ee": {
-      "fingerprint": "b474af9924a00603",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a5cb52dae4f98aaa",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/eg": {
-      "fingerprint": "812ec198067d51d4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "64983c60f3210403",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/es": {
-      "fingerprint": "e08a083789469c87",
-      "lastmod": "2026-11-18"
+      "fingerprint": "126761bd6918001f",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/et": {
-      "fingerprint": "eef9e630c551f2a8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2465a4201175f420",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/fi": {
-      "fingerprint": "d7049470ad61f5b5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fb6e50124bd3b279",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/fm": {
-      "fingerprint": "ab71919a8d928d0e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b1d4c721a9954b2b",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/fr": {
-      "fingerprint": "a9ef6b5fdd98190d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "54b8ee979e94a187",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/gb": {
-      "fingerprint": "5b61f95afd99a342",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e986efe1e68a56c2",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/gd": {
-      "fingerprint": "e4ccc8a5efccafa1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "13029dbdfed1205c",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ge": {
-      "fingerprint": "33e1d99a64d302a9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "19d04a2f3d495580",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/gf": {
-      "fingerprint": "bf8ccac2fb37285a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f5b86fde7f522528",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/gh": {
-      "fingerprint": "791d3bb77c30a8c9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "64437a83f2ea2215",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/gr": {
-      "fingerprint": "6d13c050c381a997",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f4e0655ae49348b4",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/gt": {
-      "fingerprint": "7909652af4acb904",
-      "lastmod": "2026-11-18"
+      "fingerprint": "72b8be67aebfecaa",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/hk": {
-      "fingerprint": "3b1c7ade0393099f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "020d5db4c7f84e02",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/hn": {
-      "fingerprint": "8e8e02c9a6a6fd46",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bcbd79c5108af5ed",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/hr": {
-      "fingerprint": "512fe79bfd0b0621",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c37f5eb09edc1619",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/hu": {
-      "fingerprint": "4b745ea44f17eb78",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2936009b0b778b58",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/id": {
-      "fingerprint": "ecec4d1356859975",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e80dcb2003ed3ad9",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ie": {
-      "fingerprint": "4fccf646ad6dcbc4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7bc7e98d2d247a8a",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/il": {
-      "fingerprint": "5bbd91c15d75edf0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "91cf53ea03e88cfc",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/im": {
-      "fingerprint": "a7b20f388c4ffd7f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a0bced619b9fe0e4",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/in": {
-      "fingerprint": "ce626aa8d107292c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "50affe0a518d80af",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/iq": {
-      "fingerprint": "d05ecf5dceb3bf4d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "670974e8fabe3cf2",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ir": {
-      "fingerprint": "62f99c5b47a2df30",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e6bfa166e0bbdafd",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/is": {
-      "fingerprint": "c54d6b0e4bcad383",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c068cf08a6768803",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/it": {
-      "fingerprint": "43cfa1c448ccad82",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7d5237e8e45ad5e2",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/jm": {
-      "fingerprint": "29d1cbcdce631b4d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6bc7cc340e2f06b4",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/jo": {
-      "fingerprint": "9d0ab24261ee3765",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bda70b459fd2ee93",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/jp": {
-      "fingerprint": "7d06604d2d990cf6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8ac294b6c4b3a1f2",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ke": {
-      "fingerprint": "9a974352445182d7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "67986c6824627c2f",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/kg": {
-      "fingerprint": "4392ffc06c603369",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2ed34ee58d5199b3",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/kh": {
-      "fingerprint": "cb17267e106d6ea7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3104a64947004d2e",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ki": {
-      "fingerprint": "07c1f3ad9c78b5b1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4d7da0b3e2e49d70",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/kr": {
-      "fingerprint": "aef6120ec586aa7e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c15865b6287a1330",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/kw": {
-      "fingerprint": "a45e3e7b1f21fb67",
-      "lastmod": "2026-11-18"
+      "fingerprint": "98a74356fad2fac8",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ky": {
-      "fingerprint": "ac4010c5c3a8c854",
-      "lastmod": "2026-11-18"
+      "fingerprint": "449977b89007fd69",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/kz": {
-      "fingerprint": "039bf69ee9921d97",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4fc39e67f0651c35",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/la": {
-      "fingerprint": "443d52123a938ad0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d044f8fe995c876e",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/lb": {
-      "fingerprint": "a9c78838d7b37ecc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "337a6d10b9f4f586",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/li": {
-      "fingerprint": "3f5b17bf8614595f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6cc2a09adb8faed2",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/lk": {
-      "fingerprint": "93258e5ad6b026df",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f92978957e91c50c",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/lt": {
-      "fingerprint": "54d6dabdeb6ca5c1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f9eba2149844ba92",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/lu": {
-      "fingerprint": "9ba073ab7a44a29b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "402e6fde052787e1",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/lv": {
-      "fingerprint": "62dd552134208743",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1d798e0f84e2a0e0",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ly": {
-      "fingerprint": "7fcdacfc8326c70e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6b40572ac4597e34",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ma": {
-      "fingerprint": "650157ee76b00f2a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0de9e4b6720250aa",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/md": {
-      "fingerprint": "3bbb413f35603a7d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "89863880e33bb4e5",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/me": {
-      "fingerprint": "2caf0df0cb572b78",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1d7ab22af2e6c98c",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mg": {
-      "fingerprint": "b6bac655c95d189b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "26d16f7593085062",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mh": {
-      "fingerprint": "c3d20502763ffb5f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6a59cf8ab3157aba",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mk": {
-      "fingerprint": "2fe45d532b570a54",
-      "lastmod": "2026-11-18"
+      "fingerprint": "350ac56297fcae4e",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ml": {
-      "fingerprint": "7a4bb51db7c6e193",
-      "lastmod": "2026-11-18"
+      "fingerprint": "956ee48502786b94",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mm": {
-      "fingerprint": "8318e4075c7b63d6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "707dd7c5aadaa436",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mn": {
-      "fingerprint": "75dc49fa788f62de",
-      "lastmod": "2026-11-18"
+      "fingerprint": "299044592be5f3a3",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mo": {
-      "fingerprint": "0a4cb54f20c9f1c3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fc5c47b130449931",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mr": {
-      "fingerprint": "8e536f36c15567f4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6c88eeaaf96c87d4",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mt": {
-      "fingerprint": "11d375ce3c8e60c0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4dd1efaffa9f4b3a",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mv": {
-      "fingerprint": "b5e1e79ccd8a7a01",
-      "lastmod": "2026-11-18"
+      "fingerprint": "aa92dfb7129a85dc",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mx": {
-      "fingerprint": "d66e2fc31d67e38c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a1a16efe3f6e758b",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/my": {
-      "fingerprint": "6c1342fa803e5f4c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "19a51c531ddcebdc",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/mz": {
-      "fingerprint": "d9f638117d9ee5f4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "be33d0842d6902e3",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ng": {
-      "fingerprint": "eb5e24db3ecfc6b8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f00e1a772944aedd",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/nl": {
-      "fingerprint": "fb48fe95701f2d36",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cebffcd8d3daa3ab",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/no": {
-      "fingerprint": "0e8bca72e0856455",
-      "lastmod": "2026-11-18"
+      "fingerprint": "52675b90bee699e6",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/np": {
-      "fingerprint": "82f7790bef901f2e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9a60bef641dd31ba",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/nz": {
-      "fingerprint": "78eb780e5b09b78e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ba97ca127fd778ca",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/om": {
-      "fingerprint": "dfe33a385a40bf6e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1b1234237c87eb16",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/pa": {
-      "fingerprint": "a38f2bf08e4e33be",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2140925daa7d7e41",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/pe": {
-      "fingerprint": "95c1b41611e1b8b8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "da4f1cb98a83f08a",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/pf": {
-      "fingerprint": "92c180582e166358",
-      "lastmod": "2026-11-18"
+      "fingerprint": "01da55bbdd1e92c1",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ph": {
-      "fingerprint": "a7c006024d0ca841",
-      "lastmod": "2026-11-18"
+      "fingerprint": "11e13b8dbf780874",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/pk": {
-      "fingerprint": "5c679648e5b9b850",
-      "lastmod": "2026-11-18"
+      "fingerprint": "40669ec69cb4195f",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/pl": {
-      "fingerprint": "e002594d4b10add6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "068e89d7fceb9188",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/pr": {
-      "fingerprint": "18825488b4f56bb9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0efc995b65fbc8f3",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ps": {
-      "fingerprint": "c8d63afcebd5244a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3c35fb2e19a4aaa1",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/pt": {
-      "fingerprint": "89b562b6230cce15",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1b594732bdad9e49",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/py": {
-      "fingerprint": "4a1d221d6ac99c37",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e7025f2bdd20a151",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/qa": {
-      "fingerprint": "306b7252a6a94eb5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "995fd1ccb3a20088",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ro": {
-      "fingerprint": "7ed69d73f4f329ed",
-      "lastmod": "2026-11-18"
+      "fingerprint": "728e515d6b43685d",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/rs": {
-      "fingerprint": "fc2e5f36668f78ed",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9634f5d354939bb7",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ru": {
-      "fingerprint": "b2b3efb92ba4a28f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "db27d75c3a80f1a2",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/sa": {
-      "fingerprint": "af89140993407a8a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8922d38f0227d816",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/sc": {
-      "fingerprint": "90ff59ef7fd29dc5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f48d831f55bf2f89",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/se": {
-      "fingerprint": "cb43df89d8cc68e6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e2faedf5dfe34f23",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/sg": {
-      "fingerprint": "41d8949b18bc0849",
-      "lastmod": "2026-11-18"
+      "fingerprint": "73709eb9ae354f6c",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/si": {
-      "fingerprint": "dab90cec308eab06",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b935bf94cea63d4c",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/sk": {
-      "fingerprint": "ce0aaa82d523f453",
-      "lastmod": "2026-11-18"
+      "fingerprint": "88cac2a763edfc1a",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/sm": {
-      "fingerprint": "866ab2a77471a77b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1f3473f18588238a",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/sv": {
-      "fingerprint": "2d6dde7bfa51c150",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f8e2e6adacb5c623",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/sy": {
-      "fingerprint": "1b38e8024a86fc5d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cf5241445ad5c99d",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/th": {
-      "fingerprint": "72af62f64cc57d48",
-      "lastmod": "2026-11-18"
+      "fingerprint": "081ef4e889760b7e",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/tn": {
-      "fingerprint": "af296384cc16c36a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c21419244c731b15",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/tr": {
-      "fingerprint": "a440118ff33703be",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8f40f7fd5a65ad9d",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/tt": {
-      "fingerprint": "ec4c2783ad8c4487",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9034a27be1c4b86b",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/tw": {
-      "fingerprint": "d48a670e9bddc6a9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2b60d483705321e0",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/tz": {
-      "fingerprint": "571cd882a68e18ab",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2bc9297bea811232",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ua": {
-      "fingerprint": "d41e830dd04bf4bd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "230face2dca65e63",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ug": {
-      "fingerprint": "a4b985aa013c7b90",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9f6a2a283613d268",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/us": {
-      "fingerprint": "36b48285bc79aaa8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6821ac4d1fc6b0f9",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/uy": {
-      "fingerprint": "a8973d1353f3c936",
-      "lastmod": "2026-11-18"
+      "fingerprint": "27006ed46a1bab6f",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/uz": {
-      "fingerprint": "1f56adc83eb152d2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cbf82be090d9252a",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ve": {
-      "fingerprint": "c310e8f542b83d6d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7a22408264d2e609",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/vg": {
-      "fingerprint": "1ddd893681208dc0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3d7d0adcfa50effb",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/vn": {
-      "fingerprint": "ca7b79cc14afeeae",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d14b849f9075ca85",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/ye": {
-      "fingerprint": "32fd9c4beaff5c91",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e818c77a672d6f13",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/za": {
-      "fingerprint": "9c4cf41e4aab6d08",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e5107f49b935a250",
+      "lastmod": "2026-12-02"
     },
     "/ar/ctf/zw": {
-      "fingerprint": "d50a17ef98effe1b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "004ddff7a7fe2fb0",
+      "lastmod": "2026-12-02"
     },
     "/ctf": {
-      "fingerprint": "b23509223d882e3f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d80d536dfb2a9d2d",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ad": {
-      "fingerprint": "355b40e52c447c1a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "313930a8b2b27638",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ae": {
-      "fingerprint": "86704bfaf84ae266",
-      "lastmod": "2026-11-18"
+      "fingerprint": "916f8f367d4a1bfb",
+      "lastmod": "2026-12-02"
     },
     "/ctf/af": {
-      "fingerprint": "7dc1250cbbbfac37",
-      "lastmod": "2026-11-18"
+      "fingerprint": "32abb121ddb773b2",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ag": {
-      "fingerprint": "e6cd66d029864293",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3d2d7bb8a60025a7",
+      "lastmod": "2026-12-02"
     },
     "/ctf/al": {
-      "fingerprint": "ea77f501db8e402d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f077a59961542b0b",
+      "lastmod": "2026-12-02"
     },
     "/ctf/am": {
-      "fingerprint": "98b395372399c1ce",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f13248e5c748e7c6",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ar": {
-      "fingerprint": "7fb63a636c4f6246",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b890446dc09dcfbc",
+      "lastmod": "2026-12-02"
     },
     "/ctf/at": {
-      "fingerprint": "13dfc8d6322e1dd2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f608c9e6469f4bb4",
+      "lastmod": "2026-12-02"
     },
     "/ctf/au": {
-      "fingerprint": "ce696d6cee92f594",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5c0df0ecb1adf1e2",
+      "lastmod": "2026-12-02"
     },
     "/ctf/az": {
-      "fingerprint": "2cefbce6e1b81cba",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1a0e26fb90af9bc5",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ba": {
-      "fingerprint": "3799cb26ccd79917",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a36b249f1e3c12ec",
+      "lastmod": "2026-12-02"
     },
     "/ctf/bd": {
-      "fingerprint": "a98412966b82a489",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f77a11046f44f2c1",
+      "lastmod": "2026-12-02"
     },
     "/ctf/be": {
-      "fingerprint": "c4f85591f4d041fd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "16896e6deb7d5327",
+      "lastmod": "2026-12-02"
     },
     "/ctf/bg": {
-      "fingerprint": "8513d710d570444d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bbe8918019fc6e18",
+      "lastmod": "2026-12-02"
     },
     "/ctf/bh": {
-      "fingerprint": "becaf8da07a4f767",
-      "lastmod": "2026-11-18"
+      "fingerprint": "77bf5359e52949b7",
+      "lastmod": "2026-12-02"
     },
     "/ctf/bi": {
-      "fingerprint": "8498a1a44c9b723b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0c1fe8ba7728f8ab",
+      "lastmod": "2026-12-02"
     },
     "/ctf/bm": {
-      "fingerprint": "d37aa1cbbfe5a76d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a826ec4f732566ab",
+      "lastmod": "2026-12-02"
     },
     "/ctf/bo": {
-      "fingerprint": "5f8d1728271878af",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5f5e45570e5621a6",
+      "lastmod": "2026-12-02"
     },
     "/ctf/br": {
-      "fingerprint": "ec4a69f5bf475d84",
-      "lastmod": "2026-11-18"
+      "fingerprint": "63e059b72ba6e3e3",
+      "lastmod": "2026-12-02"
     },
     "/ctf/bs": {
-      "fingerprint": "585aba37aa0b6276",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b6949df0255a41f5",
+      "lastmod": "2026-12-02"
     },
     "/ctf/bw": {
-      "fingerprint": "62ef33f3054ef409",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8cb6e447abbd2279",
+      "lastmod": "2026-12-02"
     },
     "/ctf/by": {
-      "fingerprint": "ea9d1d9eca949b0e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ed29fabcae3becbe",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ca": {
-      "fingerprint": "5f9a041ff1b8aebe",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a0adb2727c83a2cc",
+      "lastmod": "2026-12-02"
     },
     "/ctf/cd": {
-      "fingerprint": "eeff8c9628914746",
-      "lastmod": "2026-11-18"
+      "fingerprint": "efa496fabbeb27d1",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ch": {
-      "fingerprint": "74b08e532ca1103d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5c3b7b5130223d75",
+      "lastmod": "2026-12-02"
     },
     "/ctf/cl": {
-      "fingerprint": "4b4c05574298d885",
-      "lastmod": "2026-11-18"
+      "fingerprint": "036b252fb0b34de9",
+      "lastmod": "2026-12-02"
     },
     "/ctf/cm": {
-      "fingerprint": "a35163d6464ebb52",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a6109083d3dd75a3",
+      "lastmod": "2026-12-02"
     },
     "/ctf/cn": {
-      "fingerprint": "ab1549afd94fd121",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fe4a3794ba24773d",
+      "lastmod": "2026-12-02"
     },
     "/ctf/co": {
-      "fingerprint": "9b3639859cb25f6c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "51d494e2cdaf7331",
+      "lastmod": "2026-12-02"
     },
     "/ctf/cr": {
-      "fingerprint": "43a632913b45d551",
-      "lastmod": "2026-11-18"
+      "fingerprint": "763d1c60a6e12c39",
+      "lastmod": "2026-12-02"
     },
     "/ctf/cu": {
-      "fingerprint": "b1b7c72cb569477c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3fb15f2c0d61563e",
+      "lastmod": "2026-12-02"
     },
     "/ctf/cy": {
-      "fingerprint": "b9e70b1086c508da",
-      "lastmod": "2026-11-18"
+      "fingerprint": "299897a29a5de02a",
+      "lastmod": "2026-12-02"
     },
     "/ctf/cz": {
-      "fingerprint": "737d131e43c7ce96",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f38f7b683268a46e",
+      "lastmod": "2026-12-02"
     },
     "/ctf/de": {
-      "fingerprint": "5cf540eb519f6a26",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1288bb336b6c1398",
+      "lastmod": "2026-12-02"
     },
     "/ctf/dk": {
-      "fingerprint": "c669415355640871",
-      "lastmod": "2026-11-18"
+      "fingerprint": "55db75b5785c36ff",
+      "lastmod": "2026-12-02"
     },
     "/ctf/do": {
-      "fingerprint": "5c8371287c0f3467",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2e27e5babc28e200",
+      "lastmod": "2026-12-02"
     },
     "/ctf/dz": {
-      "fingerprint": "3c722bff6126d0d3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c3dce8b539b00757",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ec": {
-      "fingerprint": "b095e5b3e2fb493e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e62d5a90c97df56c",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ee": {
-      "fingerprint": "2acd8c5371845d3b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6e6652202068b9f6",
+      "lastmod": "2026-12-02"
     },
     "/ctf/eg": {
-      "fingerprint": "ac5bbcc5f98dc553",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5c2112fcd469bf66",
+      "lastmod": "2026-12-02"
     },
     "/ctf/es": {
-      "fingerprint": "bbf0331d1eca0a68",
-      "lastmod": "2026-11-18"
+      "fingerprint": "43460a360ed2ab8a",
+      "lastmod": "2026-12-02"
     },
     "/ctf/et": {
-      "fingerprint": "c5b807cf5b35a1db",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b8dc6adaf61893f7",
+      "lastmod": "2026-12-02"
     },
     "/ctf/fi": {
-      "fingerprint": "5c580fe408a4b0c3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cecaeca62361e7ae",
+      "lastmod": "2026-12-02"
     },
     "/ctf/fm": {
-      "fingerprint": "d00bdb82bee54855",
-      "lastmod": "2026-11-18"
+      "fingerprint": "026d7e44d5a223d4",
+      "lastmod": "2026-12-02"
     },
     "/ctf/fr": {
-      "fingerprint": "d00b76b027b4a0a9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d773bc1e177f84bd",
+      "lastmod": "2026-12-02"
     },
     "/ctf/gb": {
-      "fingerprint": "f5e3b9c45d874856",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c7326d63f26a0568",
+      "lastmod": "2026-12-02"
     },
     "/ctf/gd": {
-      "fingerprint": "8ca9d38944082c4b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e75c79d58848b764",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ge": {
-      "fingerprint": "edda9f77b97f3528",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c4916c5dcc7593fa",
+      "lastmod": "2026-12-02"
     },
     "/ctf/gf": {
-      "fingerprint": "80183d1c2124aca5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c6d898d8f4dea502",
+      "lastmod": "2026-12-02"
     },
     "/ctf/gh": {
-      "fingerprint": "722630ea6b449d4f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "41dbb9045d59224c",
+      "lastmod": "2026-12-02"
     },
     "/ctf/gr": {
-      "fingerprint": "20dc57835d0ec66e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "47ccb02465c328b0",
+      "lastmod": "2026-12-02"
     },
     "/ctf/gt": {
-      "fingerprint": "ca08550d4fea7a8e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "50c6e6983056d267",
+      "lastmod": "2026-12-02"
     },
     "/ctf/hk": {
-      "fingerprint": "fd5f51e051ad30c5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9257c50274709041",
+      "lastmod": "2026-12-02"
     },
     "/ctf/hn": {
-      "fingerprint": "9f0b7fad49cc5b5e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "eeb155102c4b24c2",
+      "lastmod": "2026-12-02"
     },
     "/ctf/hr": {
-      "fingerprint": "d6e3cfcafecb335f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "07715971dc148a3c",
+      "lastmod": "2026-12-02"
     },
     "/ctf/hu": {
-      "fingerprint": "b9d357a2c6965d85",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f3873bfa45a4dd56",
+      "lastmod": "2026-12-02"
     },
     "/ctf/id": {
-      "fingerprint": "b34cd7ee6c421372",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4bfe2e6a75563640",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ie": {
-      "fingerprint": "4dcfd05d0e787b2e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c5c72c6970586e56",
+      "lastmod": "2026-12-02"
     },
     "/ctf/il": {
-      "fingerprint": "5d4edbae5e7c6fd3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c01757d8bdc706a1",
+      "lastmod": "2026-12-02"
     },
     "/ctf/im": {
-      "fingerprint": "308e2bde1069c55c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "140cddbac59c3f31",
+      "lastmod": "2026-12-02"
     },
     "/ctf/in": {
-      "fingerprint": "dbcefce578bc4ea6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0f8d0793a4a3b93f",
+      "lastmod": "2026-12-02"
     },
     "/ctf/iq": {
-      "fingerprint": "55fdf958c2a92237",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a179d0daca55c1f3",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ir": {
-      "fingerprint": "1a569273ce29fc4d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1ecdf8a897117223",
+      "lastmod": "2026-12-02"
     },
     "/ctf/is": {
-      "fingerprint": "9fab189930e2065b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f13047088c9c8680",
+      "lastmod": "2026-12-02"
     },
     "/ctf/it": {
-      "fingerprint": "ddbc7e80e89f29a8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2349eca59e226fdc",
+      "lastmod": "2026-12-02"
     },
     "/ctf/jm": {
-      "fingerprint": "cc3055a8d6219c4e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0915182fdb240f85",
+      "lastmod": "2026-12-02"
     },
     "/ctf/jo": {
-      "fingerprint": "c73ff8f2195b968e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "251a9becd93e6ffc",
+      "lastmod": "2026-12-02"
     },
     "/ctf/jp": {
-      "fingerprint": "8e243dca4bf686ad",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e0bff658bd91d993",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ke": {
-      "fingerprint": "3b992444c40eaf38",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fd47da9e927552ea",
+      "lastmod": "2026-12-02"
     },
     "/ctf/kg": {
-      "fingerprint": "590d92001b9754f8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7e45ab0fbb0d197a",
+      "lastmod": "2026-12-02"
     },
     "/ctf/kh": {
-      "fingerprint": "e2d36613df8183c3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "11b7a3a29e72455b",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ki": {
-      "fingerprint": "4ef66766aa088c76",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6ca7b5f30990afb1",
+      "lastmod": "2026-12-02"
     },
     "/ctf/kr": {
-      "fingerprint": "911f1d0d19d7e7c8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "30929f094099e880",
+      "lastmod": "2026-12-02"
     },
     "/ctf/kw": {
-      "fingerprint": "8a013f4d3b0345c5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "af5dc671048a16fe",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ky": {
-      "fingerprint": "b0791c25955b69ca",
-      "lastmod": "2026-11-18"
+      "fingerprint": "138892c417d5e07a",
+      "lastmod": "2026-12-02"
     },
     "/ctf/kz": {
-      "fingerprint": "a3ab2a589da8637a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "65260b488afc89f1",
+      "lastmod": "2026-12-02"
     },
     "/ctf/la": {
-      "fingerprint": "4eb3d835969cd73b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2fdf5834f6d80e28",
+      "lastmod": "2026-12-02"
     },
     "/ctf/lb": {
-      "fingerprint": "f8b4ad16cbdc110a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c93a28b401f91fac",
+      "lastmod": "2026-12-02"
     },
     "/ctf/li": {
-      "fingerprint": "a85b0788efb565af",
-      "lastmod": "2026-11-18"
+      "fingerprint": "62c9ac3af1ccf755",
+      "lastmod": "2026-12-02"
     },
     "/ctf/lk": {
-      "fingerprint": "a897f9ed3bc34b71",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9760185f32cb4fb0",
+      "lastmod": "2026-12-02"
     },
     "/ctf/lt": {
-      "fingerprint": "7e77adaaa65d0944",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d592249e25c1d001",
+      "lastmod": "2026-12-02"
     },
     "/ctf/lu": {
-      "fingerprint": "6fd6f66036e8be2c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c244afdba5368e72",
+      "lastmod": "2026-12-02"
     },
     "/ctf/lv": {
-      "fingerprint": "ccb7d82486cf1dae",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b0f6bf7d919ec771",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ly": {
-      "fingerprint": "6a64b46ce27609de",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c728195928c0ddfb",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ma": {
-      "fingerprint": "28b1415fcc2a716c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "22115102670816e9",
+      "lastmod": "2026-12-02"
     },
     "/ctf/md": {
-      "fingerprint": "7b37eca2662cf848",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7ea24a6b0d79c3dd",
+      "lastmod": "2026-12-02"
     },
     "/ctf/me": {
-      "fingerprint": "49eea8f60b170e0e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a4eb081be6826110",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mg": {
-      "fingerprint": "66ff4e99b07ed244",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fbf976dcd93bdbdf",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mh": {
-      "fingerprint": "17d3dade31ff99d6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8878ad171d628a7e",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mk": {
-      "fingerprint": "fefdca91ca8f7a61",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f2c315f4df60c304",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ml": {
-      "fingerprint": "2551aae1d853f16a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b9099045fb92d711",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mm": {
-      "fingerprint": "5ecb01d2784ae979",
-      "lastmod": "2026-11-18"
+      "fingerprint": "65132195a4d377b1",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mn": {
-      "fingerprint": "b72d840b340a1b5e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b1b5e7b65ad1846b",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mo": {
-      "fingerprint": "3694ccfa5ef9fd22",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7abc128a642d52ef",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mr": {
-      "fingerprint": "f4de04e378c75527",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7d66462e219ae6d3",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mt": {
-      "fingerprint": "99fb53a44d372076",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b942e51b4add437b",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mv": {
-      "fingerprint": "7d37ed9e244cfec3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "014ef5a081af0d1b",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mx": {
-      "fingerprint": "b8dca8d9c9eb72e9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "44ba419b43ff77b7",
+      "lastmod": "2026-12-02"
     },
     "/ctf/my": {
-      "fingerprint": "41e3e82093c4b5d9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "626fce0d50891987",
+      "lastmod": "2026-12-02"
     },
     "/ctf/mz": {
-      "fingerprint": "0117cdaef689190c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8cc6aa4103e9ccb7",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ng": {
-      "fingerprint": "fcc6fa04f784c0d2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6948c67522737e88",
+      "lastmod": "2026-12-02"
     },
     "/ctf/nl": {
-      "fingerprint": "8c48594f3c9713c9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c65d3b40bdda077d",
+      "lastmod": "2026-12-02"
     },
     "/ctf/no": {
-      "fingerprint": "e2807f5ea63da57e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6a9503d57d763ad8",
+      "lastmod": "2026-12-02"
     },
     "/ctf/np": {
-      "fingerprint": "e2a8c486e32c7a5e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "efb3c44e9d843a42",
+      "lastmod": "2026-12-02"
     },
     "/ctf/nz": {
-      "fingerprint": "c609811f4bbf8d99",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4c2d9d7418658c2c",
+      "lastmod": "2026-12-02"
     },
     "/ctf/om": {
-      "fingerprint": "436888320af618ea",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d5a6e826b557caf2",
+      "lastmod": "2026-12-02"
     },
     "/ctf/pa": {
-      "fingerprint": "60f839e102f04c0a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fba9b9223625a037",
+      "lastmod": "2026-12-02"
     },
     "/ctf/pe": {
-      "fingerprint": "26109bc34fa19f93",
-      "lastmod": "2026-11-18"
+      "fingerprint": "91c6e3296ca84286",
+      "lastmod": "2026-12-02"
     },
     "/ctf/pf": {
-      "fingerprint": "01a26f4afc7e4943",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bd757edde222d559",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ph": {
-      "fingerprint": "a6395616dfec41e1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2596b080103078aa",
+      "lastmod": "2026-12-02"
     },
     "/ctf/pk": {
-      "fingerprint": "e253b5c4bcdddd8b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a4873e23c273231b",
+      "lastmod": "2026-12-02"
     },
     "/ctf/pl": {
-      "fingerprint": "8e0a662670911b94",
-      "lastmod": "2026-11-18"
+      "fingerprint": "587fef0222e2d184",
+      "lastmod": "2026-12-02"
     },
     "/ctf/pr": {
-      "fingerprint": "4c5e958a062d7a16",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0d09be53af4d8a74",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ps": {
-      "fingerprint": "1ee2ec0fcbb303fb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3c9af815d98a417b",
+      "lastmod": "2026-12-02"
     },
     "/ctf/pt": {
-      "fingerprint": "e3d0042764892999",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b8503abdcadec7d1",
+      "lastmod": "2026-12-02"
     },
     "/ctf/py": {
-      "fingerprint": "645e1228185d27c0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e0331d9637563b63",
+      "lastmod": "2026-12-02"
     },
     "/ctf/qa": {
-      "fingerprint": "90ec1c3dbcb478ce",
-      "lastmod": "2026-11-18"
+      "fingerprint": "acfabddfe0e8e318",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ro": {
-      "fingerprint": "8f029298415632f0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cfd08e285ab048c9",
+      "lastmod": "2026-12-02"
     },
     "/ctf/rs": {
-      "fingerprint": "9a30cb9d5d01404f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b45a350dacd854cd",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ru": {
-      "fingerprint": "9681d723a4df730a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "998a2201a5510832",
+      "lastmod": "2026-12-02"
     },
     "/ctf/sa": {
-      "fingerprint": "1de4be12e2512950",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d454c0fb4b765ec2",
+      "lastmod": "2026-12-02"
     },
     "/ctf/sc": {
-      "fingerprint": "e2d447f166681f58",
-      "lastmod": "2026-11-18"
+      "fingerprint": "44b1f2194d0364dd",
+      "lastmod": "2026-12-02"
     },
     "/ctf/se": {
-      "fingerprint": "a79fbe1d1d8354ed",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5d80385e15700e7e",
+      "lastmod": "2026-12-02"
     },
     "/ctf/sg": {
-      "fingerprint": "fb1614f8f00f9594",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fd8d371afa2af822",
+      "lastmod": "2026-12-02"
     },
     "/ctf/si": {
-      "fingerprint": "c487e6d2270af1f5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "032edb2c42240783",
+      "lastmod": "2026-12-02"
     },
     "/ctf/sk": {
-      "fingerprint": "bdc99c6d18188c3a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d699ed418fe3b809",
+      "lastmod": "2026-12-02"
     },
     "/ctf/sm": {
-      "fingerprint": "f026887bd6384974",
-      "lastmod": "2026-11-18"
+      "fingerprint": "17413b72c9dc2e0c",
+      "lastmod": "2026-12-02"
     },
     "/ctf/sv": {
-      "fingerprint": "52a90e03abcb080a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3b232a10d0c91e83",
+      "lastmod": "2026-12-02"
     },
     "/ctf/sy": {
-      "fingerprint": "7a1fd1fdfcf4201f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1cd6c785be1c3d94",
+      "lastmod": "2026-12-02"
     },
     "/ctf/th": {
-      "fingerprint": "ac3ba9ae2b02ce89",
-      "lastmod": "2026-11-18"
+      "fingerprint": "870c9b55e614b95a",
+      "lastmod": "2026-12-02"
     },
     "/ctf/tn": {
-      "fingerprint": "024e8941e2339256",
-      "lastmod": "2026-11-18"
+      "fingerprint": "706038eefbc7d611",
+      "lastmod": "2026-12-02"
     },
     "/ctf/tr": {
-      "fingerprint": "dfaafe02a1bfdb98",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3c3b321f62757ab2",
+      "lastmod": "2026-12-02"
     },
     "/ctf/tt": {
-      "fingerprint": "cfeac23a9582b73d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8b427b682019cd93",
+      "lastmod": "2026-12-02"
     },
     "/ctf/tw": {
-      "fingerprint": "e8609eca81c69a24",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f877bd0263a35d78",
+      "lastmod": "2026-12-02"
     },
     "/ctf/tz": {
-      "fingerprint": "0478aba5fa06e0ac",
-      "lastmod": "2026-11-18"
+      "fingerprint": "302e1d1245e3cbc9",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ua": {
-      "fingerprint": "38f027eacf9d21a2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f2d46685f44641c6",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ug": {
-      "fingerprint": "40135cb61c1226de",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a44fe8acd54f75ec",
+      "lastmod": "2026-12-02"
     },
     "/ctf/us": {
-      "fingerprint": "1f24791052f7105b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "15ffec9258a416e7",
+      "lastmod": "2026-12-02"
     },
     "/ctf/uy": {
-      "fingerprint": "ace37ccdf891de31",
-      "lastmod": "2026-11-18"
+      "fingerprint": "23e7235164297a38",
+      "lastmod": "2026-12-02"
     },
     "/ctf/uz": {
-      "fingerprint": "45bd7551a49c77a0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dca8b01288127d55",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ve": {
-      "fingerprint": "18f87721e8317f6d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2a4de7c6a7324c74",
+      "lastmod": "2026-12-02"
     },
     "/ctf/vg": {
-      "fingerprint": "ebcb15fe8120a962",
-      "lastmod": "2026-11-18"
+      "fingerprint": "000a8e0aab035fd1",
+      "lastmod": "2026-12-02"
     },
     "/ctf/vn": {
-      "fingerprint": "6a57197ce2e18046",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cc20608827ee978c",
+      "lastmod": "2026-12-02"
     },
     "/ctf/ye": {
-      "fingerprint": "d15f1079607d1822",
-      "lastmod": "2026-11-18"
+      "fingerprint": "25b4f36e76b5caf2",
+      "lastmod": "2026-12-02"
     },
     "/ctf/za": {
-      "fingerprint": "a3d24fe3fa2aa05a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a304cb6d9fba1e28",
+      "lastmod": "2026-12-02"
     },
     "/ctf/zw": {
-      "fingerprint": "441d1d83877e2c27",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cb4e57792c0d7c16",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf": {
-      "fingerprint": "72aa1d5f56ddf67b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b48e16223e712650",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ad": {
-      "fingerprint": "16fab72a480cfdc4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c204671e6237329d",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ae": {
-      "fingerprint": "db4742baaae9fb15",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f439e5a805f05ca8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/af": {
-      "fingerprint": "57d39a1c3e5481c7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "64057aee50d481d2",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ag": {
-      "fingerprint": "9f18cb932994518d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bf7677d0fad562bc",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/al": {
-      "fingerprint": "06bbe336ebd9044d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "35b169f549775b19",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/am": {
-      "fingerprint": "99f5687c77efd54b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "767ee78e9dac3b58",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ar": {
-      "fingerprint": "1ad0c65ce3faf875",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2e3c300ae1b3dd99",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/at": {
-      "fingerprint": "35542cf720737264",
-      "lastmod": "2026-11-18"
+      "fingerprint": "22ce9a52eb16fbc1",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/au": {
-      "fingerprint": "69c745164e3a15b6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c730fdecb376c391",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/az": {
-      "fingerprint": "9f0d312061e83a8a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "db1db83fa4c7e40e",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ba": {
-      "fingerprint": "9f42d0ff42e1bb62",
-      "lastmod": "2026-11-18"
+      "fingerprint": "666d0ad6bfad8ad1",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/bd": {
-      "fingerprint": "9ae1d3f714adf5a9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "253857a8825b279c",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/be": {
-      "fingerprint": "47412633832e3af5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2f16054e9b53f81d",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/bg": {
-      "fingerprint": "d006c4f269398bdc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "03c460b0bdb831a3",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/bh": {
-      "fingerprint": "e288b2b484b66a4c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2ec79cbfb80bfe66",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/bi": {
-      "fingerprint": "8ac20385d71591ff",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c8d27df0c0b9dbb2",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/bm": {
-      "fingerprint": "6d000dfea1d5a187",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3e39a507cbb1b563",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/bo": {
-      "fingerprint": "48a7408513d0cd87",
-      "lastmod": "2026-11-18"
+      "fingerprint": "020d75fb2f51e94e",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/br": {
-      "fingerprint": "e75de64c0bea9440",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4c269bd4161b264f",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/bs": {
-      "fingerprint": "37d6f5673853058b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "65ea0729a0fae8b8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/bw": {
-      "fingerprint": "d1b1ecd3d1fb388b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8a0e6c26cdc76ac0",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/by": {
-      "fingerprint": "2dcf10cc011422c2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b3595fb72f09b6b9",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ca": {
-      "fingerprint": "06b8e93ea86eb0a7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e02e4d9df2f38e0b",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/cd": {
-      "fingerprint": "9d44855155398e0a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b90706b8baac7f93",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ch": {
-      "fingerprint": "c9cd9180de3b110f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3418f5185c728491",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/cl": {
-      "fingerprint": "a9d263c501d7b1af",
-      "lastmod": "2026-11-18"
+      "fingerprint": "00d63d4c050df31d",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/cm": {
-      "fingerprint": "b44cca0445cc202f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "39ca04e76f462e0d",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/cn": {
-      "fingerprint": "474f41248aeda108",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b52f2da838d0f463",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/co": {
-      "fingerprint": "46ed26c2327a0815",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cdaa715844b53bd8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/cr": {
-      "fingerprint": "da2986ea7e3cba87",
-      "lastmod": "2026-11-18"
+      "fingerprint": "43a9566620d68646",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/cu": {
-      "fingerprint": "68563cdf088d648f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "de305a46c33b2f5f",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/cy": {
-      "fingerprint": "d6f841684650264f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "053c5b5e85dead75",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/cz": {
-      "fingerprint": "4063157cfe42ee07",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7fbf216718350e01",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/de": {
-      "fingerprint": "1d87a11f72de6a53",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b554963851dce674",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/dk": {
-      "fingerprint": "64eb708e0f4a13e1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4bf443ca9ca2b6b5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/do": {
-      "fingerprint": "0d77f2a4c0671823",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fec1c55e0e84e7a8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/dz": {
-      "fingerprint": "388e4ec40cf519f5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1dc890ee998bbe33",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ec": {
-      "fingerprint": "7daeffd0b5084fbc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3be518ca4d0a6969",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ee": {
-      "fingerprint": "cc700aefacda4ee6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bfadd4af600b2e63",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/eg": {
-      "fingerprint": "a4ead2c9d65b1281",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3cac2c30d2165fca",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/es": {
-      "fingerprint": "14ee7487c794bd6f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "090c4fc531a1a850",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/et": {
-      "fingerprint": "8f481f843fe88c38",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d66d9771f6ee0cd5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/fi": {
-      "fingerprint": "eb3893325d370904",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4b0743ee7bc6f7e5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/fm": {
-      "fingerprint": "ff7725a07336c853",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ac06b4f24e2018b5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/fr": {
-      "fingerprint": "e4f2e8fce09d3350",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fe2c1c51a0de48ac",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/gb": {
-      "fingerprint": "8ada2b5037e050cf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e6847df45330be48",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/gd": {
-      "fingerprint": "76d3397b7dd4461c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f3c153f12425bd29",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ge": {
-      "fingerprint": "3bc40a15f64cfa93",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7aa09754c23f3bfe",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/gf": {
-      "fingerprint": "6240de0a9dfb0029",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bac52d9814dbd5a8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/gh": {
-      "fingerprint": "f9b7091ae4967460",
-      "lastmod": "2026-11-18"
+      "fingerprint": "386b192c2f51fffd",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/gr": {
-      "fingerprint": "ebb946d152305f26",
-      "lastmod": "2026-11-18"
+      "fingerprint": "268ec46670c3e00e",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/gt": {
-      "fingerprint": "8f7a44caff1f60de",
-      "lastmod": "2026-11-18"
+      "fingerprint": "854e9e0ca069a5ed",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/hk": {
-      "fingerprint": "826c28fa2ffc786b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f920e01cfbb599f5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/hn": {
-      "fingerprint": "9de33a9353a36388",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7665c5b5b96898c5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/hr": {
-      "fingerprint": "74b0289d3b2b7a36",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a70706f08b86b941",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/hu": {
-      "fingerprint": "6a877f083c31dd20",
-      "lastmod": "2026-11-18"
+      "fingerprint": "500c8045518de298",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/id": {
-      "fingerprint": "0bcea54a255adb7a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4098e7a297504db2",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ie": {
-      "fingerprint": "5856192206ccd123",
-      "lastmod": "2026-11-18"
+      "fingerprint": "97c8b71db5d61a3c",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/il": {
-      "fingerprint": "43375931c3bee11b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d7e7afd9e9148e82",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/im": {
-      "fingerprint": "d067995ef39ed75d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1f2866bb026fdfe3",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/in": {
-      "fingerprint": "3f3e198430bad73e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "66137806e3f552a0",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/iq": {
-      "fingerprint": "98b4aed9102dddba",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b08968bc43a58722",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ir": {
-      "fingerprint": "56b6c5f9d4b1a852",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f036b7b993b53e6e",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/is": {
-      "fingerprint": "1b1282521fa01d4b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3304c144b4d73474",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/it": {
-      "fingerprint": "4519d52f83323ac6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c39672206b00a5f8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/jm": {
-      "fingerprint": "4044af310d2b75d8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d6ec22700a7131c5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/jo": {
-      "fingerprint": "9d2e2cba4efb2c75",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0992bda65b88f7f0",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/jp": {
-      "fingerprint": "8d90f333bb8472dc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a954183a63c52883",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ke": {
-      "fingerprint": "bbfe8be41588d97b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2702dd18d01ea9b7",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/kg": {
-      "fingerprint": "d45306cceb27e2d2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d7458d4ce9fceea4",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/kh": {
-      "fingerprint": "6b50bbc370be7de2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "36a6c8adc254cf24",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ki": {
-      "fingerprint": "b63bc1a2933a1da8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1ac0a9a1515f94f5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/kr": {
-      "fingerprint": "65a64911cfa5ffc3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dead054f973016b1",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/kw": {
-      "fingerprint": "9f44ebe37784e1f5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "661e70d3a9068b40",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ky": {
-      "fingerprint": "ba4b70a3d7f4f66a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1ea939024af902fc",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/kz": {
-      "fingerprint": "7a01bcb112f27da1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9d9805e0e64de402",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/la": {
-      "fingerprint": "3fd195771e66e6a0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d0bb0f5979cf3c4f",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/lb": {
-      "fingerprint": "45bc8bf6b5c16d35",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8a4f2cecbcdb091c",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/li": {
-      "fingerprint": "ad9f5eeb620647da",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e58296b9a4234f63",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/lk": {
-      "fingerprint": "4b43bdae166bd7b8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a7ace0f083c4d998",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/lt": {
-      "fingerprint": "8420f1642737357d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6aa05aa3254617d8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/lu": {
-      "fingerprint": "62b0ca47aa931f2a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "31930e26101319c4",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/lv": {
-      "fingerprint": "ab489f92a1915607",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6603dd0c226728bf",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ly": {
-      "fingerprint": "fa0bfbab90961228",
-      "lastmod": "2026-11-18"
+      "fingerprint": "98e5065071a40683",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ma": {
-      "fingerprint": "b2ef26e1594367f1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b6bbe599883e691e",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/md": {
-      "fingerprint": "38f8ac023dc1e520",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4344d8421e1ce435",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/me": {
-      "fingerprint": "e80f3acddf3883bf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3a4007c41c3a4179",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mg": {
-      "fingerprint": "32621b282a40252c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "181c28f6c4eca211",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mh": {
-      "fingerprint": "c7b19b7f8a0771be",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0e2bbfa94e71cb4f",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mk": {
-      "fingerprint": "09f96a546597a251",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6f8f1268acc1628a",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ml": {
-      "fingerprint": "ef17cc12a7583f13",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2ca81bdcfd9c3e80",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mm": {
-      "fingerprint": "96fc977f625acaf8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "888efdc8c5de29b2",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mn": {
-      "fingerprint": "e1faef3f57501dbf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "75dd36a3ebe06134",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mo": {
-      "fingerprint": "4f1b774d6d99f03e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ed7ae2316edd66b7",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mr": {
-      "fingerprint": "69280a8162a58f60",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0d631d2ea6604fd2",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mt": {
-      "fingerprint": "caa922560bcb5138",
-      "lastmod": "2026-11-18"
+      "fingerprint": "94658bc2e2cacae9",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mv": {
-      "fingerprint": "c2f137375d79d3d4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d25d381574b76f27",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mx": {
-      "fingerprint": "2a4de5bdc02a3499",
-      "lastmod": "2026-11-18"
+      "fingerprint": "52acb2aa322673ed",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/my": {
-      "fingerprint": "ec70e762e1cbce81",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fe77498fd49768b8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/mz": {
-      "fingerprint": "2342b4a77243732a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b69cfd071a2c70ac",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ng": {
-      "fingerprint": "e282d4f0ad89a32c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fcecf05229dd1294",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/nl": {
-      "fingerprint": "e1a8442dc7d222bd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8740d9302d8e95ef",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/no": {
-      "fingerprint": "94d25ffde12e56fe",
-      "lastmod": "2026-11-18"
+      "fingerprint": "abc2a34005d3da64",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/np": {
-      "fingerprint": "d8e71b4c846c3bee",
-      "lastmod": "2026-11-18"
+      "fingerprint": "681dc07e987b7023",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/nz": {
-      "fingerprint": "5f2f17717fb18b44",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8690e1231989e184",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/om": {
-      "fingerprint": "e11f39b31e4680f9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "414ae9c9baa171d3",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/pa": {
-      "fingerprint": "5089257a40847f26",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d4d83face257847f",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/pe": {
-      "fingerprint": "262ab303b313045d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c2bd00361ea1386f",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/pf": {
-      "fingerprint": "045a9200f2db912a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1082ca719df7c9ee",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ph": {
-      "fingerprint": "c671c8ece8f68ea9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "61c7c07446aeda16",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/pk": {
-      "fingerprint": "27cbb4b236803644",
-      "lastmod": "2026-11-18"
+      "fingerprint": "22d90b15394846c1",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/pl": {
-      "fingerprint": "4c37eddcb5a7d845",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c4e7e40767be39d5",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/pr": {
-      "fingerprint": "5d02cb8e4a6a9fbd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e0327838f3472188",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ps": {
-      "fingerprint": "dba4642a9bde025c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8ffa5659ab21b6a9",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/pt": {
-      "fingerprint": "656f0fb33d3a72af",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ad948eb68ca01252",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/py": {
-      "fingerprint": "dcf0d4a403e3999d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2e2ce578c94629b4",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/qa": {
-      "fingerprint": "70ce7197e56038c7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8f5a405b3c77a12b",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ro": {
-      "fingerprint": "bd568676d13460e4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a0160e955960029c",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/rs": {
-      "fingerprint": "8ece94d2e04e5807",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6bb86cd306f24225",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ru": {
-      "fingerprint": "710ea1c6443b0d56",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2904f09f1a826453",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/sa": {
-      "fingerprint": "a9aee2a30462da61",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6c230cb98a6d1e4d",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/sc": {
-      "fingerprint": "9a63bc2b49b65e96",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bb99069193951667",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/se": {
-      "fingerprint": "e26d9353e84623e9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "218b6ec9f5e3886d",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/sg": {
-      "fingerprint": "e5e089a0172d586a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d765910caa12efcb",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/si": {
-      "fingerprint": "6e5cf471ff4bbd78",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3e88548534029b0f",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/sk": {
-      "fingerprint": "cf08e1ff44f8b148",
-      "lastmod": "2026-11-18"
+      "fingerprint": "07386ce5c0e3b596",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/sm": {
-      "fingerprint": "db6f404139236c89",
-      "lastmod": "2026-11-18"
+      "fingerprint": "34212eeb9a12236d",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/sv": {
-      "fingerprint": "49e7fec0016f0528",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b8f04cda7f041f12",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/sy": {
-      "fingerprint": "e6a16a35c1f1f6c8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ef40f886e3ac9bee",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/th": {
-      "fingerprint": "5e9b1f0abf3b44fd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3dfe2b1eabc5b895",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/tn": {
-      "fingerprint": "1ac389aa2d73ed9a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3e8a5a844d4b2609",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/tr": {
-      "fingerprint": "e487f9e0d72cc4d2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "754857405a3fafbe",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/tt": {
-      "fingerprint": "221d3b3e34f5081f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6bb80bafdf3279e8",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/tw": {
-      "fingerprint": "1ee4c5b8ba96fdcf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "af6f099e638e2889",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/tz": {
-      "fingerprint": "a7138d15b639a1f5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cca3f30611e4f8c2",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ua": {
-      "fingerprint": "12b95cb60a3dfcaa",
-      "lastmod": "2026-11-18"
+      "fingerprint": "312dd1d7f5da43cf",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ug": {
-      "fingerprint": "083f676431e9f7de",
-      "lastmod": "2026-11-18"
+      "fingerprint": "227705f257e14d1c",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/us": {
-      "fingerprint": "b839bd06a3d25fea",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d77ba11eb8b07cf1",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/uy": {
-      "fingerprint": "420ee5b7b38fe3ce",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b84af59667d3df17",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/uz": {
-      "fingerprint": "a4305244f44624c4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "93123cc424bef2e2",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ve": {
-      "fingerprint": "423d8bd5a37c833f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9e7f1ead49264f8e",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/vg": {
-      "fingerprint": "80fe2cabaf2eba31",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5a9a9bf3f5fca21f",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/vn": {
-      "fingerprint": "59c80e5f944d1e67",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ecfed2102d5bdbea",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/ye": {
-      "fingerprint": "6da5ec5033ce7bd6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7a3b1903ac86286b",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/za": {
-      "fingerprint": "4da7f605ca0c2107",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d037377ea3534000",
+      "lastmod": "2026-12-02"
     },
     "/de/ctf/zw": {
-      "fingerprint": "2c09f34397eac45c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5101a2ac8176a0c1",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf": {
-      "fingerprint": "92715ed7dcdf50b6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "af4e65e7518a4bd6",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ad": {
-      "fingerprint": "fbff181deb66c4ac",
-      "lastmod": "2026-11-18"
+      "fingerprint": "89c50f737c2e0a41",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ae": {
-      "fingerprint": "3b76100a5fc64894",
-      "lastmod": "2026-11-18"
+      "fingerprint": "44184a7b31400cbd",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/af": {
-      "fingerprint": "3732982471505b25",
-      "lastmod": "2026-11-18"
+      "fingerprint": "57ee67801981a937",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ag": {
-      "fingerprint": "92c2c0bb97fbc70a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c670de065f1c2903",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/al": {
-      "fingerprint": "db146b02f73d505d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f23014511582c6ab",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/am": {
-      "fingerprint": "4f0db2ae73090630",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7944d1501b846f46",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ar": {
-      "fingerprint": "8a7f811756e90c2b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3b4ce930e09db078",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/at": {
-      "fingerprint": "636333580df99c4a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "136388052e6e59c5",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/au": {
-      "fingerprint": "8b1c307244915650",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c7655535779ff095",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/az": {
-      "fingerprint": "586e16467a66f962",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e821d92c94bd1b7a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ba": {
-      "fingerprint": "9145478f5ef859ca",
-      "lastmod": "2026-11-18"
+      "fingerprint": "346912ab615def0a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/bd": {
-      "fingerprint": "b938ba581a879804",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bd0bd7b7c0d9a290",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/be": {
-      "fingerprint": "9273b232e9bc5eff",
-      "lastmod": "2026-11-18"
+      "fingerprint": "effe23547e195804",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/bg": {
-      "fingerprint": "8bba386b522e2a83",
-      "lastmod": "2026-11-18"
+      "fingerprint": "418b4dc2cd17342a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/bh": {
-      "fingerprint": "0bd4b36f267bb47a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "392a22a9cba489b7",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/bi": {
-      "fingerprint": "47c20133dc434bd0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "712ec4e755682491",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/bm": {
-      "fingerprint": "97ece476bc875dd6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "df3f1e461329f37e",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/bo": {
-      "fingerprint": "599e76f854636661",
-      "lastmod": "2026-11-18"
+      "fingerprint": "14412f6497e7ec2a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/br": {
-      "fingerprint": "b7cc1908d5d4b76b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e39a477732e85c70",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/bs": {
-      "fingerprint": "1624a3af3b40773f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9a127b4ef7eeb7b6",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/bw": {
-      "fingerprint": "9143647a22af553c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "610c2c7762783a3f",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/by": {
-      "fingerprint": "e457952b4f00d96b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "97e04fffe5b01b54",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ca": {
-      "fingerprint": "07ebcb4bd8b1aa04",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1168a40115dad840",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/cd": {
-      "fingerprint": "02a4e8aa7ec0a150",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4fae8f4fcef4c539",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ch": {
-      "fingerprint": "6c2e1047fc9c9b50",
-      "lastmod": "2026-11-18"
+      "fingerprint": "27307626e8175882",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/cl": {
-      "fingerprint": "8f63534416ee3fcb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3205d4afce7d2eaa",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/cm": {
-      "fingerprint": "38ab51734bda07c0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d8abf8bb2090b5a1",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/cn": {
-      "fingerprint": "493c30e426f12253",
-      "lastmod": "2026-11-18"
+      "fingerprint": "eb1e95f4a215e212",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/co": {
-      "fingerprint": "883bea3a3786ee0e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d00ef0a629bfdf70",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/cr": {
-      "fingerprint": "de1f5d2e972656b2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "69c79ce1e8d55ea6",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/cu": {
-      "fingerprint": "9fa4c67b23a0d891",
-      "lastmod": "2026-11-18"
+      "fingerprint": "04b4c0a7ce3648cc",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/cy": {
-      "fingerprint": "9f0990cae822b8cd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "76733933d7a0346c",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/cz": {
-      "fingerprint": "ade5f5d7e9fda7fb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "35abe8efac2751ae",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/de": {
-      "fingerprint": "c238de8f8b48ccfb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e1956e72fc0f740f",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/dk": {
-      "fingerprint": "cde056cd3381801c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "017c7e0c42fbe03f",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/do": {
-      "fingerprint": "bce6a43c73691adf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "162736429c8f2604",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/dz": {
-      "fingerprint": "c50cd24bcb40cc4b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "30b23af3d91362d6",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ec": {
-      "fingerprint": "8d9a437ab409002f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "21535c684c89d205",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ee": {
-      "fingerprint": "1ae3a2955b55ff7d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "466eadda04b1e11a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/eg": {
-      "fingerprint": "85e378f54a5d56a9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d75cbd9149770fe8",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/es": {
-      "fingerprint": "1d379a8b4a43b43e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7c3ba9023e0488dc",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/et": {
-      "fingerprint": "42a6fb0e929a9a19",
-      "lastmod": "2026-11-18"
+      "fingerprint": "599f3f565a3cbea7",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/fi": {
-      "fingerprint": "6f3503e87fdd650f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "81dff1aada69458f",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/fm": {
-      "fingerprint": "6e713d603f90e7a1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7a82eab65d80a63c",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/fr": {
-      "fingerprint": "8624152c26119e82",
-      "lastmod": "2026-11-18"
+      "fingerprint": "09f592b01c827a79",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/gb": {
-      "fingerprint": "96937dca622e583a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "567659e3f7cd7565",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/gd": {
-      "fingerprint": "bd944494c15d7f4b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "defd976246143610",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ge": {
-      "fingerprint": "3d4452abd0113975",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6c32e51874784550",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/gf": {
-      "fingerprint": "deffcd24dfcfd769",
-      "lastmod": "2026-11-18"
+      "fingerprint": "04ecb66f2ac42794",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/gh": {
-      "fingerprint": "458764660f7918fe",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d8cb335924053fa7",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/gr": {
-      "fingerprint": "ef989c8cb060e54b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b319ec1cc8cabbce",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/gt": {
-      "fingerprint": "33d18c6bb86a28e9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e7d3e6d13b32457a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/hk": {
-      "fingerprint": "7cbc73a0b5d4fb8a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "25898cb008f36a01",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/hn": {
-      "fingerprint": "a893af2968545001",
-      "lastmod": "2026-11-18"
+      "fingerprint": "58e5ba830f5190ca",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/hr": {
-      "fingerprint": "58ec578ea734f39d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "45c1048750c69500",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/hu": {
-      "fingerprint": "d582f07e1bf936e4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b0d0790a48f1b62b",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/id": {
-      "fingerprint": "bbb790d85fee14c8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1e3060193ba0ab76",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ie": {
-      "fingerprint": "9e068e1e092d4b6d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4a5fb101c7be7bdf",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/il": {
-      "fingerprint": "ee2c5def737deb4f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6c72bfa7c36864de",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/im": {
-      "fingerprint": "5cc1452d73009f76",
-      "lastmod": "2026-11-18"
+      "fingerprint": "86661ee3cf0080e9",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/in": {
-      "fingerprint": "f21c78a982f3dd9d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fb0e45c0777d4da2",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/iq": {
-      "fingerprint": "83d36f2e739a1317",
-      "lastmod": "2026-11-18"
+      "fingerprint": "205d03b8c8127ebc",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ir": {
-      "fingerprint": "30767f5d1c9c4f6e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "36d305e4d169acc0",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/is": {
-      "fingerprint": "7828164b5bbe3fd2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "77ff82d7c4016093",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/it": {
-      "fingerprint": "5c7dd5eb7e3d4e45",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e9bb13de0abf960c",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/jm": {
-      "fingerprint": "8842299c3c43a36d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9663f3df9086d44a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/jo": {
-      "fingerprint": "90315f16a2d2e527",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f04862e815ef5f09",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/jp": {
-      "fingerprint": "3c3c748a40f49cda",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1b7d6e9ba2cfbe02",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ke": {
-      "fingerprint": "342dc087509815d6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fb0f21eb3265906e",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/kg": {
-      "fingerprint": "f1fdcd3a986a859d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2e5fb1681d516ab2",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/kh": {
-      "fingerprint": "fe3c6e70ad246ff6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bbeaf620eaee1182",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ki": {
-      "fingerprint": "7e656719820bfe42",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ec4af8c5f96ab5ac",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/kr": {
-      "fingerprint": "f71e57838f2310f6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "48976855a3812608",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/kw": {
-      "fingerprint": "2c0993094c6479ba",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e866b9fe3bca6657",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ky": {
-      "fingerprint": "bb0f1da586efe8e2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6c4cfceeeac6f2a7",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/kz": {
-      "fingerprint": "8f02242945d00701",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0471ca60fe5a590c",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/la": {
-      "fingerprint": "197b6d03514842ce",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cd3304e1c975a9ea",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/lb": {
-      "fingerprint": "32d9fdc40cb2dfd9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cc9254c958aae2f8",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/li": {
-      "fingerprint": "bff0b8514b4a3654",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3308b0457c4414ac",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/lk": {
-      "fingerprint": "2331956940b1419d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "995162e5d79d18e3",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/lt": {
-      "fingerprint": "64630cc9553792d3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b133b7270e104a3f",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/lu": {
-      "fingerprint": "347738628442f4a7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a8226f3e9ccd4c71",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/lv": {
-      "fingerprint": "2521d4985a2f7362",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e662bb70105afee0",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ly": {
-      "fingerprint": "b9ab603f846c009d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8598f2d96f445b78",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ma": {
-      "fingerprint": "3b9dffcc701c70ac",
-      "lastmod": "2026-11-18"
+      "fingerprint": "791d5d2868ed9b42",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/md": {
-      "fingerprint": "cd9acccf45be20d7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a1aa8b49a29ddefb",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/me": {
-      "fingerprint": "481988224724dd9a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8ce7f964cd531aba",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mg": {
-      "fingerprint": "a4f86926bd6a1138",
-      "lastmod": "2026-11-18"
+      "fingerprint": "02d79180662db697",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mh": {
-      "fingerprint": "efd5c37d96472150",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dc752bc00eb1b01a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mk": {
-      "fingerprint": "ad3665847fcb05e5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "13d3eff7764b3dac",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ml": {
-      "fingerprint": "e6eda6e0dcb73b4c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6697fd0504dbed00",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mm": {
-      "fingerprint": "74173b98dcc5e3a7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4abe793de8b1eb09",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mn": {
-      "fingerprint": "1e2635e02cfc649c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "27113054bf13fb77",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mo": {
-      "fingerprint": "2014e7f82e6043ba",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1be763d8d6141e13",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mr": {
-      "fingerprint": "39de936e4a3f251a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4abd3cb7d24cc881",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mt": {
-      "fingerprint": "e3637f63d5407e4a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "094b42007d491784",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mv": {
-      "fingerprint": "689d618c894a419b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b750b568390ea3c9",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mx": {
-      "fingerprint": "e81f07e27c5c8653",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d715624e7247218e",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/my": {
-      "fingerprint": "af72e9be4055d1e2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "34b5a70d45f1a0fc",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/mz": {
-      "fingerprint": "65c7e4e4f0fcc710",
-      "lastmod": "2026-11-18"
+      "fingerprint": "84ae5855262b312e",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ng": {
-      "fingerprint": "301dd165c2a84533",
-      "lastmod": "2026-11-18"
+      "fingerprint": "84bcb930b3804679",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/nl": {
-      "fingerprint": "b43452a0e252ec91",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dd3448587a5d7396",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/no": {
-      "fingerprint": "7e36d8ced336a2c6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bf1a01d8b01c25f7",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/np": {
-      "fingerprint": "ad9c31e75ccdabea",
-      "lastmod": "2026-11-18"
+      "fingerprint": "73b301387b4b5f75",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/nz": {
-      "fingerprint": "aee4fb9b400d001b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3281682ac6570fbf",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/om": {
-      "fingerprint": "7c0eaf5f227af69c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ec853e5602d64fc6",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/pa": {
-      "fingerprint": "d038855c216c1728",
-      "lastmod": "2026-11-18"
+      "fingerprint": "91e106fb172217c6",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/pe": {
-      "fingerprint": "c71b961402e05b79",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e5666472a8122a8b",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/pf": {
-      "fingerprint": "9f6a3adbdd9d5c0a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "83d54d52736d09db",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ph": {
-      "fingerprint": "7e1477f3198180c8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6e74a06bfe8e9ab0",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/pk": {
-      "fingerprint": "e5fb132f2708120c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f55f40512839fdf3",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/pl": {
-      "fingerprint": "d7319559e1ec4639",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e52443d86e5df2f5",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/pr": {
-      "fingerprint": "2f1fc4b97f8f40d3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ace97b941600fa1d",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ps": {
-      "fingerprint": "8a6dea4cfa004327",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3fa2542d250c17f5",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/pt": {
-      "fingerprint": "5e5440072f6ec867",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8dade3a47c88c731",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/py": {
-      "fingerprint": "38a261f9b17f0966",
-      "lastmod": "2026-11-18"
+      "fingerprint": "564efb90163af0a0",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/qa": {
-      "fingerprint": "d911993390b5c16b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c3749cf176ddfae5",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ro": {
-      "fingerprint": "f9a3058e96ad31b4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "edaa670daebcdac9",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/rs": {
-      "fingerprint": "80350b4ccacfa051",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8f4d40f1e7a0e90e",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ru": {
-      "fingerprint": "fa32df4a5a68206b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ac818b27ff3ce43d",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/sa": {
-      "fingerprint": "033a2063d73ac758",
-      "lastmod": "2026-11-18"
+      "fingerprint": "57e750cc6791c9e0",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/sc": {
-      "fingerprint": "4281af6bf4630523",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1840409858ef8735",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/se": {
-      "fingerprint": "83c825b1b966e0b9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4f18586eb448cdd8",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/sg": {
-      "fingerprint": "cfc174f0a0aa124a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6583eb52c10d404a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/si": {
-      "fingerprint": "496fcf17f4d969a5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "186740c1cb5cb934",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/sk": {
-      "fingerprint": "1f2f9bb332030568",
-      "lastmod": "2026-11-18"
+      "fingerprint": "751477ec902a3903",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/sm": {
-      "fingerprint": "58c08fd527cf4389",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d7e50ddf414c3584",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/sv": {
-      "fingerprint": "de1cef28b7e0c48a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "755f9ffee53fd8f3",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/sy": {
-      "fingerprint": "6b4a10edbd58d4a0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c6379fff19942fa6",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/th": {
-      "fingerprint": "8632519237c87210",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ac21bf1d86acc233",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/tn": {
-      "fingerprint": "4e1616c05f16168d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dd18a6239cda4bc0",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/tr": {
-      "fingerprint": "e37a0412e52e934d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "eb76d2177e2a7249",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/tt": {
-      "fingerprint": "525afa082c7b605a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "77183cd02f09684d",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/tw": {
-      "fingerprint": "066180074b9331d5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5f00897f5df70962",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/tz": {
-      "fingerprint": "d0e1aa174390a0c8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6ce102eff33a42bd",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ua": {
-      "fingerprint": "35a91af449ad21de",
-      "lastmod": "2026-11-18"
+      "fingerprint": "797e33cef416344f",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ug": {
-      "fingerprint": "b0a3ee0d87eb915d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "431ee4041a958a38",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/us": {
-      "fingerprint": "a027ceec5fe332fd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "eea8499a010337fd",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/uy": {
-      "fingerprint": "26326bc83aa7dee5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fa047aabf120be25",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/uz": {
-      "fingerprint": "beb5f0ca73f444fa",
-      "lastmod": "2026-11-18"
+      "fingerprint": "653cbae874bfa5a6",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ve": {
-      "fingerprint": "01f80a12658bd62c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "90fa80464492300a",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/vg": {
-      "fingerprint": "39acf42e9ae51de8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9a3a15c0de05a55f",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/vn": {
-      "fingerprint": "3bc1e25da6afe0ba",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1ba8b4d323e66130",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/ye": {
-      "fingerprint": "a95e3f58c0383873",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f5c358001ec12f60",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/za": {
-      "fingerprint": "c2f3d0a23aab2d9f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "37d67be04b591e06",
+      "lastmod": "2026-12-02"
     },
     "/es/ctf/zw": {
-      "fingerprint": "5306670d2b3c3a51",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ab791c7987e65d52",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf": {
-      "fingerprint": "245f29ae319d1e77",
-      "lastmod": "2026-11-18"
+      "fingerprint": "295bd9ce77752d20",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ad": {
-      "fingerprint": "07bb9c2aa87c7644",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c898e1cd6bde5da0",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ae": {
-      "fingerprint": "6d82b6a801c9f504",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f48e35635d543e44",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/af": {
-      "fingerprint": "c630a6992d190991",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b2ca519121ff4882",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ag": {
-      "fingerprint": "fba111496067875d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "19f430c613126dbb",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/al": {
-      "fingerprint": "8fd912eb17c91754",
-      "lastmod": "2026-11-18"
+      "fingerprint": "479c66b31163c459",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/am": {
-      "fingerprint": "51ecf0317c85b014",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ec2a8e592ccf3bb5",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ar": {
-      "fingerprint": "534fad46ff61b6c0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d5037987b7c58a55",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/at": {
-      "fingerprint": "b55f0702d18e6e4b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b8c28899ad3eada6",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/au": {
-      "fingerprint": "0e8f51338a3b5b94",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ac566d37771de6fb",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/az": {
-      "fingerprint": "4c4b3c7f6a35ef0c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7f0bd87ac1a84bf5",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ba": {
-      "fingerprint": "4254666f27f89930",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d95df78ac0224df8",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/bd": {
-      "fingerprint": "a049b19cc7a544da",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c739c9bd20994bb0",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/be": {
-      "fingerprint": "280ffab8f7feacef",
-      "lastmod": "2026-11-18"
+      "fingerprint": "59d7b7caa16a7d1a",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/bg": {
-      "fingerprint": "cb113b0dbc70a757",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0b890bf5a1579a24",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/bh": {
-      "fingerprint": "218f1421e7f2c69c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b4f8d51e153bef6a",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/bi": {
-      "fingerprint": "49da0876fbbc8bcb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "01b949bc43002bad",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/bm": {
-      "fingerprint": "08be9b3fbebae893",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8eb8d6722ed1ff7c",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/bo": {
-      "fingerprint": "6b7090500cd2dc5e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e22360f9e83f5a2b",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/br": {
-      "fingerprint": "c14b39c474037f6b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e7d553bf21effe8c",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/bs": {
-      "fingerprint": "1820f44dab7aa8ce",
-      "lastmod": "2026-11-18"
+      "fingerprint": "62f41e171ad3b4e7",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/bw": {
-      "fingerprint": "d71045de3f1c49a7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4ef37ff897f99a3e",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/by": {
-      "fingerprint": "527329a32a007f78",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ff0920ae40ec9eca",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ca": {
-      "fingerprint": "bd0ea89709a899da",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d8dee6edf9dad056",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/cd": {
-      "fingerprint": "3fd09561e6b7b294",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d0b0f8d6353b9dac",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ch": {
-      "fingerprint": "39efd6ae2f02b524",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0a491aa81d038450",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/cl": {
-      "fingerprint": "7b0460708e7dbcb2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e5aaf62f92590390",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/cm": {
-      "fingerprint": "b8e7fd8a5e08049e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8ee86cc3481932f2",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/cn": {
-      "fingerprint": "33a32612beb6c5c5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "67a34774bf558d12",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/co": {
-      "fingerprint": "0ed6aeb7a623fcd1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "93ecb3bd6a9798e4",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/cr": {
-      "fingerprint": "e99960a08e123829",
-      "lastmod": "2026-11-18"
+      "fingerprint": "248dd50b49b7b92b",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/cu": {
-      "fingerprint": "e5745ea399b2840c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6997a7247b6f7005",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/cy": {
-      "fingerprint": "17e3f1a5fee4d67d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "467e48ab654107ae",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/cz": {
-      "fingerprint": "27ea0800198c001c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "84ed538fcac5d37c",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/de": {
-      "fingerprint": "c1d664945afe54dd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "14f4437483d160d8",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/dk": {
-      "fingerprint": "9b854724b5b1fdf0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3a653bb35861ea99",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/do": {
-      "fingerprint": "38da1ed2f6377088",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b486ea6b996baeff",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/dz": {
-      "fingerprint": "8b5af6c35b67a338",
-      "lastmod": "2026-11-18"
+      "fingerprint": "42e10422e2689719",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ec": {
-      "fingerprint": "af13a46be50bc163",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6684edc8f03f4da2",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ee": {
-      "fingerprint": "499d44dd40c3c724",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ea3048262ab520f1",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/eg": {
-      "fingerprint": "e09af72475c64771",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6d749a14fc55c244",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/es": {
-      "fingerprint": "973292abcf54010d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8c4ececb4e2b2610",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/et": {
-      "fingerprint": "6aaa6d7ad8a73b4f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f8d313752da83431",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/fi": {
-      "fingerprint": "bf9a07ba2fc321f0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "77a0f7acaa68dd4b",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/fm": {
-      "fingerprint": "029b44bf170b70d3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "314a0cfac02c9e24",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/fr": {
-      "fingerprint": "2f1c3e762b17d86b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e164582214e297ad",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/gb": {
-      "fingerprint": "5798e6cdd5113b51",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2c8828360c5481d6",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/gd": {
-      "fingerprint": "56942986eea242eb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9ae45e38614ad38e",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ge": {
-      "fingerprint": "e0a6ac2c03f4aade",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bef4a533720c20fe",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/gf": {
-      "fingerprint": "cc5e2f4fc53b786b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2c7541df251fe01a",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/gh": {
-      "fingerprint": "09d31fffb11f547a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "44cb2ba176a7bb5e",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/gr": {
-      "fingerprint": "7c2d2ba702a12cd5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "aad8fda6fe8abe53",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/gt": {
-      "fingerprint": "bdc8c29be7031eb5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "27721f4e618ee6f0",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/hk": {
-      "fingerprint": "a01a4482d9da75f8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1a68eb34ca30a784",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/hn": {
-      "fingerprint": "213ff73d3c4681e6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "25868b36d8c7ce40",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/hr": {
-      "fingerprint": "9c06f9339ac7ae74",
-      "lastmod": "2026-11-18"
+      "fingerprint": "be531fbd3d3419b6",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/hu": {
-      "fingerprint": "d0cd8911d16be323",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0b5524dcb05cacc1",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/id": {
-      "fingerprint": "e6e9cf0043d5bda9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1aaeb40c73f4b01b",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ie": {
-      "fingerprint": "d9e7c74f0a6b231c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8757acc119caaf0f",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/il": {
-      "fingerprint": "60ec48b9acf26db5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "97f0b4aeee16b901",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/im": {
-      "fingerprint": "4f62ce77efb56613",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dc613191f647ccb2",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/in": {
-      "fingerprint": "bbfc35341c56e528",
-      "lastmod": "2026-11-18"
+      "fingerprint": "74fb64c68eddc269",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/iq": {
-      "fingerprint": "f68e2dd6730b4c5d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "68b235db5fe52a21",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ir": {
-      "fingerprint": "1005a1063019af8e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a9ef2ce7f942a3db",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/is": {
-      "fingerprint": "176fe219a925a1b1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5232d2393c2101fc",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/it": {
-      "fingerprint": "e1d861fe9dc42c9d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3908b1d8a034d014",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/jm": {
-      "fingerprint": "d027bdca74c63470",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7898c5ca3191e808",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/jo": {
-      "fingerprint": "c3a1ed7f387ea37f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "292f6e2a9ba56f96",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/jp": {
-      "fingerprint": "fda1efabf7569a94",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a2f4ab2c105920c9",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ke": {
-      "fingerprint": "e164c60d526b7eb8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "77a78c4f730e6c24",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/kg": {
-      "fingerprint": "05a19ca0e52f8b5a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "46325f568cb9d4ee",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/kh": {
-      "fingerprint": "94e6ca552fdcd02c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4c71ad815b3a98b6",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ki": {
-      "fingerprint": "4000976267e4aee0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7f6801dcf149457d",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/kr": {
-      "fingerprint": "3bc8361f13c56296",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bd4463872129476e",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/kw": {
-      "fingerprint": "f585b30146f63f60",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d8766b44e82eb444",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ky": {
-      "fingerprint": "b03d5b39cd53c488",
-      "lastmod": "2026-11-18"
+      "fingerprint": "866010f02e923bb4",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/kz": {
-      "fingerprint": "355566e87228a477",
-      "lastmod": "2026-11-18"
+      "fingerprint": "65973a45ab13c7e7",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/la": {
-      "fingerprint": "8f00b6f6cb81140c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "29efa5fa6948ce07",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/lb": {
-      "fingerprint": "a71118e512013892",
-      "lastmod": "2026-11-18"
+      "fingerprint": "873cd80872d11a1a",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/li": {
-      "fingerprint": "7fbdf1f1110ba65a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ab8b450547e129cc",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/lk": {
-      "fingerprint": "c1de404875d7f105",
-      "lastmod": "2026-11-18"
+      "fingerprint": "115fed3c7afa805e",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/lt": {
-      "fingerprint": "143e37071fa23d86",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2086a7423195a105",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/lu": {
-      "fingerprint": "281ddd0a3b67edb7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3f5e88f60fb5d97f",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/lv": {
-      "fingerprint": "92608d5766c3dc1f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "315ecfc1dfbb46c5",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ly": {
-      "fingerprint": "9c0b352bc8a7d21b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "72481c6b182f24f0",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ma": {
-      "fingerprint": "6f330763ddc083c3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5f806113c0600c18",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/md": {
-      "fingerprint": "3fbe83b60c0b1fd3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dc6f9a9c84963f79",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/me": {
-      "fingerprint": "378a81149e6a843e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9d8c96e78b1a720f",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mg": {
-      "fingerprint": "75697be614d05d6d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8f2bbdb8593ca8c5",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mh": {
-      "fingerprint": "16f3bdc709f4bf6a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0a7874140a6abf56",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mk": {
-      "fingerprint": "70c89ce1ca1f0a0d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ddfb8cbda5b74777",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ml": {
-      "fingerprint": "7dbbde9cbee23e79",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7a7982e2870319d7",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mm": {
-      "fingerprint": "fadfd3bcb70eb50b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "329b3bfe46d56199",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mn": {
-      "fingerprint": "86c26d5230a71b9c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fa323129338e0415",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mo": {
-      "fingerprint": "74fe082af004e7b7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0107d27cd5768dd7",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mr": {
-      "fingerprint": "478ea8eb4a26173c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "279bf35348be26f0",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mt": {
-      "fingerprint": "f9f27fd286167586",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0f7c19317201228e",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mv": {
-      "fingerprint": "e90f6360442b4ef8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1cb8606d1518716d",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mx": {
-      "fingerprint": "96621dcd1be06db0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ebc524eec6de8801",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/my": {
-      "fingerprint": "79e12ce10a868312",
-      "lastmod": "2026-11-18"
+      "fingerprint": "725c9d0f249cbd90",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/mz": {
-      "fingerprint": "19c1550158cc861b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ec1d814e58046fa6",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ng": {
-      "fingerprint": "aa4b1c37501db700",
-      "lastmod": "2026-11-18"
+      "fingerprint": "50aac568ee9dddf1",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/nl": {
-      "fingerprint": "a2c0deaddb8c24ac",
-      "lastmod": "2026-11-18"
+      "fingerprint": "eab54f992b0cedfb",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/no": {
-      "fingerprint": "c28dbb5ef150f83a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "17c224dbe8ca35c2",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/np": {
-      "fingerprint": "d5ba527501e52ec0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ad63e140a1b62b50",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/nz": {
-      "fingerprint": "24c0635be46cd31d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c269ad1246254102",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/om": {
-      "fingerprint": "73abae42da672387",
-      "lastmod": "2026-11-18"
+      "fingerprint": "217a3aa0b6ede72c",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/pa": {
-      "fingerprint": "d9c8c328160da3c4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "374b39ee68bf19a5",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/pe": {
-      "fingerprint": "0320f9c305dd5323",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8b0310d94a395d3d",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/pf": {
-      "fingerprint": "d683b0057b4462c1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a59c58ae3560313f",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ph": {
-      "fingerprint": "1c8806a960da893a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "db54350a8c93d6c0",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/pk": {
-      "fingerprint": "5b1de9f4fbbaeb21",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f14c60edd9ceaa50",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/pl": {
-      "fingerprint": "9c7a7ae5e32b2f2b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1ac5b9561c03f26b",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/pr": {
-      "fingerprint": "0183bdae8608797d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "edf49c1804f29454",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ps": {
-      "fingerprint": "5a16ce2593aa8f84",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a3d4fbef5ef44a94",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/pt": {
-      "fingerprint": "eadda12400358b2e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2a4428da218307a1",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/py": {
-      "fingerprint": "eb05f4b09dc681eb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7d6efab7673af905",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/qa": {
-      "fingerprint": "27154bb6f3a8d6c9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "238393981770b5fd",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ro": {
-      "fingerprint": "c494d1169880af35",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fd849fdc8a188248",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/rs": {
-      "fingerprint": "208bda9eb9e50c4b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "748fbd60782a0194",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ru": {
-      "fingerprint": "50121a60ab8576e8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dd703c91255e9261",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/sa": {
-      "fingerprint": "323ff77324c2cda8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f3a1520fb6895eb1",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/sc": {
-      "fingerprint": "4fd4c2609e481428",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e1cbc8ad998c0537",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/se": {
-      "fingerprint": "08a400438c310696",
-      "lastmod": "2026-11-18"
+      "fingerprint": "aa4bfb69c6e819d0",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/sg": {
-      "fingerprint": "0f510d0049ebd500",
-      "lastmod": "2026-11-18"
+      "fingerprint": "68d38f7fd5979839",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/si": {
-      "fingerprint": "0122bd22f4b27a43",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ef16c430be8d715c",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/sk": {
-      "fingerprint": "eee6f41213e7cce1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a0285b9ca3ebff16",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/sm": {
-      "fingerprint": "5169da4b73653d89",
-      "lastmod": "2026-11-18"
+      "fingerprint": "feef3b2f115b2770",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/sv": {
-      "fingerprint": "a9c73d8ca5680dfc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0d28d031fbcffd6a",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/sy": {
-      "fingerprint": "2eacd11260559148",
-      "lastmod": "2026-11-18"
+      "fingerprint": "08e2406e28b74378",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/th": {
-      "fingerprint": "21dd535b9000b181",
-      "lastmod": "2026-11-18"
+      "fingerprint": "21b8e6fda3dd6454",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/tn": {
-      "fingerprint": "9b017ec0102e7e9e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9d6781d59412bf5e",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/tr": {
-      "fingerprint": "eb30e23cee93534c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "50822f32a58ebbc3",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/tt": {
-      "fingerprint": "3c0c360cab8fdcd9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d45d4083ca92ad9c",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/tw": {
-      "fingerprint": "21e299467df5cadf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d726c39fe142edd4",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/tz": {
-      "fingerprint": "f3431d8f53f03b46",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8eb5801a3cc69363",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ua": {
-      "fingerprint": "bd3b2c7084ac961f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "97d11683c355d867",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ug": {
-      "fingerprint": "ef24ca139ab55f3a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5f3dd71bb1a621c7",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/us": {
-      "fingerprint": "561994075de5ffe1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3397706fe27d211b",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/uy": {
-      "fingerprint": "066a055e807c50c1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a1cb4fd05c5cd9b4",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/uz": {
-      "fingerprint": "8b3bef37d69effb1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "65fa2462abef6e6e",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ve": {
-      "fingerprint": "c01b642dec89dcf8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2412dc04b6d469ca",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/vg": {
-      "fingerprint": "134789ffcc21f1fb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b3f532df97b86f14",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/vn": {
-      "fingerprint": "568c480bb39827bf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7cebf4696645f351",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/ye": {
-      "fingerprint": "061d26eb0ecdaa53",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a732a354bd05dd3a",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/za": {
-      "fingerprint": "d44df67f3bf8a295",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c345ebdaa7a9a87d",
+      "lastmod": "2026-12-02"
     },
     "/ru/ctf/zw": {
-      "fingerprint": "ad4c7ba0168b6cee",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f84f6bd4c16ad83d",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf": {
-      "fingerprint": "10b6555401686b28",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6fd7739ba8379c5f",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ad": {
-      "fingerprint": "df15d0773410c886",
-      "lastmod": "2026-11-18"
+      "fingerprint": "33556cdaa1f332c3",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ae": {
-      "fingerprint": "3d70f5ec76e2fa3e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f845d95d39470349",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/af": {
-      "fingerprint": "b4d5dbc473de78b0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "07ad7a367e1bb726",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ag": {
-      "fingerprint": "4999ae3870402325",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7137f44a97cbed34",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/al": {
-      "fingerprint": "e847131cd1f06c7f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f97b74aed8aab170",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/am": {
-      "fingerprint": "3f385130f5e3634a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "35d3b9ea233137d3",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ar": {
-      "fingerprint": "41ed604ace749fcc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7a7c735c8f499a83",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/at": {
-      "fingerprint": "2bcfdfdeebc7ff00",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a10ded97a737a1b2",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/au": {
-      "fingerprint": "1872a4dbb78d1dcd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "da6f737782c57199",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/az": {
-      "fingerprint": "20f73d2e6021dd91",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c6aafd713f8b5691",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ba": {
-      "fingerprint": "cd8229530cf423d6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d089e6893fdb16c9",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/bd": {
-      "fingerprint": "4c202648f4511e8a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bd7a181e5dc58e07",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/be": {
-      "fingerprint": "6052af618c5a2692",
-      "lastmod": "2026-11-18"
+      "fingerprint": "04772aa8b9eedf5a",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/bg": {
-      "fingerprint": "7f4e969165aa3f0c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fcbb660704e47008",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/bh": {
-      "fingerprint": "ea50ef9d5b1defe0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6917e614a1c4f847",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/bi": {
-      "fingerprint": "1ecd8b0b864bbc5a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "207ae2cd611d73f2",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/bm": {
-      "fingerprint": "db6dcaacd688e8ca",
-      "lastmod": "2026-11-18"
+      "fingerprint": "edaf2d7a305ec4bc",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/bo": {
-      "fingerprint": "8d08af2e4ace803b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "419607af4c74b419",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/br": {
-      "fingerprint": "47f034fca3a0b88d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "880a5e38791054e2",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/bs": {
-      "fingerprint": "76d981308e09f71b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d2d3987e0af210cf",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/bw": {
-      "fingerprint": "a06c8381563d5fbd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8f95e454f8ba09bd",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/by": {
-      "fingerprint": "970aaed4b8189cdb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9d4570c71bcf2d06",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ca": {
-      "fingerprint": "1238997eaf3c5151",
-      "lastmod": "2026-11-18"
+      "fingerprint": "17d982048a11d57f",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/cd": {
-      "fingerprint": "1edc55f7dcb13a45",
-      "lastmod": "2026-11-18"
+      "fingerprint": "443348ad0ea5c564",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ch": {
-      "fingerprint": "2e924876fc9b13bd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "aec21d2542a53483",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/cl": {
-      "fingerprint": "1641ebbce54b0c69",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ac52035b6f2c745c",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/cm": {
-      "fingerprint": "1b75d0493bb06bea",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2df5701b46529cfc",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/cn": {
-      "fingerprint": "7c1f2c8daf63fe5b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bc4515cc88c086fa",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/co": {
-      "fingerprint": "8542e19639c14362",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d8172e84d38f6a6b",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/cr": {
-      "fingerprint": "6adceea0eaa3c673",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a19bdead7e49d91e",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/cu": {
-      "fingerprint": "6db053f6898b4c0c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "46d10e64d8da3cb3",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/cy": {
-      "fingerprint": "52ae1bb2a0eafdec",
-      "lastmod": "2026-11-18"
+      "fingerprint": "48380431755c3226",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/cz": {
-      "fingerprint": "39af202a51bd94d3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3009ecc7891ea170",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/de": {
-      "fingerprint": "aa99287c831ecb14",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b3a80680394bcc31",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/dk": {
-      "fingerprint": "cfc2ed2560ae43d5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2ac634416c1d3de2",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/do": {
-      "fingerprint": "c2c92d28aad00ec2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2e485b2f71ee5a5c",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/dz": {
-      "fingerprint": "107c1e3ea1670545",
-      "lastmod": "2026-11-18"
+      "fingerprint": "18d3cc23c2f5d7ca",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ec": {
-      "fingerprint": "ca3917a174b16de9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "07070307b91f2a15",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ee": {
-      "fingerprint": "6fec5160a23f83ed",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8a631cca61ef53dd",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/eg": {
-      "fingerprint": "36c85d7ef3159c63",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8ad30f7061646c40",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/es": {
-      "fingerprint": "5c9f0043873116cb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "43cdd7e38776d3e8",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/et": {
-      "fingerprint": "9b642555a5a05012",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f2555c332b5f6583",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/fi": {
-      "fingerprint": "73a0eb05d4e74b12",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9b7528dba8662cad",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/fm": {
-      "fingerprint": "72536d7ee4660b7f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "09ad6a545bf50600",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/fr": {
-      "fingerprint": "a9aed0d0a20aedc3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "18617a4c4ffeb796",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/gb": {
-      "fingerprint": "8164933d13685c12",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ce8dcdca9dfaf798",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/gd": {
-      "fingerprint": "2694fcf83fc0b776",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f150fddf51eaaf4b",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ge": {
-      "fingerprint": "a2333d9a3ed9250a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "911f0e682fea1604",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/gf": {
-      "fingerprint": "eed5df228b2a3966",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cee7ea4c2227d043",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/gh": {
-      "fingerprint": "0801b0cb73d75587",
-      "lastmod": "2026-11-18"
+      "fingerprint": "356278967c3dce13",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/gr": {
-      "fingerprint": "201557cfb12b4e3e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "53efacf541698b90",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/gt": {
-      "fingerprint": "845aee5ee054bcad",
-      "lastmod": "2026-11-18"
+      "fingerprint": "36d78f6f7ea779b5",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/hk": {
-      "fingerprint": "60c871bfa935325b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1246ffb08083f03f",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/hn": {
-      "fingerprint": "729634e50bb96044",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2e4bdea9a9312802",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/hr": {
-      "fingerprint": "b712c335cb219b64",
-      "lastmod": "2026-11-18"
+      "fingerprint": "55ec4452a619db05",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/hu": {
-      "fingerprint": "4a053abef865f797",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e151ef917d5be3c9",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/id": {
-      "fingerprint": "023173b5be3020b9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "590ef9463cd2a0fb",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ie": {
-      "fingerprint": "03a6e7b073b1aacc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1dd4f4656daad37e",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/il": {
-      "fingerprint": "25a6d0bc4eef60b2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4535c5204e232468",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/im": {
-      "fingerprint": "bc859585df277fe2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "92c0931e3c8d7816",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/in": {
-      "fingerprint": "9e18691ace38650c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0f4c293c0a56dfe0",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/iq": {
-      "fingerprint": "5330d3fcbc9a3eeb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c7693d04d517fb12",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ir": {
-      "fingerprint": "91768c6a03bdaf29",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4b5ec0f160cc7cbf",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/is": {
-      "fingerprint": "47ae0662e052a129",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c92d2afd8d17503c",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/it": {
-      "fingerprint": "4d2b3efdcc1fb61a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "82f7cee4b39a85c5",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/jm": {
-      "fingerprint": "9a59af0e3905535a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "30ea51701ee1c4c4",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/jo": {
-      "fingerprint": "6e3f12d9f71ec5e9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f9d8a2fb12fc4f22",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/jp": {
-      "fingerprint": "f50b06cc77c0e1ef",
-      "lastmod": "2026-11-18"
+      "fingerprint": "698247db3bad6f30",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ke": {
-      "fingerprint": "d196d5f921bd9e26",
-      "lastmod": "2026-11-18"
+      "fingerprint": "69a2172e8fc01d63",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/kg": {
-      "fingerprint": "f109be5e86c5a0b3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "46508505db712b81",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/kh": {
-      "fingerprint": "247648da96330d02",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7f1ec12cefb9f789",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ki": {
-      "fingerprint": "65c4333474f09d28",
-      "lastmod": "2026-11-18"
+      "fingerprint": "03aece095a425a18",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/kr": {
-      "fingerprint": "65dd74f8eb26ad89",
-      "lastmod": "2026-11-18"
+      "fingerprint": "79368677d7040a40",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/kw": {
-      "fingerprint": "889e7e48e56d659d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fd2e6c9f8447819d",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ky": {
-      "fingerprint": "071b62d61f7f4103",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cd4db23088fe9853",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/kz": {
-      "fingerprint": "0d72c1a29e6eceea",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7ca3e8d4cd4979a8",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/la": {
-      "fingerprint": "94da2b35b613f524",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f25c72e9be2a73b6",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/lb": {
-      "fingerprint": "9e0e12fbc974d30f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f1b70d9fe6c1aa56",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/li": {
-      "fingerprint": "12da33c1c2b3ad2d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "80b415d2469d9de5",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/lk": {
-      "fingerprint": "83b378ac946a4a17",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7dcb3da4c8d50fa4",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/lt": {
-      "fingerprint": "8053956927c48102",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3d3b87a79780df23",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/lu": {
-      "fingerprint": "5192d56d7965f600",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d40316e92da07a32",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/lv": {
-      "fingerprint": "66206d3c9b1d9af7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e030e2d215926906",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ly": {
-      "fingerprint": "02fe336b5cc69886",
-      "lastmod": "2026-11-18"
+      "fingerprint": "feadf46eb5656cd7",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ma": {
-      "fingerprint": "2338f65403475acc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6af4eead1caefd53",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/md": {
-      "fingerprint": "6972c0a838bb8f2b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "94e88d8ad8b4272c",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/me": {
-      "fingerprint": "a8f90dc850343f2c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f8da65a17479eccf",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mg": {
-      "fingerprint": "15fec362a4bd1268",
-      "lastmod": "2026-11-18"
+      "fingerprint": "82d1710ba17e7951",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mh": {
-      "fingerprint": "5437de1bc29a9bec",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f6fbda5590c0c65a",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mk": {
-      "fingerprint": "4ff242274b3fe6dd",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fa9da6202a8b469e",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ml": {
-      "fingerprint": "9b654b2ef5750961",
-      "lastmod": "2026-11-18"
+      "fingerprint": "775b56abe10ea99c",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mm": {
-      "fingerprint": "77eda7372049ab16",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5116490b33cdac98",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mn": {
-      "fingerprint": "cf32bd24de2dc2ff",
-      "lastmod": "2026-11-18"
+      "fingerprint": "824433e080cd3092",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mo": {
-      "fingerprint": "1e72868abcd5177d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d8b331f187891c31",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mr": {
-      "fingerprint": "0a3170e3e81f8a54",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6d6904d6f21a2dde",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mt": {
-      "fingerprint": "936ba0189eb7e6f4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4b73faf82a647c1b",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mv": {
-      "fingerprint": "7bc547101d6ebd36",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ec04d2766eaafad8",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mx": {
-      "fingerprint": "9c9d6cec9b294be4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9100e94a2dbf5641",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/my": {
-      "fingerprint": "f3fa31b6f8a1032a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6e0ec93f148eef11",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/mz": {
-      "fingerprint": "05790905f93a341b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5674b30a67664aff",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ng": {
-      "fingerprint": "0cfb652a840c70dc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4f7f03d05b9ee2c3",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/nl": {
-      "fingerprint": "27ae6c187600ad93",
-      "lastmod": "2026-11-18"
+      "fingerprint": "491b8811a591b9f7",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/no": {
-      "fingerprint": "0c8a55c98a8b8100",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b93e95cfbc561dbf",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/np": {
-      "fingerprint": "b89a197e1ed44ef1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d1da703fd55578be",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/nz": {
-      "fingerprint": "58ec3944b42d0cb8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b337ffc939733b31",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/om": {
-      "fingerprint": "d5e263a3eefb2aeb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2c89d23b59fd5efa",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/pa": {
-      "fingerprint": "c8fb6be47ec6a020",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ac105c7f3078cfb7",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/pe": {
-      "fingerprint": "04b2d1e4f1834daf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bc29a476caf421ed",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/pf": {
-      "fingerprint": "57a9989090b1adc7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9f8c9a25db754655",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ph": {
-      "fingerprint": "946ce687dd9a44c6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e84b1d17eab40605",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/pk": {
-      "fingerprint": "d06a9c8770329339",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d10b3b72b469f7a4",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/pl": {
-      "fingerprint": "a87c1a78ec46e700",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2d9a0037376df8ab",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/pr": {
-      "fingerprint": "a56b51f98466e862",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a455693a4df87a82",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ps": {
-      "fingerprint": "a0cd63f955098160",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6d3bfc4c55da03b1",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/pt": {
-      "fingerprint": "1f595e38772a7f34",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1d30ce430ed3e641",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/py": {
-      "fingerprint": "912fac2ed98a89a7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2016ab68b56895f4",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/qa": {
-      "fingerprint": "80790b1eab84bb87",
-      "lastmod": "2026-11-18"
+      "fingerprint": "206101384830aca2",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ro": {
-      "fingerprint": "75b2e61d7a1b6663",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d1b7cabc063cd3e8",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/rs": {
-      "fingerprint": "f31621da038cb1b5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "980c0616d9913c5a",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ru": {
-      "fingerprint": "4d13529b924c0d6b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d0fef42bd4b3af44",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/sa": {
-      "fingerprint": "10b997af2a7562e0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b2199f0b02fe47e9",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/sc": {
-      "fingerprint": "f77d3fe39ede4923",
-      "lastmod": "2026-11-18"
+      "fingerprint": "91a67df4fb3e734d",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/se": {
-      "fingerprint": "9874d9b310e02402",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c785c3a2e78bc1d6",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/sg": {
-      "fingerprint": "d9837f52a40c60fa",
-      "lastmod": "2026-11-18"
+      "fingerprint": "cbc6be9d7789bc4a",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/si": {
-      "fingerprint": "a6c3c7e75d1a5d78",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d53526b3be91cc52",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/sk": {
-      "fingerprint": "eac3054c0b43d152",
-      "lastmod": "2026-11-18"
+      "fingerprint": "31c2786a8e0e1fde",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/sm": {
-      "fingerprint": "995e0d91cd5d52cb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "924da4724362969c",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/sv": {
-      "fingerprint": "c0f8da53dcef65e6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "efc9df1f21c5141b",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/sy": {
-      "fingerprint": "d379aa91daa8d3dc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a8d6e1c38fcb8bac",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/th": {
-      "fingerprint": "ff0b79a401be89ef",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5bf57158b76de41d",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/tn": {
-      "fingerprint": "0d8ae56d775618c8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "94eed89ab80856fe",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/tr": {
-      "fingerprint": "4d280babd2e433f6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "52b48e1c815f77f0",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/tt": {
-      "fingerprint": "22619427d68e7bad",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c2d507585f5c5ed9",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/tw": {
-      "fingerprint": "b56b0606eb10328f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "67e7c2bf8b6fcf73",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/tz": {
-      "fingerprint": "dee8c4da99f9b99f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f25e5a34266f818f",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ua": {
-      "fingerprint": "c39786dcbe6ea214",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d91c9079ac13ac36",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ug": {
-      "fingerprint": "51eacc7de0af50a4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2704eb81865d0e83",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/us": {
-      "fingerprint": "2b928b8aa98b38cc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f5a78bc017e174ca",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/uy": {
-      "fingerprint": "a7dff5cca8a18cf6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c965fbbd13ec6f56",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/uz": {
-      "fingerprint": "422b8c3521be7e80",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9c5f1382d2d1250e",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ve": {
-      "fingerprint": "d98e367b44a06406",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2a083ff52687f9a6",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/vg": {
-      "fingerprint": "a6bda0a5de193d9c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c3114f4ba94ff360",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/vn": {
-      "fingerprint": "f2d1c816aad679d5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f749ef263c5ecd54",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/ye": {
-      "fingerprint": "a06e71e4c5203666",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9964a9906f70be72",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/za": {
-      "fingerprint": "bba640055519c937",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4b6e4b8a4e94e957",
+      "lastmod": "2026-12-02"
     },
     "/zh/ctf/zw": {
-      "fingerprint": "02904d0c4e06af31",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d9f7f25265a0e33b",
+      "lastmod": "2026-12-02"
     }
   }
 }

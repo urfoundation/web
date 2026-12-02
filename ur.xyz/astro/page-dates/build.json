@@ -2,28 +2,28 @@
   "about": "The day each page of the ur.xyz page group build (react/src/i18n/pages/build/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/ar/build": {
-      "fingerprint": "324736883fdfd65d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ee908bab2375e7b2",
+      "lastmod": "2026-12-02"
     },
     "/build": {
-      "fingerprint": "40cc4971a6ef0c3b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "39a7af2c9eff2a00",
+      "lastmod": "2026-12-02"
     },
     "/de/build": {
-      "fingerprint": "1c50080dedf0034a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dfbaccec9ce5636d",
+      "lastmod": "2026-12-02"
     },
     "/es/build": {
-      "fingerprint": "9a7dbcd115486917",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9b36978c4fded3db",
+      "lastmod": "2026-12-02"
     },
     "/ru/build": {
-      "fingerprint": "47a2d110eb989f45",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4de0f37fa0a03960",
+      "lastmod": "2026-12-02"
     },
     "/zh/build": {
-      "fingerprint": "d7018fdcd0d81b59",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b87d56507ccc8957",
+      "lastmod": "2026-12-02"
     }
   }
 }

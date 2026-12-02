@@ -162,7 +162,7 @@ const BulkDeleteForm: React.FC<BulkDeleteFormProps> = ({
                     value={option.value}
                     checked={selectedDays === option.value}
                     onChange={(e) => setSelectedDays(Number(e.target.value))}
-                    className="mt-1 rounded border-ur-border bg-ur-raised text-ur-coral focus:ring-ur-coral focus:ring-offset-ur-black"
+                    className="mt-1 rounded-sm border-ur-border bg-ur-raised text-ur-coral focus:ring-ur-coral focus:ring-offset-ur-black"
                     disabled={isDeleting}
                   />
                   <div className="flex-1">
@@ -184,13 +184,13 @@ const BulkDeleteForm: React.FC<BulkDeleteFormProps> = ({
               Deletion Preview
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div className="bg-ur-panel p-3 rounded border border-ur-border">
+              <div className="bg-ur-panel p-3 rounded-sm border border-ur-border">
                 <div className="text-ur-gray">Total Clients</div>
                 <div className="text-lg font-semibold text-ur-white">
                   {clients.length}
                 </div>
               </div>
-              <div className="bg-ur-green/10 p-3 rounded border border-ur-green">
+              <div className="bg-ur-green/10 p-3 rounded-sm border border-ur-green">
                 <div className="text-ur-green">Protected (Online)</div>
                 <div className="text-lg font-semibold text-ur-green">
                   {
@@ -200,7 +200,7 @@ const BulkDeleteForm: React.FC<BulkDeleteFormProps> = ({
                   }
                 </div>
               </div>
-              <div className="bg-ur-coral/10 p-3 rounded border border-ur-coral">
+              <div className="bg-ur-coral/10 p-3 rounded-sm border border-ur-coral">
                 <div className="text-ur-coral">Will Be Deleted</div>
                 <div className="text-lg font-semibold text-ur-coral">
                   {clientsToDelete.length}
@@ -209,7 +209,7 @@ const BulkDeleteForm: React.FC<BulkDeleteFormProps> = ({
             </div>
 
             {clientsToDelete.length > 0 && (
-              <div className="mt-4 p-3 bg-ur-panel rounded border border-ur-border">
+              <div className="mt-4 p-3 bg-ur-panel rounded-sm border border-ur-border">
                 <div className="text-xs text-ur-gray mb-2">
                   Sample clients to be deleted:
                 </div>

@@ -289,7 +289,7 @@ const ApiKeysSection: React.FC = () => {
                   className="flex items-center justify-between p-4 bg-ur-raised/50 rounded-lg border border-ur-border hover:border-ur-active transition-colors"
                 >
                   <div className="flex items-center gap-4 min-w-0 flex-1">
-                    <div className="p-2 bg-ur-hover rounded-lg flex-shrink-0">
+                    <div className="p-2 bg-ur-hover rounded-lg shrink-0">
                       <Key size={16} className="text-ur-yellow-light" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -306,7 +306,7 @@ const ApiKeysSection: React.FC = () => {
                   </div>
                   <button
                     onClick={() => setDeleteTarget(key)}
-                    className="flex-shrink-0 p-2 text-ur-gray hover:text-ur-coral hover:bg-ur-coral/10 rounded-lg transition-all duration-200 ml-3"
+                    className="shrink-0 p-2 text-ur-gray hover:text-ur-coral hover:bg-ur-coral/10 rounded-lg transition-all duration-200 ml-3"
                     title="Delete key"
                   >
                     <Trash2 size={16} />
@@ -320,7 +320,7 @@ const ApiKeysSection: React.FC = () => {
             <div className="mt-4 flex items-start gap-2 p-3 bg-ur-raised/30 rounded-lg border border-ur-border/50">
               <AlertCircle
                 size={14}
-                className="text-ur-gray-dark flex-shrink-0 mt-0.5"
+                className="text-ur-gray-dark shrink-0 mt-0.5"
               />
               <p className="text-xs text-ur-gray-dark">
                 API key values are not stored and cannot be retrieved after

@@ -18,7 +18,7 @@ export interface ApprovalActions {
 const CARD =
 	"bg-ur-panel rounded-ur border border-ur-border shadow-ur-flat p-8";
 const FOCUS =
-	"focus:outline-none focus-visible:ring-2 focus-visible:ring-ur-blue-light";
+	"focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ur-blue-light";
 const SECONDARY_BUTTON = `py-3 px-4 rounded-lg font-medium text-lg transition-all duration-200 bg-ur-raised hover:bg-ur-hover text-ur-white border border-ur-border disabled:opacity-50 disabled:cursor-not-allowed ${FOCUS}`;
 const PRIMARY_BUTTON = `py-3 px-4 rounded-lg font-medium text-lg transition-all duration-200 bg-ur-blue hover:bg-ur-blue text-ur-white shadow-ur-flat disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 ${FOCUS}`;
 const LINK_BUTTON = `text-base text-ur-blue-light hover:text-ur-white underline underline-offset-2 ${FOCUS}`;
@@ -136,11 +136,11 @@ export const AppApprovalView: React.FC<{
 				<Notice tone="warn" title="Different API server">
 					<p>
 						{model.label} is set to use the API server{" "}
-						<span className="font-mono break-words text-ur-white">
+						<span className="font-mono wrap-break-word text-ur-white">
 							{model.requestedHost}
 						</span>
 						, and this browser is set to use{" "}
-						<span className="font-mono break-words text-ur-white">
+						<span className="font-mono wrap-break-word text-ur-white">
 							{model.apiHost}
 						</span>
 						. Approving a sign-in only works on the server the app
@@ -149,12 +149,12 @@ export const AppApprovalView: React.FC<{
 					<p>
 						Switching signs you out of this browser, in every tab,
 						and points it at{" "}
-						<span className="font-mono break-words">
+						<span className="font-mono wrap-break-word">
 							{model.requestedHost}
 						</span>
 						. You sign in there next, so your password, seed phrase
 						or wallet signature goes to{" "}
-						<span className="font-mono break-words">
+						<span className="font-mono wrap-break-word">
 							{model.requestedHost}
 						</span>
 						. This browser stays set to it until you choose Use
@@ -250,7 +250,7 @@ export const AppApprovalView: React.FC<{
 							<p className="text-ur-gray leading-relaxed">
 								{model.label} is asking to sign in to your
 								network{" "}
-								<span className="font-semibold text-ur-white break-words">
+								<span className="font-semibold text-ur-white wrap-break-word">
 									{model.networkName}
 								</span>
 								.
@@ -258,7 +258,7 @@ export const AppApprovalView: React.FC<{
 							{model.server !== null && (
 								<p className="text-ur-gray text-sm leading-relaxed">
 									API server:{" "}
-									<span className="font-mono text-ur-white break-words">
+									<span className="font-mono text-ur-white wrap-break-word">
 										{model.server}
 									</span>
 								</p>
@@ -320,7 +320,7 @@ export const AppApprovalView: React.FC<{
 
 						<p className="mt-6 text-sm text-ur-gray">
 							Not{" "}
-							<span className="text-ur-white break-words">
+							<span className="text-ur-white wrap-break-word">
 								{model.networkName}
 							</span>
 							?{" "}

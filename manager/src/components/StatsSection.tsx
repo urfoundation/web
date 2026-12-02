@@ -89,7 +89,7 @@ const StatsSection: React.FC = () => {
         <div className="bg-ur-yellow-light/10 border-l-4 border-ur-yellow-light p-4 rounded-lg shadow-ur-flat animate-staggerFadeUp" style={{ animationDelay: '0.05s' }}>
           <div className="flex items-start justify-between">
             <div className="flex items-start gap-3">
-              <AlertCircle size={20} className="text-ur-yellow-light mt-0.5 flex-shrink-0" />
+              <AlertCircle size={20} className="text-ur-yellow-light mt-0.5 shrink-0" />
               <div>
                 <h3 className="font-medium text-ur-yellow-light mb-1">Development Notice</h3>
                 <p className="text-ur-yellow-light text-sm">
@@ -100,7 +100,7 @@ const StatsSection: React.FC = () => {
             </div>
             <button
               onClick={() => setShowWarningBanner(false)}
-              className="text-ur-yellow-light hover:text-ur-white focus:outline-none transition-colors p-1 rounded-lg hover:bg-ur-yellow-light/10 ml-4 flex-shrink-0"
+              className="text-ur-yellow-light hover:text-ur-white focus:outline-hidden transition-colors p-1 rounded-lg hover:bg-ur-yellow-light/10 ml-4 shrink-0"
               aria-label="Dismiss warning"
             >
               <X size={18} />
@@ -140,7 +140,7 @@ const StatsSection: React.FC = () => {
 
       {error && (
         <div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
-          <AlertCircle size={20} className="text-ur-coral mt-0.5 flex-shrink-0" />
+          <AlertCircle size={20} className="text-ur-coral mt-0.5 shrink-0" />
           <div>
             <h3 className="font-medium text-ur-coral">Error loading statistics</h3>
             <p className="text-ur-coral">{error}</p>
@@ -152,7 +152,7 @@ const StatsSection: React.FC = () => {
         <div className="flex justify-center py-12">
           <div className="relative">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-ur-border border-t-ur-green"></div>
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-ur-green/20 to-ur-blue/20 animate-pulse"></div>
+            <div className="absolute inset-0 rounded-full bg-linear-to-r/srgb from-ur-green/20 to-ur-blue/20 animate-pulse"></div>
           </div>
         </div>
       ) : (

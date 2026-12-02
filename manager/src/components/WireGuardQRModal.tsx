@@ -24,7 +24,7 @@ export default function WireGuardQRModal({ config, onClose }: WireGuardQRModalPr
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ur-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ur-black/70 backdrop-blur-xs"
       onClick={onClose}
     >
       <div

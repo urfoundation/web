@@ -497,7 +497,7 @@ the extension's branch is a published contract and is not touched.
 
 The UI follows the URnetwork design system defined in
 [urnetwork/elements](https://github.com/urnetwork/elements). Design tokens
-(colors, radii, shadows, fonts) live in `tailwind.config.js` and
+(colors, radii, shadows, fonts) live in the `@theme` block of
 `src/index.css`; chart colors in `src/theme/chartColors.ts`; per-country
 location colors in `src/theme/locationColors.ts`.
 

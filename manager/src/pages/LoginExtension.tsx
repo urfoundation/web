@@ -141,7 +141,7 @@ const LoginExtension: React.FC = () => {
         {isFramed && (
           <div className="mb-6 bg-ur-yellow-light/20 border border-ur-yellow-light/40 rounded-lg p-4">
             <div className="flex items-start space-x-3">
-              <AlertTriangle size={20} className="text-ur-yellow-light flex-shrink-0 mt-0.5" />
+              <AlertTriangle size={20} className="text-ur-yellow-light shrink-0 mt-0.5" />
               <div>
                 <h3 className="text-ur-yellow-light font-semibold text-sm">This page is embedded</h3>
                 <p className="text-ur-yellow-light/80 text-sm mt-1">
@@ -184,7 +184,7 @@ const LoginExtension: React.FC = () => {
           {!isVerified ? (
             <div className="bg-ur-yellow-light/10 border border-ur-yellow-light/30 rounded-lg p-4">
               <div className="flex items-start space-x-3">
-                <AlertTriangle size={18} className="text-ur-yellow-light flex-shrink-0 mt-0.5" />
+                <AlertTriangle size={18} className="text-ur-yellow-light shrink-0 mt-0.5" />
                 <div>
                   <p className="text-ur-yellow-light text-sm font-medium">Unverified extension</p>
                   <p className="text-ur-yellow-light/80 text-sm mt-1 leading-relaxed">
@@ -198,7 +198,7 @@ const LoginExtension: React.FC = () => {
           ) : (
             <div className="bg-ur-green/10 border border-ur-green/30 rounded-lg p-4">
               <div className="flex items-start space-x-3">
-                <CheckCircle size={18} className="text-ur-green flex-shrink-0 mt-0.5" />
+                <CheckCircle size={18} className="text-ur-green shrink-0 mt-0.5" />
                 <div>
                   <p className="text-ur-green text-sm font-medium">Verified extension</p>
                   <p className="text-ur-green/80 text-sm mt-1 leading-relaxed">

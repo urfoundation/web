@@ -102,7 +102,7 @@ const NetworkServerModal: React.FC<NetworkServerModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-ur-black/70 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-9999 flex items-center justify-center bg-ur-black/70 backdrop-blur-xs p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -138,7 +138,7 @@ const NetworkServerModal: React.FC<NetworkServerModalProps> = ({
               Current API:{" "}
               <span className="font-mono text-ur-gray">{currentBase}</span>
               {isCustomActive && (
-                <span className="ml-2 text-[10px] uppercase tracking-wide bg-ur-blue/15 text-ur-blue-light border border-ur-blue/40 px-1.5 py-0.5 rounded">
+                <span className="ml-2 text-[10px] uppercase tracking-wide bg-ur-blue/15 text-ur-blue-light border border-ur-blue/40 px-1.5 py-0.5 rounded-sm">
                   custom
                 </span>
               )}
@@ -183,7 +183,7 @@ const NetworkServerModal: React.FC<NetworkServerModalProps> = ({
             <div className="bg-ur-yellow-light/10 border border-ur-yellow-light/30 rounded-lg p-3 flex items-start gap-2">
               <AlertTriangle
                 size={14}
-                className="text-ur-yellow-light mt-0.5 flex-shrink-0"
+                className="text-ur-yellow-light mt-0.5 shrink-0"
               />
               <p className="text-xs text-ur-gray">
                 This endpoint is not using HTTPS. Credentials and traffic to it

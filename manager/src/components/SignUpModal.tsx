@@ -317,14 +317,14 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 			className="fixed inset-0 z-50 flex items-center justify-center p-4"
 			onClick={(e) => { if (e.target === e.currentTarget && !instantResult) onClose(); }}
 		>
-			<div className="absolute inset-0 bg-ur-black/70 backdrop-blur-sm" />
+			<div className="absolute inset-0 bg-ur-black/70 backdrop-blur-xs" />
 
 			<div className="relative z-10 w-full max-w-md bg-ur-panel rounded-ur shadow-ur-flat border border-ur-border overflow-hidden">
 				<div className="bg-ur-blue py-6 px-6 relative overflow-hidden">
 					<div className="absolute inset-0 bg-ur-black/20" />
 					<div className="relative z-10 flex items-center justify-between">
 						<div className="flex items-center gap-3">
-							<div className="bg-white/20 backdrop-blur-sm p-2.5 rounded-full border border-white/30">
+							<div className="bg-white/20 backdrop-blur-xs p-2.5 rounded-full border border-white/30">
 								<UserPlus size={20} className="text-ur-white" />
 							</div>
 							<div>
@@ -524,7 +524,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 												type="checkbox"
 												checked={termsAccepted}
 												onChange={(e) => setTermsAccepted(e.target.checked)}
-												className="mt-0.5 accent-ur-blue w-4 h-4 flex-shrink-0"
+												className="mt-0.5 accent-ur-blue w-4 h-4 shrink-0"
 											/>
 											<span className="text-xs text-ur-gray leading-relaxed">
 												I agree to the{" "}
@@ -584,7 +584,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 												type="checkbox"
 												checked={termsAccepted}
 												onChange={(e) => setTermsAccepted(e.target.checked)}
-												className="mt-0.5 accent-ur-blue w-4 h-4 flex-shrink-0"
+												className="mt-0.5 accent-ur-blue w-4 h-4 shrink-0"
 											/>
 											<span className="text-xs text-ur-gray leading-relaxed">
 												I agree to the{" "}
@@ -630,7 +630,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 														: "bg-[#9945FF]/10 border-[#9945FF]/40 hover:bg-[#9945FF]/25 hover:border-[#9945FF]/70 active:scale-[0.98]"
 												}`}
 											>
-												<div className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#9945FF] flex items-center justify-center">
+												<div className="shrink-0 w-8 h-8 rounded-lg bg-[#9945FF] flex items-center justify-center">
 													{walletLoading === "phantom" ? (
 														<Loader2 size={14} className="animate-spin text-ur-white" />
 													) : (
@@ -662,7 +662,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 														: "bg-[#FC7227]/10 border-[#FC7227]/40 hover:bg-[#FC7227]/25 hover:border-[#FC7227]/70 active:scale-[0.98]"
 												}`}
 											>
-												<div className="flex-shrink-0 w-8 h-8 rounded-lg bg-[#FC7227] flex items-center justify-center">
+												<div className="shrink-0 w-8 h-8 rounded-lg bg-[#FC7227] flex items-center justify-center">
 													{walletLoading === "solflare" ? (
 														<Loader2 size={14} className="animate-spin text-ur-white" />
 													) : (
@@ -715,7 +715,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 												type="checkbox"
 												checked={termsAccepted}
 												onChange={(e) => setTermsAccepted(e.target.checked)}
-												className="mt-0.5 accent-ur-blue w-4 h-4 flex-shrink-0"
+												className="mt-0.5 accent-ur-blue w-4 h-4 shrink-0"
 											/>
 											<span className="text-xs text-ur-gray leading-relaxed">
 												I agree to the{" "}

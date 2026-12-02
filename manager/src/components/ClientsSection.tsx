@@ -262,7 +262,7 @@ const ClientsSection: React.FC = () => {
 						value={searchQuery}
 						onChange={(e) => setSearchQuery(e.target.value)}
 						placeholder="Search by device name, client ID, or device spec..."
-						className="block w-full pl-10 pr-3 py-3 bg-ur-raised border border-ur-border rounded-lg text-ur-white placeholder-ur-gray-dark focus:outline-none focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all duration-200"
+						className="block w-full pl-10 pr-3 py-3 bg-ur-raised border border-ur-border rounded-lg text-ur-white placeholder-ur-gray-dark focus:outline-hidden focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all duration-200"
 					/>
 					{searchQuery && (
 						<button
@@ -336,7 +336,7 @@ const ClientsSection: React.FC = () => {
 				<div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
 					<AlertCircle
 						size={20}
-						className="text-ur-coral mt-0.5 flex-shrink-0"
+						className="text-ur-coral mt-0.5 shrink-0"
 					/>
 					<div>
 						<h3 className="font-medium text-ur-coral">
@@ -351,7 +351,7 @@ const ClientsSection: React.FC = () => {
 				<div className="flex justify-center py-12">
 					<div className="relative">
 						<div className="animate-spin rounded-full h-16 w-16 border-4 border-ur-border border-t-ur-blue"></div>
-						<div className="absolute inset-0 rounded-full bg-gradient-to-r from-ur-blue/20 to-ur-pink/20 animate-pulse"></div>
+						<div className="absolute inset-0 rounded-full bg-linear-to-r/srgb from-ur-blue/20 to-ur-pink/20 animate-pulse"></div>
 					</div>
 				</div>
 			) : (
@@ -382,7 +382,7 @@ const ClientsSection: React.FC = () => {
 											handlePageChange(currentPage - 1)
 										}
 										disabled={currentPage === 1}
-										className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-200 flex-shrink-0 ${
+										className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-200 shrink-0 ${
 											currentPage === 1
 												? "bg-ur-raised text-ur-gray-dark cursor-not-allowed"
 												: "bg-ur-blue text-ur-white hover:bg-ur-blue-hover border border-ur-blue"
@@ -420,7 +420,7 @@ const ClientsSection: React.FC = () => {
 																pageNum,
 															)
 														}
-														className={`px-3 py-2 rounded-lg text-sm transition-all duration-200 flex-shrink-0 ${
+														className={`px-3 py-2 rounded-lg text-sm transition-all duration-200 shrink-0 ${
 															currentPage ===
 															pageNum
 																? "bg-ur-blue text-ur-white border border-ur-blue"
@@ -439,7 +439,7 @@ const ClientsSection: React.FC = () => {
 											handlePageChange(currentPage + 1)
 										}
 										disabled={currentPage === totalPages}
-										className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-200 flex-shrink-0 ${
+										className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-200 shrink-0 ${
 											currentPage === totalPages
 												? "bg-ur-raised text-ur-gray-dark cursor-not-allowed"
 												: "bg-ur-blue text-ur-white hover:bg-ur-blue-hover border border-ur-blue"
@@ -454,7 +454,7 @@ const ClientsSection: React.FC = () => {
 					)}
 
 					<div className="bg-ur-panel rounded-ur shadow-ur-flat overflow-hidden border-2 border-ur-coral/30 hover:border-ur-coral/50 transition-all duration-200 animate-staggerFadeUp" style={{ animationDelay: '0.25s' }}>
-						<div className="bg-gradient-to-r from-ur-coral to-pink-600 px-6 py-4 border-b border-ur-coral">
+						<div className="bg-linear-to-r/srgb from-ur-coral to-pink-600 px-6 py-4 border-b border-ur-coral">
 							<div className="flex items-center gap-3">
 								<div className="p-2 bg-white/10 rounded-lg">
 									<Trash2 size={20} className="text-ur-white" />

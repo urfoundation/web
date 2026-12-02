@@ -1,4 +1,4 @@
-// URnetwork brand colors for Chart.js — keep in sync with tailwind.config.js
+// URnetwork brand colors for Chart.js — keep in sync with src/index.css's @theme
 // (source of truth: urnetwork/elements src/index.css).
 export const urChart = {
 	// Vivid on-dark accents for data series

@@ -194,7 +194,7 @@ const PayoutStatsSection: React.FC = () => {
 				<div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
 					<AlertCircle
 						size={20}
-						className="text-ur-coral mt-0.5 flex-shrink-0"
+						className="text-ur-coral mt-0.5 shrink-0"
 					/>
 					<div>
 						<h3 className="font-medium text-ur-coral">
@@ -209,7 +209,7 @@ const PayoutStatsSection: React.FC = () => {
 				<div className="flex justify-center py-12">
 					<div className="relative">
 						<div className="animate-spin rounded-full h-16 w-16 border-4 border-ur-border border-t-ur-green"></div>
-						<div className="absolute inset-0 rounded-full bg-gradient-to-r from-ur-green/20 to-ur-blue/20 animate-pulse"></div>
+						<div className="absolute inset-0 rounded-full bg-linear-to-r/srgb from-ur-green/20 to-ur-blue/20 animate-pulse"></div>
 					</div>
 				</div>
 			) : (
@@ -318,7 +318,7 @@ const PayoutStatsSection: React.FC = () => {
 										{payments.map((payment, index) => (
 											<tr
 												key={payment.payment_id}
-												className={`hover:bg-ur-raised/50 transition-colors ${index === 0 ? "bg-ur-green/10 border-l-4 border-ur-green" : ""}`}
+												className={`hover:bg-ur-raised/50 transition-colors ${index === 0 ? "bg-ur-green/10 border-l-4 border-l-ur-green" : ""}`}
 											>
 												<td className="px-6 py-4 whitespace-nowrap">
 													<span

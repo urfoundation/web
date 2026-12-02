@@ -389,6 +389,28 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
+        'compensation-in-v2-vault': {
+            title: 'Die Entschädigung für die verpassten Einlagen und den Anteil von Epoche 7 liegt im v2-Tresor',
+            detail: 'Der Netzbetreiber hat am 30. November und am 2. Dezember 7.292,39 α aus eigenen Mitteln in den v2-Tresor übertragen: 3.000 α für jede verpasste Nachfrage-Einlage, der Epochen 7 und 8, 1.292,29 α für den entgangenen Pool-Anteil von Epoche 7 und 0,1 α für Rundungen. Der entgangene Anteil von Epoche 8 steht noch nicht fest.',
+            sources: [
+                'vault2',
+                '6.000 α an den Tresor übertragen, Block 9.622.438',
+                '6.000 α in die Treuhand des Tresors übernommen, Block 9.622.458',
+                '1.292,39 α an den Tresor übertragen, Block 9.630.755',
+                '1.292,39 α in die Treuhand des Tresors übernommen, Block 9.630.768',
+                'Die vollständige Mitteilung im sn-Repo',
+            ],
+        },
+        'compensation-epoch-8-funding': {
+            title: 'Die Entschädigung wird der Finanzierung von Epoche 8 hinzugefügt',
+            detail: 'Der Governance-Safe hat diese Änderung am 30. November über den öffentlichen 72-Stunden-Timelock eingeplant. Sie kann ab dem 3. Dezember um 21:13 UTC ausgeführt werden, bevor Epoche 8 abgeschlossen wird. Der Root von Epoche 8 zahlt dann die verpassten Einlagen und den Anteil von Epoche 7 aus, aufgeteilt nach der gemessenen Nutzung jedes Providers in Epoche 8; wird die Änderung nicht rechtzeitig ausgeführt, werden sie direkt an die Auszahlungs-Wallet jedes Providers gezahlt.',
+            sources: [
+                'Über den Governance-Safe eingeplant, Block 9.622.426',
+                'Timelock',
+                'Änderung ausgeführt',
+                'Die vollständige Mitteilung im sn-Repo',
+            ],
+        },
         'capture-the-flag-first-draw': {
             title: 'Zufallsauswahl und Root von Capture the Flag für Epoche 8',
             detail: 'Epoche 8 endet mit Block 9.650.428. Der Netzbetreiber schreibt seine Teilnehmerliste bis Block 9.651.028 fest, eine mindestens eine Minute später veröffentlichte drand-Runde wählt die Gewinner zufällig aus, und der Root von Capture the Flag wird zusammen mit dem des Provider-Pools bis Block 9.651.628 festgeschrieben. Ist die Zufallsauswahl bis dahin nicht fertig, schreibt der Betreiber für Epoche 8 keine Liste fest: Jeder Slot wird in den Topf seines Landes übertragen, und die ersten Gewinner werden in Epoche 9 zufällig ausgewählt.',

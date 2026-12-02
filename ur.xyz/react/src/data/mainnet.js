@@ -144,7 +144,8 @@ export const mainnetActions = {
 // was posted ("November 11, 2026"), and within a day by the order they were
 // posted, the later first. So it shows that epoch 7's root missed its window,
 // that it is paid with epoch 8's root, and that epoch 8 is at zero price as a
-// bridge, of December 1, then that Top 200 bindings that land by
+// bridge, of December 1, with its update of December 2 on the compensation,
+// then that Top 200 bindings that land by
 // November 29 count for epoch 8, of November 27, then that proxy slots count
 // like any other provider again, of November 21, then Top 200 fleet binding
 // open on SN25, of
@@ -305,6 +306,7 @@ const NOTICES = [
             "The network operator is compensating providers for epochs 7 and 8 from its own funds, in alpha: an amount equal to the two demand deposits that were missed, 3,000 α for each epoch (the cap), and an amount equal to the provider pool's estimated emission share while it had no weight. For epoch 7 that is 1,292.29 α: epoch 6's capture, 1,467.95 α, less the 175.65 α epoch 7 captured. For epoch 8 it is epoch 6's capture per block, for each block from the start of epoch 8 until the weight returned. The deposit amounts and epoch 7's share are either added to epoch 8's funding and paid with epoch 8's root, shared by each provider's measured usage in epoch 8, or, if that can't be done in time, paid directly to each provider's payout wallet, shared by its measured usage in the epoch each part is for. Epoch 8's share is fixed once the block where the weight returned is known, and is paid directly or with a later payout. This notice will say how each part was paid once it is paid.",
             "Correction: the extender pool (WHITEPAPER.md §8.6) starts with epoch 9, not epoch 8 as earlier notices said. Capture the flag does not start with epoch 8 or 9: its first epoch will be announced once its pool is registered on chain.",
             "No captured funding is forfeited: settlement v2 balances never expire, and a missed epoch is paid in a later root.",
+            "Update, December 2: the network operator has moved 7,292.39 α of its own into the settlement v2 vault: the two missed demand deposits, 3,000 α each, epoch 7's share, 1,292.29 α, and 0.1 α for rounding. A change through the 72-hour public timelock, executable from December 3 at 21:13 UTC, adds the deposits and epoch 7's share to epoch 8's funding, and epoch 8's root then pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md' },
     },

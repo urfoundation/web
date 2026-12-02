@@ -389,6 +389,28 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
+        'compensation-in-v2-vault': {
+            title: 'La compensación por los depósitos que faltaron y la parte de la época 7 está en la bóveda v2',
+            detail: 'El operador de red transfirió 7292,39 α propios a la bóveda v2 el 30 de noviembre y el 2 de diciembre: 3000 α por cada depósito de demanda que faltó, de las épocas 7 y 8, 1292,29 α por la parte perdida del pool en la época 7, y 0,1 α para el redondeo. La parte perdida de la época 8 aún no está fijada.',
+            sources: [
+                'vault2',
+                '6000 α transferidos a la bóveda, bloque 9.622.438',
+                '6000 α recibidos en el escrow de la bóveda, bloque 9.622.458',
+                '1292,39 α transferidos a la bóveda, bloque 9.630.755',
+                '1292,39 α recibidos en el escrow de la bóveda, bloque 9.630.768',
+                'El aviso completo en el repositorio sn',
+            ],
+        },
+        'compensation-epoch-8-funding': {
+            title: 'La compensación se añade a la financiación de la época 8',
+            detail: 'El Safe de gobernanza programó este cambio a través del timelock público de 72 horas el 30 de noviembre. Puede ejecutarse desde el 3 de diciembre a las 21:13 UTC, antes del cierre de la época 8. Después, la raíz de la época 8 paga los depósitos que faltaron y la parte de la época 7, repartidos según el uso medido de cada proveedor en la época 8; si no se ejecuta a tiempo, se pagan directamente a la wallet de pago de cada proveedor.',
+            sources: [
+                'Programado a través del Safe de gobernanza, bloque 9.622.426',
+                'Timelock',
+                'Cambio ejecutado',
+                'El aviso completo en el repositorio sn',
+            ],
+        },
         'capture-the-flag-first-draw': {
             title: 'Selección aleatoria y raíz de Captura la bandera de la época 8',
             detail: 'La época 8 termina en el bloque 9.650.428. El operador de red registra su lista de participantes antes del bloque 9.651.028, una ronda de drand publicada al menos un minuto después selecciona al azar a los ganadores, y la raíz de Captura la bandera se registra junto con la del pool de proveedores antes del bloque 9.651.628. Si la selección aleatoria no está lista para entonces, el operador no registra ninguna lista para la época 8: cada slot se traslada al fondo acumulado de su país, y los primeros ganadores se seleccionan al azar en la época 9.',

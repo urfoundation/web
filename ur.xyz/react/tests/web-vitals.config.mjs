@@ -31,7 +31,9 @@ export const ROUTES = [
   page('/ctf', { tap: '.ctf-seg button:nth-child(2)', expect: '.ctf-seg button:nth-child(2)[aria-pressed="true"]' }),
   // standalone: no site navigation; its figures come from the stats feed, answered
   // by a fixture
-  { path: '/dashboard', taps: [], prepare: (p) => p.route('**/__grafana/**', dashboardGrafana()) },
+  { path: '/dashboard', taps: [{ tap: '.nav button[data-t="network"]', expect: 'section[data-tab="network"]' }], prepare: (p) => p.route('**/__grafana/**', dashboardGrafana()) },
+  // the same page with its feed blocked (no fixture)
+  { path: '/de/dashboard', taps: [] },
 ];
 export const BUDGETS = { lcpMs: 2500, inpMs: 200, earlyInpMs: 200, cls: 0.1, idle: 0.3, cssBytes: 70 * 1024 };
 export const ANIMATION_ALLOW = [];

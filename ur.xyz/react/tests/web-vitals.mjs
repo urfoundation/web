@@ -41,7 +41,9 @@ const routes = selectRoutes(ROUTES, process.argv.slice(3));
 const ATTEMPTS = 6;
 const RETRY_PAUSE_MS = 10_000; // a burst of other work on the machine passes
 const ATTEMPT_LIMIT_MS = 3 * 60_000;
-const TOTAL_LIMIT_MS = 45 * 60_000;
+const TOTAL_LIMIT_MS = 90 * 60_000; // about 35 s per try, 21 pages: room for several tries of each
+// the run has failed already: report the other pages, but not six tries each
+const ATTEMPTS_AFTER_FAILURE = 2;
 const CPU_SLOWDOWN = 4;
 // The page's first byte: connection, TLS and request round trips (3 x 150 ms)
 // and 150 ms of server. Chromium's emulated latency is a minimum for each
@@ -324,8 +326,9 @@ try {
     }
     let best = null;
     let problems = [];
-    for (let i = 0; i < ATTEMPTS; i++) {
-    if (i > 0) await sleep(RETRY_PAUSE_MS);
+    const attempts = failures.length ? ATTEMPTS_AFTER_FAILURE : ATTEMPTS;
+    for (let i = 0; i < attempts; i++) {
+      if (i > 0) await sleep(RETRY_PAUSE_MS);
       try {
         best = merge(best, await withTimeout(measure(route), ATTEMPT_LIMIT_MS, route.path));
       } catch (error) {

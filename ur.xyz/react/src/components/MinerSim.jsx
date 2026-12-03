@@ -206,7 +206,7 @@ export default function MinerSim({ caption }) {
             }
         };
 
-        // about 30 frames a second on a touch device; none off screen
+        // about 20 frames a second on a touch device; none off screen
         const minFrameMs = isTouch() ? 45 : 0;
         let prev = performance.now();
         let visible = true, drawn = -Infinity;

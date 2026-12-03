@@ -431,7 +431,7 @@ export default function BuildPage({ lang = 'en' }) {
         wake();
         return () => { wakeRef.current = null; cancelAnimationFrame(raf); };
     }, [isTerminal, model, builder]);
-    // a scrub's render writes the transform without the parallax: put it back
+    // a scrub's render writes the transform: ease on from it
     useEffect(() => { wakeRef.current?.(); }, [progress]);
 
     /* --- handlers --- */
@@ -554,7 +554,7 @@ export default function BuildPage({ lang = 'en' }) {
 
     const layers = isTerminal ? layerTransforms(model, builder, viewport.mobile, progress) : NO_LAYERS;
     const revealed = (key) => progress >= (CALLOUT_THRESHOLDS[model]?.[key] ?? Infinity);
-    const worldStyle = isTerminal ? { transform: worldTransform(model, builder, progress) } : undefined;
+    const worldStyle = isTerminal ? { transform: worldTransform(model, builder, progress, parallaxRef.current.x, parallaxRef.current.z) } : undefined;
     const traceReady = model === 'terminal3' && progress >= .34;
     const scrubLabels = model === 'terminal3'
         ? (builder ? [t.scrub.assembled, t.scrub.revealed] : [t.scrub.assembled, t.scrub.exploded])

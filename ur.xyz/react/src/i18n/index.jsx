@@ -11,8 +11,8 @@ import {
 // which put ~147 KB of dictionary text in the JS of every page.
 // - On the server / at build every language loads eagerly: each page renders
 //   once per language.
-// - On the client only the page's language (plus English, the fallback)
-//   loads before hydration — top-level await at the end of this module, so
+// - On the client only the page's language (in the SPA, plus English, the
+//   fallback) loads before hydration — top-level await at the end of this module, so
 //   hydration cannot start with missing strings.
 // - A client-side language switch (the SPA) loads the missing dictionary
 //   before switching; the static pages switch with a full page load.
@@ -239,8 +239,9 @@ if (import.meta.env.SSR) {
     // always says "en": its language comes from the URL, a stored choice or
     // the browser (resolveInitialLang, which main.jsx applies next).
     const docLang = (document.documentElement.lang || DEFAULT_LANG).slice(0, 2).toLowerCase();
-    const pageLang = window.__ASTRO_STATIC__ ? docLang : resolveInitialLang().code;
-    await Promise.all(
-        [...new Set([DEFAULT_LANG, docLang, pageLang])].map((code) => loadDict(code))
-    );
+    // a static page's islands are all in its one language
+    const codes = window.__ASTRO_STATIC__
+        ? [LANGS[docLang] ? docLang : DEFAULT_LANG]
+        : [DEFAULT_LANG, docLang, resolveInitialLang().code];
+    await Promise.all([...new Set(codes)].map((code) => loadDict(code)));
 }

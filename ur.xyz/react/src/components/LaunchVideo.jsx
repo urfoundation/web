@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './LaunchVideo.css';
 import { useLanguage } from '../i18n';
 import { DISMISS_KEY, LAUNCH_VIDEO_HASH, POSTER_SRC } from '../lib/launch-video.js';
+import { setPageCovered } from '../lib/onScreen.js';
 
 /**
  * LaunchVideo
@@ -174,6 +175,12 @@ export default function LaunchVideo() {
         };
     }, [phase, dismiss]);
 
+    // The page behind rests from the end of the fade-in to the start of the fade-out.
+    useEffect(() => () => setPageCovered(false), [phase]);
+    const onOverlayAnimationEnd = (e) => {
+        if (phase === 'open' && e.target === e.currentTarget) setPageCovered(true);
+    };
+
     if (!phase) return null;
 
     const unmute = () => {
@@ -238,6 +245,7 @@ export default function LaunchVideo() {
             aria-label={t.launchVideo.aria}
             tabIndex={-1}
             onClick={onBackdrop}
+            onAnimationEnd={onOverlayAnimationEnd}
         >
             <div className="lv-frame" data-lv-keep ref={frameRef}>
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption -- the film subtitles are burned in */}

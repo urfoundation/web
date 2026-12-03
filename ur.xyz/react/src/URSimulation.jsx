@@ -62,7 +62,8 @@ function EpochToast({ network }) {
             <div className="epoch-toast-progress" aria-hidden="true">
                 <span
                     className="epoch-toast-progress-fill"
-                    style={{ width: `${pct.toFixed(3)}%` }}
+                    // 0.01% is a fraction of a pixel; a finer step only restarts the width transition
+                    style={{ width: `${pct.toFixed(2)}%` }}
                 />
             </div>
             <div className="epoch-toast-head">
@@ -112,7 +113,7 @@ export default function URSimulation({ network }) {
         // a touch device draws about 20 frames a second; each moves the scene on by the frames it skipped
         const minFrameMs = isTouch() ? 45 : 0;
 
-        let width, height, globeRadius, rotation = 0, distTimer = 0;
+        let width, height, ratio, globeRadius, rotation = 0, distTimer = 0;
         let providers = [], users = [], particles = [], bolts = [];
         let currentRadius = 4;
         let globeCenterX, globeCenterY;
@@ -127,8 +128,13 @@ export default function URSimulation({ network }) {
             // for sharper rendering on retina screens.
             const rect = wrapper.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = Math.max(1, Math.floor(rect.width));
-            height = Math.max(1, Math.floor(rect.height));
+            const w = Math.max(1, Math.floor(rect.width));
+            const h = Math.max(1, Math.floor(rect.height));
+            // the ResizeObserver's first call finds nothing to resize
+            if (w === width && h === height && dpr === ratio) return;
+            width = w;
+            height = h;
+            ratio = dpr;
 
             lastDraw = 0; // resizing clears the canvas: draw on the next frame
             canvas.width = width * dpr;
@@ -353,12 +359,11 @@ export default function URSimulation({ network }) {
 
         }
 
-        // Boot
+        // Boot in a task of its own after a paint, not inside the hydration task
         const ro = new ResizeObserver(init);
-        ro.observe(wrapper);
-        init();
-        animationFrameId = requestAnimationFrame(animate);
-        const unwatch = watchOnScreen(wrapper, (on) => {
+        let unwatch = () => {};
+        let bootTimer = 0;
+        const onVisible = (on) => {
             if (!on) {
                 cancelAnimationFrame(animationFrameId);
                 animationFrameId = 0;
@@ -366,9 +371,19 @@ export default function URSimulation({ network }) {
                 lastDraw = 0;
                 animationFrameId = requestAnimationFrame(animate);
             }
+        };
+        const bootFrame = requestAnimationFrame(() => {
+            bootTimer = setTimeout(() => {
+                init();
+                ro.observe(wrapper);
+                animationFrameId = requestAnimationFrame(animate);
+                unwatch = watchOnScreen(wrapper, onVisible);
+            }, 0);
         });
 
         return () => {
+            cancelAnimationFrame(bootFrame);
+            clearTimeout(bootTimer);
             ro.disconnect();
             unwatch();
             cancelAnimationFrame(animationFrameId);

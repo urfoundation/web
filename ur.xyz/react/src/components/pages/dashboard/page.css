@@ -241,7 +241,7 @@ body.is-loading :is(.oe-meta,.oe-figs):empty{display:block;min-width:18ch;min-he
 body.is-loading .oe-figs:empty{min-height:78px}
 body.is-loading section[data-tab] :is(svg,canvas,.legend,.t tbody,.stack,.etl,.xsplit,.lk-list,.wl,.rows .tr){opacity:.08}
 body.is-error section[data-tab] :is(svg,canvas,.legend,.t tbody,.stack,.etl,.lk-list,.rows .tr){visibility:hidden}
-body.is-error #h1live{display:none!important}
+body.is-error #h1live{visibility:hidden}
 body.is-error section[data-tab] .pn:has(svg,canvas,table){position:relative}
 body.is-error section[data-tab] .pn:has(svg,canvas,table)::after{content:attr(data-unavailable);position:absolute;inset-inline-start:20px;bottom:22px;font:400 12px var(--f-mono);color:var(--faint)}
 .sub .vs{font-size:12px;color:var(--faint)}
@@ -572,14 +572,34 @@ a.brand{color:var(--ink);text-decoration:none;width:fit-content;padding:4px 8px;
 /* ---------- A panel without its data (2026-11-12): a read failed or timed out (above all Bittensor mainnet, which a
    filtered network may keep the page from reaching), so the panel keeps its title and a short note takes the place
    of its figures, charts and lists until the data arrives (page.js UR.need). .wait: the read is still on its way ---------- */
-section[data-tab] .pn.na:not(.world)>:not(.ph),section[data-tab] .pn.na .ph>:not(.pt),section[data-tab] .world.na :is(.gl,.side>:not(.ph)){display:none}
-section[data-tab] .pn.na .ph{margin-bottom:8px}
-section[data-tab] .world.na{display:block;padding:22px 24px 24px}
-section[data-tab] .world.na .side{padding:0;border:0}
-section[data-tab] .pn.na::after{content:attr(data-na);display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+section[data-tab]:not([data-tab="overview"]) .pn.na>:not(.ph),section[data-tab]:not([data-tab="overview"]) .pn.na .ph>:not(.pt){display:none}
+section[data-tab]:not([data-tab="overview"]) .pn.na .ph{margin-bottom:8px}
+section[data-tab]:not([data-tab="overview"]) .pn.na::after{content:attr(data-na);display:block;font-size:13px;line-height:1.5;color:var(--muted)}
 section[data-tab] :is(.pn.wait :is(.big,.mid,.fig .v,.fig .d,.dl,.sub),.fig .wait){color:transparent!important;border-radius:6px;background:linear-gradient(90deg,#1b1b1b 25%,#262626 50%,#1b1b1b 75%);background-size:200% 100%;animation:shim 1.3s linear infinite}
 section[data-tab] :is(.pn.wait :is(.big,.mid,.fig .v,.fig .d,.dl,.sub),.fig .wait):empty{display:inline-block;min-width:5ch;min-height:1em;vertical-align:middle}
 section[data-tab] .pn.wait :is(svg,canvas,.t tbody,.wl,.lk-list){opacity:.08}
-@media (max-width:620px){section[data-tab] .world.na{padding:26px 0}}
+/* The Overview is the page's first screen, so its panels keep their size: without data the note lies under the title,
+   over the space of what is hidden (the globe stays faint, as while loading) */
+section[data-tab="overview"] .pn.na:not(.world)>:not(.ph),section[data-tab="overview"] .pn.na .ph>:not(.pt),section[data-tab="overview"] .world.na .side>:not(.ph){visibility:hidden}
+section[data-tab="overview"] .world.na .gl{opacity:.08;pointer-events:none}
+section[data-tab="overview"] .ph[data-na]{position:relative}
+section[data-tab="overview"] .ph[data-na]::after{content:attr(data-na);position:absolute;top:100%;inset-inline:0;margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
+/* … and from the first paint they are as tall as with their data (the charts' heights are page.js's) */
+#lede:empty{display:none}
+body:is(.is-loading,.is-error) .h1live[hidden]{display:inline-flex!important;visibility:hidden}
+section[data-tab="overview"] .kpi .big:empty{min-height:.95em!important}
+section[data-tab="overview"] .kpi>.dl{min-height:21.5px!important}
+section[data-tab="overview"] .kpi .mini{min-height:70px}
+section[data-tab="overview"] #o-cum-c{min-height:236px}
+section[data-tab="overview"] #o-big{min-height:250px}
+section[data-tab="overview"] #o-big-leg{min-height:16px}
+:is(body:is(.is-loading,.is-error),.pn:is(.wait,.na)) #o-users-s:empty{min-height:1.45em}
+:is(body:is(.is-loading,.is-error),.pn:is(.wait,.na)) #o-prov-s:empty{min-height:2.9em}
+:is(body:is(.is-loading,.is-error),.pn:is(.wait,.na)) #o-data-s:empty{min-height:4.35em}
+#c-conc:empty{min-height:1.55em}
+#c-reg:empty{min-height:204px}
+#oe-meta:empty{min-height:1.2em}
+#oe-figs:empty{min-height:78px}
+@media (max-width:620px){#oe-figs:empty{min-height:158px}}
 /* the period bar fills in only once it sticks; at rest its fill showed as a dark box over the page's glow */
 .pbar:not(.stuck){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}

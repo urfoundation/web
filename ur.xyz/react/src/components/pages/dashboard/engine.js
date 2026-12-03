@@ -74,14 +74,14 @@ const hid=UR.hid=el=>!!el.closest('[hidden]');
 const RO=new ResizeObserver(es=>es.forEach(e=>{const el=e.target,w=e.contentRect.width;if(w===el._w)return;el._w=w;if(w&&el._draw)soon(el._draw)}));
 UR.bindDraw=(el,fn)=>{el._draw=fn;RO.observe(el);run(fn)};
 // Whether the panel holding `el` has its data (`ok`), and if not, what it shows instead (page.css .pn.na): its title
-// and a short note, the chain's own (chain) when what it lacks is read from Bittensor mainnet, which the visitor's
-// network may not reach, else the page's. `wait`: not yet, the read is still on its way (its figures shimmer, .wait),
+// and a short note (also on its .ph, which the Overview's panels print it from), the chain's own (chain) when what it
+// lacks is read from Bittensor mainnet, which the visitor's network may not reach, else the page's. `wait`: not yet, the read is still on its way (its figures shimmer, .wait),
 // as every panel's is while Grafana's first reads are still out (SNAP.LOADING). Returns ok, so a part can draw only
 // when there is something to draw.
 UR.need=(el,ok,{chain=false,wait=false}={})=>{const pn=el&&el.closest('.pn');ok=!!ok;if(!pn)return ok;
   if(!chain&&window.SNAP.LOADING)wait=true;
   pn.classList.toggle('na',!ok&&!wait);pn.classList.toggle('wait',!ok&&wait);
-  if(ok||wait)delete pn.dataset.na;else pn.dataset.na=chain?TX.chainUnavailable:TX.unavailable;
+  const ph=$('.ph',pn);[pn,ph].forEach(e=>{if(!e)return;if(ok||wait)delete e.dataset.na;else e.dataset.na=chain?TX.chainUnavailable:TX.unavailable});
   return ok};
 
 /* ---------- time base ---------- */
@@ -137,11 +137,11 @@ UR.setP=p=>{UR.P=p;UR.first.forEach(run);UR.subs.forEach(soon)};
 UR.setOrg=o=>{UR.ORG=o;UR.subs.forEach(run)};
 // a part of the page drawn from the data alone (not the period): now, and again on each refresh
 UR.part=f=>{UR.parts.push(f);run(f)};
-// more data has arrived (loader.js merged it into SNAP): derive again, and draw every part and chart again; the focus,
-// if the redraw took its element away, goes to the same chart or to the element with the same id
-UR.refresh=()=>{const a=document.activeElement,box=a&&a!==document.body&&a.closest?a.closest('[id]'):null,svg=a&&a.tagName==='svg';
-  run(derive);UR.parts.forEach(run);UR.subs.forEach(run);
-  if(box&&!a.isConnected){const b=document.getElementById(box.id),f=b&&(svg?b.querySelector('svg'):b);if(f&&f.focus)f.focus({preventScroll:true})}};
+// more data has arrived (loader.js merged it into SNAP): derive again, and draw every part and, a slice at a time, every
+// chart again; the focus, if the redraw took its element away, goes to the same chart or to the element with the same id
+let held=null;const refocus=()=>{const k=held;held=null;if(!k||k.a.isConnected||document.activeElement!==document.body)return;const b=document.getElementById(k.id),f=b&&(k.svg?b.querySelector('svg'):b);if(f&&f.focus)f.focus({preventScroll:true})};
+UR.refresh=()=>{const a=document.activeElement,box=a&&a!==document.body&&a.closest?a.closest('[id]'):null;if(box)held={a,id:box.id,svg:a.tagName==='svg'};
+  run(derive);UR.parts.forEach(run);UR.subs.forEach(soon);Q.delete(refocus);soon(refocus)};
 // the period's step: an hour (1D), 6 hours (3D) or a day; names the copy's per-step strings
 UR.bucketKey=()=>({1:'hour',3:'sixHours'})[UR.P]||'day';
 UR.windowLab=()=>{const P=UR.P;if(P<=3){return `${fmtDwT(NOW-P*DAY)}, ${hh(NOW-P*DAY)} to ${fmtDwT(NOW)}, ${hh(NOW)}`}return `${fmtD(UR.END-(P-1)*DAY)} to ${fmtD(UR.END)}, the last full day`};
@@ -170,7 +170,7 @@ UR.tipRow=(k,v,c)=>`<div class="row"><span>${c?`<i style="display:inline-block;w
 /* ---------- chart: columns (optionally stacked) and lines on ONE y scale; nulls break lines ---------- */
 UR.chart=(el,get)=>{
   function draw(){
-    if(hid(el))return;const w=el.clientWidth;if(!w)return;const o=get();
+    if(hid(el)||el.closest('.pn.na'))return;const w=el.clientWidth;if(!w)return;const o=get();
     const T=o.T,h=o.height||220,SP=h<=90,EL=o.endLabel&&w>=480,m={l:o.ml??52,r:EL?84:12,t:o.endLabel&&!EL?24:14,b:o.noX?6:24};if(w-m.l-m.r<40)return;
     if(o.trim){let f=0;while(f<o.t.length-1&&o.series.every(q=>q.v[f]==null))f++;if(f){o.t=o.t.slice(f);o.series=o.series.map(q=>({...q,v:q.v.slice(f)}))}}
     if(o.now&&o.now.v!=null){o.t=o.t.concat(o.now.t);o.series=o.series.map((q,k)=>({...q,v:q.v.concat(k===0?o.now.v:null)}))}

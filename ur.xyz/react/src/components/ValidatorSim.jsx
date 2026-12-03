@@ -177,7 +177,7 @@ export default function ValidatorSim({ caption }) {
         const onResize = () => { layout(); init(); };
         layout(); init(); last = performance.now(); frame();
         window.addEventListener('resize', onResize);
-        const onVis = () => { running = visible && document.visibilityState !== 'hidden'; if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+        const onVis = () => { running = visible && document.visibilityState !== 'hidden'; if (running && !raf) { const now = performance.now(); for (const m of miners) m.born += now - last; /* no miner ages while the loop sleeps */ last = now; raf = requestAnimationFrame(frame); } };
         const unwatch = watchOnScreen(wrap, (on) => { visible = on; onVis(); });
         document.addEventListener('visibilitychange', onVis);
         return () => { running = false; unwatch(); if (raf) cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };

@@ -159,12 +159,15 @@ UR.chart($('#o-cum-c'),()=>cumCfg(236));
   let cm=null,opener=null;const box=$('#cmodal');
   const named=()=>typeof cm==='string';
   UR.chart($('#cm-chart'),()=>!cm?{t:[0],series:[],T}:named()?CM[cm][2]():(g=>({...g,height:380,noX:false,...(g.ml===0?{ml:56,yFmt:undefined}:{})}))(cm._get()));
+  const press=()=>$$('#cm-period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===UR.P));UR.first.push(press);
+  // the legend is copied from the panel's: queued, so after the panels' own redraw
+  const leg=()=>{if(cm)html('#cm-leg',named()?(cm==='data'?$('#o-big-leg').innerHTML:''):((cm.closest('.pn').querySelector('.legend')||{}).innerHTML||''))};
   const head=()=>{if(!cm)return;const pn=named()?null:cm.closest('.pn'),chip=pn&&pn.querySelector('.ph .chip:not(.plab)');
     // a chart whose chip names its own span (the running total's "Since …") keeps it, without the period buttons
     const fixed=named()?cm==='cum':!pn.querySelector('.ph .plab')&&!!chip&&chip.matches('#n-cum-s');
     set('#cm-title',named()?CM[cm][0]:pn.querySelector('.pt').textContent);$('#cm-period').hidden=fixed;$('#cm-chip').hidden=!fixed;set('#cm-chip',named()?TX.chart.allRecorded:chip?chip.textContent:'');
-    $$('#cm-period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===UR.P));queueMicrotask(()=>{if(cm)html('#cm-leg',named()?(cm==='data'?$('#o-big-leg').innerHTML:''):((pn.querySelector('.legend')||{}).innerHTML||''))})};
-  const open=(k,src)=>{if(document.body.classList.contains('is-error')||document.body.classList.contains('is-loading'))return;cm=k;opener=src;box.hidden=false;head();$('#cm-chart')._draw();$('#cm-x').focus()};UR.openChart=open;
+    press();UR.soon(leg)};
+  const open=(k,src)=>{if(document.body.classList.contains('is-error')||document.body.classList.contains('is-loading'))return;cm=k;opener=src;box.hidden=false;head();leg();$('#cm-chart')._draw();$('#cm-x').focus()};UR.openChart=open;
   const close=quiet=>{if(box.hidden)return;box.hidden=true;cm=null;UR.hideTip();if(opener&&!quiet)opener.focus()};UR.closeChart=close;
   $$('[data-cm]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.cm,b.closest('.pn').querySelector('.xp'))));
   $$('#cm-period button').forEach(b=>b.addEventListener('click',()=>{UR.picked=true;UR.setP(+b.dataset.p)}));

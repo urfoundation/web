@@ -6,12 +6,14 @@
 // its hydration bootstrap runs, so the entry chunk — and the chunks it imports
 // — load as a 2–3 hop waterfall AFTER the framework chunk. Preloading them
 // from the <head> flattens the waterfall and lets the browser compile the
-// modules off-thread while the HTML streams. Only client:load islands are
-// preloaded: a client:visible island may never hydrate at all.
+// modules off-thread while the HTML streams. A page with client:load islands
+// also preloads its client:idle islands' own chunks (the launch film's, on the
+// home page): they hydrate seconds later at most. A client:visible island may
+// never hydrate at all.
 //
 // The i18n module loads the page language's dictionary with a dynamic import
 // before hydration (top-level await), which a static scan cannot see — so the
-// page's dictionary (plus English, the fallback) is preloaded too, on the
+// page's dictionary is preloaded too, on the
 // pages whose islands import that module, found through its own import map:
 // the per-page copy chunks carry the same <lang>.<hash>.js names.
 //
@@ -85,8 +87,13 @@ for (const file of walk(DIST)) {
 
   // client:load islands only. The island tag carries all attrs on one element.
   const urls = new Set();
+  const idle = new Set();
   for (const island of html.matchAll(/<astro-island\b[^>]*>/g)) {
     const tag = island[0];
+    if (/client="idle"/.test(tag)) {
+      const own = tag.match(/component-url="(\/_astro\/[^"]+)"/);
+      if (own) idle.add(own[1]);
+    }
     if (!/client="load"/.test(tag)) continue;
     for (const m of tag.matchAll(/(?:component-url|renderer-url)="([^"]+)"/g)) {
       if (m[1].startsWith("/_astro/")) urls.add(m[1]);
@@ -106,14 +113,13 @@ for (const file of walk(DIST)) {
     frontier = next;
   }
 
-  // the page language's dictionary (+ English, the t()/ta() fallback)
+  // the page language's dictionary
   const lang = (html.match(/<html[^>]*\blang="([a-z]{2})/i)?.[1] || "en").toLowerCase();
   const dicts = new Set();
   for (const u of urls) {
     const chunks = localeChunks(u);
-    for (const l of new Set(["en", lang])) {
-      const chunk = chunks.get(l);
-      if (!chunk) continue;
+    const chunk = chunks.get(lang) || chunks.get("en");
+    if (chunk) {
       // the named chunk can be a stub that re-exports the dictionary's own
       dicts.add(chunk);
       for (const dep of directImports(chunk)) dicts.add(dep);
@@ -121,7 +127,7 @@ for (const file of walk(DIST)) {
   }
 
   // the dictionaries are outside the cap: hydration waits for them
-  const links = [...new Set([...[...urls].slice(0, MAX_LINKS), ...dicts])]
+  const links = [...new Set([...[...urls].slice(0, MAX_LINKS), ...dicts, ...idle])]
     .map((u) => `<link rel="modulepreload" href="${u}">`)
     .join("");
 

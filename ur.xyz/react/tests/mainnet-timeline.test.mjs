@@ -1085,7 +1085,7 @@ test('a proxy slot shows no unit: a milestone dated the day of the server releas
     assert.equal(milestone.key, undefined);
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-19-proxy-slots-show-no-unit.md';
     assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
-    assert.equal(milestone.title, 'Proxy slot units hidden');
+    assert.equal(milestone.title, 'No proxy slot units');
     assert.ok(milestone.detail.startsWith("From the network operator's server release of November 19, a provider whose platform connections say they come through a proxy counts at no address of its own: "));
     assert.match(milestone.detail, / Direct hosts are unchanged, so bind direct devices only\. Withdrawn on November 21, 2026\.$/);
     // in date order: after Top 200 binding, of November 17, before capture the flag's presence sampling
@@ -1237,14 +1237,14 @@ test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridg
     assert.ok(missed, 'the missed root is listed');
     assert.equal(missed.status, 'done');
     assert.equal(missed.date, '2026-11-27T22:33:24Z');
-    assert.equal(missed.title, "Epoch 7's root missed its window");
+    assert.equal(missed.title, "Epoch 7 root missed");
     assert.ok(missed.detail.startsWith('Epoch 7 closed at block 9,600,031, capturing 175.65 α, but its payout root was not committed by block 9,601,228, the end of its window. '));
     assert.deepEqual(missed.sources, [{ label: "Epoch 7's close", kind: 'evm_tx', ref: '0xd05d720c28e16f8425ee951cef825ae9a82846feb38897ff992545c9479e9424' }]);
     const zero = events.find((e) => e.id === 'epoch-8-zero-price');
     assert.ok(zero, 'the zero price is listed');
     assert.equal(zero.status, 'done');
     assert.equal(zero.date, '2026-12-01');
-    assert.equal(zero.title, 'Zero price for epoch 8 only; the price returns from epoch 9');
+    assert.equal(zero.title, 'Epoch 8 zero price');
     assert.match(zero.detail, / A second signed entry returns the epoch 7 price from epoch 9, and the operator's demand deposits resume from epoch 9\.$/);
     assert.deepEqual(zero.sources, [
         { label: 'The signed price sheet', kind: 'doc', ref: 'https://ur.xyz/price.yml' },
@@ -1311,7 +1311,7 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     assert.equal(vault.status, 'done');
     assert.equal(vault.date, '2026-12-02T01:01:24Z');
     assert.equal(shown(vault), 'Wed Dec 2 · 01:01 UTC');
-    assert.equal(vault.title, "Compensation for the missed deposits and epoch 7's share is in the v2 vault");
+    assert.equal(vault.title, "Compensation in vault");
     assert.equal(vault.detail, `The network operator moved ${alpha(deposits + share7 + margin)} of its own into the settlement v2 vault on November 30 and December 2: 3,000 α for each missed demand deposit, of epochs 7 and 8, ${alpha(share7)} for epoch 7's lost pool share, and 0.1 α for rounding. Epoch 8's lost share is not fixed yet.`);
     // the vault is the one deployed with settlement v2; the four transactions, listed apart from it
     const vault2 = byId('v2-contracts-deployed').sources.find((s) => s.label === 'vault2');
@@ -1333,7 +1333,7 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     assert.equal(funding.date, new Date(Date.parse('2026-11-30T21:13:00Z') + 259_200 * 1000).toISOString().replace('.000Z', 'Z'));
     assert.equal(shown(funding), 'Thu Dec 3 · 21:13 UTC');
     assert.ok(Date.parse(funding.date) < Date.parse(mainnetEpochs.at(-1).end.time), 'ready before epoch 8 ends');
-    assert.equal(funding.title, "The compensation is added to epoch 8's funding");
+    assert.equal(funding.title, "Epoch 8 compensation funding");
     assert.match(funding.detail, /^The governance Safe scheduled this change through the 72-hour public timelock on November 30\. /);
     assert.match(funding.detail, / It can be executed from December 3 at 21:13 UTC, before epoch 8 closes\. /);
     assert.match(funding.detail, / Epoch 8's root then pays the missed deposits and epoch 7's share, shared by each provider's measured usage in epoch 8; /);

@@ -294,7 +294,7 @@ export default {
             ],
         },
         'proxy-slots-no-unit': {
-            title: 'Unidades de slots de proxy ocultas',
+            title: 'Slots de proxy sin unidades',
             detail: 'Desde el lanzamiento de servidores del operador de red del 19 de noviembre, un proveedor cuyas conexiones a la plataforma indican que pasan por un proxy no cuenta en ninguna dirección propia: sus saltos de rastro no registran ningún prefijo, así que no añade ninguna unidad de amplitud del Top 200 a su flota, no es candidato de Captura la bandera y sus registros de extensor cuentan como inactivos. El lanzamiento del proveedor que le sigue envía cada conexión de un slot de proxy a través de su proxy y marca cada una. Los hosts directos no cambian, así que vincula solo dispositivos directos. Se retiró el 21 de noviembre de 2026.',
             sources: [
                 'El aviso completo en el repositorio sn',
@@ -375,14 +375,14 @@ export default {
             ],
         },
         'epoch-7-root-missed': {
-            title: 'La raíz de la época 7 no se registró dentro de su ventana',
+            title: 'Raíz de la época 7 sin registrar',
             detail: 'La época 7 se cerró en el bloque 9.600.031, captando 175,65 α, pero su raíz de pagos no se registró antes del bloque 9.601.228, el final de su ventana. Su financiación permanece en la bóveda v2 y se paga a partir del propio uso de la época 7 en la raíz de la época 8.',
             sources: [
                 'Cierre de la época 7',
             ],
         },
         'epoch-8-zero-price': {
-            title: 'Precio cero solo para la época 8; el precio vuelve desde la época 9',
+            title: 'Precio cero en la época 8',
             detail: 'Una entrada firmada con precio cero para la época 8 en ur.xyz/price.yml, como puente: sin declaración de uso de la época 7, no se podía calcular el depósito de la época 8, y el pool de proveedores no habría tenido peso durante toda la época 8. El peso del pool vuelve entre 1 y 2,5 horas después de que la entrada entre en vigor. Una segunda entrada firmada recupera el precio de la época 7 desde la época 9, y los depósitos de demanda del operador se reanudan desde la época 9.',
             sources: [
                 'La hoja de precios firmada',
@@ -390,7 +390,7 @@ export default {
             ],
         },
         'compensation-in-v2-vault': {
-            title: 'La compensación por los depósitos que faltaron y la parte de la época 7 está en la bóveda v2',
+            title: 'Compensación en la bóveda',
             detail: 'El operador de red transfirió 7292,39 α propios a la bóveda v2 el 30 de noviembre y el 2 de diciembre: 3000 α por cada depósito de demanda que faltó, de las épocas 7 y 8, 1292,29 α por la parte perdida del pool en la época 7, y 0,1 α para el redondeo. La parte perdida de la época 8 aún no está fijada.',
             sources: [
                 'vault2',
@@ -402,7 +402,7 @@ export default {
             ],
         },
         'compensation-epoch-8-funding': {
-            title: 'La compensación se añade a la financiación de la época 8',
+            title: 'Financiación compensatoria de la época 8',
             detail: 'El Safe de gobernanza programó este cambio a través del timelock público de 72 horas el 30 de noviembre. Puede ejecutarse desde el 3 de diciembre a las 21:13 UTC, antes del cierre de la época 8. Después, la raíz de la época 8 paga los depósitos que faltaron y la parte de la época 7, repartidos según el uso medido de cada proveedor en la época 8; si no se ejecuta a tiempo, se pagan directamente a la wallet de pago de cada proveedor.',
             sources: [
                 'Programado a través del Safe de gobernanza, bloque 9.622.426',

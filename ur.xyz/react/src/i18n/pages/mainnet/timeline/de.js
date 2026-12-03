@@ -294,7 +294,7 @@ export default {
             ],
         },
         'proxy-slots-no-unit': {
-            title: 'Einheiten der Proxy-Slots ausgeblendet',
+            title: 'Keine Einheiten für Proxy-Slots',
             detail: 'Ab dem Server-Release des Netzbetreibers vom 19. November zählt ein Provider, dessen Plattformverbindungen angeben, über einen Proxy zu laufen, an keiner eigenen Adresse: Seine Trail-Hops erfassen kein Präfix, sodass er seiner Flotte keine Top-200-Breiteneinheit hinzufügt, er ist kein Kandidat für Capture the Flag, und seine Extender-Einträge gelten als nicht aktiv. Das darauf folgende Provider-Release leitet jede Verbindung eines Proxy-Slots über dessen Proxy und markiert jede davon. Direkte Hosts bleiben unverändert, binde also nur direkte Geräte. Am 21. November 2026 zurückgenommen.',
             sources: [
                 'Die vollständige Mitteilung im sn-Repo',
@@ -375,14 +375,14 @@ export default {
             ],
         },
         'epoch-7-root-missed': {
-            title: 'Der Root von Epoche 7 hat sein Fenster verpasst',
+            title: 'Root von Epoche 7 verpasst',
             detail: 'Epoche 7 wurde in Block 9.600.031 abgeschlossen und nahm 175,65 α auf, aber ihr Auszahlungs-Root wurde nicht bis Block 9.601.228, dem Ende ihres Fensters, festgeschrieben. Ihre Finanzierung bleibt im v2-Tresor und wird aus der eigenen Nutzung von Epoche 7 im Root von Epoche 8 ausgezahlt.',
             sources: [
                 'Abschluss von Epoche 7',
             ],
         },
         'epoch-8-zero-price': {
-            title: 'Preis null nur für Epoche 8; der Preis gilt ab Epoche 9 wieder',
+            title: 'Preis null in Epoche 8',
             detail: 'Ein signierter Eintrag mit Preis null für Epoche 8 unter ur.xyz/price.yml, als Überbrückung: Ohne Nutzungsaufstellung für Epoche 7 konnte die Einlage für Epoche 8 nicht bepreist werden, und der Provider-Pool hätte in der ganzen Epoche 8 kein Gewicht gehabt. Das Gewicht des Pools kehrt etwa 1 bis 2,5 Stunden zurück, nachdem der Eintrag live geht. Ein zweiter signierter Eintrag stellt ab Epoche 9 den Preis von Epoche 7 wieder her, und die Nachfrage-Einlagen des Betreibers werden ab Epoche 9 wieder aufgenommen.',
             sources: [
                 'Das signierte Preisblatt',
@@ -390,7 +390,7 @@ export default {
             ],
         },
         'compensation-in-v2-vault': {
-            title: 'Die Entschädigung für die verpassten Einlagen und den Anteil von Epoche 7 liegt im v2-Tresor',
+            title: 'Entschädigung im Tresor',
             detail: 'Der Netzbetreiber hat am 30. November und am 2. Dezember 7.292,39 α aus eigenen Mitteln in den v2-Tresor übertragen: 3.000 α für jede verpasste Nachfrage-Einlage, der Epochen 7 und 8, 1.292,29 α für den entgangenen Pool-Anteil von Epoche 7 und 0,1 α für Rundungen. Der entgangene Anteil von Epoche 8 steht noch nicht fest.',
             sources: [
                 'vault2',
@@ -402,7 +402,7 @@ export default {
             ],
         },
         'compensation-epoch-8-funding': {
-            title: 'Die Entschädigung wird der Finanzierung von Epoche 8 hinzugefügt',
+            title: 'Entschädigung für Epoche 8',
             detail: 'Der Governance-Safe hat diese Änderung am 30. November über den öffentlichen 72-Stunden-Timelock eingeplant. Sie kann ab dem 3. Dezember um 21:13 UTC ausgeführt werden, bevor Epoche 8 abgeschlossen wird. Der Root von Epoche 8 zahlt dann die verpassten Einlagen und den Anteil von Epoche 7 aus, aufgeteilt nach der gemessenen Nutzung jedes Providers in Epoche 8; wird die Änderung nicht rechtzeitig ausgeführt, werden sie direkt an die Auszahlungs-Wallet jedes Providers gezahlt.',
             sources: [
                 'Über den Governance-Safe eingeplant, Block 9.622.426',

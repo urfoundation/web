@@ -449,7 +449,7 @@
       "id": "proxy-slots-no-unit",
       "date": "2026-11-19",
       "status": "done",
-      "title": "Proxy slot units hidden",
+      "title": "No proxy slot units",
       "detail": "From the network operator's server release of November 19, a provider whose platform connections say they come through a proxy counts at no address of its own: its trail hops record no prefix, so it adds no head-breadth unit to its fleet, it is no capture the flag candidate, and its extender records count as not active. The provider release that follows sends every connection of a proxy slot through its proxy and marks each one. Direct hosts are unchanged, so bind direct devices only. Withdrawn on November 21, 2026.",
       "sources": [
         { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-19-proxy-slots-show-no-unit.md" }
@@ -554,7 +554,7 @@
       "id": "epoch-7-root-missed",
       "date": "2026-11-27T22:33:24Z",
       "status": "done",
-      "title": "Epoch 7's root missed its window",
+      "title": "Epoch 7 root missed",
       "detail": "Epoch 7 closed at block 9,600,031, capturing 175.65 α, but its payout root was not committed by block 9,601,228, the end of its window. Its funding stays in the v2 vault and is paid from epoch 7's own usage in epoch 8's root.",
       "sources": [
         { "label": "Epoch 7's close", "kind": "evm_tx", "ref": "0xd05d720c28e16f8425ee951cef825ae9a82846feb38897ff992545c9479e9424" }
@@ -564,7 +564,7 @@
       "id": "epoch-8-zero-price",
       "date": "2026-12-01",
       "status": "done",
-      "title": "Zero price for epoch 8 only; the price returns from epoch 9",
+      "title": "Epoch 8 zero price",
       "detail": "A signed zero-price entry for epoch 8 at ur.xyz/price.yml, as a bridge: with no usage statement for epoch 7, epoch 8's deposit could not be priced, and the provider pool would have had no weight for all of epoch 8. The pool's weight returns about 1 to 2.5 hours after the entry goes live. A second signed entry returns the epoch 7 price from epoch 9, and the operator's demand deposits resume from epoch 9.",
       "sources": [
         { "label": "The signed price sheet", "kind": "doc", "ref": "https://ur.xyz/price.yml" },
@@ -575,7 +575,7 @@
       "id": "compensation-in-v2-vault",
       "date": "2026-12-02T01:01:24Z",
       "status": "done",
-      "title": "Compensation for the missed deposits and epoch 7's share is in the v2 vault",
+      "title": "Compensation in vault",
       "detail": "The network operator moved 7,292.39 α of its own into the settlement v2 vault on November 30 and December 2: 3,000 α for each missed demand deposit, of epochs 7 and 8, 1,292.29 α for epoch 7's lost pool share, and 0.1 α for rounding. Epoch 8's lost share is not fixed yet.",
       "sources": [
         { "label": "vault2", "kind": "evm_address", "ref": "0xe4865eb1bebdf5c6a10c9d37f3ccdd59aee8f20c" },
@@ -591,7 +591,7 @@
       "date": "2026-12-03T21:13:00Z",
       "status": "scheduled",
       "approximate": false,
-      "title": "The compensation is added to epoch 8's funding",
+      "title": "Epoch 8 compensation funding",
       "detail": "The governance Safe scheduled this change through the 72-hour public timelock on November 30. It can be executed from December 3 at 21:13 UTC, before epoch 8 closes. Epoch 8's root then pays the missed deposits and epoch 7's share, shared by each provider's measured usage in epoch 8; if it is not executed in time, they are paid directly to each provider's payout wallet.",
       "sources": [
         { "label": "Scheduled through the governance Safe, block 9,622,426", "kind": "evm_tx", "ref": "0x157850b0401f87d3e039fc1567f603ba14eaa4afb1e7d05950646580452aa513" },

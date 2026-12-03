@@ -1,4 +1,4 @@
-# A privacy network, coordinated on Bittensor
+# The UR litepaper
 
 > Own ur privacy. Own the network.
 

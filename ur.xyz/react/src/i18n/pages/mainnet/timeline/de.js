@@ -307,11 +307,6 @@ export default {
                 'Ledger-Root von Epoche 5',
             ],
         },
-        'capture-the-flag-presence-sampling': {
-            title: 'Präsenzmessung für Capture the Flag',
-            detail: 'Bevor Epoche 6 mit Block 9.549.628 endet, beginnen die Server des Netzbetreibers, jeden Provider und Extender jede Viertelstunde zu erfassen: ob er online ist und die Prüfungen des Betreibers besteht, und in welchem Land er ist. Epoche 7 läuft dann vollständig als Schattenepoche: Nach ihrem Ende erstellt der Betreiber seine Teilnehmerliste, die Zufallsauswahl und die Auszahlungen aus den echten Messungen, ohne sie festzuschreiben, und veröffentlicht einen unsignierten Bericht, auf dem die Prüfungen des Validators laufen. Capture the Flag startet nur dann mit Epoche 8, wenn die Messung beim Start von Epoche 8 läuft.',
-            sources: [],
-        },
         'demand-deposits-priced': {
             title: 'Signierter Preis geht live',
             detail: 'Ab Block 9.549.628 zahlt jeder Netzbetreiber 0,010437 α pro GiB und 0,005218 α pro aktivem Nutzer von Epoche 6 ein, begrenzt auf 3.000 α pro Betreiber und Epoche, wie vom Subnet-Eigentümer in price.yml signiert (veröffentlicht am 3. November). Validatoren prüfen die Einlage jedes Betreibers für jede Epoche bei jedem Steuerungsdurchlauf anhand dieses Preises, mit dem Validator-Release, das vor Epoche 7 erscheint. Solange die Einlage eines Betreibers nicht dem entspricht, was die Nutzung seiner vorigen Epoche schuldet, erhält sein Pool kein Gewicht.',
@@ -327,37 +322,6 @@ export default {
             detail: 'Ab dem Server-Release des Netzbetreibers vom 21. November zählt ein Provider an der Adresse, unter der das Netzwerk ihn sieht, unabhängig davon, ob der Miner diese Adresse besitzt oder sie über einen Proxy ins Netzwerk einbringt. Die Trail-Hops eines Proxy-Slots erfassen wieder sein /29 oder /48, er ist ein Kandidat für Capture the Flag, und seine Extender-Einträge gelten als aktiv. Damit ist die Regel vom 19. November zurückgenommen. Clients und die Netzbetreiber wählen Provider nach Latenz und Geschwindigkeit, daher gewinnt ein direkter Provider weiterhin dort, wo er schneller ist.',
             sources: [
                 'Die vollständige Mitteilung im sn-Repo',
-            ],
-        },
-        'capture-the-flag-pool-registration': {
-            title: 'Pool für Capture the Flag registriert',
-            detail: 'Bis etwa zum 22. November plant der Governance-Safe über den öffentlichen 72-Stunden-Timelock eine Operation ein: Sie aktualisiert STSettlement2 und registriert den Pool für Capture the Flag von Netzbetreiber 1, Pool 4.294.967.297, ab Epoche 8. Um den 25. November, zwei Tage vor Epoche 8, kann sie jeder ausführen, sobald ihre 72 Stunden vergangen sind. Der Pool belegt dann eine SN25-UID, früh genug, um Gewicht zu verdienen, bevor seine Immunität endet, unter einem Hotkey, der erst bei der Ausführung abgeleitet wird, sodass er während der 72-stündigen Wartezeit nicht öffentlich ist; eine fehlgeschlagene Ausführung läuft in einem späteren Block erneut, und wenn sie nicht vor dem Start von Epoche 8 laufen kann, startet Capture the Flag mit Epoche 9. Der Übertrags-Vertrag, der die Töpfe jeder Epoche in den Pool zurückführt, wird danach erstellt, und vault2, das die Mittel hält, ändert sich nicht. Um vor dem Start von Epoche 8 ausgeführt zu werden, muss die Operation bis etwa zum 24. November, 18:25 UTC, eingeplant sein.',
-            sources: [
-                'Timelock',
-                'STSettlement2',
-                'Operation eingeplant',
-                'Operation ausgeführt: der Pool registriert',
-                'Übertrags-Vertrag',
-            ],
-        },
-        'extender-pool-epoch-8': {
-            title: 'Extender-Pool startet',
-            detail: 'Ab Block 9.600.028, dem ersten von Epoche 8, zählt der Teil des Verkehrs jedes Vertrags, den kein Provider verdient, stattdessen für Extender. Das umfasst Verkehr zwischen einem Client und der Plattform seines Netzbetreibers sowie Verkehr zwischen Geräten eines Netzwerks: Einem Provider, Zwischenknoten oder Extender im Netzwerk des Geräts, das einen Vertrag eröffnet hat, wird sein Anteil an diesem Vertrag nicht mehr angerechnet, im kostenlosen wie im bezahlten Tarif, und der Anteil geht an den Extender-Pool, während die anderen Hops des Vertrags ihre Anteile behalten. Es zählt nur Verkehr, den ein Datenguthaben finanziert hat, nie der eigene Mess- und Testverkehr des Netzbetreibers, und Gutschriften für Verkehr innerhalb desselben Netzwerks, die vor Epoche 8 erworben wurden, bleiben erhalten. In jeder Epoche wird die Hälfte der Bytes des Pools gleichmäßig auf jeden /29-Adressblock (IPv4) oder /48-Adressblock (IPv6) verteilt, der einen berechtigten Extender enthält, dann gleichmäßig auf die Extender darin. Die andere Hälfte geht an die berechtigten Extender im Verhältnis zu den Bytes, die jeder in der Epoche weitergeleitet hat, wie der Subnet-Eigentümer am 16. November entschieden hat; hat keiner Verkehr weitergeleitet, wird alles nach Blöcken verteilt. Die Bytes werden neben den Provider-Zeilen bis zur berechtigten Provider-Nutzung der Epoche gewichtet, sodass Extender höchstens die Hälfte eines Pools erhalten. Ohne berechtigten Extender werden die Bytes verworfen. Ein Extender ist berechtigt, wenn er am Ende der Epoche aktiv ist und mindestens eine Adresse hat, die die Fünf-Minuten-Prüfung des Betreibers besteht, wenn er eine Auszahlungs-Wallet hat, nicht an die Flotte eines Top-Level-Miners gebunden ist und sich nicht in einem der eigenen Netzwerke des Betreibers befindet, und Einträge, die einen Provider-Client, eine IPv4-Adresse oder ein IPv6-/64 teilen, zählen nur einmal. Ein Extender, über den ein Vertrag läuft, behält seinen eigenen Anteil daran als einer der Hops des Vertrags, wie der Subnet-Eigentümer am 11. November entschieden hat. Ab Epoche 8 nennt der Ledger-Header jeder Epoche die Bytes des Pools, die Bestandsliste der Extender des Betreibers, nach einem mit Schlüssel gebildeten Hash des /29- oder /48-Präfixes und nie nach Adresse, die Bytes, die jeder weitergeleitet hat, und ihre Anteile, und die Nutzungsaufstellung der Epoche, Version 2, ergänzt die beiden Teile des Pools, sein Gewicht nach der Deckelung sowie die Verträge und zahlenden Netzwerke dahinter. Die Epochen 6 und 7 laufen zuerst im Schattenbetrieb: Nach jeder veröffentlicht der Betreiber einen unsignierten Bericht darüber, was der Pool ausgezahlt hätte, auf dem die Prüfungen des Validators laufen und aus dem nie etwas ausgezahlt wird. Am 10. November vom Subnet-Eigentümer freigegeben, tritt dies in Kraft, sobald der signierte Amendment-Eintrag vor dem Start von Epoche 8 veröffentlicht ist.',
-            sources: [
-                'Das Amendment, WHITEPAPER.md §8.6',
-                'Signierter Amendment-Eintrag',
-                'Die Amendment-Datei im sn-Repo',
-                'Erster Block von Epoche 8, 9.600.028',
-            ],
-        },
-        'capture-the-flag-epoch-8': {
-            title: 'Capture the Flag startet',
-            detail: 'Ab Block 9.600.028, dem ersten von Epoche 8, hat jeder Netzbetreiber neben seinem Provider-Pool einen zweiten Pool, Capture the Flag, der für die Präsenz in einem Land zahlt. Jedes der 249 Länder nach ISO 3166-1 hat pro Epoche fünf Provider-Slots und fünf Extender-Slots, jeder so viel wert wie die neue Finanzierung des Pools für die Epoche, geteilt durch 2.490. Ein Provider oder Extender nimmt an der Zufallsauswahl seines Landes teil, wenn er mindestens die Hälfte der Epoche lang online war, dabei die Prüfungen seines Betreibers bestand und sich in diesem Land befand, und an ihrem Ende aktiv ist. Jeder Betreiber schreibt seine Teilnehmerliste on-chain fest, und eine danach veröffentlichte drand-Runde wählt bis zu fünf Gewinner pro Land und Rolle zufällig aus. Ein Slot ohne Gewinner wird in den Topf seines Landes übertragen, und jeder Gewinner erhält seinen eigenen Slot und ein Fünftel dieses Topfes. Der Provider-Pool erhält 9/10 des Anteils der Provider statt des gesamten Anteils, 1.076,26 α statt 1.195,84 α im Maßstab von Epoche 4, und 4/10, sobald Top-Level-Flotten gewichtet werden. Der Validator von UR, der die Stake-Mehrheit hält, gewichtet den Pool ab dem ersten Tempo von Epoche 8. Am 11. November vom Subnet-Eigentümer freigegeben, tritt dies in Kraft, sobald der signierte Amendment-Eintrag vor dem Start von Epoche 8 veröffentlicht ist.',
-            sources: [
-                'Das Design, CAPTURETHEFLAG.md',
-                'Die vollständige Mitteilung im sn-Repo',
-                'Signierter Amendment-Eintrag',
-                'Erster Block von Epoche 8, 9.600.028',
             ],
         },
         'measured-cohort-rotates-epoch-8': {
@@ -389,6 +353,14 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
+        'capture-the-flag-epoch-8': {
+            title: 'Capture the Flag verschoben',
+            detail: 'Anders als in früheren Mitteilungen angegeben, startet Capture the Flag nicht mit Epoche 8, und auch nicht mit Epoche 9. Seine erste Epoche wird angekündigt, sobald sein Pool on-chain registriert ist.',
+            sources: [
+                'Die vollständige Mitteilung im sn-Repo',
+                'Das Design, CAPTURETHEFLAG.md',
+            ],
+        },
         'compensation-in-v2-vault': {
             title: 'Entschädigung im Tresor',
             detail: 'Der Netzbetreiber hat am 30. November und am 2. Dezember 7.292,39 α aus eigenen Mitteln in den v2-Tresor übertragen: 3.000 α für jede verpasste Nachfrage-Einlage, der Epochen 7 und 8, 1.292,29 α für den entgangenen Pool-Anteil von Epoche 7 und 0,1 α für Rundungen. Der entgangene Anteil von Epoche 8 steht noch nicht fest.',
@@ -418,19 +390,14 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
-        'capture-the-flag-first-draw': {
-            title: 'Capture the Flag: Zufallsauswahl für Epoche 8',
-            detail: 'Epoche 8 endet mit Block 9.650.428. Der Netzbetreiber schreibt seine Teilnehmerliste bis Block 9.651.028 fest, eine mindestens eine Minute später veröffentlichte drand-Runde wählt die Gewinner zufällig aus, und der Root von Capture the Flag wird zusammen mit dem des Provider-Pools bis Block 9.651.628 festgeschrieben. Ist die Zufallsauswahl bis dahin nicht fertig, schreibt der Betreiber für Epoche 8 keine Liste fest: Jeder Slot wird in den Topf seines Landes übertragen, und die ersten Gewinner werden in Epoche 9 zufällig ausgewählt.',
+        'extender-pool-epoch-8': {
+            title: 'Extender-Pool startet',
+            detail: 'Ab Block 9.650.428, dem ersten von Epoche 9, und nicht ab Epoche 8, wie zuerst angekündigt, zählt der Teil des Verkehrs jedes Vertrags, den kein Provider verdient, stattdessen für Extender. Das umfasst Verkehr zwischen einem Client und der Plattform seines Netzbetreibers sowie Verkehr zwischen Geräten eines Netzwerks: Einem Provider, Zwischenknoten oder Extender im Netzwerk des Geräts, das einen Vertrag eröffnet hat, wird sein Anteil an diesem Vertrag nicht mehr angerechnet, im kostenlosen wie im bezahlten Tarif, und der Anteil geht an den Extender-Pool, während die anderen Hops des Vertrags ihre Anteile behalten. Es zählt nur Verkehr, den ein Datenguthaben finanziert hat, nie der eigene Mess- und Testverkehr des Netzbetreibers, und Gutschriften für Verkehr innerhalb desselben Netzwerks, die vor Epoche 9 erworben wurden, bleiben erhalten. In jeder Epoche wird die Hälfte der Bytes des Pools gleichmäßig auf jeden /29-Adressblock (IPv4) oder /48-Adressblock (IPv6) verteilt, der einen berechtigten Extender enthält, dann gleichmäßig auf die Extender darin. Die andere Hälfte geht an die berechtigten Extender im Verhältnis zu den Bytes, die jeder in der Epoche weitergeleitet hat, wie der Subnet-Eigentümer am 16. November entschieden hat; hat keiner Verkehr weitergeleitet, wird alles nach Blöcken verteilt. Die Bytes werden neben den Provider-Zeilen bis zur berechtigten Provider-Nutzung der Epoche gewichtet, sodass Extender höchstens die Hälfte eines Pools erhalten. Ohne berechtigten Extender werden die Bytes verworfen. Ein Extender ist berechtigt, wenn er am Ende der Epoche aktiv ist und mindestens eine Adresse hat, die die Fünf-Minuten-Prüfung des Betreibers besteht, wenn er eine Auszahlungs-Wallet hat, nicht an die Flotte eines Top-Level-Miners gebunden ist und sich nicht in einem der eigenen Netzwerke des Betreibers befindet, und Einträge, die einen Provider-Client, eine IPv4-Adresse oder ein IPv6-/64 teilen, zählen nur einmal. Ein Extender, über den ein Vertrag läuft, behält seinen eigenen Anteil daran als einer der Hops des Vertrags, wie der Subnet-Eigentümer am 11. November entschieden hat. Ab Epoche 9 nennt der Ledger-Header jeder Epoche die Bytes des Pools, die Bestandsliste der Extender des Betreibers, nach einem mit Schlüssel gebildeten Hash des /29- oder /48-Präfixes und nie nach Adresse, die Bytes, die jeder weitergeleitet hat, und ihre Anteile, und die Nutzungsaufstellung der Epoche, Version 2, ergänzt die beiden Teile des Pools, sein Gewicht nach der Deckelung sowie die Verträge und zahlenden Netzwerke dahinter. Vom Subnet-Eigentümer am 10. November freigegeben. Sein signierter Amendment-Eintrag lässt den Pool mit Epoche 9 starten.',
             sources: [
-                'Teilnehmerliste von Epoche 8 festgeschrieben',
-                'Root von Capture the Flag für Epoche 8',
-            ],
-        },
-        'capture-the-flag-first-claims': {
-            title: 'Erste Claims von Capture the Flag',
-            detail: 'Die Claims von Capture the Flag für Epoche 8 öffnen, sobald der Validator ihren Root freigegeben hat und die Anfechtungsfrist von 14.400 Blöcken vergangen ist, etwa zur selben Zeit wie die Pool-Claims von Epoche 8. Das Validator-Release, das Roots von Capture the Flag prüft und freigibt, ist bis etwa zum 1. Dezember fällig, und die Freigabe bis zum Ende von Epoche 9, etwa am 11. Dezember, 18:25 UTC. Gewinner erhalten ihre Auszahlung auf die Auszahlungs-Wallet, die der Provider-Pool bereits nutzt, und lösen im selben Einlöse-Ablauf ein. Bis zu den App-Releases, die Capture the Flag beim Namen nennen, zeigt eine App ein Konto von Capture the Flag als „Pool 4294967297“ an und löst es wie jeden Pool ein.',
-            sources: [
-                'Erste Claims von Capture the Flag',
+                'Das Amendment, WHITEPAPER.md §8.6',
+                'Signierter Amendment-Eintrag',
+                'Die Amendment-Datei im sn-Repo',
+                'Erster Block von Epoche 9, 9.650.428',
             ],
         },
     },

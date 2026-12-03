@@ -71,8 +71,9 @@ export default {
             link: 'Vollständige Mitteilung lesen',
         },
         'notice-extender-pool': {
-            title: 'Der Extender-Pool startet mit Epoche 8. Bytes, die innerhalb eines Netzwerks bedient werden, zählen für Extender, nicht für Provider.',
+            title: 'Der Extender-Pool startet mit Epoche 9. Bytes, die innerhalb eines Netzwerks bedient werden, zählen für Extender, nicht für Provider.',
             paragraphs: [
+                'Update, 3. Dezember: Der Extender-Pool startet mit Epoche 9, bei Block 9.650.428, erwartet am 4. Dezember um 18:33 UTC, und nicht mit Epoche 8. Wo diese Mitteilung Epoche 8 als Start nennt, gilt Epoche 9.',
                 'Ab Epoche 8, die mit Block 9.600.028 am 27. November gegen 18:25 UTC beginnt, zählt der Teil der Nutzung jedes Vertrags, den kein Provider verdient, stattdessen für Extender, wie es der Subnet-Eigentümer am 10. November freigegeben hat. Einem Provider, Zwischenknoten oder Extender im Netzwerk des Geräts, das einen Vertrag eröffnet hat, wird sein Anteil an diesem Vertrag nicht mehr angerechnet, im kostenlosen wie im bezahlten Tarif: Der Anteil geht an den Extender-Pool, und die anderen Hops des Vertrags behalten ihre Anteile. Der Anteil, den ein vom Netzbetreiber registrierter Plattform-Endpunkt hält, etwa einer der Edge-Knoten von sidecar, geht ebenfalls dorthin; sidecar ist noch nicht erschienen, deshalb stammen die Bytes des Pools bis dahin allein aus Verkehr innerhalb desselben Netzwerks. Gutschriften für Verkehr innerhalb desselben Netzwerks, die vor Epoche 8 erworben wurden, bleiben erhalten.',
                 'Es zählen nur Verträge, die ein Datenguthaben finanziert hat, im kostenlosen wie im bezahlten Tarif, und nie der eigene Mess- und Testverkehr des Netzbetreibers, der weiterhin die Provider bezahlt, die ihn transportieren. In jeder Epoche wird die Hälfte der Bytes des Pools gleichmäßig auf jeden /29-Adressblock (IPv4) oder /48-Adressblock (IPv6) verteilt, der einen berechtigten Extender enthält, dann gleichmäßig auf die Extender darin. Die andere Hälfte geht an die berechtigten Extender im Verhältnis zu den Bytes, die jeder in der Epoche weitergeleitet hat, wie der Subnet-Eigentümer am 16. November entschieden hat; hat keiner Verkehr weitergeleitet, wird alles nach Blöcken verteilt. Die Bytes werden neben den Provider-Zeilen bis zur berechtigten Provider-Nutzung der Epoche gewichtet, sodass Extender höchstens die Hälfte eines Pools erhalten. Ohne berechtigten Extender werden die Bytes verworfen. Ein Extender, über den ein Vertrag läuft, behält seinen eigenen Anteil daran als einer der n Hops des Vertrags, es sei denn, er befindet sich im Netzwerk des Geräts, das den Vertrag eröffnet hat.',
                 'Ein Extender zählt, wenn er am Ende der Epoche im aktiven Pool ist, mit mindestens einer Adresse, die die Fünf-Minuten-Prüfung des Netzbetreibers besteht; wenn er eine Auszahlungs-Wallet hat und nicht an die Flotte eines Top-Level-Miners gebunden ist; und wenn er sich nicht in einem der eigenen Netzwerke des Netzbetreibers befindet. Einträge, die einen Provider-Client, eine IPv4-Adresse oder ein IPv6-/64 teilen, zählen nur einmal.',
@@ -93,8 +94,9 @@ export default {
             link: 'Vollständige Mitteilung lesen',
         },
         'notice-capture-the-flag': {
-            title: 'Capture the Flag startet mit Epoche 8: zehn Slots in jedem Land, neben dem Provider-Pool.',
+            title: 'Capture the Flag: zehn Slots in jedem Land, neben dem Provider-Pool. Sein Start ist verschoben.',
             paragraphs: [
+                'Update, 3. Dezember: Anders als in früheren Mitteilungen angegeben, startet Capture the Flag nicht mit Epoche 8, und auch nicht mit Epoche 9. Seine erste Epoche wird angekündigt, sobald sein Pool on-chain registriert ist. Die unten genannten Termine gelten nicht mehr.',
                 'Ab Epoche 8, die mit Block 9.600.028 am 27. November gegen 18:25 UTC beginnt, erhält jeder Netzbetreiber neben seinem Provider-Pool einen zweiten SN25-Pool: Capture the Flag. Der Provider-Pool zahlt für Nutzung, Capture the Flag für die Präsenz in einem Land. Jedes der 249 Länder nach ISO 3166-1 hat pro Epoche (eine Woche) zehn Slots, fünf für Provider und fünf für Extender, und jeder Slot ist gleich viel wert: die neue Finanzierung des Pools für die Epoche, geteilt durch 2.490.',
                 'Ein Provider oder Extender nimmt an der Zufallsauswahl seines Landes teil, wenn er mindestens die Hälfte der Epoche lang online war, dabei die Prüfungen seines Netzbetreibers bestand und sich in diesem Land befand, und an ihrem Ende aktiv ist. Jeder Betreiber schreibt seine Teilnehmerliste on-chain fest, und eine danach veröffentlichte drand-Runde wählt bis zu fünf Gewinner pro Land und Rolle zufällig aus. Miner in demselben /29-Adressblock (IPv4) oder /48-Adressblock (IPv6) zählen zusammen als ein Teilnehmer. Bei fünf Teilnehmern oder weniger gewinnt jeder einen Slot; bei mehr beträgt die Chance jedes Teilnehmers 5 geteilt durch die Zahl der Teilnehmer.',
                 'Ein Slot ohne Gewinner wird in den Topf seines Landes für diese Rolle übertragen. Jeder Gewinner erhält seinen eigenen Slot und ein Fünftel dieses Topfes, sodass ein Miner, der allein in einem Land ist, für jede Epoche, die er bleibt, ein Fünftel des Verbliebenen erhält.',
@@ -161,7 +163,7 @@ export default {
         5: 'Der erste Abschluss und die ersten Claims mit Settlement v2',
         6: 'Ihre Nutzung bepreist die erste Nachfrage-Einlage',
         7: 'Die erste Epoche mit bepreisten Nachfrage-Einlagen',
-        8: 'Die erste Epoche mit Capture the Flag: zehn Slots in jedem Land',
+        8: 'Preis null als Überbrückung; ihr Root zahlt auch Epoche 7 aus',
     },
 
     before: {

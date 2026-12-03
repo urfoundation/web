@@ -307,11 +307,6 @@ export default {
                 'Raíz del libro mayor de la época 5',
             ],
         },
-        'capture-the-flag-presence-sampling': {
-            title: 'Muestreo de Captura la bandera',
-            detail: 'Antes de que la época 6 termine en el bloque 9.549.628, los servidores del operador de red empiezan a muestrear cada cuarto de hora a cada proveedor y extensor: si está en línea y supera las comprobaciones del operador, y en qué país está. La época 7 transcurre entonces completa como época en la sombra: cuando termina, el operador construye su lista de participantes, la selección aleatoria y los pagos a partir de las muestras reales sin registrarlos, y publica un informe sin firmar sobre el que se ejecutan las comprobaciones del validador. Captura la bandera empieza con la época 8 solo si el muestreo está en marcha cuando empiece la época 8.',
-            sources: [],
-        },
         'demand-deposits-priced': {
             title: 'Entra el precio firmado',
             detail: 'Desde el bloque 9.549.628, cada operador de red deposita 0,010437 α por GiB y 0,005218 α por usuario activo de la época 6, con un tope de 3000 α por operador y época, según lo firmado por el propietario de la subred en price.yml (publicado el 3 de noviembre). Los validadores comprueban con él el depósito de cada operador en cada época en cada pasada de ajuste, con la versión del validador que sale antes de la época 7. Hasta que el depósito de un operador coincida con lo que debe el uso de su época anterior, su pool no recibe peso.',
@@ -327,37 +322,6 @@ export default {
             detail: 'Desde el lanzamiento de servidores del operador de red del 21 de noviembre, un proveedor cuenta en la dirección en la que la red lo ve, tanto si el minero es dueño de esa dirección como si la incorpora a la red a través de un proxy. Los saltos de rastro de un slot de proxy vuelven a registrar su /29 o /48, el slot es candidato de Captura la bandera y sus registros de extensor cuentan como activos. Esto retira la regla del 19 de noviembre. Los clientes y los operadores de red eligen proveedores por latencia y velocidad, así que un proveedor directo sigue ganando donde es más rápido.',
             sources: [
                 'El aviso completo en el repositorio sn',
-            ],
-        },
-        'capture-the-flag-pool-registration': {
-            title: 'Pool de Captura la bandera registrado',
-            detail: 'A más tardar hacia el 22 de noviembre, el Safe de gobernanza programa una operación a través del timelock público de 72 horas: actualiza STSettlement2 y registra el pool de Captura la bandera del operador de red 1, el pool 4.294.967.297, desde la época 8. Hacia el 25 de noviembre, dos días antes de la época 8, cualquiera puede ejecutarla una vez transcurridas sus 72 horas. El pool toma entonces un UID de SN25, con antelación suficiente para ganar peso antes de que termine su inmunidad, bajo un hotkey que solo se deriva en la ejecución, así que no es público durante la espera de 72 horas; una ejecución fallida se repite en un bloque posterior, y si no puede ejecutarse antes de que empiece la época 8, Captura la bandera empieza con la época 9. El contrato de traspaso, que devuelve al pool los fondos acumulados de cada época, se crea después, y vault2, que guarda los fondos, no cambia. Para ejecutarse antes de que empiece la época 8, la operación tiene que programarse antes de aproximadamente las 18:25 UTC del 24 de noviembre.',
-            sources: [
-                'Timelock',
-                'STSettlement2',
-                'Operación programada',
-                'Operación ejecutada: el pool registrado',
-                'Contrato de traspaso',
-            ],
-        },
-        'extender-pool-epoch-8': {
-            title: 'Empieza el pool de extensores',
-            detail: 'Desde el bloque 9.600.028, el primero de la época 8, la parte del tráfico de cada contrato que no gana ningún proveedor cuenta en su lugar para los extensores. Eso abarca el tráfico entre un cliente y la plataforma de su operador de red, y el tráfico entre dispositivos de una misma red: a un proveedor, intermediario o extensor que está en la red del dispositivo que abrió un contrato ya no se le acredita su parte de ese contrato, en el plan gratuito o en uno de pago, y esa parte va al pool de extensores, mientras que los demás saltos del contrato conservan las suyas. Solo cuenta el tráfico que financió un saldo de datos, nunca el propio tráfico de medición y de prueba del operador de red, y se conserva el crédito por tráfico dentro de una misma red ganado antes de la época 8. En cada época, la mitad de los bytes del pool se reparte a partes iguales entre todos los bloques de direcciones /29 IPv4 o /48 IPv6 que contienen un extensor elegible, y luego a partes iguales entre los extensores de cada bloque. La otra mitad se reparte entre los extensores elegibles en proporción a los bytes que retransmitió cada uno en la época, según decidió el propietario de la subred el 16 de noviembre; si ninguno retransmitió tráfico, todo se reparte por bloque. Los bytes se ponderan junto a las filas de los proveedores hasta el uso elegible de los proveedores en la época, así que los extensores se llevan como mucho la mitad de un pool. Si no hay ningún extensor elegible, los bytes se descartan. Un extensor es elegible cuando, al final de la época, está activo con al menos una dirección que supera el desafío de cinco minutos del operador, tiene una wallet de pago, no está vinculado a la flota de un minero de nivel superior y no está en una de las propias redes del operador, y los registros que comparten un cliente de proveedor, una dirección IPv4 o un /64 IPv6 cuentan una sola vez. Un extensor que transporta un contrato conserva su propia parte de él, como uno de los saltos del contrato, según decidió el propietario de la subred el 11 de noviembre. Desde la época 8, el encabezado del libro mayor de cada época indica los bytes del pool, el censo de los extensores del operador, por hash con clave del prefijo /29 o /48 y nunca por dirección, los bytes que retransmitió cada uno y sus partes, y la declaración de uso de la época, versión 2, agrega las dos partes del pool, su peso tras el tope y los contratos y las redes pagadoras que hay detrás. Las épocas 6 y 7 se ejecutan primero en la sombra: después de cada una, el operador publica un informe sin firmar de lo que habría pagado el pool, sobre el que se ejecutan las comprobaciones del validador y por el que nunca se paga nada. Aprobado por el propietario de la subred el 10 de noviembre, entra en vigor cuando se publique la entrada de enmienda firmada antes de que empiece la época 8.',
-            sources: [
-                'La enmienda, WHITEPAPER.md §8.6',
-                'Entrada de enmienda firmada',
-                'El archivo de enmiendas en el repositorio sn',
-                'Primer bloque de la época 8, 9.600.028',
-            ],
-        },
-        'capture-the-flag-epoch-8': {
-            title: 'Empieza Captura la bandera',
-            detail: 'Desde el bloque 9.600.028, el primero de la época 8, cada operador de red tiene un segundo pool junto a su pool de proveedores, Captura la bandera, que paga por estar presente en un país. Cada uno de los 249 países de la ISO 3166-1 tiene cinco slots de proveedor y cinco slots de extensor en cada época, cada uno con un valor igual a la nueva financiación del pool para la época dividida entre 2490. Un proveedor o extensor entra en la selección aleatoria de su país cuando estuvo en línea, superando las comprobaciones de su operador y en ese país, durante al menos la mitad de la época, y está activo al final de ella. Cada operador registra en la cadena su lista de participantes, y una ronda de drand publicada después selecciona al azar hasta cinco ganadores por país y rol. Un slot sin ganador se traslada al fondo acumulado de su país, y cada ganador se lleva su propio slot y una quinta parte de ese fondo. El pool de proveedores recibe 9/10 de la parte de los proveedores en lugar de toda, 1076,26 α en lugar de 1195,84 α a la escala de la época 4, y 4/10 cuando se ponderen las flotas de nivel superior. El validador de UR, que tiene la mayoría del stake, pondera el pool desde el primer tempo de la época 8. Aprobado por el propietario de la subred el 11 de noviembre, entra en vigor cuando se publique la entrada de enmienda firmada antes de que empiece la época 8.',
-            sources: [
-                'El diseño, CAPTURETHEFLAG.md',
-                'El aviso completo en el repositorio sn',
-                'Entrada de enmienda firmada',
-                'Primer bloque de la época 8, 9.600.028',
             ],
         },
         'measured-cohort-rotates-epoch-8': {
@@ -389,6 +353,14 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
+        'capture-the-flag-epoch-8': {
+            title: 'Captura la bandera aplazada',
+            detail: 'Al contrario de lo que decían avisos anteriores, Captura la bandera no empieza con la época 8, ni tampoco con la 9. Su primera época se anunciará cuando su pool esté registrado en la cadena.',
+            sources: [
+                'El aviso completo en el repositorio sn',
+                'El diseño, CAPTURETHEFLAG.md',
+            ],
+        },
         'compensation-in-v2-vault': {
             title: 'Compensación en la bóveda',
             detail: 'El operador de red transfirió 7292,39 α propios a la bóveda v2 el 30 de noviembre y el 2 de diciembre: 3000 α por cada depósito de demanda que faltó, de las épocas 7 y 8, 1292,29 α por la parte perdida del pool en la época 7, y 0,1 α para el redondeo. La parte perdida de la época 8 aún no está fijada.',
@@ -418,19 +390,14 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
-        'capture-the-flag-first-draw': {
-            title: 'Selección de Captura la bandera, época 8',
-            detail: 'La época 8 termina en el bloque 9.650.428. El operador de red registra su lista de participantes antes del bloque 9.651.028, una ronda de drand publicada al menos un minuto después selecciona al azar a los ganadores, y la raíz de Captura la bandera se registra junto con la del pool de proveedores antes del bloque 9.651.628. Si la selección aleatoria no está lista para entonces, el operador no registra ninguna lista para la época 8: cada slot se traslada al fondo acumulado de su país, y los primeros ganadores se seleccionan al azar en la época 9.',
+        'extender-pool-epoch-8': {
+            title: 'Empieza el pool de extensores',
+            detail: 'Desde el bloque 9.650.428, el primero de la época 9, y no desde la época 8 como se anunció al principio, la parte del tráfico de cada contrato que no gana ningún proveedor cuenta en su lugar para los extensores. Eso abarca el tráfico entre un cliente y la plataforma de su operador de red, y el tráfico entre dispositivos de una misma red: a un proveedor, intermediario o extensor que está en la red del dispositivo que abrió un contrato ya no se le acredita su parte de ese contrato, en el plan gratuito o en uno de pago, y esa parte va al pool de extensores, mientras que los demás saltos del contrato conservan las suyas. Solo cuenta el tráfico que financió un saldo de datos, nunca el propio tráfico de medición y de prueba del operador de red, y se conserva el crédito por tráfico dentro de una misma red ganado antes de la época 9. En cada época, la mitad de los bytes del pool se reparte a partes iguales entre todos los bloques de direcciones /29 IPv4 o /48 IPv6 que contienen un extensor elegible, y luego a partes iguales entre los extensores de cada bloque. La otra mitad se reparte entre los extensores elegibles en proporción a los bytes que retransmitió cada uno en la época, según decidió el propietario de la subred el 16 de noviembre; si ninguno retransmitió tráfico, todo se reparte por bloque. Los bytes se ponderan junto a las filas de los proveedores hasta el uso elegible de los proveedores en la época, así que los extensores se llevan como mucho la mitad de un pool. Si no hay ningún extensor elegible, los bytes se descartan. Un extensor es elegible cuando, al final de la época, está activo con al menos una dirección que supera el desafío de cinco minutos del operador, tiene una wallet de pago, no está vinculado a la flota de un minero de nivel superior y no está en una de las propias redes del operador, y los registros que comparten un cliente de proveedor, una dirección IPv4 o un /64 IPv6 cuentan una sola vez. Un extensor que transporta un contrato conserva su propia parte de él, como uno de los saltos del contrato, según decidió el propietario de la subred el 11 de noviembre. Desde la época 9, el encabezado del libro mayor de cada época indica los bytes del pool, el censo de los extensores del operador, por hash con clave del prefijo /29 o /48 y nunca por dirección, los bytes que retransmitió cada uno y sus partes, y la declaración de uso de la época, versión 2, agrega las dos partes del pool, su peso tras el tope y los contratos y las redes pagadoras que hay detrás. Aprobado por el propietario de la subred el 10 de noviembre. Su entrada de enmienda firmada hace que el pool empiece con la época 9.',
             sources: [
-                'Lista de participantes de la época 8 registrada',
-                'Raíz de Captura la bandera de la época 8',
-            ],
-        },
-        'capture-the-flag-first-claims': {
-            title: 'Primeras reclamaciones de Captura la bandera',
-            detail: 'Las reclamaciones de Captura la bandera de la época 8 se abren una vez que el validador ha aprobado su raíz y ha pasado el período de impugnación de 14.400 bloques, aproximadamente al mismo tiempo que las reclamaciones del pool de la época 8. La versión del validador que comprueba y aprueba las raíces de Captura la bandera se espera, a más tardar, hacia el 1 de diciembre, y la aprobación antes del final de la época 9, hacia las 18:25 UTC del 11 de diciembre. A los ganadores se les paga en la wallet de pago que ya usa el pool de proveedores, y reclaman en el mismo flujo de reclamación. Hasta que salgan las versiones de las apps que lo nombren, una app muestra una cuenta de Captura la bandera como «Pool 4294967297» y la reclama como cualquier pool.',
-            sources: [
-                'Primeras reclamaciones de Captura la bandera',
+                'La enmienda, WHITEPAPER.md §8.6',
+                'Entrada de enmienda firmada',
+                'El archivo de enmiendas en el repositorio sn',
+                'Primer bloque de la época 9, 9.650.428',
             ],
         },
     },

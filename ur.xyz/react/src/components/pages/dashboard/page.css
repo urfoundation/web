@@ -232,12 +232,15 @@ div[data-cm],.zoomable{cursor:zoom-in}
 .cmodal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,6,6,.72)}.cmodal[hidden]{display:none}
 #cm-period[hidden],#cm-chip[hidden]{display:none}
 .cm-box{width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:20px 22px}
+/* the fade is on a layer inside the placeholder: an animated element that stops counts as a layout shift */
 @keyframes shim{50%{opacity:.55}}
-body.is-loading :is(section[data-tab] :is(.big,.mid,.fig .v,.lk-stats .v,.kv dd,.dl,.sub,.rows b),#nowroute .rn b,#nr-live,#upd,#c-reg,#c-conc){color:transparent!important;border-radius:6px;background:linear-gradient(90deg,#1b1b1b 25%,#262626 50%,#1b1b1b 75%);background-size:200% 100%;animation:shim 1.3s linear infinite}
+body.is-loading :is(section[data-tab] :is(.big,.mid,.fig .v,.lk-stats .v,.kv dd,.dl,.sub,.rows b),#nowroute .rn b,#nr-live,#upd,#c-reg,#c-conc){color:transparent!important;border-radius:6px;position:relative}
+body.is-loading :is(section[data-tab] :is(.big,.mid,.fig .v,.lk-stats .v,.kv dd,.dl,.sub,.rows b),#nowroute .rn b,#nr-live,#upd,#c-reg,#c-conc)::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#1b1b1b 25%,#262626 50%,#1b1b1b 75%);background-size:200% 100%;animation:shim 1.3s linear infinite}
 body.is-loading :is(section[data-tab] :is(.dl,.sub,.rows b),#c-reg) *{visibility:hidden}
 body.is-loading section[data-tab] :is(.big,.mid,.fig .v,.lk-stats .v,.kv dd,.rows b,.dl,.sub):empty{display:inline-block;min-width:5ch;min-height:1em;vertical-align:middle}
 body.is-loading section[data-tab] .sub:empty{min-width:16ch}
-body.is-loading :is(.oe-meta,.oe-figs):empty{display:block;min-width:18ch;min-height:1em;border-radius:6px;background:linear-gradient(90deg,#1b1b1b 25%,#262626 50%,#1b1b1b 75%);background-size:200% 100%;animation:shim 1.3s linear infinite}
+body.is-loading :is(.oe-meta,.oe-figs):empty{display:block;min-width:18ch;min-height:1em;border-radius:6px;position:relative}
+body.is-loading :is(.oe-meta,.oe-figs):empty::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#1b1b1b 25%,#262626 50%,#1b1b1b 75%);background-size:200% 100%;animation:shim 1.3s linear infinite}
 body.is-loading .oe-figs:empty{min-height:78px}
 body.is-loading section[data-tab] :is(svg,canvas,.legend,.t tbody,.stack,.etl,.xsplit,.lk-list,.wl,.rows .tr){opacity:.08}
 body.is-error section[data-tab] :is(svg,canvas,.legend,.t tbody,.stack,.etl,.lk-list,.rows .tr){visibility:hidden}
@@ -575,7 +578,8 @@ a.brand{color:var(--ink);text-decoration:none;width:fit-content;padding:4px 8px;
 section[data-tab]:not([data-tab="overview"]) .pn.na>:not(.ph),section[data-tab]:not([data-tab="overview"]) .pn.na .ph>:not(.pt){display:none}
 section[data-tab]:not([data-tab="overview"]) .pn.na .ph{margin-bottom:8px}
 section[data-tab]:not([data-tab="overview"]) .pn.na::after{content:attr(data-na);display:block;font-size:13px;line-height:1.5;color:var(--muted)}
-section[data-tab] :is(.pn.wait :is(.big,.mid,.fig .v,.fig .d,.dl,.sub),.fig .wait){color:transparent!important;border-radius:6px;background:linear-gradient(90deg,#1b1b1b 25%,#262626 50%,#1b1b1b 75%);background-size:200% 100%;animation:shim 1.3s linear infinite}
+section[data-tab] :is(.pn.wait :is(.big,.mid,.fig .v,.fig .d,.dl,.sub),.fig .wait){color:transparent!important;border-radius:6px;position:relative}
+section[data-tab] :is(.pn.wait :is(.big,.mid,.fig .v,.fig .d,.dl,.sub),.fig .wait)::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#1b1b1b 25%,#262626 50%,#1b1b1b 75%);background-size:200% 100%;animation:shim 1.3s linear infinite}
 section[data-tab] :is(.pn.wait :is(.big,.mid,.fig .v,.fig .d,.dl,.sub),.fig .wait):empty{display:inline-block;min-width:5ch;min-height:1em;vertical-align:middle}
 section[data-tab] .pn.wait :is(svg,canvas,.t tbody,.wl,.lk-list){opacity:.08}
 /* The Overview is the page's first screen, so its panels keep their size: without data the note lies under the title,

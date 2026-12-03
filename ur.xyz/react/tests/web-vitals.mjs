@@ -133,7 +133,10 @@ const observers = () => {
   new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) v.events.push({ name: e.name, ms: e.duration }); }).observe({ type: "event", durationThreshold: 16, buffered: true });
 };
 
-const launch = () => chromium.launch({ args: [...OFFLINE_CHROMIUM_ARGS, "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+// A phone draws 3D on its graphics chip. On a Mac use the machine's: in software
+// the drawing competes for the same busy cores, and its wait is charged to taps.
+const GPU_ARGS = process.platform === "darwin" ? ["--enable-gpu", "--use-angle=metal"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+const launch = () => chromium.launch({ args: [...OFFLINE_CHROMIUM_ARGS, ...GPU_ARGS] });
 let browser = await launch();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -143,6 +146,20 @@ function withTimeout(promise, ms, what) {
     promise,
     new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`${what}: no result in ${ms / 1000} s`)), ms); }),
   ]).finally(() => clearTimeout(timer));
+}
+
+// Idle work counts as on a 60 Hz phone: a faster screen runs the same animation
+// more often. Headless frames at the machine's own screen rate.
+async function idleScale() {
+  const page = await browser.newPage();
+  const hz = await page.evaluate(() => new Promise((resolve) => {
+    let n = 0;
+    const start = performance.now();
+    const frame = (t) => { n++; if (t - start < 1000) requestAnimationFrame(frame); else resolve((n * 1000) / (t - start)); };
+    requestAnimationFrame(frame);
+  }));
+  await page.close();
+  return Math.min(1, 60 / hz);
 }
 
 async function cpuRate() {
@@ -285,8 +302,10 @@ async function measureEarly(page, { path: route, prepare }) {
 
 async function measure(route) {
   const rate = await cpuRate();
+  const scale = await idleScale();
   const out = await slowPhone(rate, (page, cdp) => measurePage(page, cdp, route));
   out.early = await slowPhone(rate, (page) => measureEarly(page, route));
+  out.idle *= scale;
   out.rate = rate;
   return out;
 }

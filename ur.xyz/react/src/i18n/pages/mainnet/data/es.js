@@ -71,8 +71,9 @@ export default {
             link: 'Leer el aviso completo',
         },
         'notice-extender-pool': {
-            title: 'El pool de extensores empieza con la época 8. Los bytes servidos dentro de una misma red cuentan para los extensores, no para los proveedores.',
+            title: 'El pool de extensores empieza con la época 9. Los bytes servidos dentro de una misma red cuentan para los extensores, no para los proveedores.',
             paragraphs: [
+                'Actualización, 3 de diciembre: el pool de extensores empieza con la época 9, en el bloque 9.650.428, previsto para el 4 de diciembre a las 18:33 UTC, y no con la época 8. Donde este aviso da la época 8 como inicio, léase época 9.',
                 'Desde la época 8, que comienza en el bloque 9.600.028 hacia las 18:25 UTC del 27 de noviembre, la parte del uso de cada contrato que no gana ningún proveedor cuenta en su lugar para los extensores, según aprobó el propietario de la subred el 10 de noviembre. A un proveedor, intermediario o extensor que está en la red del dispositivo que abrió un contrato ya no se le acredita su parte de ese contrato, en el plan gratuito o en uno de pago: esa parte va al pool de extensores, y los demás saltos del contrato conservan las suyas. La parte que tiene un punto final de la plataforma registrado por el operador de red, como los nodos de borde de sidecar, también va allí; sidecar aún no se ha lanzado, así que, hasta que se lance, los bytes del pool provienen solo del tráfico dentro de una misma red. Se conserva el crédito por tráfico dentro de una misma red ganado antes de la época 8.',
                 'Solo cuentan los contratos que financió un saldo de datos, en el plan gratuito o en uno de pago, y nunca el propio tráfico de medición y de prueba del operador de red, que sigue pagando a los proveedores que lo transportan. En cada época, la mitad de los bytes del pool se reparte a partes iguales entre todos los bloques de direcciones /29 IPv4 o /48 IPv6 que contienen un extensor elegible, y luego a partes iguales entre los extensores de cada bloque. La otra mitad se reparte entre los extensores elegibles en proporción a los bytes que retransmitió cada uno en la época, según decidió el propietario de la subred el 16 de noviembre; si ninguno retransmitió tráfico, todo se reparte por bloque. Los bytes se ponderan junto a las filas de los proveedores hasta el uso elegible de los proveedores en la época, así que los extensores se llevan como mucho la mitad de un pool. Si no hay ningún extensor elegible, los bytes se descartan. Un extensor que transporta un contrato conserva su propia parte de él, como uno de los n saltos del contrato, salvo que esté en la red del dispositivo que abrió el contrato.',
                 'Un extensor cuenta cuando, al final de la época, está en el pool activo, con al menos una dirección que supera el desafío de cinco minutos del operador de red; tiene una wallet de pago y no está vinculado a la flota de un minero de nivel superior; y no está en una de las propias redes del operador de red. Los registros que comparten un cliente de proveedor, una dirección IPv4 o un /64 IPv6 cuentan una sola vez.',
@@ -93,8 +94,9 @@ export default {
             link: 'Leer el aviso completo',
         },
         'notice-capture-the-flag': {
-            title: 'Captura la bandera empieza con la época 8: diez slots en cada país, junto al pool de proveedores.',
+            title: 'Captura la bandera: diez slots en cada país, junto al pool de proveedores. Su inicio se ha aplazado.',
             paragraphs: [
+                'Actualización, 3 de diciembre: al contrario de lo que decían avisos anteriores, Captura la bandera no empieza con la época 8, ni tampoco con la 9. Su primera época se anunciará cuando su pool esté registrado en la cadena. Las fechas que se indican más abajo ya no son válidas.',
                 'Desde la época 8, que comienza en el bloque 9.600.028 hacia las 18:25 UTC del 27 de noviembre, cada operador de red obtiene un segundo pool de SN25 junto a su pool de proveedores: Captura la bandera. El pool de proveedores paga por el uso, y Captura la bandera paga por estar presente en un país. Cada uno de los 249 países de la ISO 3166-1 tiene diez slots en cada época (una semana), cinco para proveedores y cinco para extensores, y todos los slots valen lo mismo: la nueva financiación del pool para la época dividida entre 2490.',
                 'Un proveedor o extensor entra en la selección aleatoria de su país cuando estuvo en línea, superando las comprobaciones de su operador de red y en ese país, durante al menos la mitad de la época, y está activo al final de ella. Cada operador registra en la cadena su lista de participantes, y una ronda de drand publicada después selecciona al azar hasta cinco ganadores por país y rol. Los mineros de un mismo bloque de direcciones /29 IPv4 o /48 IPv6 cuentan como un solo participante. Con cinco participantes o menos, cada uno gana un slot; con más, la probabilidad de cada participante es 5 entre el número de participantes.',
                 'Un slot sin ganador se traslada al fondo acumulado de su país para ese rol. Cada ganador se lleva su propio slot y una quinta parte de ese fondo, así que un minero que está solo en un país se lleva una quinta parte de lo que queda por cada época que permanece.',
@@ -161,7 +163,7 @@ export default {
         5: 'El primer cierre y las primeras reclamaciones de la liquidación v2',
         6: 'Su uso fija el precio del primer depósito de demanda',
         7: 'La primera época con depósitos de demanda con precio',
-        8: 'La primera época de Captura la bandera: diez slots en cada país',
+        8: 'Precio cero como puente; su raíz también paga la época 7',
     },
 
     before: {

@@ -244,8 +244,9 @@ function MinerActions({ actions, lang, t }) {
 
 /**
  * Capture the flag beside an epoch's settlement: an epoch in which it pays
- * beside the provider pool (data/mainnet.js `captureTheFlag`, from epoch 8),
- * in its row of the epoch list and over its milestones, with a pennant.
+ * beside the provider pool (data/mainnet.js `captureTheFlag`), in its row of
+ * the epoch list and over its milestones, with a pennant. No epoch carries it
+ * yet: its first epoch is to be announced, and the epoch then takes the flag.
  */
 function FlagTag({ t }) {
     return (

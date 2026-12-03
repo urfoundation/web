@@ -8,7 +8,11 @@
  * same data.
  *
  * The phases, from the snapshot:
- *   prelaunch  before epoch 8, the first CTF epoch, starts: no draw, no pots
+ *   unannounced  before its first epoch is announced: no start, no draw, no
+ *              pots, no first epoch; it will be announced once its pool is
+ *              registered on chain
+ *   prelaunch  its first epoch is announced and has not started: no draw, no
+ *              pots, and the start (the snapshot's prelaunch block)
  *   first      the first epoch has started and no root covers it yet
  *   drawing    the first epoch has ended and its root is not committed yet
  *   drawn      last epoch (the latest with a committed root) had its draw
@@ -173,7 +177,8 @@ function roleOf(r, operators, multi) {
 /** The pages' model of a snapshot, in English. */
 export function buildModel(snap) {
     const last = snap.last_epoch;
-    const phase = snap.prelaunch ? 'prelaunch' : !last ? (snap.pending_draw ? 'drawing' : 'first') : last.drawn ? 'drawn' : 'undrawn';
+    // before the start: with its first epoch announced, or not (the snapshot then has no start and no epoch)
+    const phase = snap.prelaunch ? (snap.prelaunch.starts_at ? 'prelaunch' : 'unannounced') : !last ? (snap.pending_draw ? 'drawing' : 'first') : last.drawn ? 'drawn' : 'undrawn';
     const drawn = phase === 'drawn';
     // the operators' slot amounts added up: one slot at every operator (one operator: its slot)
     const slot = last ? last.slot : null;
@@ -248,11 +253,11 @@ export function buildModel(snap) {
         phase,
         drawn,
         potsKnown: Boolean(last),
-        epoch: snap.current_epoch.epoch,
+        epoch: snap.current_epoch ? snap.current_epoch.epoch : null,
         firstEpoch: snap.first_epoch,
-        startsAt: snap.prelaunch ? snap.prelaunch.starts_at : null,
-        startBlock: snap.prelaunch ? snap.prelaunch.start_block : null,
-        drawAt: snap.current_epoch.draw_at,
+        startsAt: snap.prelaunch?.starts_at ?? null,
+        startBlock: snap.prelaunch?.start_block ?? null,
+        drawAt: snap.current_epoch ? snap.current_epoch.draw_at : null,
         asOf: snap.as_of,
         last,
         pending: snap.pending_draw,
@@ -396,7 +401,7 @@ export function countryTitle(c, lang = 'en') {
  * its island (ctf/Countdown.jsx), its words in the model's language and the
  * start, from the snapshot's prelaunch block, the one source of the start. Null
  * in every other phase, so a build of a snapshot from after the start leaves
- * the note out.
+ * the note out (and so does one whose start is not announced: unannouncedNote).
  */
 export function startNote(m) {
     if (m.phase !== 'prelaunch') return null;
@@ -418,8 +423,16 @@ export function startNote(m) {
     };
 }
 
+/**
+ * The note in place of the countdown while capture the flag's first epoch is
+ * not announced: its sentence, which says no date, block or draw time. Null in
+ * every other phase.
+ */
+export const unannouncedNote = (m) => (m.phase === 'unannounced' ? T(m).start.unannounced : null);
+
 /** The hub's meta description, from the data. */
 export function hubDescription(m) {
+    if (m.phase === 'unannounced') return unannouncedNote(m);
     const t = T(m).meta;
     const f = F(m);
     const lead = m.many ? f.count(t.hubLeadMany, m.roleSlots) : t.hubLead;
@@ -501,6 +514,7 @@ export function countryDescription(m, c, updated) {
         // with more than one operator taking part, the country's slots are five at each
         const start = (one, many, more) => (m.many ? f.count(many, m.roleSlots, { ...values, ...more }) : say(one, { ...values, ...more }));
         const begin = {
+            unannounced: () => start(t.startUnannounced, t.startUnannouncedMany, {}),
             prelaunch: () => start(t.startPrelaunch, t.startPrelaunchMany, { first: m.firstEpoch, day: f.utcDay(m.startsAt) }),
             first: () => start(t.startFirst, t.startFirstMany, { epoch: m.epoch, day: f.utcDay(m.drawAt) }),
             drawing: () => start(t.startDrawing, t.startDrawingMany, { first: m.firstEpoch }),
@@ -519,6 +533,7 @@ export function countryMessage(m, c) {
     const t = T(m).message;
     const f = F(m);
     const values = place(c);
+    if (m.phase === 'unannounced') return say(t.unannounced, values);
     if (m.phase === 'prelaunch') return say(t.prelaunch, { ...values, first: m.firstEpoch, start: f.utcTime(m.startsAt), draw: f.utcTime(m.drawAt) });
     if (m.phase === 'first') return say(t.first, { ...values, epoch: m.epoch, draw: f.utcTime(m.drawAt) });
     if (m.phase === 'drawing') return say(t.drawing, { ...values, first: m.firstEpoch });
@@ -534,6 +549,7 @@ export function roleLine(m, c, role) {
     const t = T(m).roleLine;
     const f = F(m);
     const r = c[role];
+    if (m.phase === 'unannounced') return f.count(t.unannounced, m.roleSlots);
     if (m.phase === 'prelaunch') return f.count(t.prelaunch, m.roleSlots, { first: m.firstEpoch });
     if (m.phase === 'first') return f.count(t.first, m.roleSlots, { draw: f.utcTime(m.drawAt) });
     if (m.phase === 'drawing') return f.count(t.drawing, m.roleSlots, { first: m.firstEpoch });

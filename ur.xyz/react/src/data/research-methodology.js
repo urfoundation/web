@@ -48,9 +48,9 @@ export const METHODOLOGY = Object.freeze({
 
     discipline: {
         eyebrow: 'The discipline',
-        title: 'A change counts only when it beats measured noise',
+        title: 'Beating measured noise',
         rules: [
-            { title: 'Compare with a frozen baseline', body: 'Each change runs against a fixed baseline, one factor at a time, with the old code as the control.' },
+            { title: 'A frozen baseline', body: 'Each change runs against a fixed baseline, one factor at a time, with the old code as the control.' },
             { title: 'Measure the instrument first', body: 'Before trusting a difference, each loop measures its own instrument’s noise. A change has to beat that noise in fresh, interleaved runs.' },
             { title: 'Keep every attempt', body: 'Every attempt goes on the record, failures included. The August–October report kept its mixed and rejected results.' },
         ],
@@ -58,7 +58,7 @@ export const METHODOLOGY = Object.freeze({
 
     outputs: {
         eyebrow: 'Two outputs',
-        title: 'A better network, and a better instrument',
+        title: 'Better network, better instrument',
         body: 'Every loop runs the same five stages and has two outputs. When a kept change becomes the new baseline, the network improves. When what the loop learns about its own measurements changes how the next change is judged, the instrument improves.',
         figure: 'Five stages, Baseline, Change, Measure, Judge and Record, with two rails back: the outcome from Record to Baseline, the process from Record to Measure.',
         stages: [
@@ -79,7 +79,7 @@ export const METHODOLOGY = Object.freeze({
 
     agents: {
         eyebrow: 'Agents in the loop',
-        title: 'Agents do much of the work',
+        title: 'The work agents do',
         body: 'Agents run the loops alongside the team. Every fix leaves a deterministic test behind, so a regression cannot quietly come back.',
         roles: [
             { name: 'Triage', body: 'A low-effort agent runs test campaigns and sorts their failures.' },
@@ -95,7 +95,7 @@ export const METHODOLOGY = Object.freeze({
             {
                 key: 'lab',
                 tag: 'Loop 1 · The lab · every change',
-                title: 'Every change, on seeded synthetic networks',
+                title: 'Seeded synthetic networks',
                 body: 'PERFVAR drives the real Connect stack, from TUN and provider NAT to every production carrier, through seeded synthetic networks. A failure repeats on the same tick, so a fix can be proven against the old code. LOWBAR, MEMSTEADY and a 100-page browsing workload carry the same rules to weak links, phone memory budgets and real pages.',
                 facts: [
                     { v: '39', l: 'changes measured, Aug 24 – Oct 24, 2026' },
@@ -113,7 +113,7 @@ export const METHODOLOGY = Object.freeze({
             {
                 key: 'competition',
                 tag: 'Loop 2 · The competition · weekly',
-                title: 'Each week’s winner becomes the baseline everyone must beat',
+                title: 'Weekly winners set baselines',
                 body: 'The Sim Latency Algo Competition on Apex (Bittensor SN1) opens routing and matching to outside researchers. A fixed simulator scores each submission on a deterministic fleet against a frozen nine-run control, and no submission can touch the scorer. An approved winner becomes the next epoch’s baseline, under a margin that never weakens.',
                 facts: [
                     { v: String(APEX_COMPETITION.rounds), l: 'weekly epochs from {date}', date: APEX_COMPETITION.startsAt },
@@ -129,7 +129,7 @@ export const METHODOLOGY = Object.freeze({
             {
                 key: 'field',
                 tag: 'Loop 3 · The field · quarterly',
-                title: 'Measure the network where people actually use it',
+                title: 'Measuring real use',
                 body: 'Friends of the Network puts small research nodes on volunteers’ own connections: home Wi-Fi, Ethernet, 4G/5G cellular and satellite. Each node runs PERFVAR test builds of the Connect stack and reports to a central research edge, so measurements from real links flow back into the lab.',
                 facts: [
                     { v: 'Nov 10', l: 'first hosts notified by email' },
@@ -145,7 +145,7 @@ export const METHODOLOGY = Object.freeze({
 
     publication: {
         eyebrow: 'Publication',
-        title: 'Results every quarter, rejections included',
+        title: 'Every result, every quarter',
         body: 'Results are published at least quarterly here, at ur.xyz/research. The August–October 2026 report put all 39 measured changes on one timeline, including the 4 mixed and 3 rejected.',
         cta: 'Read the August–October 2026 report',
     },

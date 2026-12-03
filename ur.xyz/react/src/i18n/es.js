@@ -80,24 +80,24 @@ export default {
     // the guides a role page lists under its explanation (RoleGuide.jsx)
     roleGuides: {
         title: 'Las guías',
-        miner: 'Cómo ejecutar un minero',
+        miner: 'Ejecutar un minero',
         rewards: 'Cobra por minar',
-        validator: 'Cómo ejecutar un validador',
-        operator: 'Cómo convertirte en operador de red',
+        validator: 'Ejecutar un validador',
+        operator: 'Ser operador de red',
         litepaper: 'El litepaper'
     },
     homepage: {
         intro: 'UR (SN25) es una red de privacidad de código abierto construida sobre Bittensor. La subred recompensa a quienes contribuyen a ella. Los operadores ejecutan servidores y depositan alpha por el tráfico que atienden. Los mineros transportan tráfico cifrado y reciben emisiones. Los validadores vuelven a medir la red, verifican su precisión y reciben emisiones.',
         diagramAria: 'Cómo funciona la red UR',
         rolesEyebrow: 'Participa en la red',
-        rolesTitle: 'Tres roles. Una red medida.',
+        rolesTitle: 'Tres roles, una red',
         roles: {
             operators: { name: 'Operadores', body: 'Los operadores ejecutan los servidores de privacidad y el endpoint de verificación. Depositan según el tráfico que ya han atendido, firman conjuntamente cada ruta medida y confirman la lista de pagos que divide las recompensas entre sus mineros. Los depósitos pasan a una reserva y los operadores nunca custodian fondos ajenos.', explore: 'Explorar Operadores' },
             miners: { name: 'Mineros', body: 'Los mineros transportan el tráfico. Ejecutan nodos que enrutan tráfico cifrado para uno o más operadores y reciben emisiones de la subred por el tráfico que transportan y, en las flotas principales, por las IPs enrutables que mantienen disponibles.', bodyLink: 'Cómo minar SN25', explore: 'Explorar Mineros' },
             validators: { name: 'Validadores', body: 'Los validadores vuelven a medir la red. Ejecutan el protocolo de verificación de rutas y puntúan cada pool de operador según la demanda y la calidad medida. Reciben emisiones de la subred por puntuar con precisión.', explore: 'Explorar Validadores' }
         },
         whitepaperCta: 'Para más detalles, lee el litepaper',
-        metaTitle: 'UR (SN25): red de privacidad descentralizada en Bittensor',
+        metaTitle: 'UR (SN25): red de privacidad descentralizada',
         metaDescription: 'UR es una red de privacidad descentralizada en Bittensor SN25: los mineros llevan tráfico cifrado, los validadores lo miden y los operadores aportan demanda.'
     },
 
@@ -220,10 +220,10 @@ operators: {
         title:   'Los operadores que ejecutan la red.',
         intro:   'Los operadores de red ejecutan los servidores de privacidad y el punto de verificación. Un operador deposita en la subred como una señal respaldada por ingresos de demanda real, ejecuta el protocolo de verificación de enrutamiento que co-firma cada ruta medida, y registra la lista de pagos que reparte sus recompensas entre los mineros asociados a él. Los operadores informan del uso que siguen las recompensas, pero nunca custodian los fondos de nadie más.',
         cta: 'Conviértete en operador de red',
-        metaTitle: 'Operadores de red UR: servidores de privacidad en SN25 | UR',
+        metaTitle: 'Operadores de red SN25 | UR',
         metaDescription: 'Los operadores ejecutan servidores de privacidad UR y /verify, depositan alpha como señal de demanda respaldada por ingresos y reportan el uso de sus mineros.',
         guide: {
-            title: '¿Qué ejecuta un operador de red?',
+            title: 'Qué ejecutan los operadores',
             items: [
                 {
                     title: '¿Qué ejecutas?',
@@ -275,10 +275,10 @@ operators: {
         globeLabels: { provider: 'proveedor', extender: 'extensor', miner: 'minero' },
         simCaption: 'Los mineros compiten por la mayor cantidad de IPs únicas disponibles de forma confiable en la red. Los mejores mineros ascienden a su propio slot de UID.',
         cta: 'Conviértete en minero',
-        metaTitle: 'Cómo minar en Bittensor SN25: mineros de UR | UR',
+        metaTitle: 'Minar en Bittensor SN25 | UR',
         metaDescription: 'Cómo minar Bittensor SN25 como minero de UR: qué ejecutas, el hardware, la instalación en Linux, macOS y Windows, cómo se fijan las recompensas y soluciones.',
         guide: {
-            title: '¿Cómo empiezas a minar en SN25?',
+            title: 'Empieza a minar',
             compared: { label: 'Comparado con', links: [{ label: 'Mysterium', href: '/docs/compare/mysterium' }, { label: 'Grass', href: '/docs/compare/grass' }, { label: 'Sentinel', href: '/docs/compare/sentinel' }, { label: 'Orchid', href: '/docs/compare/orchid' }, { label: 'todas las redes para compartir ancho de banda', href: '/docs/compare' }] },
             items: [
                 {
@@ -346,10 +346,10 @@ operators: {
         intro:   'Los validadores son independientes. Cada uno hace staking de su propio UR y ejecuta el protocolo de verificación de enrutamiento, recorriendo continuamente cadenas de mineros asignadas por los operadores para probar el tránsito en tiempo real y medir qué mineros son los eslabones más débiles. Esa medición es la señal central por la que paga la red, y los validadores ganan dividendos nativos por producirla con precisión.',
         simCaption: 'Los validadores sondean la superficie de IPs disponible y clasifican a los mineros por confiabilidad.',
         cta: 'Conviértete en validador',
-        metaTitle: 'Validadores de UR SN25: mide la red y gana | UR',
+        metaTitle: 'Validadores de Bittensor SN25 | UR',
         metaDescription: 'Los validadores de UR hacen staking de su UR, recorren cadenas de mineros para probar el tránsito y ganan dividendos de Bittensor por puntuar con precisión.',
         guide: {
-            title: '¿Cómo ejecutas un validador en SN25?',
+            title: 'Ejecutar un validador',
             items: [
                 {
                     title: '¿Qué ejecutas?',
@@ -374,14 +374,14 @@ operators: {
             ]
         },
         scoring: {
-            title: '¿En qué se distingue la puntuación de SN25?',
+            title: 'Puntuación en SN25',
             items: [
                 {
-                    title: 'Prueba de tránsito, no autodeclaraciones',
+                    title: 'Prueba de tránsito',
                     body: 'Un validador recorre cadenas de mineros asignadas por los operadores y guarda un registro firmado y autoverificable de cada salto completado, así que una puntuación se basa en tráfico que de verdad se transportó, y cualquiera puede comprobar la prueba.'
                 },
                 {
-                    title: 'Pools por demanda y calidad, flotas por amplitud',
+                    title: 'Pools y flotas',
                     body: 'En cada ciclo, un validador puntúa el pool de cada operador por demanda y calidad medida, y ordena las flotas principales por cuántas IP de salida distintas y enrutables sirven, no por volumen de tráfico. Mientras la tarifa publicada sea 0, cada pool recibe la misma demanda, así que solo la calidad medida dirige el canal de pools.'
                 },
                 {
@@ -409,7 +409,7 @@ operators: {
     research: {
         eyebrow: 'Investigación',
         title:   'Algoritmos abiertos, datos abiertos.',
-        metaTitle: 'Investigación: algoritmos, datos y auditorías abiertos | UR',
+        metaTitle: 'Investigación abierta | UR',
         metaDescription: 'Investigación abierta de UR: algoritmos de enrutamiento, matching, transferencia y recompensas con código y datos anónimos, el concurso Apex SN1 y auditorías.',
         minersLink: 'Ejecuta un minero de UR en SN25: qué necesita y cómo se le paga',
         intro:   'El protocolo es un sistema nativo descentralizado, multi-IP y multi-transporte diseñado para escalar a millones de mineros por operador de red. Cada área algorítmica a continuación se publica con su código fuente y, cuando corresponde, conjuntos de datos anonimizados para análisis independiente.',
@@ -543,7 +543,7 @@ operators: {
             results: {
                 progressLabel: 'Progreso de la competencia',
                 progress: '{done} de {total} épocas completadas',
-                title: 'Mejora neta desde el inicio',
+                title: 'Mejora neta',
                 comparison: 'Épocas 1 a {epoch}: el cambio de cada ganadora, encadenado desde la línea base inicial',
                 asOf: 'Datos al {date}',
                 lower: '{value} % menor',

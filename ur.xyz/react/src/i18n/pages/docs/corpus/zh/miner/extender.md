@@ -60,7 +60,7 @@ sudo netfilter-persistent save
 
 在 macOS 和 Windows 上，如果防火墙已开启，请在系统询问时允许矿工（`provider`，或安装程序安装的 `urnetwork`）接受入站连接。
 
-### 云防火墙和安全组
+### 云防火墙
 
 云服务器前面通常也有一道防火墙。请允许来自 `0.0.0.0/0` 和 `::/0` 的入站 TCP 443、UDP 443 和 UDP 4053：
 
@@ -89,7 +89,7 @@ docker run -p 443:443/tcp -p 443:443/udp -p 4053:4053/udp …
 
 上述防火墙对宿主机依然适用。
 
-## Linux：让矿工监听 443 端口
+## Linux：允许 443 端口
 
 Linux 只允许特权程序监听 1024 以下的端口。安装程序和 `provider service install` 以你的用户身份运行矿工，因此它的扩展器无法监听 TCP 443 端口，会保持关闭。此时日志会显示 `tcp_443_permission_denied`。已经以 root 身份运行的矿工可以监听，例如用 `sudo provider service install --system` 安装的矿工，或在容器内以 root 运行的矿工。macOS 和 Windows 允许任何程序监听 443 端口，因此在这两个系统上不需要授予任何权限。
 

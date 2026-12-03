@@ -1,7 +1,7 @@
 // /build in Spanish: the translation of en.js beside it (same keys).
 export default {
     meta: {
-        title: 'Construye sobre UR: oportunidades para operadores | UR',
+        title: 'Construye sobre UR | UR',
         description: 'Crea productos en UR como operador de red con capacidad residencial compartida, calidad de servicio medida y la capa de incentivos de SN25.',
         breadcrumb: 'Construye sobre UR',
     },
@@ -47,7 +47,7 @@ export default {
     },
 
     section: {
-        v12: { number: 'Modelo de operador de red', title: 'Mira la red que hay debajo del producto.', copy: 'Elige uno de los seis productos de ejemplo y descubre la red de proveedores y la base de la subred que hay bajo su interfaz. Cada uno muestra una forma en que los desarrolladores podrían usar la misma infraestructura compartida.', meta: 'UR / UN PRODUCTO · DOS PLANOS COMPARTIDOS' },
+        v12: { number: 'Modelo de operador de red', title: 'Mira la red debajo.', copy: 'Elige uno de los seis productos de ejemplo y descubre la red de proveedores y la base de la subred que hay bajo su interfaz. Cada uno muestra una forma en que los desarrolladores podrían usar la misma infraestructura compartida.', meta: 'UR / UN PRODUCTO · DOS PLANOS COMPARTIDOS' },
         v11: { number: 'Seis puntos de partida', title: '¿Qué podría funcionar sobre UR?', copy: 'Elige un ejemplo para ver una superficie de producto ilustrativa sobre la misma red de proveedores y la misma base de SN25. Los seis son ideas para desarrolladores, no un límite de lo que la infraestructura puede soportar.', meta: 'UR / CONSTRUYE SOBRE INFRAESTRUCTURA COMPARTIDA' },
         models: {
             chassis: { number: '05 / Chasis de intercambio', title: 'Abre el operador de red.', copy: 'El chasis convierte la arquitectura en una sola máquina coherente. Ábrelo para ver por separado el producto para el cliente, el operador, el acceso a la subred, la validación, el mercado de mineros y la oferta residencial.', meta: 'UR / INTERCAMBIO DEL OPERADOR DE RED' },
@@ -178,7 +178,7 @@ export default {
         storyOpportunity: '01 / OPORTUNIDAD',
         storyWhyUr: '02 / POR QUÉ UR',
         storyOwns: '03 / LO QUE ES DEL OPERADOR',
-        storyOwnsTitle: 'Lo que sigue en manos del operador',
+        storyOwnsTitle: 'Lo que conserva el operador',
         storyTheOpportunity: '01 / LA OPORTUNIDAD',
         storyWhySn25: '03 / POR QUÉ SN25',
         railKicker: 'UNA DE MUCHAS POSIBILIDADES',
@@ -192,25 +192,25 @@ export default {
         examples: 'EJEMPLOS DE INSPIRACIÓN',
         nextExample: 'SIGUIENTE EJEMPLO →',
         chapterOpportunity: '01 / OPORTUNIDAD',
-        chapterOpportunityTitle: 'En qué podría convertirse el producto',
+        chapterOpportunityTitle: 'La oportunidad de producto',
         potentialCustomer: 'Cliente potencial',
         problem: 'El problema',
         proposition: 'Propuesta de producto',
         chapterInUse: '02 / EN USO',
-        chapterInUseTitle: 'Cómo llega la demanda a la red',
+        chapterInUseTitle: 'La demanda llega a la red',
         scenario: 'Escenario de uso concreto',
-        path: 'Cómo se mueve la demanda por la red',
+        path: 'La ruta de la demanda',
         chapterBoundary: '03 / LÍMITES',
-        chapterBoundaryTitle: 'Lo que construyes tú. Lo que aporta SN25.',
+        chapterBoundaryTitle: 'Roles del operador y SN25',
         operatorOwns: 'Lo que es del operador',
         urSupplies: 'Lo que aporta UR / SN25',
-        valueExchange: 'Dónde ocurre el intercambio de valor',
-        constraints: 'Restricciones importantes y preguntas abiertas',
+        valueExchange: 'El intercambio de valor',
+        constraints: 'Restricciones y preguntas abiertas',
     },
 
     proof: {
         eyebrow: 'EN MARCHA HOY / BRINGYOUR',
-        title: 'BringYour es el primer operador de red.',
+        title: 'El primer operador de red',
         body: [
             'Su primer producto, URnetwork, es una VPN para consumidores disponible en móvil, escritorio y navegador. BringYour es dueño de la experiencia del producto y de la relación con el cliente; UR aporta la red que lo impulsa.',
             'URnetwork tiene más de 350K usuarios activos mensuales. Esto muestra el modelo funcionando a escala de consumo: demanda del operador enrutada a través de capacidad compartida de proveedores.',
@@ -225,22 +225,22 @@ export default {
 
     flows: {
         eyebrow: 'La base compartida en tres caminos',
-        title: 'Una señal de demanda. Tres respuestas de la red.',
+        title: 'Una señal, tres respuestas',
         cards: [
-            { label: '01 / TRÁFICO', title: 'La demanda del cliente se convierte en servicio enrutado', body: 'El operador autentica y aplica la política del producto. SN25 coordina una ruta medida a través de la capacidad de los mineros y de la entrada o salida residencial.', path: 'Producto → operador → ruta de mineros → salida del proveedor' },
-            { label: '02 / CALIDAD', title: 'Los validadores prueban la ruta de forma independiente', body: 'Los validadores recorren las cadenas asignadas por el operador y miden disponibilidad, transferencia y prueba de tránsito. Esa señal de calidad alimenta el consenso.', path: 'Sondeos de validadores → calidad medida → puntuación de UID' },
-            { label: '03 / ECONOMÍA', title: 'La demanda y las recompensas siguen siendo flujos separados', body: 'Los depósitos de los operadores entran en la reserva de la subred. La emisión de Bittensor recompensa a mineros y validadores por un servicio útil medido; los depósitos no se trasladan como pagos a los mineros.', path: 'Depósito del operador → reserva · emisión → oferta medida' },
+            { label: '01 / TRÁFICO', title: 'La demanda se vuelve servicio', body: 'El operador autentica y aplica la política del producto. SN25 coordina una ruta medida a través de la capacidad de los mineros y de la entrada o salida residencial.', path: 'Producto → operador → ruta de mineros → salida del proveedor' },
+            { label: '02 / CALIDAD', title: 'Los validadores prueban la ruta', body: 'Los validadores recorren las cadenas asignadas por el operador y miden disponibilidad, transferencia y prueba de tránsito. Esa señal de calidad alimenta el consenso.', path: 'Sondeos de validadores → calidad medida → puntuación de UID' },
+            { label: '03 / ECONOMÍA', title: 'Demanda y recompensas separadas', body: 'Los depósitos de los operadores entran en la reserva de la subred. La emisión de Bittensor recompensa a mineros y validadores por un servicio útil medido; los depósitos no se trasladan como pagos a los mineros.', path: 'Depósito del operador → reserva · emisión → oferta medida' },
         ],
     },
 
     responsibility: {
         eyebrow: 'Infraestructura compartida / productos independientes',
         eyebrowV11: 'Una base compartida, no un negocio terminado',
-        title: 'Tú construyes la razón para usar la red.',
+        title: 'Tú construyes la razón.',
         body: 'SN25 es la subred de UR en Bittensor: la capa de coordinación e incentivos que hay debajo de la red de proveedores. Da a los desarrolladores infraestructura en la que apoyarse sin decidir cuál debe ser el producto para el cliente.',
         operator: {
             label: 'EL OPERADOR DE RED APORTA',
-            title: 'El producto y la relación con el cliente',
+            title: 'Producto y clientes',
             body: 'La experiencia del producto, la marca, los usuarios, la identidad, la facturación, las políticas, el soporte, el cumplimiento normativo y la razón comercial de la demanda de red.',
             bodyV11: 'La experiencia del producto, la marca, los usuarios, la identidad, la facturación, las políticas, el soporte y la razón comercial de la demanda de red.',
         },

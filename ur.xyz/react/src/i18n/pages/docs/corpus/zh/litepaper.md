@@ -1,8 +1,8 @@
 ---
-title: "UR Litepaper：在 Bittensor 上协调的隐私网络"
+title: "UR Litepaper"
 description: "UR 如何运作：Bittensor SN25 上的去中心化隐私网络，矿工承载加密流量，验证者对其进行测量，运营商带来需求。"
 ---
-# 在 Bittensor 上协调的隐私网络
+# UR 网络 Litepaper
 
 > 掌控你的隐私，掌控网络。
 

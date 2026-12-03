@@ -1,14 +1,14 @@
 ---
-title: Minero de UR frente a nodo dVPN de Sentinel | UR
+title: Minero de UR frente a Sentinel | UR
 description: Un minero de UR en Bittensor SN25 frente a un nodo dVPN de Sentinel: qué ejecutas, las recompensas, pago, código abierto y el tráfico que transportas.
 published: 2026-11-18
 ---
 
-# Minero de UR frente a nodo dVPN de Sentinel
+# Minero de UR frente a Sentinel
 
 Datos comprobados el 2026-11-18.
 
-Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones ni precios de tokens de ninguna de las dos redes. Los datos de Sentinel proceden de la [documentación de nodos de Sentinel](https://docs.sentinel.co/dvpn-nodes), sus [requisitos](https://docs.sentinel.co/dvpn-nodes/setup/requirements), su [página de ganancias](https://docs.sentinel.co/dvpn-nodes/earnings) y el [repositorio del nodo](https://github.com/sentinel-official/dvpn-node). Los datos de UR proceden de [Cómo ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). Consulta también [todas las redes comparadas](/docs/compare). Los [requisitos y la puesta en marcha de un minero de UR](/miners) se resumen en una página.
+Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones ni precios de tokens de ninguna de las dos redes. Los datos de Sentinel proceden de la [documentación de nodos de Sentinel](https://docs.sentinel.co/dvpn-nodes), sus [requisitos](https://docs.sentinel.co/dvpn-nodes/setup/requirements), su [página de ganancias](https://docs.sentinel.co/dvpn-nodes/earnings) y el [repositorio del nodo](https://github.com/sentinel-official/dvpn-node). Los datos de UR proceden de [Ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). Consulta también [todas las redes comparadas](/docs/compare). Los [requisitos y la puesta en marcha de un minero de UR](/miners) se resumen en una página.
 
 ## Lado a lado
 
@@ -35,7 +35,7 @@ La página de ganancias de Sentinel describe dos formas de cobrar. Un plan de su
 - **Precios que fijas tú:** un nodo fija sus propios precios por GB y por hora.
 - **Pagos cada hora:** las recompensas del nodo se pagan cada hora, sin paso de reclamación.
 
-## A qué renuncias con UR
+## A qué renuncias
 
 - Una configuración en la línea de comandos, puertos abiertos y una declaración firmada con una wallet de Bittensor.
 - Reclamaciones después de que se cierra cada época, enviadas con una clave de relayer que guarda un poco de TAO para el gas.

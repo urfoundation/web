@@ -3,7 +3,7 @@ published: 2026-10-21
 description: 日常运行 UR 矿工。启动和停止它、选择运营商、让它在后台运行、查看日志和状态页面，以及备份。
 ---
 
-# 运行与监控矿工
+# 运行与监控
 
 本页假定你已经[安装](/docs/miner/install)了矿工并[完成了设置](/docs/miner#2-run-setup)。如果你使用了安装程序，凡是本页写 `provider` 的地方都请输入 `urnetwork`。
 

@@ -1,5 +1,5 @@
 ---
-title: Minero de UR frente a Grass, comparados | UR
+title: Minero de UR frente a Grass | UR
 description: Un minero de UR en Bittensor SN25 frente a Grass: qué ejecutas, las recompensas, pago, código abierto, el tráfico que transportas y qué datos se guardan.
 published: 2026-11-18
 ---
@@ -8,7 +8,7 @@ published: 2026-11-18
 
 Datos comprobados el 2026-11-18.
 
-Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones ni precios de tokens de ninguna de las dos redes. Los datos de Grass proceden de los [términos de Grass](https://www.grass.io/terms-and-conditions) y su [política de privacidad](https://www.grass.io/privacy-policy). Los datos de UR proceden de [Cómo ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). Consulta también [todas las redes comparadas](/docs/compare). [Hacerse minero de UR](/miners) recorre el lado de UR.
+Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones ni precios de tokens de ninguna de las dos redes. Los datos de Grass proceden de los [términos de Grass](https://www.grass.io/terms-and-conditions) y su [política de privacidad](https://www.grass.io/privacy-policy). Los datos de UR proceden de [Ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). Consulta también [todas las redes comparadas](/docs/compare). [Hacerse minero de UR](/miners) recorre el lado de UR.
 
 ## Lado a lado
 
@@ -35,7 +35,7 @@ Los términos de Grass dicen que las recompensas dependen del tiempo en línea, 
 - **Sin línea de comandos ni puertos:** los términos de Grass no describen ninguna configuración de servidor.
 - **Elección de activo:** las recompensas pueden incluir USDC además de tokens de Grass.
 
-## A qué renuncias con UR
+## A qué renuncias
 
 - Una configuración en la línea de comandos, puertos abiertos y una declaración firmada con una wallet de Bittensor.
 - Reclamaciones después de que se cierra cada época, enviadas con una clave de relayer que guarda un poco de TAO para el gas.

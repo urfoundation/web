@@ -25,7 +25,7 @@ export default {
 
     settlement: {
         eyebrow: 'Liquidación',
-        title: 'Versión 1, luego liquidación v2',
+        title: 'Versiones de la liquidación',
         paragraphs: [
             'SN25 paga a los proveedores por época de pago. Son las épocas de liquidación de UR, no el tempo de 72 minutos de la cadena: la época 0 duró un día, y cada época posterior dura 7 días (50.400 bloques).',
             'La versión 1 se lanzó el 8 de octubre y liquida las épocas 1 a 3. Solo paga a los proveedores que el validador ha medido, y esa medición tiene un tope de unos 1500 proveedores por época, así que la mayoría de los mineros no recibe ninguna parte de la versión 1.',

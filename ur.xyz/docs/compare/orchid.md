@@ -1,14 +1,14 @@
 ---
-title: UR Miner vs Orchid Provider, Compared | UR
+title: UR Miner vs Orchid | UR
 description: A UR miner on Bittensor SN25 beside an Orchid provider: what you run, how rewards are set, staking, open source and whose traffic you carry.
 published: 2026-11-18
 ---
 
-# UR miner vs Orchid provider
+# UR miner vs Orchid
 
 Facts checked 2026-11-18.
 
-This page compares mechanisms only: no earnings figures, projections or token prices for either network. Orchid facts come from the [Orchid docs](https://docs.orchid.com/en/latest/), the [Orchid repository](https://github.com/OrchidTechnologies/orchid) and the [Orchid privacy policy](https://www.orchid.com/privacy-policy). UR facts come from [How to run a miner](/docs/miner), [Get paid for mining](/docs/miner/rewards) and [Research methodology](/research/methodology). See also [all networks compared](/docs/compare). [Mining Bittensor SN25](/miners) covers the UR side in one place.
+This page compares mechanisms only: no earnings figures, projections or token prices for either network. Orchid facts come from the [Orchid docs](https://docs.orchid.com/en/latest/), the [Orchid repository](https://github.com/OrchidTechnologies/orchid) and the [Orchid privacy policy](https://www.orchid.com/privacy-policy). UR facts come from [Run a miner](/docs/miner), [Get paid for mining](/docs/miner/rewards) and [Research methodology](/research/methodology). See also [all networks compared](/docs/compare). [Mining Bittensor SN25](/miners) covers the UR side in one place.
 
 ## Side by side
 
@@ -35,7 +35,7 @@ Orchid is a marketplace of VPN providers, not a residential-sharing app. Provide
 - **A stated license:** the repository is AGPL-3.0.
 - **Data handling stated plainly:** Orchid's privacy policy says it collects no personal data.
 
-## What you give up with UR
+## What you give up
 
 - A command-line setup, open ports and a signed Bittensor wallet statement.
 - Claims after each epoch closes, submitted with a relayer key that holds a little TAO for gas.

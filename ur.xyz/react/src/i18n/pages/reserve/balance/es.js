@@ -129,7 +129,7 @@ export default {
             committed: 'Comprometido',
             unallocated: 'Sin asignar',
         },
-        heading: 'Adónde va la asignación de los mineros',
+        heading: 'La asignación de los mineros',
         emission: {
             title: 'Emisión de SN25',
             owner: 'Propietario de la subred',

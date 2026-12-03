@@ -31,7 +31,7 @@ export default {
 
     settlement: {
         eyebrow: 'Settlement',
-        title: 'Version 1, then settlement v2',
+        title: 'Settlement versions',
         paragraphs: [
             "SN25 pays providers by payout epoch. These are UR's settlement epochs, not the chain's 72-minute tempo: epoch 0 lasted one day, and each later epoch lasts 7 days (50,400 blocks).",
             'Version 1 launched on October 8 and settles epochs 1 to 3. It pays only the providers the validator has measured, and that measurement is capped at about 1,500 providers an epoch, so most miners receive no version 1 share.',

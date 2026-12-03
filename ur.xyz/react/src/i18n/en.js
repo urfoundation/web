@@ -82,17 +82,17 @@ export default {
     // the guides a role page lists under its explanation (RoleGuide.jsx)
     roleGuides: {
         title: 'The guides',
-        miner: 'How to run a miner',
+        miner: 'Run a miner',
         rewards: 'Get paid for mining',
-        validator: 'How to run a validator',
-        operator: 'How to become a network operator',
+        validator: 'Run a validator',
+        operator: 'Become a network operator',
         litepaper: 'The litepaper'
     },
     homepage: {
         intro: 'UR (SN25) is an open-source privacy network built on Bittensor. The subnet pays the people who contribute to it. Operators run servers and deposit alpha for the traffic they serve. Miners carry encrypted traffic and earn emissions. Validators re-measure the network, verify accuracy, and earn emissions.',
         diagramAria: 'How the UR network works',
         rolesEyebrow: 'Participate in the network',
-        rolesTitle: 'Three roles. One measured network.',
+        rolesTitle: 'Three roles, one network',
         roles: {
             operators: {
                 name: 'Operators',
@@ -114,7 +114,7 @@ export default {
         },
         whitepaperCta: 'For more detail, read the litepaper',
         // what a search result shows for the page (<title>, meta description)
-        metaTitle: 'UR (SN25): Decentralized Privacy Network on Bittensor',
+        metaTitle: 'UR (SN25): Decentralized Privacy Network',
         metaDescription: 'UR is an open-source, decentralized privacy network on Bittensor SN25: miners carry encrypted traffic, validators measure it, and operators bring the demand.'
     },
 
@@ -247,10 +247,10 @@ operators: {
         title:   'The operators who run the network.',
         intro:   'Network operators run the privacy servers and the verification endpoint. An operator deposits into the subnet as a revenue-backed signal of real demand, runs the routing-verification protocol that co-signs each measured path, and commits the payout list that splits its rewards among the miners attached to it. Operators report the usage that rewards follow but never hold anyone else\'s funds.',
         cta: 'Become a network operator',
-        metaTitle: 'UR Network Operators: Run Privacy Servers on SN25 | UR',
+        metaTitle: 'SN25 Network Operators | UR',
         metaDescription: 'Network operators run UR privacy servers and the /verify endpoint, deposit alpha as a revenue-backed demand signal, and report their miners\' usage.',
         guide: {
-            title: 'What does a network operator run?',
+            title: 'What operators run',
             items: [
                 {
                     title: 'What do you run?',
@@ -302,10 +302,10 @@ operators: {
         globeLabels: { provider: 'provider', extender: 'extender', miner: 'miner' },
         simCaption: 'Miners compete for the most unique IPs reliably available on the network. Top miners get promoted to their own UID slot.',
         cta: 'Become a miner',
-        metaTitle: 'How to Mine Bittensor SN25: UR Miners | UR',
+        metaTitle: 'Mine Bittensor SN25 | UR',
         metaDescription: 'How to mine Bittensor SN25 as a UR miner: what you run, the hardware, install steps for Linux, macOS and Windows, how rewards are set, and troubleshooting.',
         guide: {
-            title: 'How do you start mining on SN25?',
+            title: 'Start mining',
             compared: { label: 'Compared with', links: [{ label: 'Mysterium', href: '/docs/compare/mysterium' }, { label: 'Grass', href: '/docs/compare/grass' }, { label: 'Sentinel', href: '/docs/compare/sentinel' }, { label: 'Orchid', href: '/docs/compare/orchid' }, { label: 'all bandwidth-sharing networks', href: '/docs/compare' }] },
             items: [
                 {
@@ -373,10 +373,10 @@ operators: {
         intro:   'Validators are independent. Each stakes its own UR and runs the routing-verification protocol, continuously walking operator-assigned chains of miners to prove real-time transit and measure which miners are the weakest links. That measurement is the core signal the network pays for, and validators earn native dividends for producing it accurately.',
         simCaption: 'Validators probe the available IP surface area and rank miners by reliability.',
         cta: 'Become a validator',
-        metaTitle: 'UR SN25 Validators: Measure the Network, Earn | UR',
+        metaTitle: 'Bittensor SN25 Validators | UR',
         metaDescription: 'UR validators stake their own UR, walk operator-assigned chains of miners to prove real-time transit, and earn Bittensor dividends for accurate scoring.',
         guide: {
-            title: 'How do you run a validator on SN25?',
+            title: 'Run a validator',
             items: [
                 {
                     title: 'What do you run?',
@@ -401,14 +401,14 @@ operators: {
             ]
         },
         scoring: {
-            title: 'How does SN25 scoring differ?',
+            title: 'SN25 scoring',
             items: [
                 {
-                    title: 'Proof of transit, not self-reports',
+                    title: 'Proof of transit',
                     body: 'A validator walks operator-assigned chains of miners and keeps a signed, self-proving record of each completed hop, so a score rests on traffic that was actually carried, and anyone can check the proof.'
                 },
                 {
-                    title: 'Pools by demand and quality, fleets by breadth',
+                    title: 'Pools and fleets',
                     body: 'Each cycle a validator scores every operator\'s pool by demand and measured quality, and ranks the top fleets by how many distinct, routable exit IPs they serve rather than by traffic volume. While the published rate is 0, every pool is given equal demand, so measured quality alone steers the pool channel.'
                 },
                 {
@@ -436,7 +436,7 @@ operators: {
     research: {
         eyebrow: 'Research',
         title:   'Open algorithms, open data.',
-        metaTitle: 'Research: Open algorithms, data and audits | UR',
+        metaTitle: 'Open Research | UR',
         metaDescription: 'UR research in the open: routing, matching, transfer and reward algorithms with source and anonymized data, the Apex SN1 latency competition, and audits.',
         // a link after the intro, to /miners
         minersLink: 'Run a UR miner on SN25: what it needs and how it is paid',
@@ -586,7 +586,7 @@ operators: {
             results: {
                 progressLabel: 'Competition progress',
                 progress: '{done} of {total} epochs complete',
-                title: 'Net improvement since the start',
+                title: 'Net improvement',
                 comparison: 'Epochs 1 to {epoch}, every winner chained from the starting baseline',
                 asOf: 'As of {date}',
                 lower: '{value}% lower',

@@ -79,24 +79,24 @@ export default {
     // the guides a role page lists under its explanation (RoleGuide.jsx)
     roleGuides: {
         title: '指南',
-        miner: '如何运行矿工',
+        miner: '运行矿工',
         rewards: '领取挖矿报酬',
-        validator: '如何运行验证者',
-        operator: '如何成为网络运营商',
+        validator: '运行验证者',
+        operator: '成为网络运营商',
         litepaper: '轻量白皮书'
     },
     homepage: {
         intro: 'UR (SN25) 是构建在 Bittensor 上的开源隐私网络。子网会奖励为其做出贡献的人。运营商运行服务器，并为其所服务的流量存入 alpha。矿工承载加密流量并获得发行奖励。验证者重新测量网络、验证准确性并获得发行奖励。',
         diagramAria: 'UR 网络的工作方式',
         rolesEyebrow: '参与网络',
-        rolesTitle: '三种角色。一个可测量的网络。',
+        rolesTitle: '三种角色，一个网络',
         roles: {
             operators: { name: '运营商', body: '运营商运行隐私服务器和验证端点。他们根据已服务的流量存入资金，共同签署每条测量路径，并提交将奖励分配给旗下矿工的支付清单。存款进入储备，运营商从不托管他人的资金。', explore: '了解运营商' },
             miners: { name: '矿工', body: '矿工承载流量。他们运行节点，为一个或多个运营商路由加密流量，并按其承载的流量从子网发行中获得奖励；顶级集群还会因其保持可用的可路由 IP 而获得奖励。', bodyLink: '如何挖矿 SN25', explore: '了解矿工' },
             validators: { name: '验证者', body: '验证者重新测量网络。他们运行路由验证协议，并按需求和实测质量为每个运营商池评分。准确评分可获得子网发行奖励。', explore: '了解验证者' }
         },
         whitepaperCta: '阅读 Litepaper 了解更多详情',
-        metaTitle: 'UR (SN25)：Bittensor 上的去中心化隐私网络',
+        metaTitle: 'UR (SN25)：去中心化隐私网络',
         metaDescription: 'UR 是 Bittensor SN25 上开源的去中心化隐私网络：矿工承载加密流量，验证者对其进行测量，运营商带来需求。'
     },
 
@@ -218,10 +218,10 @@ operators: {
         title:   '运行网络的运营商。',
         intro:   '网络运营商运行隐私服务器和验证端点。运营商作为一种有收入支撑的真实需求信号向子网存入资金，运行路由验证协议、为每一条被测量的路径共同签名，并提交支付清单，将其奖励在附属于它的各矿工之间进行分配。运营商报告奖励分配所依据的用量，但从不持有任何他人的资金。',
         cta: '成为网络运营商',
-        metaTitle: 'UR 网络运营商：在 SN25 上运行隐私服务器 | UR',
+        metaTitle: 'SN25 网络运营商 | UR',
         metaDescription: '网络运营商运行 UR 隐私服务器和 /verify 端点，存入 alpha 作为有收入支撑的需求信号，并报告其矿工的用量。',
         guide: {
-            title: '网络运营商要运行什么？',
+            title: '运营商运行什么',
             items: [
                 {
                     title: '你要运行什么？',
@@ -273,10 +273,10 @@ operators: {
         globeLabels: { provider: '提供者', extender: '扩展器', miner: '矿工' },
         simCaption: '矿工竞相在网络上稳定提供最多的独立 IP。顶级矿工会晋升到属于自己的 UID 槽位。',
         cta: '成为矿工',
-        metaTitle: '如何在 Bittensor SN25 上挖矿：UR 矿工 | UR',
+        metaTitle: 'Bittensor SN25 挖矿 | UR',
         metaDescription: '如何作为 UR 矿工在 Bittensor SN25 上挖矿：运行什么、硬件要求、Linux、macOS 与 Windows 安装步骤、奖励如何确定，以及故障排查。',
         guide: {
-            title: '如何开始在 SN25 上挖矿？',
+            title: '开始挖矿',
             compared: { label: '对比', links: [{ label: 'Mysterium', href: '/docs/compare/mysterium' }, { label: 'Grass', href: '/docs/compare/grass' }, { label: 'Sentinel', href: '/docs/compare/sentinel' }, { label: 'Orchid', href: '/docs/compare/orchid' }, { label: '所有带宽共享网络', href: '/docs/compare' }] },
             items: [
                 {
@@ -344,10 +344,10 @@ operators: {
         intro:   '验证者是独立的。每个验证者质押自己的 UR，运行路由验证协议——持续遍历由运营商指定的矿工链，以证明实时中转并衡量哪些矿工是最薄弱的环节。这一衡量正是网络付费购买的核心信号，验证者因准确地产生这一衡量而赚取原生分红。',
         simCaption: '验证者探测可用的 IP 覆盖面，并按可靠性为矿工排名。',
         cta: '成为验证者',
-        metaTitle: 'UR SN25 验证者：测量网络并获得收益 | UR',
+        metaTitle: 'Bittensor SN25 验证者 | UR',
         metaDescription: 'UR 验证者质押自己的 UR，遍历运营商指定的矿工链以证明实时中转，并因准确评分赚取 Bittensor 分红。',
         guide: {
-            title: '如何在 SN25 上运行验证者？',
+            title: '运行验证者',
             items: [
                 {
                     title: '你要运行什么？',
@@ -372,14 +372,14 @@ operators: {
             ]
         },
         scoring: {
-            title: 'SN25 的评分有何不同？',
+            title: 'SN25 的评分',
             items: [
                 {
-                    title: '传输证明，而非自我申报',
+                    title: '传输证明',
                     body: '验证者沿运营商分配的矿工链路行走，并为每个完成的跳保存一份签名、可自证的记录，因此评分依据的是真正承载过的流量，任何人都可以核验证明。'
                 },
                 {
-                    title: '矿池看需求和质量，集群看覆盖广度',
+                    title: '矿池与集群',
                     body: '每个周期，验证者按需求和测得的质量为每个运营商的矿池评分，并按其服务的不同、可路由出口 IP 数量（而不是流量大小）为头部集群排名。在公布费率为 0 期间，每个矿池获得相同的需求，因此只有测得的质量引导矿池通道。'
                 },
                 {
@@ -407,7 +407,7 @@ operators: {
     research: {
         eyebrow: '研究',
         title:   '开放算法，开放数据。',
-        metaTitle: '研究：开放的算法、数据与审计 | UR',
+        metaTitle: '开放研究 | UR',
         metaDescription: '公开的 UR 研究：路由、匹配、传输与奖励算法及其源代码和匿名数据，Apex SN1 延迟竞赛，以及审计。',
         minersLink: '在 SN25 上运行 UR 矿工：需要什么，如何获得报酬',
         intro:   '协议是一个去中心化原生、多 IP、多传输的系统，旨在扩展到每个网络运营商数百万矿工的规模。下面的每个算法领域都发布了其源代码，以及（如适用）用于独立分析的匿名数据集。',
@@ -541,7 +541,7 @@ operators: {
             results: {
                 progressLabel: '竞赛进度',
                 progress: '共 {total} 个周期，已完成 {done} 个',
-                title: '开赛以来的净提升',
+                title: '净提升',
                 comparison: '第 1 至 {epoch} 周期：各胜出方案的变化自初始基线起连乘',
                 asOf: '截至 {date}',
                 lower: '降低 {value}%',

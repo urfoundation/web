@@ -48,7 +48,7 @@ Con `--all-operators`, un proceso se ocupa de un minero por cada operador de la 
 
 Para ejecutarlo como un [servicio propio](/docs/miner/run#a-service-of-your-own), usa `ExecStart=%h/.local/bin/provider provide --all-operators --auto-register --hotkey_seed_file=/absolute/private/hotkey.seed`. En modo automático el servicio mantiene `--auto-register`, así que cada operador recién incluido en la lista registra su primer dispositivo; nunca reemplaza una identidad que el minero ya tiene. Si inicias sesión tú mismo con los operadores, quita `--auto-register`, conserva `--hotkey_seed_file` si usas el pago por hotkey de abajo, y añade `--allow-client-registration` solo en el primer inicio después de iniciar sesión con un operador nuevo.
 
-### Firmar una vez para todos los operadores de la lista
+### Firmar para todos los operadores
 
 Con `--all-operators`, una sola firma de la coldkey configura la wallet de pago en todos los operadores. La coldkey y la hotkey firman una declaración global que asocia la hotkey a la coldkey, guardada como una cadena en `~/.urnetwork/hotkey-wallet/`. Cada operador con sesión iniciada guarda entonces la cadena, y la hotkey sola firma allí una delegación de tu red a la última entrada de la cadena. La coldkey nunca firma por operador.
 
@@ -86,7 +86,7 @@ provider claim --epoch='<settlement_epoch>' --rpc='https://<evm-json-rpc>' \
   --api_url='<operator api_url>'
 ```
 
-## Varias salidas en un mismo host
+## Varias salidas por host
 
 El minero admite salidas SOCKS5, con un dispositivo independiente para cada dirección de proxy:
 
@@ -102,7 +102,7 @@ Usa el flag de registro solo cuando añadas salidas realmente nuevas; los reinic
 
 ## Reclamar automáticamente
 
-### Enviar reclamaciones desde otra computadora
+### Enviar reclamaciones desde otro equipo
 
 Para mantener la clave del relayer fuera del minero, comprueba la reclamación en el minero con `provider claim` y luego envía sus datos exactos de reclamación y la dirección de la bóveda desde otra computadora con `snclaim`. Compílalo desde el mismo código fuente:
 
@@ -158,7 +158,7 @@ Ejecuta un daemon por cada cola y clave de relayer, y no envíes reclamaciones s
 
 Para las cuentas de la liquidación v2, `provider claim-daemon-v2` reclama una cuenta en cuanto su saldo reclamable alcanza `--threshold-rao` (1,9 α de forma predeterminada), y `--claim-now` reclama todo lo reclamable una vez al iniciar. `--v1-config` ejecuta el daemon v1 de arriba en el mismo proceso, compartiendo una sola clave de relayer. Consulta `provider claim-daemon-v2 --help` para ver sus opciones.
 
-## Reclamar tu propio UID de minero (nivel superior)
+## Reclamar un UID de minero
 
 De forma predeterminada, cada minero gana en el **pool** de su operador: se paga al UID del pool del operador, y el pool se reparte entre sus dispositivos. Una flota grande puede, en cambio, reclamar **su propio UID de minero** en la subred. Entonces los validadores ponderan ese UID directamente y la cadena le paga de forma nativa, como α en stake sobre la propia hotkey de la flota bajo su propia coldkey, en cada tempo. No hay pool, ni operador, ni reclamación en la ruta de pago.
 
@@ -174,7 +174,7 @@ Una sola conexión doméstica cuenta como más o menos un prefijo. Un UID del ni
 
 Para ver dónde estás, la página **Top 200** de ur.io muestra la puntuación y la posición estimadas de tu cuenta frente al corte, y si tus dispositivos ya están vinculados a una hotkey.
 
-### Lo que cuesta, y los riesgos
+### Costos y riesgos
 
 - **El registro quema TAO, y no se reembolsa.** La coldkey de la flota paga la quema de registro actual de la subred, 0,0005 TAO en su mínimo. Cada registro nuevo la sube aproximadamente una cuarta parte, y se reduce a la mitad aproximadamente cada 72 minutos. `provider fleet register` muestra la quema actual antes de firmar nada.
 - **Vincular cuesta gas.** Unos 263.640 de gas por dispositivo, o 0,0013 TAO a 5 gwei.

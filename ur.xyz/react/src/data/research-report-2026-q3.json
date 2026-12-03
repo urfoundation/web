@@ -16,7 +16,7 @@
       "date": "Aug 24",
       "iso": "2026-08-24",
       "kind": "gain",
-      "title": "Rebalance mobile memory and speed settings together",
+      "title": "Rebalance mobile settings",
       "stat": {
         "v": "3,967.8 → 745.0 ms",
         "l": "median Wikipedia load on the low-bar phone test"
@@ -57,7 +57,7 @@
       "iso": "2026-08-24",
       "kind": "rejected",
       "flag": "Neutral",
-      "title": "Check whether the server got slower",
+      "title": "Check server speed",
       "stat": {
         "v": "−0.05%",
         "l": "server time in a same-session, six-repetition A/B (geomean)"
@@ -82,7 +82,7 @@
       "date": "Aug 24",
       "iso": "2026-08-24",
       "kind": "mixed",
-      "title": "Find the limiter with deeper sequence queues",
+      "title": "Test deeper sequence queues",
       "stat": {
         "v": "2,552.3 → 543.7 ms",
         "l": "median Wikipedia load on a public H1 route, depth 16 → 32"
@@ -127,7 +127,7 @@
       "date": "Aug 25",
       "iso": "2026-08-25",
       "kind": "gain",
-      "title": "Send a provider’s packets as one group",
+      "title": "Group provider packets",
       "stat": {
         "v": "2.81×",
         "l": "throughput draining 16 packets (25,579 → 9,105 ns per drain)"
@@ -166,7 +166,7 @@
       "date": "Aug 25",
       "iso": "2026-08-25",
       "kind": "gain",
-      "title": "Write ready H1 frames without waiting",
+      "title": "Write ready frames immediately",
       "stat": {
         "v": "+85.2%",
         "l": "ACK-sized local TLS throughput (167.03 → 309.30 MB/s)"
@@ -201,7 +201,7 @@
       "date": "Aug 25",
       "iso": "2026-08-25",
       "kind": "recovery",
-      "title": "Stop H1 handoffs from dropping under load",
+      "title": "Stop dropped H1 handoffs",
       "stat": {
         "v": "38 / 41 / 52 Mbps",
         "l": "Fast.com on the exact-provider phone path, from about 6.1 Mbps"
@@ -256,7 +256,7 @@
       "date": "Aug 25–26",
       "iso": "2026-08-25",
       "kind": "gain",
-      "title": "Count retained memory separately from data in flight",
+      "title": "Count retained memory separately",
       "stat": {
         "v": "29.59 → 21.77 MiB",
         "l": "runtime in an exact physical replay (−26.4%)"
@@ -297,7 +297,7 @@
       "date": "Aug 26–27",
       "iso": "2026-08-26",
       "kind": "recovery",
-      "title": "Recover from poisoned exits and choose healthier providers",
+      "title": "Choose healthier providers",
       "stat": {
         "v": "92.5 Mbps",
         "l": "combined median of public H1 observations (47/100/110, then 68/85/130)"
@@ -344,7 +344,7 @@
       "date": "Aug 27",
       "iso": "2026-08-27",
       "kind": "gain",
-      "title": "Share UDP readiness and idle handling on providers",
+      "title": "Share UDP handling",
       "stat": {
         "v": "621 → 242",
         "l": "goroutines on the provider host (−61%)"
@@ -385,7 +385,7 @@
       "date": "Sep 4",
       "iso": "2026-09-04",
       "kind": "groundwork",
-      "title": "Bound the TCP inbound handoff",
+      "title": "Bound TCP inbound handoff",
       "stat": null,
       "meaning": "A correctness and recovery milestone. The campaign set no new baseline, so no speed gain is inferred.",
       "index": 9,
@@ -410,7 +410,7 @@
       "date": "Sep 9–11",
       "iso": "2026-09-09",
       "kind": "recovery",
-      "title": "Remove the flight-gate collapse on mixed routes",
+      "title": "Remove flight-gate collapse",
       "stat": {
         "v": "2.5 → 18.5 Mbps",
         "l": "stock vs merged in the mixed loss/100 TCP cell"
@@ -479,7 +479,7 @@
       "date": "Sep 13",
       "iso": "2026-09-13",
       "kind": "mixed",
-      "title": "Match provider socket buffers to kernel autotuning",
+      "title": "Match kernel autotuning",
       "stat": {
         "v": "4.63× / −20.8%",
         "l": "paired throughput at an artificial 1 MiB floor, then at the realistic 32 MiB policy"
@@ -516,7 +516,7 @@
       "date": "Sep 14",
       "iso": "2026-09-14",
       "kind": "gain",
-      "title": "Size delivery windows to what is actually delivered",
+      "title": "Size windows by delivery",
       "stat": {
         "v": "68.4 → 84.6 Mbps",
         "l": "in-process download, 12 interleaved pairs (ratio 1.233, 95% CI 1.064–1.306)"
@@ -561,7 +561,7 @@
       "date": "Sep 14–19",
       "iso": "2026-09-14",
       "kind": "groundwork",
-      "title": "Scale budgets with the target and share one accounting root",
+      "title": "Scale budgets with target",
       "stat": null,
       "meaning": "Lets larger profiles use spare headroom without losing track of old owners. Architecture, not a measured speed gain.",
       "index": 14,
@@ -587,7 +587,7 @@
       "iso": "2026-09-16",
       "kind": "gain",
       "flag": "Milestone",
-      "title": "Reach gigabit-class throughput with adaptive windows",
+      "title": "Adaptive gigabit-class windows",
       "stat": {
         "v": "939–942 Mbps",
         "l": "useful TCP payload sustained after startup, on a local TCP path with 1-Gbps service"
@@ -629,7 +629,7 @@
       "date": "Sep 17",
       "iso": "2026-09-17",
       "kind": "gain",
-      "title": "Choose a compact delivery history for each service",
+      "title": "Compact delivery histories",
       "stat": {
         "v": "360 B",
         "l": "per service for the six-entry shape kept; the rejected 64-entry shape needed 3,608 B"
@@ -654,7 +654,7 @@
       "date": "Sep 20",
       "iso": "2026-09-20",
       "kind": "recovery",
-      "title": "Count congestion-blocked P2P sends as service evidence",
+      "title": "Count blocked P2P sends",
       "stat": {
         "v": "383 → 468 of 468",
         "l": "synthetic fixed-offer admissions at 50 µs write service"
@@ -689,7 +689,7 @@
       "iso": "2026-09-20",
       "kind": "rejected",
       "flag": "Rejected",
-      "title": "Reject lower Go memory soft limits",
+      "title": "Reject lower memory limits",
       "stat": {
         "v": "280.20 → 180.67 Mbps",
         "l": "local echo when the soft limit went from 32 to 24 MiB"
@@ -718,7 +718,7 @@
       "date": "Sep 19–21",
       "iso": "2026-09-19",
       "kind": "observation",
-      "title": "A phone run passes a scoped 24 MiB check",
+      "title": "Scoped phone memory check",
       "stat": {
         "v": "22.55 MiB",
         "l": "sampled peak in a scoped physical H1 run"
@@ -766,7 +766,7 @@
       "date": "Sep 21",
       "iso": "2026-09-21",
       "kind": "gain",
-      "title": "Allocate less per packet and shrink mobile log buffers",
+      "title": "Allocate less per packet",
       "stat": {
         "v": "49.33 → 23.88 ns",
         "l": "appending to an existing packet group, now with no allocations"
@@ -809,7 +809,7 @@
       "date": "Sep 22",
       "iso": "2026-09-22",
       "kind": "gain",
-      "title": "H1+: a leaner carrier inside H1",
+      "title": "H1+: a leaner carrier",
       "stat": {
         "v": "+32.35% / +18.68% / +36.31%",
         "l": "upload, download and duplex throughput in the paired local cohort"
@@ -847,7 +847,7 @@
       "date": "Sep 22",
       "iso": "2026-09-22",
       "kind": "gain",
-      "title": "Give single frames a faster path in the Framer",
+      "title": "Faster single-frame path",
       "stat": {
         "v": "+101.65%",
         "l": "paired TLS upload throughput (2,378.50 → 4,795.79 Mbps)"
@@ -883,7 +883,7 @@
       "date": "Sep 22–23",
       "iso": "2026-09-22",
       "kind": "gain",
-      "title": "Carry device RPC over FramerXL, then reuse descriptors",
+      "title": "Device RPC over FramerXL",
       "stat": {
         "v": "142 → 107 µs",
         "l": "median 64 KiB forward RPC (p95 304.40 → 242.83 µs)"
@@ -942,7 +942,7 @@
       "date": "Sep 23",
       "iso": "2026-09-23",
       "kind": "mixed",
-      "title": "Dispatch short bursts directly and fix an overconfident estimate",
+      "title": "Dispatch short bursts directly",
       "stat": {
         "v": "1,499.17 → 1,718.06 Mbps",
         "l": "virtual-time SDK duplex median (+14.6%), with one phase 4.1% slower"
@@ -967,7 +967,7 @@
       "date": "Sep 25–26",
       "iso": "2026-09-25",
       "kind": "mixed",
-      "title": "Test shorter retransmission caps and UDP without ACKs",
+      "title": "Test shorter retransmission caps",
       "stat": {
         "v": "≈18.7% / ≈64.1%",
         "l": "faster recovery after six and ten drops with a 2 s cap (240/240 streams correct)"
@@ -992,7 +992,7 @@
       "date": "Sep 30",
       "iso": "2026-09-30",
       "kind": "groundwork",
-      "title": "Adopt larger memory profiles and stop early Android trims",
+      "title": "Adopt larger memory profiles",
       "stat": {
         "v": "64 / 32 MiB",
         "l": "Android and iOS admission budgets, up from 28 and 20 MiB"
@@ -1021,7 +1021,7 @@
       "date": "Oct 2–5",
       "iso": "2026-10-02",
       "kind": "recovery",
-      "title": "Repair NAT-stage custody so uploads finish",
+      "title": "Repair NAT-stage custody",
       "stat": {
         "v": "6/6",
         "l": "exact 32 MiB H1 upload streams, default and mobile, three fresh processes each"
@@ -1051,7 +1051,7 @@
       "date": "Oct 7–10",
       "iso": "2026-10-07",
       "kind": "groundwork",
-      "title": "Repair how loaded H1 traffic is measured",
+      "title": "Repair loaded H1 measurement",
       "stat": null,
       "meaning": "The measurement improved, not the product’s score: replies settle by their own deadlines and every one counts.",
       "index": 29,
@@ -1072,7 +1072,7 @@
       "date": "Oct 14",
       "iso": "2026-10-14",
       "kind": "groundwork",
-      "title": "Give each device owner its own low-memory policy",
+      "title": "Per-owner low-memory policies",
       "stat": null,
       "meaning": "An explicit 32 MiB policy per owner, which is not a server memory cap. Policy correctness, with no speed claim.",
       "index": 30,
@@ -1097,7 +1097,7 @@
       "date": "Oct 16–18",
       "iso": "2026-10-16",
       "kind": "gain",
-      "title": "Correct H1 memory claims and make admission allocation-free",
+      "title": "Correct H1 memory claims",
       "stat": {
         "v": "128 B → 16 B",
         "l": "per canceled write on one route, 2 → 1 allocations"
@@ -1130,7 +1130,7 @@
       "date": "Oct 19",
       "iso": "2026-10-19",
       "kind": "gain",
-      "title": "Release finished readers in gVisor TCP",
+      "title": "Release finished gVisor readers",
       "stat": {
         "v": "7.86 → 0.54 MiB",
         "l": "warm-heap spread in one matched race diagnostic (−93.1%)"
@@ -1165,7 +1165,7 @@
       "date": "Oct 20–21",
       "iso": "2026-10-20",
       "kind": "groundwork",
-      "title": "Keep busy channels and native input from blocking each other",
+      "title": "Prevent channel-input blocking",
       "stat": null,
       "meaning": "Correctness and regression coverage. It is not a measured fix for the pauses seen on real devices.",
       "index": 33,
@@ -1186,7 +1186,7 @@
       "date": "Oct 21",
       "iso": "2026-10-21",
       "kind": "recovery",
-      "title": "Turn off extra application pacing",
+      "title": "Disable extra pacing",
       "stat": {
         "v": "63.078 → 3.159 s",
         "l": "slowest first byte: pacing on stopped after 49 pages, pacing off finished 100/100"
@@ -1219,7 +1219,7 @@
       "date": "Oct 21–23",
       "iso": "2026-10-21",
       "kind": "groundwork",
-      "title": "Back off provider discovery instead of retrying blindly",
+      "title": "Back off provider discovery",
       "stat": null,
       "meaning": "Control-plane load and availability work, separate from the packet pacing above. No measured speed gain.",
       "commits": [
@@ -1246,7 +1246,7 @@
       "date": "Oct 22",
       "iso": "2026-10-22",
       "kind": "observation",
-      "title": "Check single hosted phone-profile cells",
+      "title": "Check hosted phone profiles",
       "stat": {
         "v": "28.54 / 32 MiB",
         "l": "peak in a Wi-Fi iOS-profile cell, with a Fast median of 13 Mbps"
@@ -1285,7 +1285,7 @@
       "date": "Oct 24",
       "iso": "2026-10-24",
       "kind": "recovery",
-      "title": "Pick providers by service health and fix SYN custody",
+      "title": "Provider health, SYN custody",
       "stat": {
         "v": "5.675 → 3.566 s",
         "l": "first byte of page 1 in one combined recovery replay"
@@ -1436,7 +1436,7 @@
       "title": "Profile and measure the actual owners",
       "text": "Go allocation/heap/goroutine investigations, packet-root accounting, queue high-water/drop counters, GC cycles/CPU and process measurements distinguished live payload, free-list retention, allocator slack, goroutine topology and stale references. Memory measurements kept heap, Go runtime, RSS and iOS kernel footprint separate. Source-level capacity arithmetic was checked against actual retained roots.",
       "key": "owners",
-      "heading": "Find out what actually holds the memory",
+      "heading": "Find the memory owners",
       "plain": "Split memory and time by what actually owns them before changing anything, so a fix targets what is really there.",
       "seen": [
         6,
@@ -1450,7 +1450,7 @@
       "title": "Find the limiting boundary, not merely the slow request",
       "text": "Packet/ACK lineage, per-lane resend and cumulative/selective ACK counters, TCP/TLS/request timing, provider selection receipts and browser CDP/NavigationTiming located pauses before admission, during carrier/queue transit, at TCP establishment or in DNS. Missing instrumentation was classified as unknown, not proof of a zero or a stall.",
       "key": "boundary",
-      "heading": "Find where the time goes",
+      "heading": "Find the time",
       "plain": "Trace a slow request stage by stage to find where the time goes. A stage with no instrumentation is unknown, not zero.",
       "seen": [
         2,
@@ -1478,7 +1478,7 @@
       "title": "Use ablations and negative controls",
       "text": "Change only pacing, only drains, only window sizing, only allocation ownership or only a buffer rule. Keep failed candidates and compare against old behavior. Examples include the failed drain-only browsing treatment, the root-depth increase that removed drops without increasing speed, and the socket change that helped a synthetic floor but hurt a realistic profile.",
       "key": "ablation",
-      "heading": "Change one thing at a time",
+      "heading": "Change one thing",
       "plain": "Change one factor at a time against the old behavior, and keep the treatments that failed in the record.",
       "seen": [
         34,
@@ -1521,7 +1521,7 @@
       "title": "Treat evidence validity as part of the test",
       "text": "Preserve useful-byte hashes, exact attempt counts, failed/calibration-invalid rows, source/toolchain identities and raw artifacts. Join background workers and process groups before final memory accounting. Do not force GC to create a steady-memory pass, silently extend deadlines, discard bad providers after seeing results, or compare only successful tail samples. CPU reductions are energy hypotheses until actual energy is measured.",
       "key": "validity",
-      "heading": "Keep every result, failures included",
+      "heading": "Keep every result",
       "plain": "Keep every attempt, failed and invalid runs included, check the bytes delivered, and never drop bad runs to improve a median.",
       "seen": [
         19,
@@ -1873,17 +1873,17 @@
       },
       {
         "meter": "bulk",
-        "headline": "Full speed for streams and downloads",
+        "headline": "Full-speed downloads",
         "body": "Adaptive windows took a local TCP path to gigabit-class delivery, 939–942 Mbps sustained, and the controlled H1 phone path recovered from about 6.1 Mbps to Fast.com runs of 38, 41 and 52 Mbps."
       },
       {
         "meter": "path",
-        "headline": "Encrypted traffic that costs less work",
+        "headline": "Encryption with less work",
         "body": "The carriers that move encrypted traffic do less work per packet: grouped sends 2.81×, the Framer’s single-frame path 2.02×, H1+ 1.19–1.36×, each measured alone; adaptive windows (≈4.73× in their model) keep a fast path full."
       },
       {
         "meter": "memory",
-        "headline": "Light enough for a phone",
+        "headline": "Light on phones",
         "body": "A phone gives the network a small memory budget, 32 MiB in the iOS profile and 64 MiB on Android. Fixes like the retained-byte accounting (−26.4%) keep the work inside it."
       },
       {
@@ -1896,7 +1896,7 @@
   },
   "milestone": {
     "eyebrow": "Milestone",
-    "headline": "Gigabit-class throughput with adaptive windows",
+    "headline": "Gigabit-class adaptive windows",
     "lede": "Adaptive window resizing took the network’s local TCP path to gigabit-class delivery: 939–942 Mbps of useful payload, sustained after startup on a path with 1-Gbps service, and about 942–943 Mbps in larger-buffer controls. It replaced a fixed window with one sized to what is actually delivered, and repaired the feedback that keeps a fast path full.",
     "scope": "It is host-local evidence, not a claim that every phone or public provider delivers gigabit service. Window resizing is still on by default: turning off the extra pacing in October did not remove it.",
     "stats": [

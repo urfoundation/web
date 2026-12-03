@@ -56,7 +56,7 @@ export default {
             metaDescription: 'Presentamos la Network Capacity Reserve, que retiene el excedente de emisiones para financiar la capacidad que necesitan los operadores de UR.',
         },
         'apex-competition': {
-            title: 'Competición de enrutamiento UR x Apex',
+            title: 'Competición de enrutamiento Apex',
             headline: 'UR (SN25) lanza una competición abierta en Apex (SN1)',
             summary: 'Una competición abierta en Apex (SN1), gestionada por Macrocosmos, para mejorar los algoritmos de enrutamiento y de emparejamiento de proveedores en los que se basa la red UR.',
             description: 'UR (SN25) abre su problema de enrutamiento y emparejamiento de proveedores a la comunidad investigadora de Bittensor mediante una competición abierta en Apex (SN1), gestionada por Macrocosmos.',

@@ -1,14 +1,14 @@
 ---
-title: UR 矿工与 Orchid 提供者对比 | UR
+title: UR 矿工与 Orchid | UR
 description: 将 Bittensor SN25 上的 UR 矿工与 Orchid 提供者对比：你运行什么、奖励如何确定、质押、开源以及你承载谁的流量。
 published: 2026-11-18
 ---
 
-# UR 矿工与 Orchid 提供者对比
+# UR 矿工与 Orchid 对比
 
 事实核查于 2026-11-18。
 
-本页只比较机制：不提供任一网络的收益数字、预测或代币价格。Orchid 的事实来自 [Orchid 文档](https://docs.orchid.com/en/latest/)、[Orchid 代码仓库](https://github.com/OrchidTechnologies/orchid)和 [Orchid 隐私政策](https://www.orchid.com/privacy-policy)。关于 UR 的事实来自[如何运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。另请参阅[所有网络对比](/docs/compare)。[挖矿 Bittensor SN25](/miners)在一处介绍了 UR 这一方。
+本页只比较机制：不提供任一网络的收益数字、预测或代币价格。Orchid 的事实来自 [Orchid 文档](https://docs.orchid.com/en/latest/)、[Orchid 代码仓库](https://github.com/OrchidTechnologies/orchid)和 [Orchid 隐私政策](https://www.orchid.com/privacy-policy)。关于 UR 的事实来自[运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。另请参阅[所有网络对比](/docs/compare)。[挖矿 Bittensor SN25](/miners)在一处介绍了 UR 这一方。
 
 ## 并列对比
 
@@ -35,7 +35,7 @@ Orchid 是一个 VPN 提供者市场，而不是住宅带宽共享应用。提�
 - **明确的许可证：** 代码仓库采用 AGPL-3.0。
 - **数据处理说明清楚：** Orchid 的隐私政策称其不收集个人数据。
 
-## 选择 UR 你要放弃什么
+## 你要放弃什么
 
 - 命令行设置、开放端口，以及一份签名的 Bittensor 钱包声明。
 - 每个周期结束后领取，并使用持有少量 TAO 用作 gas 的中继密钥提交。

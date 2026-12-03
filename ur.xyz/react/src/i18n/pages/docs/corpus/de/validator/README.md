@@ -2,7 +2,7 @@
 description: Den aktuellen SN25-Validator installieren und betreiben, Schlüssel und Produktionskonfiguration bereitstellen, Validierung überwachen und native Validator-Belohnungen abheben.
 ---
 
-# So betreibst du einen Validator
+# Einen Validator betreiben
 
 Der UR-Validator läuft auf **Bittensor SN25, netuid 25**. Der aktuelle [`sn/validator`](https://github.com/urfoundation/sn/tree/main/validator) misst Provider über `/verify`-Trails, bewahrt signierte Evidenz auf und reicht die daraus folgenden Miner-Gewichte über natives Commit-Reveal ein. Ein einziger `validator`-Prozess erledigt sowohl die Messung als auch das Einreichen der Gewichte.
 
@@ -10,7 +10,7 @@ Validatoren verdienen **native Bittensor-Dividenden**. Sie sind getrennt von den
 
 Dieser Leitfaden behandelt einen SN25-Validator. Ein **Root-Validator auf netuid 0** hat eine eigene Registrierung, einen eigenen Betrieb und eigene Korb-Claims; eine Registrierung auf Root startet keine UR-Validierung. Die anderen Rollen von UR beschreiben der [Miner-Leitfaden](/docs/miner) und der [Leitfaden für Netzbetreiber](/docs/operator).
 
-## Was brauchst du, bevor du beginnst?
+## Bevor du beginnst
 
 Du brauchst einen Linux-Host, einen gedeckten Bittensor-Coldkey, einen registrierten SN25-Hotkey mit Validator-Permit und eine bereitgestellte schema-3-Produktionskonfiguration für das Deployment, dem du beitreten willst:
 
@@ -70,7 +70,7 @@ Das erzeugt `/var/lib/ur-validator/hotkey.seed` und für jeden Betreiber ein `no
 
 Die Form von `init` mit Zustandsverzeichnis funktioniert, bevor eine Produktionskonfiguration existiert. Wenn du den registrierten Hotkey bereits betreibst, stelle seinen vorhandenen Seed bereit, statt eine andere Identität zu erzeugen. Die Seed-Datei des Hotkeys akzeptiert 32 rohe Bytes oder 64 Hexadezimalzeichen, mit optionalem Präfix `0x`. Behalte die Client-Seed-Dateien pro Betreiber in ihrer erzeugten Form. Übergib Seed-Material nicht als Shell-Argument und lege es nicht in die YAML-Konfiguration.
 
-## 3. In SN25 registrieren und staken
+## 3. Registrieren und staken
 
 Installiere auf deinem **Coldkey-Wallet-Rechner** die aktuelle Bittensor CLI nach ihrer [offiziellen Installationsanleitung](https://www.bittensor.com/docs/quickstart). Die folgenden Beispiele verwenden die aktuellen Befehle von v11; prüfe `btcli --version` und den [Migrationsleitfaden](https://www.bittensor.com/docs/migration), wenn deine Installation ältere `--wallet.name`-Flags hat.
 
@@ -128,7 +128,7 @@ Für einen anderen Betreiber verwende dessen tatsächliche API und dessen tatsä
 
 Die Konfiguration jedes Betreibers nennt `network_jwt_file`, `client_jwt_file` und `client_key_seed_file`. Das Client-JWT ist an den ursprünglichen Client-Schlüssel und die ursprüngliche Identität gebunden. Eine Produktionskonfiguration kann die erste Registrierung ausdrücklich mit `allow_client_registration: true` erlauben; ohne diese signierte Erlaubnis stelle die vorhandenen Client-Zugangsdaten bereit. Eine nicht unterstützte Registrierungs-API, eine fehlende Anmeldung oder eine nicht passende Identität können die Messung im Wartezustand lassen. Bewahre bei der Wiederherstellung der Authentifizierung die vorhandene Identität.
 
-## 5. Produktionskonfiguration und Evidenz bereitstellen
+## 5. Konfiguration und Evidenz bereitstellen
 
 Verwende die vollständige genehmigte `release.yml`, keine von Hand bearbeitete Version einer signierten Konfiguration. Das Folgende ist die Eingabe-Checkliste für die aktuelle [`ReleaseConfig`](https://github.com/urfoundation/sn/blob/main/validator/config.go):
 
@@ -177,7 +177,7 @@ Halte die Pfade beim Einrichten stabil. Relative Pfade werden relativ zum Konfig
 
 Das sind Beispielpfade, kein Ersatz für die Pfade in deinem genehmigten Paket. Private Dateien brauchen geschützte Eigentümerschaft und Berechtigungen; Verzeichnisse des Protokollzustands müssen den vorbereiteten dauerhaften Speicher verwenden. Leere Verzeichnisse anzulegen bereitet allein keine Versuchsjournale vor und ersetzt nicht ihren aufbewahrten Verlauf. Lege die Fortschrittsdatei außerhalb aller Protokollzustands-, Schlüssel-, Zugangsdaten- und Evidenzverzeichnisse ab, in einem vorhandenen übergeordneten Verzeichnis, das für Gruppe und andere nicht beschreibbar ist.
 
-## 6. Den Validator betreiben und überwachen
+## 6. Betreiben und überwachen
 
 Setze die **unabhängig akzeptierte SHA-256** der Deklaration der dauerhaften Volumes; ersetze sie nicht durch einen frisch berechneten Hash, um eine Abweichung zu umgehen. Prüfe die vorbereiteten Verzeichnisse vor dem Start:
 
@@ -215,7 +215,7 @@ Beobachte stderr und den in der Größe begrenzten [Fortschrittseintrag](https:/
 
 Das Warten auf eine Epoche kann normal sein; ein frischer Heartbeat allein belegt keine erfolgreiche Validierung. Das aktuelle `validator status --config` lehnt Schema 3 ab, also verwende für diesen Produktionsweg den Fortschrittseintrag, die Dienst-Logs und native Chain-Abfragen. Ohne `--config` ist `validator run` ein Alt-Modus, der nur misst, und schreibt nie Release-Gewichte.
 
-### Jeden gelisteten Betreiber ohne Gewichte messen
+### Ohne Gewichte messen
 
 `validator run --all-operators` misst jeden Betreiber der veröffentlichten Betreiberliste und schreibt nie Gewichte. Jeder Betreiber hat seinen eigenen Zustand unter `<state_dir>/operators/<domain>/`: das Token `jwt`, den Messschlüssel `.validator.key` und das Client-JWT `.validator.jwt`. Das Einzelbetreiber-`<state_dir>/.validator.key` und `~/.urnetwork/jwt` werden nicht verwendet.
 

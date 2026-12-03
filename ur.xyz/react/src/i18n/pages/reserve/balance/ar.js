@@ -151,7 +151,7 @@ export default {
             committed: "الملتزم به",
             unallocated: "غير المخصّص",
         },
-        heading: "أين يذهب مخصّص المُعدِّنين",
+        heading: "مخصّص المُعدِّنين",
         emission: {
             title: "إصدار SN25",
             owner: "مالك الشبكة الفرعية",

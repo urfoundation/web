@@ -1,5 +1,5 @@
 ---
-title: 带宽共享网络对比：矿工视角 | UR
+title: 带宽共享网络对比 | UR
 description: 将 UR 矿工与 Mysterium、Grass、Sentinel、Orchid、Honeygain 和 Pawns.app 对比：你运行什么、奖励如何确定、支付方式、开源情况与授权同意。
 published: 2026-11-18
 ---
@@ -10,7 +10,7 @@ published: 2026-11-18
 
 本页把 UR 矿工（Bittensor SN25）与其他为共享网络连接或运行节点而付费的网络放在一起比较。本页只比较机制，不给出任何网络（包括 UR）的收益数字、预测、收益率或代币价格。每一行都来自该项目自己的网站、文档、条款或代码仓库，并在其页面上附有链接。如果项目自己的页面没有说明某项内容，表格中会写“未见文档说明”。
 
-关于 UR 的每一项事实都来自[如何运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。[UR 矿工页面](/miners)在一处讲清了 UR 的角色。
+关于 UR 的每一项事实都来自[运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。[UR 矿工页面](/miners)在一处讲清了 UR 的角色。
 
 ## 概览
 
@@ -38,7 +38,7 @@ published: 2026-11-18
 
 Honeygain 和 Pawns.app 在这里没有单独的页面。它们的事实来自 [Honeygain 的条款](https://www.honeygain.com/terms-of-use/)和[隐私政策](https://www.honeygain.com/privacy-policy/)，以及 [Pawns.app 的条款](https://pawns.app/terms-of-use/)和[隐私政策](https://pawns.app/privacy-policy/)。
 
-## 选择 UR 你要放弃什么
+## 你要放弃什么
 
 - **设置需要使用命令行。** 你需要安装程序、开放端口，并用 Bittensor 钱包签署一份声明。以应用为主的网络要求更少。
 - **你需要一个 Bittensor coldkey，领取需要多个步骤。** 奖励按周期计算，在主网上约为一周，周期结束后再领取，并需要一个持有少量 TAO 用作 gas 的中继密钥。

@@ -227,6 +227,6 @@ Um den Zustand statt in einem Volume in einem Ordner auf dem Host zu halten, gib
 
 `docker exec urnetwork bringyour-provider status` zeigt, ob er angemeldet und verbunden ist; `docker exec urnetwork bringyour-provider doctor` prüft außerdem, ob das Zustandsverzeichnis den Container überdauert, sowie DNS, die Verbindung und die Uhr, und sagt, wenn ein neueres Release erschienen ist. Der Extender braucht die veröffentlichten Ports des Containers; siehe [Einen Extender betreiben](/docs/miner/extender#docker). Ein Container aktualisiert sich nie selbst; siehe [Updates](/docs/miner/updates#docker).
 
-## Ein Binary von deinem Betreiber
+## Das Binary deines Betreibers
 
 Du kannst auch ein `provider`-Binary ausführen, das dein Betreiber aus dem Quellcode desselben Releases baut.

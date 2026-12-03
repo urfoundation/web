@@ -1,10 +1,10 @@
 ---
-title: UR-Miner vs. Orchid-Provider im Vergleich | UR
+title: UR-Miner vs. Orchid | UR
 description: Ein UR-Miner auf Bittensor SN25 neben einem Orchid-Provider: was du betreibst, wie Belohnungen festgelegt werden, Staking, Open Source, wessen Verkehr.
 published: 2026-11-18
 ---
 
-# UR-Miner vs. Orchid-Provider
+# UR-Miner vs. Orchid
 
 Fakten geprüft am 2026-11-18.
 
@@ -35,7 +35,7 @@ Orchid ist ein Marktplatz von VPN-Providern, keine App zum Teilen privater Ansch
 - **Eine angegebene Lizenz:** Das Repository steht unter AGPL-3.0.
 - **Datenumgang klar benannt:** Die Datenschutzerklärung von Orchid sagt, es würden keine personenbezogenen Daten erfasst.
 
-## Worauf du bei UR verzichtest
+## Worauf du verzichtest
 
 - Eine Einrichtung per Kommandozeile, offene Ports und eine signierte Bittensor-Wallet-Erklärung.
 - Beanspruchen nach dem Ende jeder Epoche, eingereicht mit einem Relayer-Schlüssel, der ein wenig TAO für Gas hält.

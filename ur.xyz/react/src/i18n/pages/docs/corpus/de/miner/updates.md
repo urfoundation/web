@@ -3,7 +3,7 @@ published: 2026-10-21
 description: Updates des UR-Miners: wie Installer und Miner-Dienst ihn aktualisieren, wie du Updates änderst oder abschaltest, bei einer Version bleibst und Docker aktualisierst.
 ---
 
-# Den Miner aktuell halten
+# Den Miner aktualisieren
 
 Neue Miner-Releases beheben Probleme und halten deinen Miner mit dem Netzwerk kompatibel, daher betreibst du am besten das neueste. Wenn du einen [Installer](/docs/miner/install#the-installers) benutzt hast oder `provider setup` den Hintergrunddienst hast installieren lassen, musst du nichts tun: Der Miner wird automatisch aktualisiert.
 
@@ -26,7 +26,7 @@ urnet-tools version
 urnet-tools update
 ```
 
-### Automatische Updates ändern oder abschalten
+### Automatische Updates ändern
 
 Automatische Updates sind standardmäßig eingeschaltet, und wir empfehlen, sie eingeschaltet zu lassen. Um zu sehen, ob sie eingeschaltet sind und wie oft sie prüfen:
 
@@ -61,7 +61,7 @@ Schalte dann automatische Updates mit `urnet-tools auto-update off` ab, sonst br
 
 ## Automatische Updates (provider-Dienst)
 
-> **Diese Updates haben seit 2026.10.22 kein Release mehr installiert.** Sobald das erste Release nach dem 11. November 2026 erschienen ist, aktualisiere einmal von Hand, wie es der Hinweis oben auf [So betreibst du einen Miner](/docs/miner) erklärt. Von da an funktionieren sie wie hier beschrieben.
+> **Diese Updates haben seit 2026.10.22 kein Release mehr installiert.** Sobald das erste Release nach dem 11. November 2026 erschienen ist, aktualisiere einmal von Hand, wie es der Hinweis oben auf [Einen Miner betreiben](/docs/miner) erklärt. Von da an funktionieren sie wie hier beschrieben.
 
 Der [Hintergrunddienst](/docs/miner/run#with-provider-service), den `provider setup` oder `provider service install` einrichtet, hält den Miner ebenfalls aktuell. Er prüft die [Release-Seite von build](https://github.com/urnetwork/build/releases) alle 6 Stunden: unter Linux ab 15 Minuten nach dem Start des Computers, plus bis zu einer Stunde zufälliger Verzögerung; unter macOS ab der Anmeldung; unter Windows ab 15 Minuten nach der Anmeldung, plus bis zu einer Stunde zufälliger Verzögerung. Nach einem Release wartet jeder Miner seinen eigenen zufälligen Anteil von 16 Stunden, sodass jeder Miner es innerhalb eines Tages hat, ohne dass alle gleichzeitig neu starten.
 
@@ -75,7 +75,7 @@ provider update --status   # automatic update settings and the last check
 
 Der Ordner des Programms muss für den Benutzer des Dienstes beschreibbar sein; `provider doctor` prüft das. Ein Miner, den ein Installer eingerichtet hat, aktualisiert sich weiterhin über `urnet-tools`, und `provider update` führt das für dich aus.
 
-### Die eigenen Updates des Miners abschalten
+### Updates des Miners abschalten
 
 Automatische Updates sind standardmäßig eingeschaltet, und wir empfehlen, sie eingeschaltet zu lassen. Um sie aus- und wieder einzuschalten:
 

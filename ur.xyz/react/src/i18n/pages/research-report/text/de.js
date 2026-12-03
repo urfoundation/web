@@ -15,15 +15,15 @@ export default {
                 body: 'Die mediane Ladezeit von Wikipedia sank von 2.552,3 bzw. 3.967,8 ms am 24. Aug. auf 545,7 ms in der neuesten Zelle am Telefon, eine historische Beobachtung und kein A/B.',
             },
             bulk: {
-                headline: 'Volle Geschwindigkeit für Streams und Downloads',
+                headline: 'Downloads mit voller Geschwindigkeit',
                 body: 'Adaptive Fenster brachten einen lokalen TCP-Pfad auf eine Auslieferung der Gigabit-Klasse, 939–942 Mbps dauerhaft, und der kontrollierte H1-Pfad am Telefon erholte sich von etwa 6,1 Mbps auf Fast.com-Läufe mit 38, 41 und 52 Mbps.',
             },
             path: {
-                headline: 'Verschlüsselter Verkehr, der weniger Arbeit kostet',
+                headline: 'Verschlüsselung mit weniger Arbeit',
                 body: 'Die Carrier, die verschlüsselten Verkehr transportieren, leisten pro Paket weniger Arbeit: gruppiertes Senden 2,81×, der Einzelframe-Pfad des Framers 2,02×, H1+ 1,19–1,36×, jeweils einzeln gemessen; adaptive Fenster (≈4,73× in ihrem Modell) halten einen schnellen Pfad gefüllt.',
             },
             memory: {
-                headline: 'Leicht genug für ein Telefon',
+                headline: 'Leicht auf Telefonen',
                 body: 'Ein Telefon gibt dem Netzwerk ein kleines Speicherbudget, 32 MiB im iOS-Profil und 64 MiB unter Android. Fixes wie die Zählung gehaltener Bytes (−26,4%) halten die Arbeit darin.',
             },
             fixed: {
@@ -52,7 +52,7 @@ export default {
     ],
     milestone: {
         eyebrow: 'Meilenstein',
-        headline: 'Durchsatz der Gigabit-Klasse mit adaptiven Fenstern',
+        headline: 'Adaptive Fenster der Gigabit-Klasse',
         lede: 'Die adaptive Fenstergrößenanpassung brachte den lokalen TCP-Pfad des Netzwerks auf eine Auslieferung der Gigabit-Klasse: 939–942 Mbps Nutzdaten, dauerhaft nach dem Anlauf auf einem Pfad mit 1-Gbps-Anschluss, und etwa 942–943 Mbps in Kontrollen mit größeren Puffern. Sie ersetzte ein festes Fenster durch eines, das sich am tatsächlich Gelieferten bemisst, und reparierte die Rückmeldung, die einen schnellen Pfad gefüllt hält.',
         scope: 'Das ist ein Beleg lokal auf dem Host, keine Behauptung, dass jedes Telefon oder jeder öffentliche Provider einen Gigabit-Dienst liefert. Die Fenstergrößenanpassung ist weiterhin standardmäßig an: Das Abschalten des zusätzlichen Pacings im Oktober hat sie nicht entfernt.',
         caption: 'Der Host-TCP-Pfad, Upload mit 100 ms und acht Flows: 626,2 Mbps in der ersten gemessenen Sekunde, dann 939–942 Mbps in jeder der nächsten neun; das Zehn-Sekunden-Mittel lag bei 908,9 Mbps. Die Anlaufsekunde bleibt im Protokoll und ist nicht die stetige Rate.',
@@ -503,7 +503,7 @@ export default {
     },
     methods: {
         owners: {
-            heading: 'Herausfinden, was den Speicher tatsächlich hält',
+            heading: 'Die Speicherbesitzer finden',
             plain: 'Speicher und Zeit nach ihren tatsächlichen Besitzern aufteilen, bevor etwas geändert wird, damit ein Fix trifft, was wirklich da ist.',
             title: 'Die tatsächlichen Besitzer profilieren und messen',
             text: 'Untersuchungen von Go-Allokationen/Heap/Goroutinen, die Zählung von Paketwurzeln, Höchststands-/Verlustzähler von Queues, GC-Zyklen/CPU und Prozessmessungen unterschieden lebende Nutzdaten, Rückhalt in Freilisten, Verschnitt des Allokators, die Topologie der Goroutinen und veraltete Referenzen. Speichermessungen hielten Heap, Go-Runtime, RSS und den Kernel-Footprint unter iOS getrennt. Die Kapazitätsrechnung auf Quelltextebene wurde gegen die tatsächlich gehaltenen Wurzeln geprüft.',
@@ -527,7 +527,7 @@ export default {
             alt: 'Drei Läufe des alten Codes auf einer festen Uhr scheitern am selben Tick; der Fix besteht an diesem Tick.',
         },
         ablation: {
-            heading: 'Eine Sache nach der anderen ändern',
+            heading: 'Nur eine Sache ändern',
             plain: 'Einen Faktor nach dem anderen gegen das alte Verhalten ändern und die gescheiterten Varianten im Protokoll behalten.',
             title: 'Ablationen und Negativkontrollen nutzen',
             text: 'Nur das Pacing ändern, nur die Drains, nur die Fensterbemessung, nur den Besitz von Allokationen oder nur eine Pufferregel. Gescheiterte Kandidaten behalten und mit dem alten Verhalten vergleichen. Beispiele sind die gescheiterte Browsing-Variante nur mit Drain, die Erhöhung der Wurzeltiefe, die Verluste beseitigte, ohne die Geschwindigkeit zu erhöhen, und die Socket-Änderung, die einer synthetischen Untergrenze half, aber einem realistischen Profil schadete.',
@@ -551,7 +551,7 @@ export default {
             alt: 'Zwei Läufe identischen Codes bestimmen ein Rauschband; ein Kandidat liegt darin, ein anderer darüber hinaus.',
         },
         validity: {
-            heading: 'Jedes Ergebnis behalten, Fehlschläge eingeschlossen',
+            heading: 'Jedes Ergebnis behalten',
             plain: 'Jeden Versuch behalten, gescheiterte und ungültige Läufe eingeschlossen, die ausgelieferten Bytes prüfen und nie schlechte Läufe weglassen, um einen Median zu verbessern.',
             title: 'Die Gültigkeit der Belege als Teil des Tests behandeln',
             text: 'Hashes der Nutzbytes, exakte Versuchszahlen, gescheiterte/kalibrierungsungültige Zeilen, Identitäten von Quelltext/Toolchain und Rohartefakte bewahren. Hintergrund-Worker und Prozessgruppen vor der abschließenden Speicherzählung zusammenführen. Keine GC erzwingen, um einen Durchgang mit stetigem Speicher herzustellen, keine Fristen stillschweigend verlängern, schlechte Provider nicht verwerfen, nachdem die Ergebnisse bekannt sind, und nicht nur erfolgreiche Stichproben vom Ende vergleichen. CPU-Reduktionen sind Energiehypothesen, bis die tatsächliche Energie gemessen ist.',

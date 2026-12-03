@@ -1,8 +1,8 @@
 ---
-title: "UR Litepaper: A privacy network coordinated on Bittensor"
+title: "UR Litepaper"
 description: "How UR works: a decentralized privacy network on Bittensor SN25 where miners carry encrypted traffic, validators measure it, and operators bring the demand."
 ---
-# A privacy network, coordinated on Bittensor
+# The UR litepaper
 
 > Own ur privacy. Own the network.
 

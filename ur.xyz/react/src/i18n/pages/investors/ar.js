@@ -56,7 +56,7 @@ export default {
             metaDescription: 'نقدّم Network Capacity Reserve، الذي يحتفظ بفائض الإصدار لتمويل السعة التي يحتاجها مشغّلو UR.',
         },
         'apex-competition': {
-            title: 'مسابقة التوجيه UR x Apex',
+            title: 'مسابقة توجيه Apex',
             headline: 'UR (SN25) تطلق مسابقة مفتوحة على Apex (SN1)',
             summary: 'مسابقة مفتوحة على Apex (SN1)، تديرها Macrocosmos، لتحسين خوارزميات التوجيه ومطابقة المزوّدين التي تقوم عليها شبكة UR.',
             description: 'تفتح UR (SN25) مشكلة التوجيه ومطابقة المزوّدين أمام مجتمع البحث في Bittensor من خلال مسابقة مفتوحة على Apex (SN1) تديرها Macrocosmos.',

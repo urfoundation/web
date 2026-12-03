@@ -129,7 +129,7 @@ export default {
 
     actions: {
         headline: '¡La red principal está activa!',
-        title: 'Qué tienen que hacer los mineros',
+        title: 'Qué deben hacer los mineros',
         steps: [
             {
                 title: 'Instala el nuevo minero.',

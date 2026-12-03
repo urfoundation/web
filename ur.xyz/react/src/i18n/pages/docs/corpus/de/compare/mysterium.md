@@ -1,10 +1,10 @@
 ---
-title: UR-Miner vs. Mysterium-Knoten im Vergleich | UR
+title: UR-Miner vs. Mysterium | UR
 description: Ein UR-Miner auf Bittensor SN25 neben einem Mysterium-Knoten: was du betreibst, Belohnungen, Auszahlung, Open Source, wessen Verkehr du trägst, deine Daten.
 published: 2026-11-18
 ---
 
-# UR-Miner vs. Mysterium-Knoten
+# UR-Miner vs. Mysterium
 
 Fakten geprüft am 2026-11-18.
 
@@ -36,7 +36,7 @@ MystNodes sagt, Belohnungen richten sich danach, wie viel Bandbreite ein Knoten 
 - **Eine angegebene Lizenz:** Das Knoten-Repository steht unter GPL-3.0.
 - **Eine schriftliche Position zur Haftung:** Die Bedingungen behandeln die Haftung von Exit-Knoten direkt.
 
-## Worauf du bei UR verzichtest
+## Worauf du verzichtest
 
 - Eine Einrichtung per Kommandozeile, offene Ports und eine signierte Bittensor-Wallet-Erklärung.
 - Beanspruchen nach dem Ende jeder Epoche, eingereicht mit einem Relayer-Schlüssel, der ein wenig TAO für Gas hält.

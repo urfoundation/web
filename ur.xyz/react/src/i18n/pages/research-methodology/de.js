@@ -16,10 +16,10 @@ export default {
     },
     discipline: {
         eyebrow: 'Die Disziplin',
-        title: 'Eine Änderung zählt nur, wenn sie das gemessene Rauschen übertrifft',
+        title: 'Gemessenes Rauschen übertreffen',
         rules: [
             {
-                title: 'Mit einer eingefrorenen Baseline vergleichen',
+                title: 'Eine eingefrorene Baseline',
                 body: 'Jede Änderung läuft gegen eine feste Baseline, ein Faktor nach dem anderen, mit dem alten Code als Kontrolle.',
             },
             {
@@ -34,7 +34,7 @@ export default {
     },
     outputs: {
         eyebrow: 'Zwei Ergebnisse',
-        title: 'Ein besseres Netzwerk und ein besseres Instrument',
+        title: 'Besseres Netzwerk, besseres Instrument',
         body: 'Jede Schleife durchläuft dieselben fünf Stufen und hat zwei Ergebnisse. Wenn eine behaltene Änderung zur neuen Baseline wird, verbessert sich das Netzwerk. Wenn das, was die Schleife über ihre eigenen Messungen lernt, verändert, wie die nächste Änderung beurteilt wird, verbessert sich das Instrument.',
         figure: 'Fünf Stufen, Baseline, Änderung, Messen, Urteilen und Festhalten, mit zwei Rückwegen: das Ergebnis von Festhalten zu Baseline, der Prozess von Festhalten zu Messen.',
         stages: [
@@ -71,7 +71,7 @@ export default {
     },
     agents: {
         eyebrow: 'Agenten in der Schleife',
-        title: 'Agenten erledigen einen Großteil der Arbeit',
+        title: 'Die Arbeit der Agenten',
         body: 'Agenten betreiben die Schleifen zusammen mit dem Team. Jeder Fix hinterlässt einen deterministischen Test, sodass eine Regression nicht unbemerkt zurückkehren kann.',
         roles: [
             {
@@ -94,7 +94,7 @@ export default {
         loops: {
             lab: {
                 tag: 'Schleife 1 · Das Labor · bei jeder Änderung',
-                title: 'Jede Änderung, auf synthetischen Netzen mit festem Seed',
+                title: 'Synthetische Netze mit Seed',
                 body: 'PERFVAR treibt den echten Connect-Stack, von TUN und Provider-NAT bis zu jedem produktiven Carrier, durch synthetische Netze mit festem Seed. Ein Fehler wiederholt sich am selben Tick, sodass ein Fix gegen den alten Code bewiesen werden kann. LOWBAR, MEMSTEADY und eine Browsing-Workload mit 100 Seiten übertragen dieselben Regeln auf schwache Verbindungen, Speicherbudgets von Telefonen und echte Seiten.',
                 facts: [
                     { v: '39', l: 'gemessene Änderungen, 24. Aug. – 24. Okt. 2026' },
@@ -106,7 +106,7 @@ export default {
             },
             competition: {
                 tag: 'Schleife 2 · Der Wettbewerb · wöchentlich',
-                title: 'Der Gewinner jeder Woche wird zur Baseline, die alle schlagen müssen',
+                title: 'Wochengewinner setzen die Baseline',
                 body: 'Der Sim-Latenz-Algo-Wettbewerb auf Apex (Bittensor SN1) öffnet Routing und Matching für externe Forschende. Ein fester Simulator bewertet jede Einreichung auf einer deterministischen Flotte gegen eine eingefrorene Kontrolle aus neun Läufen, und keine Einreichung kann den Bewerter verändern. Ein freigegebener Gewinner wird zur Baseline der nächsten Epoche, unter einer Marge, die nie schwächer wird.',
                 facts: [
                     { v: '6', l: 'wöchentliche Epochen ab dem {date}' },
@@ -121,7 +121,7 @@ export default {
             },
             field: {
                 tag: 'Schleife 3 · Das Feld · vierteljährlich',
-                title: 'Das Netzwerk dort messen, wo Menschen es tatsächlich nutzen',
+                title: 'Echte Nutzung messen',
                 body: 'Friends of the Network bringt kleine Forschungsknoten an die eigenen Anschlüsse von Freiwilligen: WLAN zu Hause, Ethernet, 4G/5G-Mobilfunk und Satellit. Jeder Knoten führt PERFVAR-Testbuilds des Connect-Stacks aus und berichtet an einen zentralen Forschungs-Edge, sodass Messungen von echten Verbindungen zurück ins Labor fließen.',
                 facts: [
                     { v: '10. Nov.', l: 'erste Hosts per E-Mail benachrichtigt' },
@@ -134,7 +134,7 @@ export default {
     },
     publication: {
         eyebrow: 'Veröffentlichung',
-        title: 'Ergebnisse jedes Quartal, Verworfenes eingeschlossen',
+        title: 'Alle Ergebnisse, jedes Quartal',
         body: 'Ergebnisse erscheinen mindestens vierteljährlich hier, auf ur.xyz/research. Der Bericht August–Oktober 2026 stellte alle 39 gemessenen Änderungen auf eine Zeitleiste, einschließlich der 4 gemischten und 3 verworfenen.',
         cta: 'Den Bericht August–Oktober 2026 lesen',
     },

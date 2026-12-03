@@ -27,7 +27,7 @@ description: UR 矿工参考。provider 的命令和选项、安装程序的 urn
 | `provider claim --epoch=<epoch> --rpc=<url>` | 检查一笔池奖励领取；加上 `--key_file` 即可提交。请参阅[领取奖励](/docs/miner/rewards#claim-your-rewards)。 |
 | `provider network`（`choose_network`） | 显示当前生效的运营商。`provider network use <api_url> <connect_url>` 选择另一个运营商，`provider network reset` 恢复为默认运营商。 |
 | `provider operators` | 列出公布的运营商列表中的运营商，以及你在每个运营商处的登录状态。 |
-| `provider proxy add …` | 添加 SOCKS5 出口。请参阅[在一台主机上运行多个出口](/docs/miner/advanced#several-exits-on-one-host)。 |
+| `provider proxy add …` | 添加 SOCKS5 出口。请参阅[单主机多个出口](/docs/miner/advanced#several-exits-on-one-host)。 |
 
 用于所有运营商、hotkey 钱包、领取守护进程和头部层级集群的命令请参阅[进阶](/docs/miner/advanced)页面。
 

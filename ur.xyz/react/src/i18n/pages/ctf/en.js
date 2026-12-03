@@ -62,10 +62,10 @@ export default {
     },
 
     meta: {
-        hubTitle: 'Earn crypto by sharing your internet in 249 countries | UR',
+        hubTitle: 'Earn by sharing internet | UR',
         // a country page's title: the first form within 60 characters
         countryTitle: {
-            full: 'Earn crypto in {the}: open slots and pots | UR',
+            full: 'Earn crypto in {the} | UR',
             plain: 'Earn crypto in {the} | UR',
             short: 'Earn crypto in {short} | UR',
         },
@@ -519,7 +519,7 @@ export default {
     // a country's page
     country: {
         crumbs: 'Breadcrumb',
-        h1: 'Earn crypto in {the} with your internet connection',
+        h1: 'Earn crypto in {the}',
         mission: 'Five provider and five extender slots in {the} every epoch (one week)',
         // with more than one operator; {count}: the country's slots of each role, five at each operator
         missionMany: { other: '{count} provider and {count} extender slots in {the} every epoch (one week)' },
@@ -539,7 +539,7 @@ export default {
 
     // a country page's own section: what the network's dashboard counted there over the window
     network: {
-        title: '{The} on the network',
+        title: 'Network status',
         // {providers} is presence.providers; {rank} its place among the {of} countries with any provider online that day; {total} (presence.providers) all their providers
         rank: "At the end of {day}, the network's dashboard counted {providers} online in {the}: <b>No. {rank} of {of}</b> among the countries where it counted any, which together had {total}.",
         // {week} and {month} are presence.providers
@@ -554,7 +554,7 @@ export default {
     },
 
     countryFaq: {
-        title: 'Questions about earning in {the}',
+        title: 'Questions',
         earnQ: 'Can you make money in {the} by sharing your internet?',
         // {pe} and {xe} are the roles' entries (entries below); {took} is `took` when it had winners
         earnDrawn: "Yes, in small amounts. {worth}, and the pots carried in {the} are <b>{p} α</b> for providers and <b>{x} α</b> for extenders. Each winner takes its slot and a fifth of its role's pot. Last epoch, {pe} and {xe}{took}. Rewards are paid in alpha, whose value changes, and nothing is guaranteed.",
@@ -592,7 +592,7 @@ export default {
 
     // the social card the hub and the country pages share
     og: {
-        title: 'Earn crypto by sharing your internet in 249 countries',
+        title: 'Earn by sharing internet',
         prelaunch: 'From epoch {first} · {day}',
         first: 'Epoch {epoch} · first draw ≈ {draw}',
         drawing: "Epoch {first}'s draw under way",

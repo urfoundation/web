@@ -2,76 +2,76 @@
   "about": "The day each page of the ur.xyz page group docs (react/src/i18n/pages/docs/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/ar/docs": {
-      "fingerprint": "77499809a632cac6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b3cb2d7e0472747a",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/compare": {
-      "fingerprint": "934838f333d50dbe",
-      "lastmod": "2026-11-18"
+      "fingerprint": "63d8a08f52966fed",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/compare/grass": {
-      "fingerprint": "e599f522cef91619",
-      "lastmod": "2026-11-18"
+      "fingerprint": "846e776419519e99",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/compare/mysterium": {
-      "fingerprint": "53b5cf56a4feead2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "99647af70bb10449",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/compare/orchid": {
-      "fingerprint": "b5b351e5d57db844",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e4552ab4b13659bb",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/compare/sentinel": {
-      "fingerprint": "30cc6161bf57b609",
-      "lastmod": "2026-11-18"
+      "fingerprint": "1dda1c4920d69650",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/litepaper": {
-      "fingerprint": "251e538384cef6e1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7190c454dcb8fb9d",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner": {
-      "fingerprint": "cb45042531d074c9",
-      "lastmod": "2026-11-22"
+      "fingerprint": "5174bd4710e05b0a",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner/advanced": {
-      "fingerprint": "2387af413aa9bb3e",
-      "lastmod": "2026-11-27"
+      "fingerprint": "853923dee42b7212",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner/extender": {
-      "fingerprint": "58c83ee82c6b9d8d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a81f7567fdfa9b93",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner/install": {
-      "fingerprint": "45f27dd82017f656",
-      "lastmod": "2026-11-26"
+      "fingerprint": "5ec40cfead0bf9ea",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner/reference": {
-      "fingerprint": "97858586822cd760",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5516e574a0bc49c4",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner/rewards": {
-      "fingerprint": "23714549d8a59258",
-      "lastmod": "2026-11-18"
+      "fingerprint": "eeaf64c2881b4f6c",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner/run": {
-      "fingerprint": "7ba93a97608ebff5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "827ace0c9ba2f57d",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner/troubleshooting": {
-      "fingerprint": "910bd4ab41f331ee",
-      "lastmod": "2026-11-18"
+      "fingerprint": "290e3e58e08ab25d",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/miner/updates": {
-      "fingerprint": "53e3296bf5e4a984",
-      "lastmod": "2026-11-26"
+      "fingerprint": "130853639a3f2276",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/operator": {
-      "fingerprint": "7947f51e378db739",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e21431144a644059",
+      "lastmod": "2026-12-02"
     },
     "/ar/docs/validator": {
-      "fingerprint": "7c713588b9039a46",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8e2299bbcd4779a8",
+      "lastmod": "2026-12-02"
     },
     "/ar/privacy": {
       "fingerprint": "73ce5223fe3add25",
@@ -86,76 +86,76 @@
       "lastmod": "2026-11-18"
     },
     "/de/docs": {
-      "fingerprint": "71ae87dae928a7f9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6dd962dbd02d2be4",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/compare": {
-      "fingerprint": "dd1f8ba8122372ba",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4716d90f66077cc6",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/compare/grass": {
-      "fingerprint": "cec55ce71b8effd0",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d9d1e217ecc48b29",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/compare/mysterium": {
-      "fingerprint": "fc4528087b21c3bf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "663915fa2d2fc3a3",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/compare/orchid": {
-      "fingerprint": "7a2b7fa46c48c3b8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "eadf51fea73c0bf9",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/compare/sentinel": {
-      "fingerprint": "1ffe8f5c8c76ed1c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "bd8ecc2764f2756a",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/litepaper": {
-      "fingerprint": "d0fac4e29472fe59",
-      "lastmod": "2026-11-18"
+      "fingerprint": "39498d5bfb9f98ac",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner": {
-      "fingerprint": "b329bf836d96b6ab",
-      "lastmod": "2026-11-22"
+      "fingerprint": "acb66900ce55fb60",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner/advanced": {
-      "fingerprint": "e5c2b270e33afe31",
-      "lastmod": "2026-11-27"
+      "fingerprint": "84d29ac6c4104a6d",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner/extender": {
-      "fingerprint": "c5d336c7e9534d1c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "458d23b9000525ba",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner/install": {
-      "fingerprint": "f19f8df64b8873e4",
-      "lastmod": "2026-11-26"
+      "fingerprint": "08810cd6202c84c7",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner/reference": {
-      "fingerprint": "4a1c8dbe40316c3e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "041da02687646e94",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner/rewards": {
-      "fingerprint": "8d7ecfbd367a022c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d8bb74dd8bb94694",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner/run": {
-      "fingerprint": "d41f8eed9f7b1b0b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c964cd799d8471f6",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner/troubleshooting": {
-      "fingerprint": "cff1abfc8ef1fa9f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4c5e6908a13fc5d4",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/miner/updates": {
-      "fingerprint": "4d467ae877836393",
-      "lastmod": "2026-11-26"
+      "fingerprint": "d12bf4644815bb20",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/operator": {
-      "fingerprint": "156b5c6b49f98b38",
-      "lastmod": "2026-11-18"
+      "fingerprint": "62defabfac58165d",
+      "lastmod": "2026-12-02"
     },
     "/de/docs/validator": {
-      "fingerprint": "9c67115a000c47a9",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ee09ae42f6d86063",
+      "lastmod": "2026-12-02"
     },
     "/de/privacy": {
       "fingerprint": "f082fd7119d59a24",
@@ -170,148 +170,148 @@
       "lastmod": "2026-11-18"
     },
     "/docs": {
-      "fingerprint": "2220ab52a89771ad",
-      "lastmod": "2026-11-18"
+      "fingerprint": "516a727f7046e9c3",
+      "lastmod": "2026-12-02"
     },
     "/docs/compare": {
-      "fingerprint": "9e5fe7ccbd21d25b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4e6e104e894cba33",
+      "lastmod": "2026-12-02"
     },
     "/docs/compare/grass": {
-      "fingerprint": "1cab341d615a1e6e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fb173e54a8ca24ed",
+      "lastmod": "2026-12-02"
     },
     "/docs/compare/mysterium": {
-      "fingerprint": "5abfcb4f3ecf4a68",
-      "lastmod": "2026-11-18"
+      "fingerprint": "823ad597530f8033",
+      "lastmod": "2026-12-02"
     },
     "/docs/compare/orchid": {
-      "fingerprint": "a9e81415cea38e76",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7df418daf4a2f0f2",
+      "lastmod": "2026-12-02"
     },
     "/docs/compare/sentinel": {
-      "fingerprint": "8f457a757e6e978b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f27da2840ef9129e",
+      "lastmod": "2026-12-02"
     },
     "/docs/litepaper": {
-      "fingerprint": "2e0b72db1c61e23c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b7bd7405ee25e71a",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner": {
-      "fingerprint": "b7dfc5dd47cd3452",
-      "lastmod": "2026-11-22"
+      "fingerprint": "d5fb30f9f686d907",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner/advanced": {
-      "fingerprint": "856e2dd122b1fd5a",
-      "lastmod": "2026-11-27"
+      "fingerprint": "2dc90a055280f704",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner/extender": {
-      "fingerprint": "52381440e15099d7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3eadd7113d308251",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner/install": {
-      "fingerprint": "2d5b8da92658fe13",
-      "lastmod": "2026-11-26"
+      "fingerprint": "c8e2c3aaec53a8fe",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner/reference": {
-      "fingerprint": "51498a54fd7f5266",
-      "lastmod": "2026-11-18"
+      "fingerprint": "20ca59d766221d16",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner/rewards": {
-      "fingerprint": "afb546b2dc11b291",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a6042bfde0398bb3",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner/run": {
-      "fingerprint": "2533a007d244b7eb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "61be6995dbde9967",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner/troubleshooting": {
-      "fingerprint": "ffcb96785a081207",
-      "lastmod": "2026-11-18"
+      "fingerprint": "08ca18fd45b6d6ea",
+      "lastmod": "2026-12-02"
     },
     "/docs/miner/updates": {
-      "fingerprint": "ddfc86e3736ff6e7",
-      "lastmod": "2026-11-26"
+      "fingerprint": "b7ac86677226e3b4",
+      "lastmod": "2026-12-02"
     },
     "/docs/operator": {
-      "fingerprint": "584503568552f78a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d1108851650ab89b",
+      "lastmod": "2026-12-02"
     },
     "/docs/validator": {
-      "fingerprint": "c87918e2bcab2b51",
-      "lastmod": "2026-11-18"
+      "fingerprint": "15edbde18289de89",
+      "lastmod": "2026-12-02"
     },
     "/es/docs": {
-      "fingerprint": "e74e327cf011ea9c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b661e46fefeab3b6",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/compare": {
-      "fingerprint": "49df8652630c3655",
-      "lastmod": "2026-11-18"
+      "fingerprint": "5cc9db94023e3051",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/compare/grass": {
-      "fingerprint": "56c21caaa2a5b664",
-      "lastmod": "2026-11-18"
+      "fingerprint": "18767c17c19adebd",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/compare/mysterium": {
-      "fingerprint": "b348d3183aaa9f47",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9521683b9a99f8b0",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/compare/orchid": {
-      "fingerprint": "7488378e5eeadc69",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a885cbbafee6fab9",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/compare/sentinel": {
-      "fingerprint": "e4ce4f7548e4f1bf",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a32b7eeb69fa3ede",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/litepaper": {
-      "fingerprint": "2f5b7245f38c6bc4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "33290411a8b9bec5",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner": {
-      "fingerprint": "4904c24f55cafdea",
-      "lastmod": "2026-11-22"
+      "fingerprint": "58c33466a4d88576",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner/advanced": {
-      "fingerprint": "cfe6e2f8cf9311a6",
-      "lastmod": "2026-11-27"
+      "fingerprint": "7721455cccc179c6",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner/extender": {
-      "fingerprint": "a1e45383e3ca1b57",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3b6fa66f3634ec1e",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner/install": {
-      "fingerprint": "94f6b401f63c7b0d",
-      "lastmod": "2026-11-26"
+      "fingerprint": "20ba6962773d19cc",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner/reference": {
-      "fingerprint": "f49fc404925b5700",
-      "lastmod": "2026-11-18"
+      "fingerprint": "6e718e96b9cd7339",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner/rewards": {
-      "fingerprint": "b6491712b8ff12d1",
-      "lastmod": "2026-11-18"
+      "fingerprint": "527e3cad56ffdf79",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner/run": {
-      "fingerprint": "e1cb38b6b9d40b58",
-      "lastmod": "2026-11-18"
+      "fingerprint": "919ffe3bf6b13d1f",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner/troubleshooting": {
-      "fingerprint": "d0ca35d322bf2872",
-      "lastmod": "2026-11-18"
+      "fingerprint": "41f040735ccd96d4",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/miner/updates": {
-      "fingerprint": "3819e393c6d11335",
-      "lastmod": "2026-11-26"
+      "fingerprint": "b3800edafb4d4ed4",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/operator": {
-      "fingerprint": "8170b7712a032935",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f555cd6838f7be96",
+      "lastmod": "2026-12-02"
     },
     "/es/docs/validator": {
-      "fingerprint": "a973d49b3d7d8b3a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "22b94f0d1d543012",
+      "lastmod": "2026-12-02"
     },
     "/es/privacy": {
       "fingerprint": "bef7adf2d2749444",
@@ -330,76 +330,76 @@
       "lastmod": "2026-11-18"
     },
     "/ru/docs": {
-      "fingerprint": "db03d9ed36e86c11",
-      "lastmod": "2026-11-18"
+      "fingerprint": "2d4923379e2bd4ef",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/compare": {
-      "fingerprint": "9e8c462cc2e111cc",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ff936a1a2fb3d58c",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/compare/grass": {
-      "fingerprint": "98fd1743ac7a309e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "544950a94c638e29",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/compare/mysterium": {
-      "fingerprint": "4c4bb56d498e8de3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "088c8a7a9bb51d8e",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/compare/orchid": {
-      "fingerprint": "f8230921953949ab",
-      "lastmod": "2026-11-18"
+      "fingerprint": "93e2fed2ba18ea54",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/compare/sentinel": {
-      "fingerprint": "469f883ae5e641de",
-      "lastmod": "2026-11-18"
+      "fingerprint": "e54fd5e2b784bed9",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/litepaper": {
-      "fingerprint": "8e09a522e5d863ed",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ae42de1d7d10ffd1",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner": {
-      "fingerprint": "54b3f5817e89a46f",
-      "lastmod": "2026-11-22"
+      "fingerprint": "1261e1e74c4d88a4",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner/advanced": {
-      "fingerprint": "85b42ccf3c365c4d",
-      "lastmod": "2026-11-27"
+      "fingerprint": "89ae6e57bdfffd08",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner/extender": {
-      "fingerprint": "cc77d4d3e0f7349a",
-      "lastmod": "2026-11-18"
+      "fingerprint": "560283b4d53af046",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner/install": {
-      "fingerprint": "34420a96b9ba45f7",
-      "lastmod": "2026-11-26"
+      "fingerprint": "57e3e28e9d0fa6bb",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner/reference": {
-      "fingerprint": "b6ab69cca5d10a92",
-      "lastmod": "2026-11-18"
+      "fingerprint": "376349c0e93f04e6",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner/rewards": {
-      "fingerprint": "ffe6a85d37f5a3d4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "07c92cf8023b6ebc",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner/run": {
-      "fingerprint": "72d4bef689aad67d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "791154e35dec8ce9",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner/troubleshooting": {
-      "fingerprint": "36925cbcdb7fcc01",
-      "lastmod": "2026-11-18"
+      "fingerprint": "f14b709e4e1204aa",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/miner/updates": {
-      "fingerprint": "fa317ad5acc50f7e",
-      "lastmod": "2026-11-26"
+      "fingerprint": "b0f405c357a436fb",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/operator": {
-      "fingerprint": "a0203dd354a5e65e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c2822173d198ccd8",
+      "lastmod": "2026-12-02"
     },
     "/ru/docs/validator": {
-      "fingerprint": "2dd69b9912999b08",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7523fea299d2d785",
+      "lastmod": "2026-12-02"
     },
     "/ru/privacy": {
       "fingerprint": "8eaa6d2b9166317a",
@@ -422,76 +422,76 @@
       "lastmod": "2026-11-18"
     },
     "/zh/docs": {
-      "fingerprint": "3a0bc44fc219e2cb",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0d45e687d73566f7",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/compare": {
-      "fingerprint": "da9719466930ee74",
-      "lastmod": "2026-11-18"
+      "fingerprint": "eedf2b59ef3d5e0b",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/compare/grass": {
-      "fingerprint": "e2b924f43964333d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "163778b5c5e1d760",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/compare/mysterium": {
-      "fingerprint": "5080abf5b4200ea4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "b13bebb191bd8381",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/compare/orchid": {
-      "fingerprint": "18cb7a32de701b50",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7e1ca71de6bb27fb",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/compare/sentinel": {
-      "fingerprint": "90a5d1c153a0e6c8",
-      "lastmod": "2026-11-18"
+      "fingerprint": "dad5a4baeffe0311",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/litepaper": {
-      "fingerprint": "fa609d7b66ab28ef",
-      "lastmod": "2026-11-18"
+      "fingerprint": "fd7b185db064d710",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner": {
-      "fingerprint": "86f225c04a4f765b",
-      "lastmod": "2026-11-22"
+      "fingerprint": "70435c4555f760a6",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner/advanced": {
-      "fingerprint": "c212351c1e2b0873",
-      "lastmod": "2026-11-27"
+      "fingerprint": "4bbe48e916fb622b",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner/extender": {
-      "fingerprint": "4cdf7705f0228050",
-      "lastmod": "2026-11-18"
+      "fingerprint": "088a0ca2ff60641b",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner/install": {
-      "fingerprint": "92b0dcd8b93d52c2",
-      "lastmod": "2026-11-26"
+      "fingerprint": "dd3faf28600c92bc",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner/reference": {
-      "fingerprint": "792ce5c1835e3d00",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7806ed035f6695f5",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner/rewards": {
-      "fingerprint": "20d75fbcc15c1f67",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3c008d522cfe28ba",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner/run": {
-      "fingerprint": "89d18145d8ea4164",
-      "lastmod": "2026-11-18"
+      "fingerprint": "863532be1f50dcc2",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner/troubleshooting": {
-      "fingerprint": "f575042936fda3f4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4a86f2d9f85d4cca",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/miner/updates": {
-      "fingerprint": "4e85c48492c4ff3c",
-      "lastmod": "2026-11-26"
+      "fingerprint": "25b8aec4490bf47e",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/operator": {
-      "fingerprint": "b2805f5e3d9842d2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c07ea736d0c1b4b0",
+      "lastmod": "2026-12-02"
     },
     "/zh/docs/validator": {
-      "fingerprint": "8ad1b9bd18371734",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a4176d7bdad96592",
+      "lastmod": "2026-12-02"
     },
     "/zh/privacy": {
       "fingerprint": "bfc6fa4bfc9c1234",

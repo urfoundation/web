@@ -9,29 +9,29 @@ Suche unten die Meldung, die du siehst, oder das ähnlichste Symptom. Wenn du ei
 
 ## Installieren
 
-### `urnetwork: command not found` nach der Installation
+### `urnetwork: command not found`
 
 Der Installer fügt seinen Ordner deinem `PATH` in der Startdatei deiner Shell hinzu (`~/.bashrc` und, falls vorhanden, `~/.zshrc` unter Linux; `~/.zshrc` und für bash `~/.bash_profile` unter macOS), die nur neue Terminals lesen. Öffne ein neues Terminal oder führe die `export PATH=…`-Zeile aus, die der Installer ausgegeben hat. Unter Windows öffne ein neues PowerShell-Fenster. Wenn du mit `-B` installiert hast, füge den Ordner selbst hinzu: siehe [die Installer](/docs/miner/install#the-installers).
 
-### `urnet-tools` meldet unter Windows, dass das Ausführen von Skripten deaktiviert ist
+### Windows blockiert `urnet-tools`-Skripte
 
 Das ist die Standard-Skriptrichtlinie von Windows. Tippe `urnet-tools.cmd` statt `urnet-tools`, zum Beispiel `urnet-tools.cmd status`.
 
-### `no systemd user session` (Linux)
+### `no systemd user session`
 
 Der Installer konnte das systemd deines Benutzers nicht erreichen, was in einer `sudo su`-Shell, in vielen Containern und in WSL ohne systemd vorkommt. Er installiert den Miner trotzdem, kann ihn aber nicht im Hintergrund betreiben. Melde dich direkt als der Benutzer an, der den Miner betreiben wird (per SSH oder an der Konsole), und führe den Installer erneut aus, oder betreibe den Miner im Vordergrund: beim ersten Mal mit `urnetwork provide --allow-client-registration`, danach mit `urnetwork provide`. Ohne Benutzersitzung gibt es keine automatischen Updates, also führe ab und zu selbst `urnet-tools update` aus oder verwende stattdessen einen Systemdienst: `sudo urnetwork service install --system`. Als root in einer solchen Shell ausgeführt, installiert der Installer von selbst einen Systemdienst.
 
-### Der Installer meldet, dass dein Prozessor nicht unterstützt wird
+### Prozessor nicht unterstützt
 
 Die Releases decken 64-Bit- und 32-Bit-Intel und -AMD, 64-Bit-ARM und 32-Bit-ARMv7 (ein Raspberry Pi 2 oder neuer) unter Linux ab sowie Macs mit Apple Silicon und Intel. Ein Pi Zero oder Pi 1 wird nicht unterstützt. Auf allem anderen [baust du aus dem Quellcode](/docs/miner/install#build-from-source).
 
-### macOS meldet, dass das Programm nicht geöffnet werden kann
+### macOS öffnet es nicht
 
 Eine mit einem Webbrowser heruntergeladene Datei steht unter Quarantäne. Führe einmal `xattr -d com.apple.quarantine "$HOME/.local/bin/provider"` aus. (Eine mit `curl` heruntergeladene Datei nicht; der Befehl meldet dann `No such xattr`, was harmlos ist.)
 
 ## Anmelden
 
-### Beim Einfügen des Auth-Codes erscheint nichts
+### Eingefügter Code bleibt unsichtbar
 
 Das ist Absicht: Die Eingabeaufforderung blendet den Code aus. Füge ihn ein und drücke Enter.
 
@@ -57,7 +57,7 @@ In einem Netz, das verschlüsselten Verkehr mit einer eigenen Zertifizierungsste
 
 `provider status` sagt, was fehlt, und nennt den nächsten auszuführenden Befehl, und `provider doctor` prüft den Zustandsordner, DNS, die Verbindung, TLS und die Uhr und nennt für jedes Problem die Lösung. Fang dort an; die Einträge unten erklären die Meldungen genauer.
 
-### Der Miner stoppt sofort
+### Miner stoppt sofort
 
 `provider start` sagt den Grund in klaren Worten und endet mit Code 3:
 
@@ -79,7 +79,7 @@ chmod 700 ~/.urnetwork
 
 Unter Windows führe den `icacls`-Befehl aus, den die Meldung ausgibt.
 
-### Das Log sagt immer wieder `refused`
+### Log meldet immer `refused`
 
 Der Miner ist gestartet, aber der Betreiber nimmt seine Verbindung nicht an, und er versucht es alle paar Sekunden erneut. Die Statusseite meldet trotzdem `"status":"ok"`, weil der Prozess selbst in Ordnung ist.
 
@@ -87,7 +87,7 @@ Der Miner ist gestartet, aber der Betreiber nimmt seine Verbindung nicht an, und
 - Prüfe, dass du dich bei dem Betreiber angemeldet hast, den der Miner verwendet (`provider network`).
 - Bleibt das Problem bestehen, frag deinen Betreiber oder [auf unserem Discord](https://discord.gg/urnetwork), mit den Zeilen rund um `refused`.
 
-### Der Miner stoppt, wenn ich mich abmelde
+### Miner stoppt beim Abmelden
 
 Unter Linux stoppen die Dienste deines Benutzers beim Abmelden, sofern Lingering nicht eingeschaltet ist. Der Installer und `provider service install` versuchen, es einzuschalten; haben sie eine Lingering-Warnung ausgegeben, schalte es einmal mit `sudo loginctl enable-linger "$USER"` ein.
 
@@ -101,7 +101,7 @@ Mit `--all-operators` hat dieser Betreiber noch keine Anmeldung. Führe `provide
 
 `provider status` hat eine Zeile Extender und `provider doctor` eine Zeile Inbound 443. Im Log sagt `reason` im `extender`-Eintrag, was nicht stimmt, und `guidance`, wie man es behebt. Der Miner mint weiter, während sein Extender aus ist. Siehe [Einen Extender betreiben](/docs/miner/extender).
 
-### Der Extender kann TCP-Port 443 nicht binden
+### Extender kann 443 nicht binden
 
 Der Miner konnte nicht auf TCP-Port 443 lauschen, daher ist sein Extender aus. Er versucht es alle 3 Minuten erneut.
 
@@ -109,7 +109,7 @@ Der Miner konnte nicht auf TCP-Port 443 lauschen, daher ist sein Extender aus. E
 - `tcp_443_in_use`: Ein anderes Programm hält den Port, etwa ein Webserver oder ein anderer Miner-Prozess auf demselben Computer. Nur ein Programm pro Computer kann ihn haben; der Miner übernimmt ihn innerhalb von 3 Minuten, nachdem er frei geworden ist.
 - `tcp_443_bind_failed`: Es ist aus einem anderen Grund fehlgeschlagen. Lies die Log-Zeilen darum herum.
 
-### Der Extender ist auf TCP 443 nicht erreichbar
+### Extender auf 443 nicht erreichbar
 
 `unreachable_on_tcp_443`: Der Miner lauscht auf Port 443, aber der Test des Betreibers konnte ihn aus dem Internet nicht erreichen, daher wird der Extender nicht gelistet. Eine Firewall, eine Cloud-Sicherheitsgruppe oder ein Heimrouter hält eingehende Verbindungen draußen, oder der Anschluss liegt hinter Carrier-Grade-NAT. Öffne TCP 443 (und UDP 443 und 4053): siehe [Die Ports öffnen](/docs/miner/extender#open-the-ports).
 
@@ -117,19 +117,19 @@ Der Miner versucht es einmal am Tag erneut. Nachdem du die Ports geöffnet hast,
 
 ## Bezahlt werden
 
-### `wallet challenge` oder `wallet set` meldet `credential not ready`
+### Wallet: `credential not ready`
 
 Das Gerät ist noch nicht registriert. Führe `provider setup` aus oder starte es einmal mit `provider start` und lass es sich registrieren, und lege dann die Wallet fest. Siehe [Lege deine Auszahlungs-Wallet fest](/docs/miner/rewards#set-your-payout-wallet).
 
-### Eine neue Wallet erscheint nicht sofort
+### Neue Wallet erscheint nicht
 
-Das ist zu erwarten. Eine Wallet-Einstellung beginnt mit der nächsten Epoche und ändert nie, wohin frühere Belohnungen gehen. Siehe [Wann die Wallet zu verdienen beginnt](/docs/miner/rewards#when-the-wallet-starts-earning).
+Das ist zu erwarten. Eine Wallet-Einstellung beginnt mit der nächsten Epoche und ändert nie, wohin frühere Belohnungen gehen. Siehe [Wann das Verdienen beginnt](/docs/miner/rewards#when-the-wallet-starts-earning).
 
 ### Keine Auszahlung für eine Epoche
 
 Um bezahlt zu werden, braucht ein Gerät abgeschlossenen Verkehr, genügend Verifizierungsprüfungen, mindestens eine Bestätigung und eine signierte Wallet für diese Epoche. Ein Gerät in der Spitzenstufe verdient dort statt aus dem Pool. Siehe [Wie Belohnungen gezählt werden](/docs/miner/rewards#how-rewards-are-counted).
 
-### Der Claim-Nachweis ist nicht bereit
+### Claim-Nachweis nicht bereit
 
 Prüfe, ob der Betreiber die Arbeit dieses Geräts für die Epoche veröffentlicht und den Root der Epoche finalisiert hat. Der Claim verwendet die `.provider.jwt` des Geräts; deine Kontoanmeldung (`jwt`) kann sie nicht ersetzen.
 
@@ -137,10 +137,10 @@ Prüfe, ob der Betreiber die Arbeit dieses Geräts für die Epoche veröffentlic
 
 Bewahre die Ausgabe auf und vergleiche Bereitstellung, Epoche und Auszahlungsdateien mit deinem Betreiber. Warten oder ein Wechsel der Wallet beheben keine widersprüchlichen Nachweise.
 
-### Beansprucht, aber mein Guthaben hat sich nicht geändert
+### Beansprucht, Guthaben unverändert
 
 Suche in der Quittung nach `ClaimPaid` oder `ClaimPaymentDeferred` und prüfe den α-Stake auf deinem Coldkey, nicht das Guthaben des Relayers. Siehe [Das Ergebnis lesen](/docs/miner/rewards#3-read-the-result).
 
-### Die Verbindung brach während eines Claims ab
+### Verbindungsabbruch beim Claim
 
 Prüfe, was mit der gesendeten Transaktion oder mit der Warteschlange des Claim-Daemons passiert ist, bevor du den Relayer-Schlüssel erneut verwendest. Bewahre die Historie der signierten Transaktionen auf.

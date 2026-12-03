@@ -60,7 +60,7 @@ export default {
     entries: {
         'e-aug-24': {
             date: '8月24日',
-            title: '同时重新平衡移动端的内存与速度设置',
+            title: '重新平衡移动端设置',
             meters: {
                 load: {
                     baseline: 'low-bar 组合改动的基线',
@@ -68,10 +68,10 @@ export default {
                 },
             },
         },
-        'e-aug-24-2': { date: '8月24日', title: '检查服务器是否变慢了' },
+        'e-aug-24-2': { date: '8月24日', title: '检查服务器速度' },
         'e-aug-24-3': {
             date: '8月24日',
-            title: '用更深的序列队列找出限制因素',
+            title: '测试更深的序列队列',
             meters: {
                 load: {
                     baseline: '显式 H1 对照',
@@ -81,7 +81,7 @@ export default {
         },
         'e-aug-25': {
             date: '8月25日',
-            title: '将一个提供者的数据包作为一组发送',
+            title: '对提供者数据包分组',
             meters: {
                 path: [
                     { l: '提供者分组发送', t: '2.81×' },
@@ -91,7 +91,7 @@ export default {
         },
         'e-aug-25-2': {
             date: '8月25日',
-            title: '无需等待，直接写出就绪的 H1 帧',
+            title: '立即写出就绪帧',
             meters: {
                 path: [
                     { l: '就绪排空式 H1 写入', t: '+85.2%' },
@@ -100,7 +100,7 @@ export default {
         },
         'e-aug-25-3': {
             date: '8月25日',
-            title: '防止 H1 交接在负载下被丢弃',
+            title: '防止 H1 交接被丢弃',
             meters: {
                 load: {
                     points: ['指定提供者的手机'],
@@ -111,7 +111,7 @@ export default {
         },
         'e-aug-25-26': {
             date: '8月25–26日',
-            title: '将保留内存与在途数据分开计算',
+            title: '单独计算保留内存',
             meters: {
                 path: [
                     { l: 'ACK 记账', t: '约 44 → 20 ns/op' },
@@ -123,7 +123,7 @@ export default {
         },
         'e-aug-26-27': {
             date: '8月26–27日',
-            title: '从被污染的出口中恢复，并选择更健康的提供者',
+            title: '选择更健康的提供者',
             meters: {
                 load: {
                     points: ['公共路由，恢复后'],
@@ -136,7 +136,7 @@ export default {
         },
         'e-aug-27': {
             date: '8月27日',
-            title: '在提供者上共享 UDP 就绪与空闲处理',
+            title: '共享 UDP 处理',
             meters: {
                 path: [
                     { l: '提供者 UDP 往返', t: '+10.4%' },
@@ -149,7 +149,7 @@ export default {
         'e-sep-4': { date: '9月4日', title: '为 TCP 入站交接设定上限' },
         'e-sep-9-11': {
             date: '9月9–11日',
-            title: '消除混合路由上的在途闸门崩溃',
+            title: '消除在途闸门崩溃',
             meters: { fixed: '混合路由的在途闸门崩溃' },
         },
         'e-sep-12-13': {
@@ -157,36 +157,36 @@ export default {
             title: '制止重传风暴',
             meters: { fixed: '重传超时风暴' },
         },
-        'e-sep-13': { date: '9月13日', title: '让提供者的套接字缓冲区匹配内核自动调优' },
+        'e-sep-13': { date: '9月13日', title: '匹配内核自动调优' },
         'e-sep-14': {
             date: '9月14日',
-            title: '按实际交付量确定交付窗口的大小',
+            title: '按交付量确定窗口',
             meters: {
                 path: [
                     { l: '按交付量确定大小的窗口', t: '配对比率 1.233' },
                 ],
             },
         },
-        'e-sep-14-19': { date: '9月14–19日', title: '预算随目标缩放，并共享同一个核算根' },
+        'e-sep-14-19': { date: '9月14–19日', title: '预算随目标缩放' },
         'e-sep-16-17': {
             date: '9月16–17日',
-            title: '借助自适应窗口达到千兆级吞吐量',
+            title: '千兆级自适应窗口',
             meters: {
                 path: [
                     { l: '自适应窗口（模型）', t: '≈4.73×' },
                 ],
             },
         },
-        'e-sep-17': { date: '9月17日', title: '为每个服务选择紧凑的交付历史' },
+        'e-sep-17': { date: '9月17日', title: '紧凑的交付历史' },
         'e-sep-20': {
             date: '9月20日',
-            title: '将受拥塞阻塞的 P2P 发送计为服务证据',
+            title: '计入受阻的 P2P 发送',
             meters: { fixed: 'P2P 固定投递量准入' },
         },
-        'e-sep-20-2': { date: '9月20日', title: '否决更低的 Go 内存软限制' },
+        'e-sep-20-2': { date: '9月20日', title: '否决更低的内存限制' },
         'e-sep-19-21': {
             date: '9月19–21日',
-            title: '一次手机运行通过了限定范围的 24 MiB 检查',
+            title: '限定范围的手机内存检查',
             meters: {
                 load: {
                     points: ['限定范围的手机运行'],
@@ -198,7 +198,7 @@ export default {
         },
         'e-sep-21': {
             date: '9月21日',
-            title: '减少每个数据包的分配，并缩小移动端日志缓冲区',
+            title: '减少每个数据包的分配',
             meters: {
                 path: [
                     { l: '追加到已有分组', t: '49.33 → 23.88 ns/op' },
@@ -210,7 +210,7 @@ export default {
         },
         'e-sep-22': {
             date: '9月22日',
-            title: 'H1+：H1 内部更精简的承载连接',
+            title: 'H1+：更精简的承载连接',
             meters: {
                 path: [
                     { l: 'H1+ 承载连接', t: '1.19–1.36×' },
@@ -219,7 +219,7 @@ export default {
         },
         'e-sep-22-2': {
             date: '9月22日',
-            title: '在 Framer 中为单帧提供更快的路径',
+            title: '更快的单帧路径',
             meters: {
                 path: [
                     { l: 'Framer 单帧路径', t: '2.02×' },
@@ -228,7 +228,7 @@ export default {
         },
         'e-sep-22-23': {
             date: '9月22–23日',
-            title: '通过 FramerXL 承载设备 RPC，再复用描述符',
+            title: '通过 FramerXL 承载设备 RPC',
             meters: {
                 path: [
                     { l: '基于 FramerXL 的设备 RPC', t: '+32.31%' },
@@ -236,19 +236,19 @@ export default {
             },
         },
         'e-sep-22-3': { date: '9月22日', title: '尝试 SIMD WebSocket 掩码' },
-        'e-sep-23': { date: '9月23日', title: '直接分派短突发，并修正一个过于自信的估计' },
-        'e-sep-25-26': { date: '9月25–26日', title: '测试更短的重传上限和不带 ACK 的 UDP' },
-        'e-sep-30': { date: '9月30日', title: '采用更大的内存配置，并停止过早的 Android 内存修剪' },
+        'e-sep-23': { date: '9月23日', title: '直接分派短突发' },
+        'e-sep-25-26': { date: '9月25–26日', title: '测试更短的重传上限' },
+        'e-sep-30': { date: '9月30日', title: '采用更大的内存配置' },
         'e-oct-2-5': {
             date: '10月2–5日',
-            title: '修复 NAT 阶段的托管，让上传得以完成',
+            title: '修复 NAT 阶段的托管',
             meters: { fixed: 'NAT 阶段的上传' },
         },
-        'e-oct-7-10': { date: '10月7–10日', title: '修复负载下 H1 流量的测量方式' },
-        'e-oct-14': { date: '10月14日', title: '为每个设备所有者提供各自的低内存策略' },
+        'e-oct-7-10': { date: '10月7–10日', title: '修复负载下的 H1 测量' },
+        'e-oct-14': { date: '10月14日', title: '各所有者的低内存策略' },
         'e-oct-16-18': {
             date: '10月16–18日',
-            title: '修正 H1 内存声明，并让准入不再分配内存',
+            title: '修正 H1 内存声明',
             meters: {
                 memory: [
                     { l: '取消写入的分配', t: '128 → 16 B' },
@@ -257,23 +257,23 @@ export default {
         },
         'e-oct-19': {
             date: '10月19日',
-            title: '在 gVisor TCP 中释放已读完的读取器',
+            title: '释放已读完的 gVisor 读取器',
             meters: {
                 memory: [
                     { l: '释放过期的 TCP 读取器', t: '7.86 → 0.54 MiB' },
                 ],
             },
         },
-        'e-oct-20-21': { date: '10月20–21日', title: '防止繁忙通道与原生输入相互阻塞' },
+        'e-oct-20-21': { date: '10月20–21日', title: '防止通道与输入互相阻塞' },
         'e-oct-21': {
             date: '10月21日',
-            title: '关闭额外的应用层节奏控制',
+            title: '关闭额外节奏控制',
             meters: { fixed: '100 页浏览测试' },
         },
-        'e-oct-21-23': { date: '10月21–23日', title: '提供者发现改为退避，而不是盲目重试' },
+        'e-oct-21-23': { date: '10月21–23日', title: '提供者发现改为退避' },
         'e-oct-22': {
             date: '10月22日',
-            title: '检查单个远程托管的手机配置测试单元',
+            title: '检查托管的手机配置',
             meters: {
                 bulk: {
                     points: ['Fast 中位数，iOS 配置测试单元', 'Fast 中位数，Android 64 MiB 测试单元'],
@@ -282,7 +282,7 @@ export default {
         },
         'e-oct-24': {
             date: '10月24日',
-            title: '按服务健康状况选择提供者，并修复 SYN 托管',
+            title: '提供者健康与 SYN 托管',
             meters: { fixed: 'SDK100 页面均低于 5 s' },
         },
         'e-oct-24-2': {
@@ -368,10 +368,10 @@ export default {
         glance: '概览',
         kpiNote: '每个数字都对应各自的工作负载。它们不能相加或相乘为一个应用整体的提速，报告也没有作出这样的声明。',
         kpiNoteLink: '为何没有单一数字',
-        entriesByDate: { other: '按日期排列的 {count} 个条目' },
+        entriesByDate: { other: '{count} 个条目' },
         legendAria: '标记',
         why: '为何重要',
-        openLink: '尚未证明的内容',
+        openLink: '尚未证明',
     },
     months: {
         aug: { name: '8月', label: '8月' },
@@ -405,7 +405,7 @@ export default {
     },
     milestone: {
         changed: '改动内容',
-        impact: '记录的影响与证据强度',
+        impact: '影响与证据',
         experiment: '实验',
         result: '之前 → 之后',
         establishes: '确立了什么',
@@ -421,7 +421,7 @@ export default {
     },
     end: {
         eyebrow: '从起点到终点',
-        title: '各类增益走了多远',
+        title: '各类增益',
         intro: '报告自身的估计，逐个维度列出，并附上各自应有的置信度。',
         confidence: '置信度',
         inReport: '报告原文',
@@ -432,23 +432,23 @@ export default {
     },
     methods: {
         eyebrow: '方法',
-        title: '研究是如何进行的',
+        title: '研究方法',
         intro: '这项研究从探索性的调优，逐步转向能够区分相互竞争的原因的测试。每种方法都配有一段简短的示意动画，旁边的示例取自时间线。',
         seenIn: '见于',
         seen: '{date}：{title}',
         inReport: '报告原文',
         runIn: '{title}。',
     },
-    instruments: { eyebrow: '测量工具', title: '测试本身发生了哪些变化', intro: '即使在性能问题尚无定论的地方，测试覆盖也有了显著提升。', inReport: '报告原文' },
+    instruments: { eyebrow: '测量工具', title: '测试的变化', intro: '即使在性能问题尚无定论的地方，测试覆盖也有了显著提升。', inReport: '报告原文' },
     open: {
         eyebrow: '待解问题',
-        title: '尚未证明的内容',
+        title: '尚未证明',
         intro: '报告没有声称应用速度或电池续航有任何累计改善。以下是下一轮资格测试必须弥补的空白。',
         latest: '最新结果摘要',
     },
     glossary: {
         eyebrow: '术语表',
-        title: '本报告使用的术语',
+        title: '术语',
         source: '来源：urnetwork/connect 中的 {link}。',
         sourceNote: '报告的文字在此由英文译出；其中每个数字均原样引用，未经四舍五入；百分比和比率仅在报告本身给出时才会出现。',
         updated: '更新于 {date}。',

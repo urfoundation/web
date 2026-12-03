@@ -187,7 +187,7 @@ const apexAnnouncement = {
     category: 'Network Update',
     // The card's short title; the page's <h1>, <title> and structured data
     // use `headline`.
-    title: 'UR x Apex routing competition',
+    title: 'Apex routing competition',
     headline: 'UR (SN25) launches open competition on Apex (SN1)',
     summary:
         'An open competition on Apex (SN1), operated by Macrocosmos, to improve the routing and provider-matching algorithms behind the UR network.',

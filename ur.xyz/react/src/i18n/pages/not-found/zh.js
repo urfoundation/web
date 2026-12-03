@@ -4,7 +4,7 @@ export default {
         title: "页面未找到 | UR",
         description: "此页面不存在。",
     },
-    title: "此页面不存在。",
+    title: "未找到页面。",
     lede: "链接可能已过期，或者页面可能已被移动。",
     home: "返回首页",
 };

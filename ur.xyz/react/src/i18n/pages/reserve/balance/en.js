@@ -174,7 +174,7 @@ export default {
             unallocated: 'Unallocated',
         },
         // the heading above the two bars below
-        heading: 'Where the miner allocation goes',
+        heading: 'The miner allocation',
         emission: {
             title: 'SN25 emission',
             owner: 'Subnet owner',

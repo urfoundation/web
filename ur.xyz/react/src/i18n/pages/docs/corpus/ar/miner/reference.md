@@ -27,7 +27,7 @@ description: مرجع مُعدِّن UR. أوامر provider وخياراته، 
 | `provider claim --epoch=<epoch> --rpc=<url>` | التحقق من مطالبة بمكافأة المجمّع؛ أضف `--key_file` لإرسالها. راجع [طالب بمكافآتك](/docs/miner/rewards#claim-your-rewards). |
 | `provider network` (`choose_network`) | عرض المشغّل الساري. يختار `provider network use <api_url> <connect_url>` مشغّلًا آخر، ويعيد `provider network reset` إلى الافتراضي. |
 | `provider operators` | سرد المشغّلين في قائمة المشغّلين المنشورة وحالة تسجيل دخولك لدى كل منهم. |
-| `provider proxy add …` | إضافة نقاط خروج SOCKS5. راجع [عدة نقاط خروج على مضيف واحد](/docs/miner/advanced#several-exits-on-one-host). |
+| `provider proxy add …` | إضافة نقاط خروج SOCKS5. راجع [عدة مخارج لكل مضيف](/docs/miner/advanced#several-exits-on-one-host). |
 
 الأوامر الخاصة بكل المشغّلين، ومحافظ الـ hotkey، وخدمات المطالبة، وأساطيل المستوى الأعلى موجودة في صفحة [متقدم](/docs/miner/advanced).
 

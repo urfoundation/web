@@ -113,7 +113,7 @@ export const SECONDS_PER_BLOCK = 12;
 // /operators.
 export const mainnetActions = {
     headline: 'Mainnet is live!',
-    title: 'What miners need to do',
+    title: 'What miners do',
     steps: [
         {
             title: 'Install the new miner.',

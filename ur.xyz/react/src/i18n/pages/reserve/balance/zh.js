@@ -122,7 +122,7 @@ export default {
             committed: '已承诺',
             unallocated: '未分配',
         },
-        heading: '矿工分配的去向',
+        heading: '矿工分配',
         emission: {
             title: 'SN25 发行',
             owner: '子网所有者',

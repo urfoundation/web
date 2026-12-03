@@ -2,7 +2,7 @@
 export default {
     headings: {
         usersPerEpoch: "المستخدمون لكل حقبة",
-        networksAndSignups: "الشبكات وصافي الشبكات الجديدة",
+        networksAndSignups: "الشبكات وصافي النمو",
         hourlyDataCarried: "البيانات المنقولة كل ساعة",
         countriesAndCities: "الدول والمدن",
         change: "التغيّر",

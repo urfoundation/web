@@ -4,7 +4,7 @@
 export default {
     headings: {
         usersPerEpoch: 'Nutzer pro Epoche',
-        networksAndSignups: 'Netzwerke und netto neue Netzwerke',
+        networksAndSignups: 'Netzwerke und Nettozuwachs',
         hourlyDataCarried: 'Übertragene Daten pro Stunde',
         countriesAndCities: 'Länder und Städte',
         change: 'Veränderung',

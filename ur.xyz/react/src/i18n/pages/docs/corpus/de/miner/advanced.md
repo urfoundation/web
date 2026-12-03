@@ -48,7 +48,7 @@ Mit `--all-operators` betreut ein Prozess für jeden gelisteten Betreiber einen 
 
 Um es als [eigenen Dienst](/docs/miner/run#a-service-of-your-own) zu betreiben, verwende `ExecStart=%h/.local/bin/provider provide --all-operators --auto-register --hotkey_seed_file=/absolute/private/hotkey.seed`. Im Automatikmodus behält der Dienst `--auto-register`, sodass jeder neu gelistete Betreiber sein erstes Gerät registriert; das ersetzt nie eine Identität, die der Miner schon hat. Wenn du dich selbst bei Betreibern anmeldest, lass `--auto-register` weg, behalte `--hotkey_seed_file`, wenn du die Hotkey-Auszahlung unten verwendest, und füge `--allow-client-registration` nur für den ersten Start nach der Anmeldung bei einem neuen Betreiber hinzu.
 
-### Einmal für jeden gelisteten Betreiber signieren
+### Für alle Betreiber signieren
 
 Mit `--all-operators` legt eine einzige Coldkey-Signatur die Auszahlungs-Wallet bei jedem Betreiber fest. Coldkey und Hotkey signieren beide eine globale Erklärung, die den Hotkey dem Coldkey zuordnet, aufbewahrt als Kette in `~/.urnetwork/hotkey-wallet/`. Jeder angemeldete Betreiber speichert dann die Kette, und der Hotkey allein signiert dort eine Delegation deines Netzwerks an den neuesten Eintrag der Kette. Der Coldkey signiert nie pro Betreiber.
 
@@ -86,7 +86,7 @@ provider claim --epoch='<settlement_epoch>' --rpc='https://<evm-json-rpc>' \
   --api_url='<operator api_url>'
 ```
 
-## Mehrere Exits auf einem Host
+## Mehrere Exits pro Host
 
 Der Miner unterstützt SOCKS5-Exits, mit einem eigenen Gerät für jede Proxy-Adresse:
 
@@ -102,7 +102,7 @@ Verwende das Registrierungs-Flag nur, wenn du wirklich neue Exits hinzufügst; n
 
 ## Automatisch beanspruchen
 
-### Claims von einem anderen Computer einreichen
+### Claims anderswo einreichen
 
 Um den Relayer-Schlüssel vom Miner fernzuhalten, prüfe den Claim auf dem Miner mit `provider claim` und reiche dann seine exakten Claim-Daten und die Tresoradresse von einem anderen Computer mit `snclaim` ein. Baue es aus demselben Quellcode:
 
@@ -158,7 +158,7 @@ Betreibe einen Daemon pro Warteschlange und Relayer-Schlüssel, und reiche gleic
 
 Für Konten unter Settlement v2 beansprucht `provider claim-daemon-v2` ein Konto, sobald sein beanspruchbares Guthaben `--threshold-rao` erreicht (Standard 1,9 α), und `--claim-now` beansprucht beim Start einmal alles Beanspruchbare. `--v1-config` betreibt den v1-Daemon von oben im selben Prozess, mit einem gemeinsamen Relayer-Schlüssel. Seine Optionen siehe `provider claim-daemon-v2 --help`.
 
-## Eine eigene Miner-UID beanspruchen (Spitzenstufe)
+## Eine Miner-UID beanspruchen
 
 Standardmäßig verdient jeder Miner im **Pool** seines Betreibers: Die Pool-UID des Betreibers wird bezahlt, und der Pool wird auf seine Geräte aufgeteilt. Eine große Flotte kann stattdessen **ihre eigene Miner-UID** im Subnet beanspruchen. Validatoren gewichten diese UID dann direkt, und die Chain bezahlt sie nativ, als α, das auf dem eigenen Hotkey der Flotte unter ihrem eigenen Coldkey gestakt wird, in jedem Tempo. Es gibt keinen Pool, keinen Betreiber und keinen Claim im Auszahlungsweg.
 
@@ -174,7 +174,7 @@ Ein einzelner Heimanschluss zählt als etwa ein Präfix. Eine eigene UID der Spi
 
 Um zu sehen, wo du stehst, zeigt die Seite **Top 200** auf ur.io die geschätzte Punktzahl und den Rang deines Kontos gegenüber der Grenze und ob deine Geräte bereits an einen Hotkey gebunden sind.
 
-### Was es kostet, und die Risiken
+### Kosten und Risiken
 
 - **Die Registrierung verbrennt TAO, und das wird nicht erstattet.** Der Coldkey der Flotte zahlt die aktuelle Registrierungs-Burn-Gebühr des Subnets, an ihrem Minimum 0,0005 TAO. Jede neue Registrierung erhöht sie um etwa ein Viertel, und sie halbiert sich etwa alle 72 Minuten. `provider fleet register` zeigt die aktuelle Burn-Gebühr, bevor es etwas signiert.
 - **Die Bindung kostet Gas.** Etwa 263.640 Gas pro Gerät, also 0,0013 TAO bei 5 gwei.

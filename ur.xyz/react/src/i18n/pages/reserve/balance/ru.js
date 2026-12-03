@@ -146,7 +146,7 @@ export default {
             committed: 'Выделено',
             unallocated: 'Не распределено',
         },
-        heading: 'Куда идёт доля майнеров',
+        heading: 'Доля майнеров',
         emission: {
             title: 'Эмиссия SN25',
             owner: 'Владелец подсети',

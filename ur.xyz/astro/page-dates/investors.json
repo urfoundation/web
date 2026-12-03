@@ -2,8 +2,8 @@
   "about": "The day each page of the ur.xyz page group investors (react/src/i18n/pages/investors/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/ar/investors": {
-      "fingerprint": "b9f7fd39c9bd3b8f",
-      "lastmod": "2026-11-12"
+      "fingerprint": "b34dacf6353e3162",
+      "lastmod": "2026-12-02"
     },
     "/ar/investors/apex-competition": {
       "fingerprint": "f833f78c8270e3c4",
@@ -30,8 +30,8 @@
       "lastmod": "2026-11-12"
     },
     "/de/investors": {
-      "fingerprint": "b1c24e6cb4b68295",
-      "lastmod": "2026-11-12"
+      "fingerprint": "2564e98ab9ea489a",
+      "lastmod": "2026-12-02"
     },
     "/de/investors/apex-competition": {
       "fingerprint": "9caac7eec27ef786",
@@ -58,8 +58,8 @@
       "lastmod": "2026-11-12"
     },
     "/es/investors": {
-      "fingerprint": "7372864e8aca478b",
-      "lastmod": "2026-11-12"
+      "fingerprint": "0c3e2226fef1806d",
+      "lastmod": "2026-12-02"
     },
     "/es/investors/apex-competition": {
       "fingerprint": "00ff25d76594471d",
@@ -86,8 +86,8 @@
       "lastmod": "2026-11-12"
     },
     "/investors": {
-      "fingerprint": "8a6ff5fbf107a9e6",
-      "lastmod": "2026-10-28"
+      "fingerprint": "8b89b6d1dc28aae2",
+      "lastmod": "2026-12-02"
     },
     "/investors/apex-competition": {
       "fingerprint": "22eee191078c543c",
@@ -114,8 +114,8 @@
       "lastmod": "2026-11-12"
     },
     "/ru/investors": {
-      "fingerprint": "9d6f8e34a6264afa",
-      "lastmod": "2026-11-12"
+      "fingerprint": "80c11fc7cc2f456d",
+      "lastmod": "2026-12-02"
     },
     "/ru/investors/apex-competition": {
       "fingerprint": "af3038ea2abbc6c8",
@@ -142,8 +142,8 @@
       "lastmod": "2026-11-12"
     },
     "/zh/investors": {
-      "fingerprint": "411d239d8696f318",
-      "lastmod": "2026-11-12"
+      "fingerprint": "8d32689bc276ccb2",
+      "lastmod": "2026-12-02"
     },
     "/zh/investors/apex-competition": {
       "fingerprint": "63d8f9d29d201c85",

@@ -1,14 +1,14 @@
 ---
-title: Minero de UR frente a proveedor de Orchid | UR
+title: Minero de UR frente a Orchid | UR
 description: Un minero de UR en Bittensor SN25 frente a un proveedor de Orchid: qué ejecutas, las recompensas, stake, código abierto y el tráfico que transportas.
 published: 2026-11-18
 ---
 
-# Minero de UR frente a proveedor de Orchid
+# Minero de UR frente a Orchid
 
 Datos comprobados el 2026-11-18.
 
-Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones ni precios de tokens de ninguna de las dos redes. Los datos de Orchid proceden de la [documentación de Orchid](https://docs.orchid.com/en/latest/), el [repositorio de Orchid](https://github.com/OrchidTechnologies/orchid) y la [política de privacidad de Orchid](https://www.orchid.com/privacy-policy). Los datos de UR proceden de [Cómo ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). Consulta también [todas las redes comparadas](/docs/compare). [Minar Bittensor SN25](/miners) cubre el lado de UR en un solo lugar.
+Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones ni precios de tokens de ninguna de las dos redes. Los datos de Orchid proceden de la [documentación de Orchid](https://docs.orchid.com/en/latest/), el [repositorio de Orchid](https://github.com/OrchidTechnologies/orchid) y la [política de privacidad de Orchid](https://www.orchid.com/privacy-policy). Los datos de UR proceden de [Ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). Consulta también [todas las redes comparadas](/docs/compare). [Minar Bittensor SN25](/miners) cubre el lado de UR en un solo lugar.
 
 ## Lado a lado
 
@@ -35,7 +35,7 @@ Orchid es un mercado de proveedores de VPN, no una app para compartir conexión 
 - **Una licencia declarada:** el repositorio es AGPL-3.0.
 - **Tratamiento de datos explicado con claridad:** la política de privacidad de Orchid dice que no recopila datos personales.
 
-## A qué renuncias con UR
+## A qué renuncias
 
 - Una configuración en la línea de comandos, puertos abiertos y una declaración firmada con una wallet de Bittensor.
 - Reclamaciones después de que se cierra cada época, enviadas con una clave de relayer que guarda un poco de TAO para el gas.

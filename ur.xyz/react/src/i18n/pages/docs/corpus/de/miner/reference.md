@@ -27,7 +27,7 @@ Namen in Klammern sind andere Namen für denselben Befehl.
 | `provider claim --epoch=<epoch> --rpc=<url>` | Einen Claim auf eine Pool-Belohnung prüfen; füge `--key_file` hinzu, um ihn einzureichen. Siehe [Deine Belohnungen beanspruchen](/docs/miner/rewards#claim-your-rewards). |
 | `provider network` (`choose_network`) | Den aktiven Betreiber anzeigen. `provider network use <api_url> <connect_url>` wählt einen anderen, `provider network reset` kehrt zum Standard zurück. |
 | `provider operators` | Die Betreiber der veröffentlichten Betreiberliste und deinen Anmeldestatus bei jedem auflisten. |
-| `provider proxy add …` | SOCKS5-Exits hinzufügen. Siehe [Mehrere Exits auf einem Host](/docs/miner/advanced#several-exits-on-one-host). |
+| `provider proxy add …` | SOCKS5-Exits hinzufügen. Siehe [Mehrere Exits pro Host](/docs/miner/advanced#several-exits-on-one-host). |
 
 Die Befehle für jeden Betreiber, Hotkey-Wallets, die Claim-Daemons und Flotten der Spitzenstufe stehen auf der Seite [Fortgeschritten](/docs/miner/advanced).
 

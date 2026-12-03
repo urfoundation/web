@@ -23,9 +23,9 @@ export default {
     },
 
     meta: {
-        hubTitle: 'Krypto verdienen mit deinem Internet in 249 Ländern | UR',
+        hubTitle: 'Mit deinem Internet verdienen | UR',
         countryTitle: {
-            full: 'Krypto verdienen {in}: offene Slots und Töpfe | UR',
+            full: 'Krypto verdienen {in} | UR',
             plain: 'Krypto verdienen {in} | UR',
             short: 'Krypto verdienen {inShort} | UR',
         },
@@ -487,7 +487,7 @@ export default {
 
     country: {
         crumbs: 'Brotkrumennavigation',
-        h1: 'Krypto verdienen {in} mit deiner Internetverbindung',
+        h1: 'Krypto verdienen {in}',
         mission: 'Fünf Provider- und fünf Extender-Slots {in} in jeder Epoche (eine Woche)',
         missionMany: {
             one: '{count} Provider- und {count} Extender-Slot {in} in jeder Epoche (eine Woche)',
@@ -506,7 +506,7 @@ export default {
     },
 
     network: {
-        title: '{name} im Netzwerk',
+        title: 'Netzwerkstatus',
         rank: 'Zum Ende des {day} zählte das Dashboard des Netzwerks {in} {providers} online: <b>Platz {rank} von {of}</b> unter den Ländern, in denen es welche zählte, die zusammen {total} hatten.',
         change: 'Eine Woche zuvor zählte es dort {week}, vier Wochen zuvor {month}.',
         changeWeek: 'Eine Woche zuvor zählte es dort {week}.',
@@ -521,7 +521,7 @@ export default {
     },
 
     countryFaq: {
-        title: 'Fragen zum Geldverdienen {in}',
+        title: 'Fragen',
         earnQ: 'Kann man {in} Geld verdienen, indem man seine Internetverbindung teilt?',
         earnDrawn: 'Ja, in kleinen Beträgen. {worth}, und die übertragenen Töpfe {in} betragen <b>{p} α</b> für Provider und <b>{x} α</b> für Extender. Jeder Gewinner erhält seinen Slot und ein Fünftel des Topfes seiner Rolle. Letzte Epoche: {pe}, {xe}{took}. Belohnungen werden in Alpha ausgezahlt, dessen Wert sich ändert, und nichts ist garantiert.',
         took: ', und ausgezahlt wurden {amount} α',
@@ -557,7 +557,7 @@ export default {
     },
 
     og: {
-        title: 'Krypto verdienen mit deinem Internet in 249 Ländern',
+        title: 'Mit deinem Internet verdienen',
         prelaunch: 'Ab Epoche {first} · {day}',
         first: 'Epoche {epoch} · erste Zufallsauswahl ≈ {draw}',
         drawing: 'Zufallsauswahl von Epoche {first} läuft',

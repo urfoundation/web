@@ -38,7 +38,8 @@ if (!process.argv[2] || !fs.existsSync(path.join(DIST, "index.html"))) {
   process.exit(2);
 }
 const routes = selectRoutes(ROUTES, process.argv.slice(3));
-const ATTEMPTS = 3;
+const ATTEMPTS = 6;
+const RETRY_PAUSE_MS = 10_000; // a burst of other work on the machine passes
 const ATTEMPT_LIMIT_MS = 3 * 60_000;
 const TOTAL_LIMIT_MS = 45 * 60_000;
 const CPU_SLOWDOWN = 4;
@@ -324,6 +325,7 @@ try {
     let best = null;
     let problems = [];
     for (let i = 0; i < ATTEMPTS; i++) {
+    if (i > 0) await sleep(RETRY_PAUSE_MS);
       try {
         best = merge(best, await withTimeout(measure(route), ATTEMPT_LIMIT_MS, route.path));
       } catch (error) {

@@ -1,10 +1,10 @@
-# UR (SN25): Decentralized Privacy Network on Bittensor
+# UR (SN25): Decentralized Privacy Network
 
 Source: https://ur.xyz/
 
 UR (SN25) is an open-source privacy network built on Bittensor. The subnet pays the people who contribute to it. Operators run servers and deposit alpha for the traffic they serve. Miners carry encrypted traffic and earn emissions. Validators re-measure the network, verify accuracy, and earn emissions.
 
-## Three roles. One measured network.
+## Three roles, one network
 
 ### Operators
 
@@ -20,8 +20,8 @@ Validators re-measure the network. They run the routing-verification protocol an
 
 ## The guides
 
-- [How to run a miner](https://ur.xyz/docs/miner) ([markdown](https://ur.xyz/docs-md/miner.md))
+- [Run a miner](https://ur.xyz/docs/miner) ([markdown](https://ur.xyz/docs-md/miner.md))
 - [Get paid for mining](https://ur.xyz/docs/miner/rewards) ([markdown](https://ur.xyz/docs-md/miner/rewards.md))
-- [How to run a validator](https://ur.xyz/docs/validator) ([markdown](https://ur.xyz/docs-md/validator.md))
-- [How to become a network operator](https://ur.xyz/docs/operator) ([markdown](https://ur.xyz/docs-md/operator.md))
+- [Run a validator](https://ur.xyz/docs/validator) ([markdown](https://ur.xyz/docs-md/validator.md))
+- [Become a network operator](https://ur.xyz/docs/operator) ([markdown](https://ur.xyz/docs-md/operator.md))
 - [The litepaper](https://ur.xyz/docs/litepaper) ([markdown](https://ur.xyz/litepaper.md))

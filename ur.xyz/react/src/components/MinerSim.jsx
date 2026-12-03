@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import './Sim.css';
 import { useLanguage } from '../i18n';
+import { isTouch, watchOnScreen } from '../lib/onScreen.js';
 
 /**
  * MinerSim — the competition from pool to top-level miner.
@@ -205,13 +206,18 @@ export default function MinerSim({ caption }) {
             }
         };
 
-        const frame = () => { raf = 0; if (!running) return; const now = performance.now(); step(now); draw(now); raf = requestAnimationFrame(frame); };
+        // about 30 frames a second on a touch device; none off screen
+        const minFrameMs = isTouch() ? 45 : 0;
+        let prev = performance.now();
+        let visible = true, drawn = -Infinity;
+        const frame = (ts = performance.now()) => { raf = 0; if (!running) return; if (minFrameMs && ts - drawn < minFrameMs) { raf = requestAnimationFrame(frame); return; } drawn = ts; const now = performance.now(); const n = minFrameMs ? Math.max(1, Math.min(3, Math.round((now - prev) / 16.7))) : 1; prev = now; /* same motion per second at the lower frame rate */ for (let k = 0; k < n; k++) step(now); draw(now); raf = requestAnimationFrame(frame); };
         const onResize = () => { layout(); init(); lastSwap = performance.now(); };
         layout(); init(); lastSwap = performance.now(); frame();
         window.addEventListener('resize', onResize);
-        const onVis = () => { running = document.visibilityState !== 'hidden'; if (running && !raf) raf = requestAnimationFrame(frame); };
+        const onVis = () => { running = visible && document.visibilityState !== 'hidden'; if (running && !raf) { raf = requestAnimationFrame(frame); } };
+        const unwatch = watchOnScreen(wrap, (on) => { visible = on; onVis(); });
         document.addEventListener('visibilitychange', onVis);
-        return () => { running = false; if (raf) cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
+        return () => { running = false; unwatch(); if (raf) cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
     }, []);
 
     return (

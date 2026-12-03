@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import './Sim.css';
 import { useLanguage } from '../i18n';
+import { isTouch, watchOnScreen } from '../lib/onScreen.js';
 
 /**
  * ValidatorSim — validators probing miners for liveness.
@@ -97,7 +98,7 @@ export default function ValidatorSim({ caption }) {
 
         const collide = () => {
             const cell = Math.max(8, 2.4 * Math.sqrt(SIZE_CAP * baseA / Math.PI));
-            const grid = new Map(), key = (x, y) => x + ',' + y;
+            const grid = new Map(), key = (x, y) => (x + 64) * 4096 + y + 64;
             for (const m of miners) { const k = key((m.x / cell) | 0, (m.y / cell) | 0); (grid.get(k) || grid.set(k, []).get(k)).push(m); }
             for (let it = 0; it < REL_ITERS; it++) for (const m of miners) {
                 const gx = (m.x / cell) | 0, gy = (m.y / cell) | 0, rm = outerR(m);
@@ -169,13 +170,17 @@ export default function ValidatorSim({ caption }) {
             }
         };
 
-        const frame = () => { raf = 0; if (!running) return; const now = performance.now(), dt = Math.min(50, now - last); last = now; step(now, dt); draw(); raf = requestAnimationFrame(frame); };
+        // about 30 frames a second on a touch device; none off screen
+        const minFrameMs = isTouch() ? 30 : 0;
+        let visible = true, drawn = -Infinity;
+        const frame = (ts = performance.now()) => { raf = 0; if (!running) return; if (minFrameMs && ts - drawn < minFrameMs) { raf = requestAnimationFrame(frame); return; } drawn = ts; const now = performance.now(), dt = Math.min(50, now - last); last = now; const n = minFrameMs ? Math.max(1, Math.round(dt / 16.7)) : 1; /* same motion per second at the lower frame rate */ for (let k = 0; k < n; k++) step(now, dt / n); draw(); raf = requestAnimationFrame(frame); };
         const onResize = () => { layout(); init(); };
         layout(); init(); last = performance.now(); frame();
         window.addEventListener('resize', onResize);
-        const onVis = () => { running = document.visibilityState !== 'hidden'; if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+        const onVis = () => { running = visible && document.visibilityState !== 'hidden'; if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+        const unwatch = watchOnScreen(wrap, (on) => { visible = on; onVis(); });
         document.addEventListener('visibilitychange', onVis);
-        return () => { running = false; if (raf) cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
+        return () => { running = false; unwatch(); if (raf) cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
     }, []);
 
     return (

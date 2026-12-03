@@ -60,6 +60,17 @@ export function CellPips({ won, role }) {
     return <span className={cx('ctf-cpips', `ctf-n${won || 0}`, `ctf-cp-${role}`)} aria-hidden="true" />;
 }
 
+/** Mark the grid's cells within a screen of the viewport: only they are captured on their own (Ctf.css), not all 249. */
+function nameNearCells(page) {
+    const h = window.innerHeight;
+    const cells = [...page.querySelectorAll('.ctf-cell')];
+    const near = cells.map((el) => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > -h && r.top < 2 * h;
+    });
+    cells.forEach((el, i) => el.toggleAttribute('data-vt', near[i]));
+}
+
 /**
  * A change that moves the page's sections, as a view transition where the
  * browser has them (design.html): the page's parts are named only while one
@@ -78,9 +89,10 @@ export function useViewTransition() {
             return;
         }
         running.current += 1;
+        nameNearCells(page);
         page.classList.add('ctf-vt');
         document.documentElement.classList.add('ctf-vt-on');
-        const t = document.startViewTransition(() => flushSync(mutate));
+        const t = document.startViewTransition(() => { flushSync(mutate); nameNearCells(page); });
         // a transition skipped by the next one (a quick second tap) rejects `ready`;
         // the change itself has still been made
         t.ready.catch(() => {});
@@ -88,6 +100,7 @@ export function useViewTransition() {
             running.current -= 1;
             if (running.current) return;
             page.classList.remove('ctf-vt');
+            page.querySelectorAll('.ctf-cell[data-vt]').forEach((el) => el.removeAttribute('data-vt'));
             document.documentElement.classList.remove('ctf-vt-on');
         });
     }, []);

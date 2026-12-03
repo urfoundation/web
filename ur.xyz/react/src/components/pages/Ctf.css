@@ -29,7 +29,7 @@
     --ctf-acc: var(--brand-ur);
     --ctf-blue: #7B95FF;
     --ctf-green: var(--brand-usd);
-    --ctf-pixel: 'PPNeueBit', var(--code-font);
+    --ctf-pixel: 'PPNeueBit', 'PPNeueBit Fallback', var(--code-font);
     background: var(--ctf-bg);
     color: var(--ctf-ink);
     padding-bottom: 40px;
@@ -47,14 +47,14 @@
 
 /* header */
 .ctf-page .ctf-hdr { padding: 88px 0 26px; display: flex; flex-direction: column; gap: 14px; max-width: 780px; }
-.ctf-page .ctf-hdr h1 { margin: 0; font: 400 clamp(36px, 5vw, 54px)/1.04 'PPNeueMontreal', sans-serif; letter-spacing: -0.03em; color: var(--ctf-ink); }
-.ctf-page .ctf-mission { margin: -4px 0 4px; font: 400 clamp(20px, 2.4vw, 26px)/1.25 'PPNeueMontreal', sans-serif; letter-spacing: -0.01em; color: var(--ctf-acc); }
+.ctf-page .ctf-hdr h1 { margin: 0; font: 400 clamp(36px, 5vw, 54px)/1.04 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; letter-spacing: -0.03em; color: var(--ctf-ink); }
+.ctf-page .ctf-mission { margin: -4px 0 4px; font: 400 clamp(20px, 2.4vw, 26px)/1.25 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; letter-spacing: -0.01em; color: var(--ctf-acc); }
 .ctf-page .ctf-intro { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ctf-soft); }
 .ctf-page .ctf-intro .ctf-answer { color: var(--ctf-ink); }
 .ctf-page .ctf-crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 400 12px/1.3 var(--code-font); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ctf-muted); }
 .ctf-page .ctf-crumbs a { color: var(--ctf-muted); text-decoration: none; }
 .ctf-page .ctf-crumbs a:hover { color: var(--ctf-ink); }
-.ctf-page .ctf-h2 { margin: 0; font: 400 30px/1.1 'PPNeueMontreal', sans-serif; letter-spacing: -0.02em; color: var(--ctf-ink); }
+.ctf-page .ctf-h2 { margin: 0; font: 400 30px/1.1 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; letter-spacing: -0.02em; color: var(--ctf-ink); }
 .ctf-page .ctf-sub { margin: 0; color: var(--ctf-soft); font-size: 15px; line-height: 1.5; max-width: 660px; }
 .ctf-page .ctf-sec { margin-top: 60px; display: flex; flex-direction: column; gap: 18px; }
 .ctf-page .ctf-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap; }
@@ -115,7 +115,7 @@
 .ctf-page .ctf-start[data-last-minute] .ctf-start-flag { animation-duration: 1.4s; }
 .ctf-page .ctf-start[data-phase="live"] .ctf-start-flag { animation-duration: 1.6s; }
 /* the sentence the note says now, over the other, which holds its place unseen */
-.ctf-page .ctf-start-line { grid-area: line; margin: 0; display: grid; font: 400 clamp(19px, 1.85vw, 23px)/1.32 'PPNeueMontreal', sans-serif; letter-spacing: -0.01em; color: var(--ctf-ink); }
+.ctf-page .ctf-start-line { grid-area: line; margin: 0; display: grid; font: 400 clamp(19px, 1.85vw, 23px)/1.32 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; letter-spacing: -0.01em; color: var(--ctf-ink); }
 .ctf-page .ctf-start-line > span { grid-area: 1 / 1; }
 .ctf-page .ctf-start-ghost { visibility: hidden; }
 /* the countdown, and in its place once it has started, the status */
@@ -190,7 +190,7 @@
 .ctf-page .ctf-it-btn[aria-pressed="true"] .ctf-it-hint svg { transform: rotate(180deg); }
 .ctf-page .ctf-it-group { gap: 2px; padding-block: 8px 8px; padding-inline: 18px 10px; }
 .ctf-page .ctf-it-row { appearance: none; border: 0; background: none; color: var(--ctf-ink); display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; margin-inline-start: -8px; border-radius: 7px; cursor: pointer; font: inherit; text-align: start; text-decoration: none; }
-.ctf-page .ctf-it-row span { font: 400 12.5px 'PPNeueMontreal', sans-serif; color: var(--ctf-soft); min-width: 66px; }
+.ctf-page .ctf-it-row span { font: 400 12.5px 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; color: var(--ctf-soft); min-width: 66px; }
 .ctf-page .ctf-it-row b { font-size: 15px; }
 .ctf-page .ctf-it-row svg { color: var(--ctf-faint); transition: transform 0.2s ease; }
 .ctf-page .ctf-it-row:hover { background: #151015; }
@@ -216,16 +216,16 @@
 .ctf-page .ctf-cell:hover .ctf-flag { animation: ctf-wave 1.4s ease-in-out infinite; }
 @keyframes ctf-wave { 0%, 100% { transform: perspective(260px) rotateY(0deg) skewY(0deg); } 30% { transform: perspective(260px) rotateY(-16deg) skewY(-2deg); } 65% { transform: perspective(260px) rotateY(9deg) skewY(1.5deg); } }
 @keyframes ctf-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-@keyframes ctf-glow { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(237, 143, 255, 0.55), 0 0 16px rgba(237, 143, 255, 0.08); } 50% { box-shadow: inset 0 0 0 1px rgba(237, 143, 255, 0.95), 0 0 28px rgba(237, 143, 255, 0.26); } }
+@keyframes ctf-glow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-    .ctf-page .ctf-flag, .ctf-page .ctf-cell, .ctf-page .ctf-fc, .ctf-page .ctf-tag i { animation: none !important; }
+    .ctf-page .ctf-flag, .ctf-page .ctf-cell, .ctf-page .ctf-cell::after, .ctf-page .ctf-fc, .ctf-page .ctf-tag i { animation: none !important; }
 }
 
 /* your country, and a country page's card */
 .ctf-page .ctf-mine { margin-top: 22px; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(250px, 300px); gap: 28px 40px; align-items: center; padding-block: 34px 30px; padding-inline: 38px 32px; border: 1px solid var(--ctf-line2); border-radius: 18px; background: #151215; }
 .ctf-page .ctf-me-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.ctf-page .ctf-me-name { margin: 0; font: 400 30px/1.1 'PPNeueMontreal', sans-serif; letter-spacing: -0.02em; color: var(--ctf-ink); }
-.ctf-page .ctf-me-seo { margin: 2px 0 0; font: 400 14px/1.45 'PPNeueMontreal', sans-serif; }
+.ctf-page .ctf-me-name { margin: 0; font: 400 30px/1.1 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; letter-spacing: -0.02em; color: var(--ctf-ink); }
+.ctf-page .ctf-me-seo { margin: 2px 0 0; font: 400 14px/1.45 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; }
 .ctf-page .ctf-me-seo a { color: var(--ctf-acc); text-decoration: none; }
 .ctf-page .ctf-me-seo a:hover { text-decoration: underline; }
 .ctf-page .ctf-me-amtrow { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
@@ -257,7 +257,7 @@
 .ctf-page .ctf-big { gap: 5px; }
 
 /* buttons and fields */
-.ctf-page .ctf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; font: 400 15px 'PPNeueMontreal', sans-serif; text-decoration: none; border: 1px solid transparent; text-align: center; box-sizing: border-box; cursor: pointer; }
+.ctf-page .ctf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; font: 400 15px 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; text-decoration: none; border: 1px solid transparent; text-align: center; box-sizing: border-box; cursor: pointer; }
 .ctf-page .ctf-btn-p { background: var(--ctf-acc); color: #101010; }
 .ctf-page a.ctf-btn-p, .ctf-page a.ctf-btn-p:hover { color: #101010; }
 .ctf-page .ctf-btn-p:hover { background: #F6C4FF; }
@@ -266,7 +266,7 @@
 .ctf-page .ctf-btn-s:hover { border-color: var(--ctf-muted); }
 .ctf-page .ctf-btn:focus-visible { outline: 2px solid var(--ctf-ink); outline-offset: 2px; }
 .ctf-page .ctf-btn-sm { min-height: 44px; width: 100%; padding: 0 8px; font-size: 12.5px; border-radius: 9px; }
-.ctf-page .ctf-field { background: #0d0d0d; border: 1px solid var(--ctf-line2); border-radius: 10px; color: var(--ctf-ink); font: 400 14px 'PPNeueMontreal', sans-serif; min-height: 44px; padding: 0 14px; box-sizing: border-box; }
+.ctf-page .ctf-field { background: #0d0d0d; border: 1px solid var(--ctf-line2); border-radius: 10px; color: var(--ctf-ink); font: 400 14px 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; min-height: 44px; padding: 0 14px; box-sizing: border-box; }
 .ctf-page .ctf-field::placeholder { color: #7D817A; }
 .ctf-page .ctf-field:focus-visible { outline: 2px solid var(--ctf-acc); outline-offset: 1px; }
 .ctf-page .ctf-search { width: 220px; }
@@ -275,7 +275,7 @@
 .ctf-page .ctf-feat { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .ctf-page .ctf-fc { position: relative; display: flex; flex-direction: column; gap: 12px; padding-block: 24px 20px; padding-inline: 26px 20px; border-radius: 14px; background: #170f18; animation: ctf-glow 2.6s ease-in-out infinite; min-width: 0; }
 .ctf-page .ctf-fc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.ctf-page .ctf-fc-name { margin: 14px 0 0; font: 400 18px/1.2 'PPNeueMontreal', sans-serif; }
+.ctf-page .ctf-fc-name { margin: 14px 0 0; font: 400 18px/1.2 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; }
 .ctf-page .ctf-fc-name a, .ctf-page .ctf-cname a { color: var(--ctf-ink); text-decoration: none; }
 .ctf-page .ctf-fc-name a:hover, .ctf-page .ctf-cname a:hover { color: var(--ctf-ink); text-decoration: underline; text-underline-offset: 3px; }
 .ctf-page .ctf-fc-name a:focus-visible, .ctf-page .ctf-cname a:focus-visible, .ctf-page .ctf-me-seo a:focus-visible, .ctf-page .ctf-crumbs a:focus-visible { outline: 2px solid var(--ctf-ink); outline-offset: 2px; border-radius: 4px; }
@@ -303,7 +303,7 @@
 .ctf-page .ctf-act-low { top: calc(100% + 2px); inset-inline: -13px; }
 .ctf-page .ctf-act .ctf-label { color: var(--ctf-acc); }
 .ctf-page .ctf-act-near { font: 400 11px/1.45 var(--code-font); color: var(--ctf-soft); }
-.ctf-page .ctf-act-do { font: 400 12.5px/1.42 'PPNeueMontreal', sans-serif; color: var(--ctf-ink); }
+.ctf-page .ctf-act-do { font: 400 12.5px/1.42 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; color: var(--ctf-ink); }
 .ctf-page .ctf-act-do b { color: var(--ctf-acc); font-weight: 400; }
 .ctf-page .ctf-fc .ctf-act { inset-inline-start: auto; inset-inline-end: 18px; top: 52px; width: min(290px, calc(100% - 36px)); }
 .ctf-page .ctf-tip-pop .ctf-act { inset-inline-start: 0; inset-inline-end: auto; top: calc(100% + 6px); width: min(290px, calc(100vw - 48px)); }
@@ -311,7 +311,7 @@
 
 /* grid controls and legend */
 .ctf-page .ctf-seg { display: inline-flex; padding: 3px; border: 1px solid var(--ctf-line); border-radius: 11px; gap: 3px; background: #0d0d0d; }
-.ctf-page .ctf-seg button { appearance: none; border: 0; background: none; color: var(--ctf-muted); font: 400 13px 'PPNeueMontreal', sans-serif; min-height: 40px; padding: 0 14px; border-radius: 8px; cursor: pointer; }
+.ctf-page .ctf-seg button { appearance: none; border: 0; background: none; color: var(--ctf-muted); font: 400 13px 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; min-height: 40px; padding: 0 14px; border-radius: 8px; cursor: pointer; }
 .ctf-page .ctf-seg button:hover { color: var(--ctf-ink); }
 .ctf-page .ctf-seg button[aria-pressed="true"] { background: var(--ctf-ink); color: #101010; }
 .ctf-page .ctf-seg button:focus-visible { outline: 2px solid var(--ctf-acc); outline-offset: 1px; }
@@ -329,17 +329,20 @@
 .ctf-page .ctf-gsec { margin-top: 60px; display: flex; flex-direction: column; gap: 16px; }
 .ctf-page .ctf-gsec.ctf-focused { margin-top: 18px; }
 .ctf-page .ctf-fbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 20px; padding-block: 18px 18px; padding-inline: 22px 20px; border: 1px solid var(--ctf-line2); border-radius: 14px; background: #151215; }
-.ctf-page .ctf-fbar-h { margin: 0; font: 400 26px/1.1 'PPNeueMontreal', sans-serif; letter-spacing: -0.02em; color: var(--ctf-ink); }
+.ctf-page .ctf-fbar-h { margin: 0; font: 400 26px/1.1 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; letter-spacing: -0.02em; color: var(--ctf-ink); }
 .ctf-page .ctf-empty { margin: 0; padding: 28px; border: 1px dashed var(--ctf-line2); border-radius: 12px; color: var(--ctf-muted); text-align: center; }
 
 /* grid cells */
 .ctf-page .ctf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; }
 .ctf-page .ctf-cell { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 12px 12px 11px; border-radius: 12px; background: var(--ctf-panel); box-shadow: inset 0 0 0 1px var(--ctf-line); min-width: 0; }
-.ctf-page .ctf-cell.ctf-hot { background: #170f18; animation: ctf-glow 2.6s ease-in-out infinite; }
+.ctf-page .ctf-cell.ctf-hot { background: #170f18; }
+@media (prefers-reduced-motion: no-preference) { .ctf-page .ctf-cell.ctf-hot { box-shadow: inset 0 0 0 1px rgba(237, 143, 255, 0.55), 0 0 16px rgba(237, 143, 255, 0.08); } }
+/* the glow's bright end, faded in and out over the cell (its delay is the cell's) */
+.ctf-page .ctf-cell.ctf-hot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 1px rgba(237, 143, 255, 0.95), 0 0 28px rgba(237, 143, 255, 0.26); animation: ctf-glow 2.6s ease-in-out infinite; animation-delay: inherit; }
 .ctf-page .ctf-cell.ctf-open { box-shadow: inset 0 0 0 1px rgba(237, 143, 255, 0.30); }
 .ctf-page .ctf-cell:hover, .ctf-page .ctf-cell:focus-within, .ctf-page .ctf-cell.ctf-pinned { z-index: 40; }
 .ctf-page .ctf-cell-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-.ctf-page .ctf-cname { margin: 0; font: 400 13px/1.25 'PPNeueMontreal', sans-serif; color: var(--ctf-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctf-page .ctf-cname { margin: 0; font: 400 13px/1.25 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; color: var(--ctf-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ctf-page .ctf-amt { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
 .ctf-page .ctf-amt b { font: 700 17px/1 var(--ctf-pixel); color: var(--ctf-ink); }
 .ctf-page .ctf-cell.ctf-hot .ctf-amt b, .ctf-page .ctf-cell.ctf-open .ctf-amt b { color: var(--ctf-acc); }
@@ -359,7 +362,7 @@
 .ctf-page .ctf-m.ctf-m-open { background: var(--ctf-acc); color: #101010; }
 .ctf-page .ctf-m.ctf-m-held { box-shadow: inset 0 0 0 1px var(--ctf-line2); color: var(--ctf-faint); }
 .ctf-page .ctf-more-near { margin: 0; font: 400 12px/1.4 var(--code-font); color: var(--ctf-acc); }
-.ctf-page .ctf-more-line { margin: 0; font: 400 13px/1.5 'PPNeueMontreal', sans-serif; color: var(--ctf-soft); }
+.ctf-page .ctf-more-line { margin: 0; font: 400 13px/1.5 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; color: var(--ctf-soft); }
 .ctf-page .ctf-more-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ctf-page .ctf-more-cta-3 { grid-template-columns: 1fr 1fr 1fr; }
 .ctf-page .ctf-tap { position: absolute; inset: 0; z-index: 5; appearance: none; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -367,7 +370,7 @@
 
 /* view transitions for the stats filters and card expansion: the page names
    its parts only while a transition runs (.ctf-vt) */
-.ctf-page.ctf-vt .ctf-cell, .ctf-page.ctf-vt .ctf-fc { view-transition-name: var(--ctf-vt); }
+.ctf-page.ctf-vt .ctf-cell[data-vt], .ctf-page.ctf-vt .ctf-fc { view-transition-name: var(--ctf-vt); }
 .ctf-page.ctf-vt .ctf-live { view-transition-name: ctf-live; }
 .ctf-page.ctf-vt .ctf-mine { view-transition-name: ctf-mine; }
 .ctf-page.ctf-vt .ctf-feat-sec { view-transition-name: ctf-feat; }
@@ -389,13 +392,13 @@ html.ctf-vt-on::view-transition-old(root), html.ctf-vt-on::view-transition-new(r
 .ctf-page .ctf-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ctf-page .ctf-step { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--ctf-line); border-radius: 14px; background: var(--ctf-panel); }
 .ctf-page .ctf-step b { font: 700 22px/1 var(--ctf-pixel); color: var(--ctf-acc); }
-.ctf-page .ctf-step h3 { margin: 0; font: 400 17px/1.25 'PPNeueMontreal', sans-serif; color: var(--ctf-ink); }
+.ctf-page .ctf-step h3 { margin: 0; font: 400 17px/1.25 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; color: var(--ctf-ink); }
 .ctf-page .ctf-step p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ctf-soft); }
 
 /* questions: visible HTML (no FAQPage markup) */
 .ctf-page .ctf-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .ctf-page .ctf-faq details { border: 1px solid var(--ctf-line); border-radius: 12px; background: var(--ctf-panel); padding: 0 18px; }
-.ctf-page .ctf-faq summary { cursor: pointer; list-style: none; padding: 16px 0; font: 400 15.5px/1.35 'PPNeueMontreal', sans-serif; color: var(--ctf-ink); display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.ctf-page .ctf-faq summary { cursor: pointer; list-style: none; padding: 16px 0; font: 400 15.5px/1.35 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; color: var(--ctf-ink); display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
 .ctf-page .ctf-faq summary::-webkit-details-marker { display: none; }
 .ctf-page .ctf-faq summary::after { content: "+"; color: var(--ctf-acc); font: 400 18px/1 var(--code-font); flex: none; }
 .ctf-page .ctf-faq details[open] summary::after { content: "\2212"; }

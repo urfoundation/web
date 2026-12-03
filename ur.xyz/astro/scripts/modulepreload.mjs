@@ -11,8 +11,9 @@
 //
 // The i18n module loads the page language's dictionary with a dynamic import
 // before hydration (top-level await), which a static scan cannot see — so the
-// page's locale chunks (from src/i18n/locale/<lang>.js, plus English, the
-// fallback) are preloaded too, found by their emitted chunk names.
+// page's dictionary (plus English, the fallback) is preloaded too, on the
+// pages whose islands import that module, found through its own import map:
+// the per-page copy chunks carry the same <lang>.<hash>.js names.
 //
 // Links are inserted AFTER the last stylesheet: render-blocking CSS keeps
 // first claim on bandwidth (capo head order).
@@ -43,17 +44,6 @@ const walk = (dir, out = []) => {
   return out;
 };
 
-// locale chunk lookup: src/i18n/locale/<lang>.js emits "<lang>.<hash>.js"
-const LANGS = ["en", "es", "de", "zh", "ru", "ar"];
-const localeChunks = new Map();
-const astroDir = path.join(DIST, "_astro");
-if (existsSync(astroDir)) {
-  for (const f of readdirSync(astroDir)) {
-    const m = f.match(/^([a-z]{2})\.[A-Za-z0-9_-]+\.js$/);
-    if (m && LANGS.includes(m[1])) localeChunks.set(m[1], `/_astro/${f}`);
-  }
-}
-
 const importCache = new Map();
 function directImports(url) {
   if (importCache.has(url)) return importCache.get(url);
@@ -66,6 +56,24 @@ function directImports(url) {
     }
   }
   importCache.set(url, out);
+  return out;
+}
+
+// The dictionaries a chunk loads by language, from its import.meta.glob map:
+// "./ru.js":()=>load(()=>import(`./ru.<hash>.js`)). Only the i18n module
+// (react/src/i18n/index.jsx) has one keyed "./<lang>.js".
+const localeCache = new Map();
+function localeChunks(url) {
+  if (localeCache.has(url)) return localeCache.get(url);
+  const out = new Map();
+  const p = path.join(DIST, url);
+  if (existsSync(p)) {
+    const src = readFileSync(p, "utf8");
+    for (const m of src.matchAll(/["']\.\/([a-z]{2})\.js["']:\(\)=>[^"']{0,40}?import\([`"'](\.\/[^`"']+\.js)[`"']\)/g)) {
+      out.set(m[1], path.posix.join(path.posix.dirname(url), m[2]));
+    }
+  }
+  localeCache.set(url, out);
   return out;
 }
 
@@ -100,13 +108,20 @@ for (const file of walk(DIST)) {
 
   // the page language's dictionary (+ English, the t()/ta() fallback)
   const lang = (html.match(/<html[^>]*\blang="([a-z]{2})/i)?.[1] || "en").toLowerCase();
-  for (const l of new Set(["en", lang])) {
-    const chunk = localeChunks.get(l);
-    if (chunk) urls.add(chunk);
+  const dicts = new Set();
+  for (const u of urls) {
+    const chunks = localeChunks(u);
+    for (const l of new Set(["en", lang])) {
+      const chunk = chunks.get(l);
+      if (!chunk) continue;
+      // the named chunk can be a stub that re-exports the dictionary's own
+      dicts.add(chunk);
+      for (const dep of directImports(chunk)) dicts.add(dep);
+    }
   }
 
-  const links = [...urls]
-    .slice(0, MAX_LINKS)
+  // the dictionaries are outside the cap: hydration waits for them
+  const links = [...new Set([...[...urls].slice(0, MAX_LINKS), ...dicts])]
     .map((u) => `<link rel="modulepreload" href="${u}">`)
     .join("");
 

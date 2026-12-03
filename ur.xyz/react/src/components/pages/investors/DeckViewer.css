@@ -44,7 +44,7 @@
     align-items: center;
     gap: 8px;
     color: var(--deck-muted);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.95rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -101,7 +101,7 @@
     align-items: center;
     gap: 10px;
     color: var(--deck-muted);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.95rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -134,19 +134,29 @@
     width: 100%;
     overflow: hidden;
     border-radius: var(--deck-radius);
-    background:
-        linear-gradient(100deg, transparent 30%, rgba(214, 230, 244, 0.05) 50%, transparent 70%) 0 0 / 300% 100%,
-        #0b0b0b;
+    background: #0b0b0b;
     box-shadow:
         0 0 0 1px rgba(214, 230, 244, 0.12),
         0 30px 80px -20px rgba(0, 0, 0, 0.8);
-    /* the shimmer is what shows while a slide is still loading */
+}
+
+/* the shimmer is what shows while a slide is still loading: it only moves, so
+   it costs the main thread nothing under the slide */
+.deck-stage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 300%;
+    background: linear-gradient(100deg, transparent 30%, rgba(214, 230, 244, 0.05) 50%, transparent 70%);
+    pointer-events: none;
     animation: deck-shimmer 1.6s linear infinite;
 }
 
 @keyframes deck-shimmer {
-    from { background-position: 100% 0, 0 0; }
-    to { background-position: -50% 0, 0 0; }
+    from { transform: translateX(-66.667%); }
+    to { transform: translateX(33.333%); }
 }
 
 /* A move crossfades: the incoming slide fades in on top, and the outgoing
@@ -278,7 +288,7 @@
 .deck-count {
     min-width: 64px;
     color: var(--brand-white);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 1.05rem;
     letter-spacing: 0.08em;
     text-align: center;
@@ -392,7 +402,7 @@
     border-radius: 4px;
     background: rgba(0, 0, 0, 0.65);
     color: var(--brand-white);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.8rem;
     letter-spacing: 0.06em;
     line-height: 1.35;
@@ -411,7 +421,7 @@
     padding: 0 5px;
     border-radius: 4px;
     box-shadow: inset 0 0 0 1px rgba(214, 230, 244, 0.18);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.95em;
     text-align: center;
 }
@@ -493,7 +503,7 @@
 .deck-outline-label {
     display: block;
     color: var(--brand-ur);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.9rem;
     letter-spacing: 0.08em;
 }
@@ -598,7 +608,7 @@
         transition: none;
     }
 
-    .deck-stage {
+    .deck-stage::before {
         animation: none;
     }
 }

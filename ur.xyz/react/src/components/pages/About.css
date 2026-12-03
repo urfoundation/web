@@ -31,7 +31,7 @@
 .core-contributor:hover .core-contributor__portrait img,
 .core-contributor:focus-within .core-contributor__portrait img { filter: grayscale(0) saturate(1.05) brightness(1); }
 .core-contributor__identity h3 { margin: 0 0 9px; color: var(--brand-white); font-size: clamp(1.75rem, 2.4vw, 2.15rem); font-weight: 400; line-height: 1; letter-spacing: -0.025em; }
-.core-contributor__identity p { margin: 0; color: var(--brand-ui); font-family: 'PPNeueBit', monospace; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.core-contributor__identity p { margin: 0; color: var(--brand-ui); font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .core-contributor__identity a { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; margin-top: 4px; color: var(--brand-ur); font-size: 0.82rem; line-height: 1.4; text-decoration: none; }
 .core-contributor__identity a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .core-contributor__identity a:focus-visible { outline: 2px solid var(--brand-ur); outline-offset: 2px; }
@@ -39,7 +39,7 @@
 
 .contribute-cta { display: grid; grid-template-columns: minmax(0, 1.25fr) auto; gap: 56px; align-items: center; }
 .contribute-cta p { max-width: 61ch; margin: 0; color: var(--brand-ui); font-size: 1.08rem; line-height: 1.6; }
-.contribute-cta a { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; min-width: 230px; min-height: 72px; padding: 10px 24px; border: 1px solid var(--brand-ur); background: var(--brand-ur); color: var(--brand-bg); font-family: 'PPNeueMontreal', 'Montreal', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.05; letter-spacing: 0.07em; text-align: center; text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease; }
+.contribute-cta a { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; min-width: 230px; min-height: 72px; padding: 10px 24px; border: 1px solid var(--brand-ur); background: var(--brand-ur); color: var(--brand-bg); font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', 'Montreal', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.05; letter-spacing: 0.07em; text-align: center; text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease; }
 .contribute-cta a span { display: block; }
 .contribute-cta a i { font-style: normal; }
 .contribute-cta a:hover { border-color: var(--brand-white); background: var(--brand-white); }

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import './MinerGlobeIntro.css';
+import { isTouch, watchOnScreen } from '../lib/onScreen.js';
 import { MINER_GLOBE_STEP, MINER_GLOBE_PALETTE, MINER_GLOBE_DOTS } from '../data/minerGlobeDots';
 
 /**
@@ -295,27 +296,35 @@ export default function MinerGlobeIntro({ alt, labels }) {
             return () => ro.disconnect();
         }
 
+        // a touch device draws about 30 frames a second, and 20 once the intro is over
+        const touch = isTouch();
         const frame = now => {
-            raf = requestAnimationFrame(frame);
+            raf = 0;
             if (!visible || document.hidden) {
                 last = 0;
                 return;
             }
+            raf = requestAnimationFrame(frame);
+            if (touch && last && now - last < (current < INTRO_END ? 30 : 45)) return;
             if (last) current += (now - last) / 1000;
             last = now;
             render();
         };
-        const io = new IntersectionObserver(entries => {
-            visible = entries.some(e => e.isIntersecting);
-        });
-        io.observe(stage);
-        const onVisibility = () => { last = 0; };
+        const wake = () => {
+            last = 0;
+            if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+        };
+        const unwatch = watchOnScreen(stage, on => {
+            visible = on;
+            wake();
+        }, '0px');
+        const onVisibility = wake;
         document.addEventListener('visibilitychange', onVisibility);
         raf = requestAnimationFrame(frame);
 
         return () => {
             cancelAnimationFrame(raf);
-            io.disconnect();
+            unwatch();
             ro.disconnect();
             document.removeEventListener('visibilitychange', onVisibility);
         };

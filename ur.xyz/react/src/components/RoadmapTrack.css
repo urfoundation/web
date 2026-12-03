@@ -71,7 +71,7 @@
 }
 
 .roadmap-phase {
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.95rem;
     letter-spacing: 0.05em;
     color: var(--brand-ur);
@@ -103,7 +103,7 @@
 }
 
 .roadmap-title {
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
     font-weight: 400;
     font-size: clamp(1.35rem, 2.6vw, 1.85rem);
     line-height: 1.15;

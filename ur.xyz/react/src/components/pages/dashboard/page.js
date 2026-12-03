@@ -47,7 +47,7 @@ function show(p,user){if(!Object.hasOwn(PAGES,p))p='overview';{const nv=$('.nav'
   set('#h1',PAGES[p][0]);set('#lede',PAGES[p][1]);$('#lede').hidden=!PAGES[p][1];
   $('#livewrap').hidden=true;$('#nowroute').hidden=p!=='network';liveShown();$('#pbar').hidden=p==='method'||p==='subnet';$('#orgbar').hidden=true;
   if(location.hash!=='#'+p)history[user?'pushState':'replaceState'](null,'','#'+p);UR.hideTip();if(user)$('#h1').focus({preventScroll:true});
-  const sec=$(`section[data-tab="${p}"]`);requestAnimationFrame(()=>{sec.querySelectorAll('*').forEach(e=>{if(e._draw)UR.run(e._draw)});liveFade()})}
+  const sec=$(`section[data-tab="${p}"]`);sec.querySelectorAll('*').forEach(e=>{if(e._draw)UR.soon(e._draw)});requestAnimationFrame(liveFade)}
 UR.part(liveShown);
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.t,true);scrollTo({top:0})}));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go,true);scrollTo({top:0})}));
@@ -56,10 +56,10 @@ $$('#period button').forEach(b=>b.addEventListener('click',()=>{UR.picked=true;U
 new IntersectionObserver(([e])=>$('#pbar').classList.toggle('stuck',!e.isIntersecting)).observe($('#pb-sent'));
 const liveFade=()=>{const b=$('#livebar');$('#livewrap').classList.toggle('fade',b.scrollWidth-b.clientWidth-b.scrollLeft>4)};
 $('#livebar').addEventListener('scroll',liveFade);addEventListener('resize',liveFade);
-UR.onChange(()=>{
+{const chrome=()=>{
   $$('#period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===UR.P));
   $$('.plab').forEach(e=>e.textContent=plab());
-  html('#win',`<b>${esc(UR.P<=3?UR.f(TX.lastPeriod,{period:plab()}):UR.f(TX.time.days,{from:fmtD(UR.END-(UR.P-1)*UR.DAY),to:fmtD(UR.END)}))}</b>`)});
+  html('#win',`<b>${esc(UR.P<=3?UR.f(TX.lastPeriod,{period:plab()}):UR.f(TX.time.days,{from:fmtD(UR.END-(UR.P-1)*UR.DAY),to:fmtD(UR.END)}))}</b>`)};UR.onChange(chrome);UR.first.push(chrome)}
 
 /* ---------- right now ---------- */
 UR.part(()=>{set('#lv-prov',nf(L.providers));set('#lv-users',nf(L.users24));
@@ -215,7 +215,7 @@ UR.onChange(()=>{const s=SER('traffic'),P=UR.P,tf=UR.tipFmt();
 UR.chart($('#n-tp'),()=>{const s=SER('throughput');return{t:s.t,series:[{v:s.v,kind:'area',color:BAR_HI,name:TX.chart.average,fmt:gbs}],T,height:220,endLabel:true,trim:true,unit:'Gb/s',ml:66,label:PG.titles.throughput}});
 // Option B: the same 24 hours as a clock face, midnight at the top
 {const el=$('#n-clock'),hl=h=>String(h).padStart(2,'0')+':00';
-  const draw=()=>{const w=el.clientWidth,h=280;if(!w)return;const v=UR.hod(),mx=Math.max(...v.filter(x=>x!=null)),cx=w/2,cy=h/2,r0=46,R=Math.min(w,h)/2-26,hi=v.indexOf(mx);
+  const draw=()=>{if(UR.hid(el))return;const w=el.clientWidth,h=280;if(!w)return;const v=UR.hod(),mx=Math.max(...v.filter(x=>x!=null)),cx=w/2,cy=h/2,r0=46,R=Math.min(w,h)/2-26,hi=v.indexOf(mx);
     const pt=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],ang=i=>i/24*2*Math.PI-Math.PI/2,half=Math.PI/24*0.82;let g='';
     [.5,1].forEach(f=>{g+=`<circle cx="${cx}" cy="${cy}" r="${r0+(R-r0)*f}" fill="none" stroke="${T.grid}"/>`});
     v.forEach((x,i)=>{if(x==null)return;const r1=r0+(R-r0)*x/mx,a=ang(i)+Math.PI/24,[x1,y1]=pt(a-half,r0),[x2,y2]=pt(a-half,r1),[x3,y3]=pt(a+half,r1),[x4,y4]=pt(a+half,r0);
@@ -224,7 +224,7 @@ UR.chart($('#n-tp'),()=>{const s=SER('throughput');return{t:s.t,series:[{v:s.v,k
     g+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" fill="${T.text}" font-size="10" font-family="${T.font}">${esc(TX.chart.busiest)}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" fill="${T.strong}" font-size="15" font-weight="600" font-family="${T.font}">${hl(hi)}</text>`;
     el.innerHTML=`<svg width="${w}" height="${h}" role="img" aria-label="${esc(TX.chart.clockAria)}">${g}</svg>`;
     el.querySelectorAll('path[data-h]').forEach(p=>{const sh=e=>{const i=+p.dataset.h;UR.showTip(`<span class="k">${esc(UR.f(TX.time.hours,{from:hl(i),to:hl((i+1)%24)}))}</span>${UR.tipRow(esc(TX.chart.approx),esc(UR.f(TX.chart.perHour,{value:UR.un(Math.round(v[i]),0,'GB')})))}`,e.clientX,e.clientY)};p.addEventListener('pointermove',sh);p.addEventListener('pointerdown',sh);p.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')UR.hideTip()})})};
-  el._draw=draw;new ResizeObserver(()=>UR.run(draw)).observe(el);UR.onChange(draw)}
+  el._draw=draw;new ResizeObserver(()=>UR.soon(draw)).observe(el);UR.onChange(draw)}
 // Users (proposed): four figures across, the daily chart underneath
 UR.onChange(()=>{const E=S.EPOCH;if(!need($('#n-u2'),L.users24!=null||E||any(SER('users24').v)))return;
   const wkLab=E&&UR.f(TX.network.epochDates,{n:EP.n-1,from:fmtD(EP.start-7*UR.DAY),to:fmtD(EP.start)});

@@ -5,7 +5,7 @@
 }
 
 .operators-directory-title {
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--brand-white);

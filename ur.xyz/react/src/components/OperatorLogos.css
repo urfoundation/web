@@ -1,7 +1,7 @@
 .operator-logos { display: flex; flex-direction: column; gap: 20px; }
 .operator-logos-title {
     color: var(--brand-ur, #ED8FFF);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.8rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;

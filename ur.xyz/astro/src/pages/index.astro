@@ -6,6 +6,7 @@ import RoleBlocks from '../components/RoleBlocks.astro';
 import HeroIsland from '../islands/HeroIsland.jsx';
 import LaunchVideoIsland from '../islands/LaunchVideoIsland.jsx';
 import HomepageIntro from '@react/components/HomepageIntro.jsx';
+import { LAUNCH_POSTER_SCRIPT } from '@react/lib/launch-video.js';
 import NetworkDiagram, { diagramCopy } from '@react/components/NetworkDiagram.jsx';
 import en from '@react/i18n/en.js';
 import { sentenceClamp } from '../lib/meta.js';
@@ -36,7 +37,8 @@ const description = sentenceClamp(t.homepage.metaDescription || t.homepage.intro
         </main>
 
         <FooterStatic t={t} lang="en" />
-        <LaunchVideoIsland lang="en" client:idle />
+        <LaunchVideoIsland lang="en" client:idle={{ timeout: 1000 }} />
+        <script is:inline set:html={LAUNCH_POSTER_SCRIPT} />
     </div>
 </Base>
 

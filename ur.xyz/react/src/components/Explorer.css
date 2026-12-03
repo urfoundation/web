@@ -22,7 +22,7 @@
     padding-top: calc(var(--nav-height) * 2);
     background: var(--brand-bg);
     color: var(--brand-ui);
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
 }
 
 .explorer-sidebar {
@@ -67,7 +67,7 @@
     border: none;
     border-bottom: 1px solid var(--sidebar-border);
     cursor: pointer;
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -152,7 +152,7 @@
 
 .explorer-result-kind {
     flex: 0 0 auto;
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.65rem;
     letter-spacing: 0.08em;
     padding: 3px 6px;

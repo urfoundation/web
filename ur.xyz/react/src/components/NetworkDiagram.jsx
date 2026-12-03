@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import './NetworkDiagram.css';
+import { isTouch, watchOnScreen } from '../lib/onScreen.js';
 import { useLanguage } from '../i18n';
 import { buildPath, navigate, splitPath } from '../router';
 
@@ -116,6 +117,9 @@ export default function NetworkDiagram({ active = 'subnet', lang = 'en', ctaLabe
 
         let raf = 0;
         let running = true;
+        // the spin stops while the diagram is off screen
+        let visible = true, drawn = -Infinity;
+        const touch = isTouch();
         const t0 = performance.now();
         // Binary, self-easing dock: scroll only flips `target` (at THRESHOLD, either
         // direction); `p` then eases the whole way to it, so it never hovers mid-morph.
@@ -126,6 +130,9 @@ export default function NetworkDiagram({ active = 'subnet', lang = 'en', ctaLabe
             raf = 0;
             if (!running) return;
             const now = performance.now();
+            // about 30 frames a second on a phone, where it only spins in place
+            if (touch && window.innerWidth < 768 && now - drawn < 30) { raf = requestAnimationFrame(frame); return; }
+            drawn = now;
             const theta = reduce ? 0 : OMEGA * (now - t0) / 1000;
 
             const vw = window.innerWidth, vh = window.innerHeight;
@@ -236,7 +243,7 @@ export default function NetworkDiagram({ active = 'subnet', lang = 'en', ctaLabe
             // once it settles docked (or reduced-motion), stop and wait for a scroll kick.
             const animating = Math.abs(p - target) > 0.001;
             const rotating = !reduce && target === 0;
-            if (running && (animating || rotating)) raf = requestAnimationFrame(frame);
+            if (running && (animating || (rotating && visible))) raf = requestAnimationFrame(frame);
         };
 
         frame();
@@ -246,9 +253,11 @@ export default function NetworkDiagram({ active = 'subnet', lang = 'en', ctaLabe
         window.addEventListener('resize', kick);
         const onVis = () => { running = document.visibilityState !== 'hidden'; if (running && !reduce) kick(); };
         document.addEventListener('visibilitychange', onVis);
+        const unwatch = watchOnScreen(holder, (on) => { visible = on; if (on) kick(); });
 
         return () => {
             running = false;
+            unwatch();
             if (raf) cancelAnimationFrame(raf);
             window.removeEventListener('scroll', kick);
             window.removeEventListener('resize', kick);

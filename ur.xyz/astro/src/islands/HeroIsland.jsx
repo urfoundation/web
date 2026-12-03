@@ -6,7 +6,7 @@
  * simulation (its epoch toast) and the stats panel; the panel also takes
  * the clock its settlement epoch is read from.
  */
-import React from 'react';
+import React, { useMemo } from 'react';
 import Nav from '@react/components/Nav.jsx';
 import Hero from '@react/components/Hero.jsx';
 import StatsPanel from '@react/components/StatsPanel.jsx';
@@ -19,9 +19,12 @@ export default function HeroIsland({ lang }) {
     const network = useNetworkTotals();
     const disclaimerVisible = useDisclaimerVisible();
 
+    // a feed poll or a clock tick does not draw the nav again
+    const nav = useMemo(() => <Nav disclaimerVisible={disclaimerVisible} />, [disclaimerVisible]);
+
     return (
         <LanguageProvider initialLang={lang}>
-            <Nav disclaimerVisible={disclaimerVisible} />
+            {nav}
             <Hero network={network} />
             <StatsPanel
                 now={now}

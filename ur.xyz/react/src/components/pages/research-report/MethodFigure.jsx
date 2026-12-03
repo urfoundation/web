@@ -45,11 +45,13 @@ export default function MethodFigure({ sceneKey, label, caption, lang = 'en' }) 
         // the first play starts the story from its beginning, not from the key frame
         if (!started.current) { started.current = true; setT(0); }
         let raf = 0, last = performance.now();
+        // each frame renders the scene: about 30 a second
         const step = (now) => {
+            raf = requestAnimationFrame(step);
+            if (now - last < 30) return;
             const dt = Math.min(0.1, (now - last) / 1000);
             last = now;
             setT((x) => (x + dt) % scene.duration);
-            raf = requestAnimationFrame(step);
         };
         raf = requestAnimationFrame(step);
         return () => cancelAnimationFrame(raf);

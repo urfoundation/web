@@ -26,7 +26,7 @@
     height: 100%;
     background: var(--brand-bg);
     color: var(--brand-ui);
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
     overflow: hidden;
 }
 
@@ -60,7 +60,7 @@
        echoing the card instead of fading out. Border + blur carry it. */
 
     padding: 13px 18px 11px;
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
     color: var(--brand-ui);
     pointer-events: none;
     z-index: 5;
@@ -99,7 +99,7 @@
 }
 
 .epoch-toast-title {
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-weight: bold;
     font-size: 1rem;
     letter-spacing: 0.04em;
@@ -108,7 +108,7 @@
 }
 
 .epoch-toast-pct {
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.8rem;
     color: var(--brand-ur);
     font-variant-numeric: tabular-nums;

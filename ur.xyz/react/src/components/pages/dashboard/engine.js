@@ -65,17 +65,23 @@ const R=rng(3141);const noise=a=>1+(R()-.5)*a;
 function niceStep(v){const p=10**Math.floor(Math.log10(v)),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
 const scaleY=UR.scaleY=(max,min=0,n=4)=>{const st=niceStep(Math.max(1e-9,(max-min)/n));const lo=Math.floor(min/st)*st,top=Math.ceil(max/st)*st;const t=[];for(let v=lo;v<=top+st*1e-6;v+=st)t.push(+v.toFixed(8));return{lo,top,ticks:t}};
 const colPath=UR.colPath=(x,y,w,h,r)=>{if(h<=0.4)return'';r=Math.min(r,w/2,h);return`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
-const RO=new ResizeObserver(es=>es.forEach(e=>{if(e.target._draw)run(e.target._draw)}));
+// draws that can wait (a tap's, a resize's): after the next paint, a slice at a time, so a tap shows at once
+const Q=new Set();let qOn=false;
+const flush=()=>{const t0=performance.now();for(const f of Q){Q.delete(f);run(f);if(performance.now()-t0>16)break}if(Q.size)setTimeout(flush);else qOn=false};
+const soon=UR.soon=f=>{Q.add(f);if(!qOn){qOn=true;requestAnimationFrame(()=>setTimeout(flush))}};
+// nothing is drawn (or measured) in a tab or a box that is hidden: show() and the box's opener draw it
+const hid=UR.hid=el=>!!el.closest('[hidden]');
+const RO=new ResizeObserver(es=>es.forEach(e=>{const el=e.target,w=e.contentRect.width;if(w===el._w)return;el._w=w;if(w&&el._draw)soon(el._draw)}));
 UR.bindDraw=(el,fn)=>{el._draw=fn;RO.observe(el);run(fn)};
 // Whether the panel holding `el` has its data (`ok`), and if not, what it shows instead (page.css .pn.na): its title
-// and a short note, the chain's own (chain) when what it lacks is read from Bittensor mainnet, which the visitor's
-// network may not reach, else the page's. `wait`: not yet, the read is still on its way (its figures shimmer, .wait),
+// and a short note (also on its .ph, which the Overview's panels print it from), the chain's own (chain) when what it
+// lacks is read from Bittensor mainnet, which the visitor's network may not reach, else the page's. `wait`: not yet, the read is still on its way (its figures shimmer, .wait),
 // as every panel's is while Grafana's first reads are still out (SNAP.LOADING). Returns ok, so a part can draw only
 // when there is something to draw.
 UR.need=(el,ok,{chain=false,wait=false}={})=>{const pn=el&&el.closest('.pn');ok=!!ok;if(!pn)return ok;
   if(!chain&&window.SNAP.LOADING)wait=true;
   pn.classList.toggle('na',!ok&&!wait);pn.classList.toggle('wait',!ok&&wait);
-  if(ok||wait)delete pn.dataset.na;else pn.dataset.na=chain?TX.chainUnavailable:TX.unavailable;
+  const ph=$('.ph',pn);[pn,ph].forEach(e=>{if(!e)return;if(ok||wait)delete e.dataset.na;else e.dataset.na=chain?TX.chainUnavailable:TX.unavailable});
   return ok};
 
 /* ---------- time base ---------- */
@@ -125,15 +131,17 @@ run(derive);
 UR.PERIODS={1:{k:PG.periods.d1,lab:TX.periodLength.d1,bucket:1},3:{k:PG.periods.d3,lab:TX.periodLength.d3,bucket:6},7:{k:PG.periods.d7,lab:TX.periodLength.d7,bucket:24},30:{k:PG.periods.d30,lab:TX.periodLength.d30,bucket:24},90:{k:PG.periods.d90,lab:TX.periodLength.d90,bucket:24}};
 UR.P=7; UR.ORG='all'; UR.subs=[]; UR.parts=[];
 UR.onChange=f=>{UR.subs.push(f);run(f)};
-UR.setP=p=>{UR.P=p;UR.subs.forEach(run)};
+// the controls that name the period change with the tap; the charts and figures follow
+UR.first=[];
+UR.setP=p=>{UR.P=p;UR.first.forEach(run);UR.subs.forEach(soon)};
 UR.setOrg=o=>{UR.ORG=o;UR.subs.forEach(run)};
 // a part of the page drawn from the data alone (not the period): now, and again on each refresh
 UR.part=f=>{UR.parts.push(f);run(f)};
-// more data has arrived (loader.js merged it into SNAP): derive again, and draw every part and chart again; the focus,
-// if the redraw took its element away, goes to the same chart or to the element with the same id
-UR.refresh=()=>{const a=document.activeElement,box=a&&a!==document.body&&a.closest?a.closest('[id]'):null,svg=a&&a.tagName==='svg';
-  run(derive);UR.parts.forEach(run);UR.subs.forEach(run);
-  if(box&&!a.isConnected){const b=document.getElementById(box.id),f=b&&(svg?b.querySelector('svg'):b);if(f&&f.focus)f.focus({preventScroll:true})}};
+// more data has arrived (loader.js merged it into SNAP): derive again, and draw every part and, a slice at a time, every
+// chart again; the focus, if the redraw took its element away, goes to the same chart or to the element with the same id
+let held=null;const refocus=()=>{const k=held;held=null;if(!k||k.a.isConnected||document.activeElement!==document.body)return;const b=document.getElementById(k.id),f=b&&(k.svg?b.querySelector('svg'):b);if(f&&f.focus)f.focus({preventScroll:true})};
+UR.refresh=()=>{const a=document.activeElement,box=a&&a!==document.body&&a.closest?a.closest('[id]'):null;if(box)held={a,id:box.id,svg:a.tagName==='svg'};
+  run(derive);UR.parts.forEach(run);UR.subs.forEach(soon);Q.delete(refocus);soon(refocus)};
 // the period's step: an hour (1D), 6 hours (3D) or a day; names the copy's per-step strings
 UR.bucketKey=()=>({1:'hour',3:'sixHours'})[UR.P]||'day';
 UR.windowLab=()=>{const P=UR.P;if(P<=3){return `${fmtDwT(NOW-P*DAY)}, ${hh(NOW-P*DAY)} to ${fmtDwT(NOW)}, ${hh(NOW)}`}return `${fmtD(UR.END-(P-1)*DAY)} to ${fmtD(UR.END)}, the last full day`};
@@ -162,7 +170,7 @@ UR.tipRow=(k,v,c)=>`<div class="row"><span>${c?`<i style="display:inline-block;w
 /* ---------- chart: columns (optionally stacked) and lines on ONE y scale; nulls break lines ---------- */
 UR.chart=(el,get)=>{
   function draw(){
-    const w=el.clientWidth;if(!w)return;const o=get();
+    if(hid(el)||el.closest('.pn.na'))return;const w=el.clientWidth;if(!w)return;const o=get();
     const T=o.T,h=o.height||220,SP=h<=90,EL=o.endLabel&&w>=480,m={l:o.ml??52,r:EL?84:12,t:o.endLabel&&!EL?24:14,b:o.noX?6:24};if(w-m.l-m.r<40)return;
     if(o.trim){let f=0;while(f<o.t.length-1&&o.series.every(q=>q.v[f]==null))f++;if(f){o.t=o.t.slice(f);o.series=o.series.map(q=>({...q,v:q.v.slice(f)}))}}
     if(o.now&&o.now.v!=null){o.t=o.t.concat(o.now.t);o.series=o.series.map((q,k)=>({...q,v:q.v.concat(k===0?o.now.v:null)}))}
@@ -210,7 +218,9 @@ UR.LANDPTS=(()=>{const pts=[];LAND.rows.forEach((hex,ri)=>{const lat=LAND.lat0-r
   for(let ci=0;ci<LAND.cols;ci++)if(bits[ci]==='1')pts.push([lat,-180+LAND.step/2+ci*LAND.step])});return pts})();
 const nodeTip=(c,chg)=>`<span class="k">${c.n}</span>${UR.tipRow(esc(PG.titles.providersOnline),nf(c.v))}${UR.tipRow(esc(TX.country.share),UR.pc(c.v/UR.PROV*100,c.v/UR.PROV*100<0.1?2:1))}${chg&&UR.chg(c)!=null?UR.tipRow(esc(UR.f(TX.country.changeLast,{period:UR.PERIODS[UR.P].lab})),UR.signed(UR.chg(c))):''}<div style="color:#8E8E98;margin-top:4px">${esc(TX.country.clickToPin)}</div>`;
 UR.globe=(cv,o={})=>{
-  const x=cv.getContext('2d');let w=0,h=0,R=0,cx=0,cy=0,running=false,visible=false;
+  const x=cv.getContext('2d');let w=0,h=0,R=0,cx=0,cy=0,running=false,visible=false,raf=0,lastTs=0;
+  // a touch device draws the turning globe about 20 times a second (a drag at full rate)
+  const LITE=matchMedia('(pointer:coarse)').matches,DOT=Array.from({length:68},(_,i)=>`rgba(200,200,212,${(i/100).toFixed(2)})`);
   let rot=o.rot??70,tilt=22*Math.PI/180,vel=0,drag=null,idle=0;const rad=Math.PI/180;
   const vec=(la,lo)=>[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)];
   const pv=UR.LANDPTS.map(([la,lo])=>vec(la*rad,lo*rad));
@@ -219,12 +229,14 @@ UR.globe=(cv,o={})=>{
   function size(){const r=cv.getBoundingClientRect();w=r.width;h=r.height;if(!w||!h)return;cv.width=w*DPR;cv.height=h*DPR;x.setTransform(DPR,0,0,DPR,0,0);R=Math.min(w,h)*(o.scale||.42);cx=w*.5;cy=h*.5}
   function P(v){const lo=rot*rad,c=Math.cos(lo),s=Math.sin(lo);const X=v[0]*c+v[2]*s,Z=-v[0]*s+v[2]*c,Y=v[1];const ct=Math.cos(tilt),st=Math.sin(tilt);return[cx+X*R,cy-(Y*ct-Z*st)*R,Y*st+Z*ct]}
   function frame(ts){
-    if(!running)return;if(ver!==UR.ver)mk();
-    if(!drag){if(Math.abs(vel)>.01){rot+=vel;vel*=.95}else if(!RM&&ts-idle>1800)rot+=.04}
+    raf=0;if(!running)return;raf=requestAnimationFrame(frame);
+    const dt=ts-lastTs;if(LITE&&!drag&&Math.abs(vel)<=.01&&dt<45)return;lastTs=ts;const k=LITE?Math.max(1,Math.min(4,dt/16.7)):1;
+    if(ver!==UR.ver)mk();
+    if(!drag){if(Math.abs(vel)>.01){rot+=vel;vel*=.95}else if(!RM&&ts-idle>1800)rot+=.04*k}
     x.clearRect(0,0,w,h);
     const halo=x.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.28);halo.addColorStop(0,`rgba(${UR.THEME.rgb},.08)`);halo.addColorStop(1,`rgba(${UR.THEME.rgb},0)`);x.fillStyle=halo;x.beginPath();x.arc(cx,cy,R*1.28,0,7);x.fill();
     const body=x.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);body.addColorStop(0,UR.THEME.tint);body.addColorStop(1,'#0B0C0C');x.fillStyle=body;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle=`rgba(${UR.THEME.rgb},.16)`;x.lineWidth=1;x.stroke();
-    const ds=Math.max(1.1,R/190);for(let i=0;i<pv.length;i++){const p=P(pv[i]);if(p[2]<-.02)continue;x.fillStyle=`rgba(200,200,212,${(.12+.55*p[2]).toFixed(3)})`;x.fillRect(p[0]-ds/2,p[1]-ds/2,ds,ds)}
+    const ds=Math.max(1.1,R/190);for(let i=0;i<pv.length;i++){const p=P(pv[i]);if(p[2]<-.02)continue;x.fillStyle=DOT[Math.round((.12+.55*p[2])*100)]||DOT[67];x.fillRect(p[0]-ds/2,p[1]-ds/2,ds,ds)}
     const tt=ts/1000;cv._nodes=[];
     for(let i=nodes.length-1;i>=0;i--){const n=nodes[i],p=P(n.v);if(p[2]<=0)continue;const r=n.r*(.7+.3*p[2])*(R/300);
       const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3);g.addColorStop(0,`rgba(${UR.THEME.rgb},.24)`);g.addColorStop(1,`rgba(${UR.THEME.rgb},0)`);x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],r*3,0,7);x.fill();
@@ -232,8 +244,7 @@ UR.globe=(cv,o={})=>{
       if(o.picked&&o.picked()===n.c.c){x.strokeStyle='#F2F4EF';x.lineWidth=1.6;x.beginPath();x.arc(p[0],p[1],Math.max(8,r+7),0,7);x.stroke()}
       cv._nodes.push({c:n.c,px:p[0],py:p[1],r:Math.max(6,r)})}
     x.font='500 11.5px "PP Neue Montreal", Helvetica, Arial, sans-serif';x.textBaseline='middle';
-    const lim=R<170?20000:R<240?6000:2200;cv._nodes.filter(n=>n.c.v>lim).forEach(n=>{const t=`${n.c.c} ${cpt(n.c.v)}`,tw=x.measureText(t).width;x.fillStyle='rgba(10,11,11,.72)';x.fillRect(n.px+10,n.py-8,tw+8,16);x.fillStyle='#E4E4EA';x.fillText(t,n.px+14,n.py)});
-    requestAnimationFrame(frame)}
+    const lim=R<170?20000:R<240?6000:2200;cv._nodes.filter(n=>n.c.v>lim).forEach(n=>{const t=`${n.c.c} ${cpt(n.c.v)}`,tw=x.measureText(t).width;x.fillStyle='rgba(10,11,11,.72)';x.fillRect(n.px+10,n.py-8,tw+8,16);x.fillStyle='#E4E4EA';x.fillText(t,n.px+14,n.py)})}
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rot,tilt};cv.setPointerCapture(e.pointerId);vel=0});
   cv.addEventListener('pointermove',e=>{if(drag){const nr=drag.rot+(e.clientX-drag.x)*.35;vel=nr-rot;rot=nr;tilt=Math.max(-.2,Math.min(.9,drag.tilt+(e.clientY-drag.y)*.004));idle=performance.now();UR.hideTip();return}
     const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let best=null,bd=1e9;(cv._nodes||[]).forEach(n=>{const d=Math.hypot(n.px-mx,n.py-my);if(d<n.r+6&&d<bd){bd=d;best=n}});
@@ -243,7 +254,7 @@ UR.globe=(cv,o={})=>{
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',()=>{drag=null;down=null});cv.addEventListener('pointerleave',UR.hideTip);
   cv._focus=c=>{rot=-c.lo;tilt=Math.max(-.2,Math.min(.9,c.la*rad));vel=0;idle=performance.now()+6000};
   new ResizeObserver(size).observe(cv);size();
-  const go=()=>{if(running||!visible)return;running=true;size();requestAnimationFrame(frame)};
+  const go=()=>{if(running||!visible)return;running=true;size();if(!raf)raf=requestAnimationFrame(frame)};
   new IntersectionObserver(es=>{visible=es[0].isIntersecting&&!!cv.offsetParent;if(visible)go();else running=false}).observe(cv);
 };
 
@@ -264,7 +275,7 @@ const CTR={};const contourOf=F=>{if(CTR[F])return CTR[F];const LC=landCt(),R=LAN
   const ch=p=>{for(let it=0;it<2;it++){const q=[];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}q.push(q[0]);p=q}return p};
   return CTR[F]=loops.map(ch)};
 UR.flatMap=(cv,o)=>{const TOP=84,BOT=-57;
-  function draw(){const w=cv.parentElement.clientWidth;if(!w)return;const h=Math.round(w*(TOP-BOT)/360);cv.width=w*DPR;cv.height=h*DPR;cv.style.width=w+'px';cv.style.height=h+'px';
+  function draw(){if(hid(cv))return;const w=cv.parentElement.clientWidth;if(!w)return;const h=Math.round(w*(TOP-BOT)/360);cv.width=w*DPR;cv.height=h*DPR;cv.style.width=w+'px';cv.style.height=h+'px';
     const x=cv.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,w,h);const P=(la,lo)=>[(lo+180)/360*w,(TOP-la)/(TOP-BOT)*h],cell=w/LAND.cols;
     const F=o.focus&&o.focus(),LC=F?landCt():null;landMap().forEach(([la,lo],k)=>{const[px,py]=P(la,lo),inF=F&&LC.ct[k]===F;x.fillStyle=!F?o.land:inF?'#76767F':'#1A1A20';x.beginPath();x.arc(px,py,Math.max(.6,cell*.3),0,7);x.fill()});
     if(F&&UR.MAP_OUTLINE!==false){x.save();x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=w<600?.9:1.1;x.lineJoin=x.lineCap='round';x.beginPath();contourOf(F).forEach(pl=>{pl.forEach(([r,c],i)=>{const[px,py]=P(LAND.lat0-r*LAND.step,-180+LAND.step/2+c*LAND.step);i?x.lineTo(px,py):x.moveTo(px,py)})});x.stroke();x.restore()}
@@ -281,5 +292,6 @@ UR.flatMap=(cv,o)=>{const TOP=84,BOT=-57;
   cv.addEventListener('pointerleave',UR.hideTip);cv.parentElement._draw=draw;RO.observe(cv.parentElement);run(draw)};
 
 /* ---------- live counter ---------- */
-UR.liveCounter=el=>{const t0=performance.now();const tick=()=>{const b=UR.BPS*(performance.now()-t0)/1000;el.textContent=b>=1e12?un(b/1e12,3,'TB'):un(b/1e9,2,'GB');setTimeout(tick,RM?1000:90)};tick()};
+// (its text stays as it is while it is off screen)
+UR.liveCounter=el=>{const t0=performance.now();let on=true;new IntersectionObserver(es=>{on=es[es.length-1].isIntersecting}).observe(el);const tick=()=>{if(!on){setTimeout(tick,500);return}const b=UR.BPS*(performance.now()-t0)/1000;el.textContent=b>=1e12?un(b/1e12,3,'TB'):un(b/1e9,2,'GB');setTimeout(tick,RM?1000:90)};tick()};
 })();

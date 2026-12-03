@@ -66,7 +66,7 @@
 
 .nd-label {
     fill: var(--brand-ui, #D6E6F4);
-    font-family: 'PPNeueMontreal', system-ui, sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', system-ui, sans-serif;
     font-size: 13px;
     letter-spacing: 0.04em;
     opacity: 0.55;             /* SSR fallback; JS drives per-frame opacity */

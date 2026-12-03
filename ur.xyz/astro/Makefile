@@ -106,6 +106,9 @@ gates: install-playwright-browser
 	node ../scripts/sync-amendments.mjs --check
 	node --test ../scripts/before-flip.test.mjs
 	node ../react/tests/visual-parity.mjs
+	node --test ../react/tests/web-vitals.test.mjs
+	# Core Web Vitals (LCP, INP, CLS) on a slow phone
+	node ../react/tests/web-vitals.mjs build/$(UR_ENV_DIR)
 	node ../react/tests/network-privacy.mjs
 	node ../react/tests/static-affordances.mjs
 	# the site's nginx server block over the build, in Chromium: no redirect

@@ -186,16 +186,24 @@ export function sumFeeds(feeds) {
     return { totals, epoch: shared };
 }
 
+// A formatter is slow to make and the countdown asks every second.
+const endFormats = new Map();
+
 /** An epoch's projected end in the page's language, to the minute, in UTC. */
 export function formatEpochEnd(endMs, locale) {
-    return new Date(endMs).toLocaleString(locale, {
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23',
-        timeZone: 'UTC',
-    });
+    let format = endFormats.get(locale);
+    if (!format) {
+        format = new Intl.DateTimeFormat(locale, {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23',
+            timeZone: 'UTC',
+        });
+        endFormats.set(locale, format);
+    }
+    return format.format(endMs);
 }
 
 /**

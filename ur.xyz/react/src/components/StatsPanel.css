@@ -66,7 +66,7 @@
     -webkit-backdrop-filter: blur(14px);
 
     color: var(--brand-ui);
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
 
     will-change: transform, width;
     /* Detached â†’ docked is scrubbed per-frame (no transition here). The
@@ -240,7 +240,7 @@
 }
 
 .stat-value {
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: calc(1.35rem * (1 - var(--q)) + 1.1rem * var(--q));
     line-height: 1.05;
     letter-spacing: 0.02em;

@@ -118,7 +118,7 @@
 @media (max-width: 860px) { .rr-ms-grid { grid-template-columns: minmax(0, 1fr); } .rr-ms-run { max-width: 520px; } }
 .rr-ms-run { margin: 0; padding: 16px 14px 12px; border: 1px solid var(--rr-line); background: #131414; }
 .rr-ms-chart { display: block; width: 100%; height: auto; }
-.rr-ms-chart text { font-family: 'PPNeueMontreal', sans-serif; }
+.rr-ms-chart text { font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; }
 .rr-ms-run figcaption { margin-top: 8px; font-size: 0.8rem; line-height: 1.5; color: var(--rr-muted); }
 .rr-ms-stats { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rr-line); }
 .rr-ms-stat { padding: 14px 0 14px; border-bottom: 1px solid var(--rr-line-soft); }
@@ -226,7 +226,7 @@
 /* glossary terms in running text */
 .rr-page a.rr-term { color: inherit; text-decoration: underline dotted rgba(214, 230, 244, 0.5); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
 .rr-page a.rr-term:hover { color: inherit; text-decoration-color: var(--brand-ur); }
-.rr-tip { position: absolute; z-index: 60; max-width: min(300px, calc(100vw - 32px)); padding: 10px 12px; border: 1px solid rgba(214, 230, 244, 0.22); background: #18191a; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); font-family: 'PPNeueMontreal', sans-serif; font-size: 0.82rem; line-height: 1.5; color: var(--brand-ui); opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+.rr-tip { position: absolute; z-index: 60; max-width: min(300px, calc(100vw - 32px)); padding: 10px 12px; border: 1px solid rgba(214, 230, 244, 0.22); background: #18191a; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; font-size: 0.82rem; line-height: 1.5; color: var(--brand-ui); opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
 .rr-tip.is-on { opacity: 1; pointer-events: auto; }
 .rr-tip-head { display: block; color: var(--brand-white); }
 .rr-tip-line { display: block; }
@@ -263,7 +263,7 @@
 .rr-meter-badge.is-on { visibility: visible; opacity: 1; }
 .rr-meter-chart { margin-top: 6px; }
 .rr-meter-chart > svg { display: block; width: 100%; height: auto; overflow: visible; }
-.rr-meter-chart text { font-family: 'PPNeueMontreal', sans-serif; }
+.rr-meter-chart text { font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; }
 .rr-mk { opacity: 0; pointer-events: none; transition: opacity 0.45s var(--rr-ease); outline: none; }
 .rr-mk.is-on { opacity: 1; pointer-events: auto; }
 .rr-mk .rr-grow { transform: scaleX(0); transition: transform 0.55s var(--rr-ease); }
@@ -346,7 +346,7 @@
 .rr-method { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; padding: 40px 0; border-top: 1px solid var(--rr-line); }
 .rr-method:first-child { padding-top: 8px; border-top: 0; }
 @media (max-width: 860px) { .rr-method { grid-template-columns: minmax(0, 1fr); gap: 20px; } .rr-method .rr-fig { max-width: 520px; } }
-.rr-method-no { font-family: 'PPNeueBit', monospace; font-size: 1.05rem; letter-spacing: 0.05em; color: var(--brand-ur); }
+.rr-method-no { font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace; font-size: 1.05rem; letter-spacing: 0.05em; color: var(--brand-ur); }
 .rr-method h3 { margin: 6px 0 10px; font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.2; color: var(--brand-white); }
 .rr-page .section-body .rr-method p { margin: 0; font-size: 1rem; line-height: 1.6; }
 .rr-page .section-body .rr-method .rr-seen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; font-size: 0.68rem; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--rr-faint); }
@@ -354,10 +354,10 @@
 .rr-fig { margin: 0; min-width: 0; }
 .rr-fig-frame { border: 1px solid var(--rr-line); background: #131414; }
 .rr-scene { display: block; width: 100%; height: auto; }
-.rr-scene text { font-family: 'PPNeueMontreal', sans-serif; }
+.rr-scene text { font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; }
 .rr-fig-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding: 0 6px 0 14px; border-top: 1px solid var(--rr-line-soft); }
 .rr-fig-step { font-size: 0.78rem; line-height: 1.35; color: var(--brand-ui); }
-.rr-fig-step b { margin-inline-end: 6px; font-family: 'PPNeueBit', monospace; font-weight: 400; letter-spacing: 0.05em; color: var(--brand-ur); }
+.rr-fig-step b { margin-inline-end: 6px; font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace; font-weight: 400; letter-spacing: 0.05em; color: var(--brand-ur); }
 .rr-fig-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid rgba(214, 230, 244, 0.2); border-radius: 6px; background: none; font: inherit; font-size: 0.74rem; color: var(--brand-ui); cursor: pointer; }
 .rr-fig-toggle:hover { border-color: rgba(214, 230, 244, 0.45); color: var(--brand-white); }
 .rr-fig-toggle svg { width: 10px; height: 10px; }
@@ -368,7 +368,7 @@
 .rr-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
 @media (max-width: 700px) { .rr-cards { grid-template-columns: minmax(0, 1fr); } }
 .rr-card { min-width: 0; padding: 22px; border: 1px solid var(--rr-line); background: var(--rr-panel); }
-.rr-card h3 { margin: 0 0 10px; font-family: 'PPNeueBit', monospace; font-size: 1.05rem; letter-spacing: 0.05em; color: var(--brand-ur); }
+.rr-card h3 { margin: 0 0 10px; font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace; font-size: 1.05rem; letter-spacing: 0.05em; color: var(--brand-ur); }
 .rr-page .section-body .rr-card p { margin: 0; font-size: 0.98rem; line-height: 1.6; }
 .rr-open { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rr-line); }
 .rr-open li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--rr-line); }

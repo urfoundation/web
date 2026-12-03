@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { CTF } from './data';
 import {
     easyWins,
@@ -93,7 +93,10 @@ export default function Board({ lang = 'en', m: model = CTF }) {
         tips.api.clear();
     }), [transition, tips.api]);
 
-    const cells = useMemo(() => gridCountries(m, { sort, show, q, focus }), [m, sort, show, q, focus]);
+    // the 249 cells follow the sort and show controls: a tap shows first, the grid right after
+    const wanted = useMemo(() => ({ sort, show }), [sort, show]);
+    const shown = useDeferredValue(wanted);
+    const cells = useMemo(() => gridCountries(m, { ...shown, q, focus }), [m, shown, q, focus]);
     const picks = useMemo(() => easyWins(m, seed), [m, seed]);
 
     const viewer = picked || here;

@@ -89,10 +89,12 @@ export default {
         startPrelaunch: '{The} has five provider and five extender reward slots each epoch from epoch {first}, {day}.',
         startFirst: '{The} has five provider and five extender reward slots in epoch {epoch}, the first, drawn about {day}.',
         startDrawing: "{The} has five provider and five extender reward slots each epoch; epoch {first}'s, the first, are being drawn.",
-        // the three above with more than one operator; {count}: the country's slots of each role, five at each operator
+        startUnannounced: '{The} will have five provider and five extender reward slots each epoch, once capture the flag starts.',
+        // the four above with more than one operator; {count}: the country's slots of each role, five at each operator
         startPrelaunchMany: { other: '{The} has {count} provider and {count} extender reward slots each epoch from epoch {first}, {day}.' },
         startFirstMany: { other: '{The} has {count} provider and {count} extender reward slots in epoch {epoch}, the first, drawn about {day}.' },
         startDrawingMany: { other: "{The} has {count} provider and {count} extender reward slots each epoch; epoch {first}'s, the first, are being drawn." },
+        startUnannouncedMany: { other: '{The} will have {count} provider and {count} extender reward slots each epoch, once capture the flag starts.' },
         // {count}: the providers online there that day
         seen: { one: '{count} provider was online there on {day}.', other: '{count} providers were online there on {day}.' },
         seenNone: 'No provider was online there on {day}.',
@@ -127,6 +129,9 @@ export default {
         // the countdown in words for a screen reader, changed at most once a minute: {time} is "15 days",
         // "20 hours" or "5 minutes" in the page's language (Intl), so it stands where a plain amount of time can
         about: 'Starts in about {time}.',
+        // the note in place of the countdown while the first epoch is not announced (it will be announced once its pool is
+        // registered on chain): no date, no block and no countdown, on the hub and every country page, and the hub's description
+        unannounced: 'Capture the flag has not started. Its first epoch will be announced once its pool is registered on chain.',
     },
 
     // the rule a newcomer meets: after a draw, or before one
@@ -157,6 +162,7 @@ export default {
         whatQ: 'What is capture the flag?',
         whatA: "A weekly reward that is part of the protocol of Bittensor subnet 25 (UR): every network operator runs a capture the flag pool beside its provider pool, with five provider slots and five extender slots in every country each epoch (one week), and winners are paid in alpha, the subnet's token. A slot that nobody wins adds its amount to that country's pot, so a newcomer to an empty country takes a fifth of the pot every epoch it stays.{starts}",
         whatStarts: ' It starts with epoch {first}, at about {clock} on {day}.',
+        whatUnannounced: ' It has not started: its first epoch will be announced once its pool is registered on chain.',
         winQ: 'How do I win a slot?',
         winDrawn: "Run a miner or the free URnetwork app as a provider or an extender, keep it online in your country for at least half the epoch, and be online when it ends. Where your operator's slot went unclaimed last epoch, a newcomer wins by default. Where all five were won, its public draw picks five winners.",
         winOpen: "Run a miner or the free URnetwork app as a provider or an extender, keep it online in your country for at least half the epoch, and be online when it ends. Each operator's public draw then picks up to five winners per country for each role, and with five entries or fewer, everyone wins.",
@@ -175,6 +181,7 @@ export default {
         agentsA: "Yes. {lead} the public JSON every network operator serves at <api>/sn/ctf</api>, documented in <spec><code>sn/api/operator.yml</code></spec>, with times in UTC and amounts in α; <list>the operator list</list> names each operator's API. They change once an epoch.",
         agentsLive: 'The numbers on this page add up',
         agentsSoon: 'From epoch {first}, the numbers on this page add up',
+        agentsUnannounced: 'Once capture the flag starts, the numbers on this page will add up',
     },
 
     fine: {
@@ -182,6 +189,7 @@ export default {
         // with more than one operator, whose slots differ: the smallest and the largest
         estimateMany: "Up for grabs is an estimate: the pots carried in at every operator, plus this epoch's ten slots at each, at its last slot amount ({min} to {max} α). Every draw can be checked against its on-chain census and drand round, published at its operator's <api>/sn/ctf</api>.",
         published: "Every draw can be checked against its on-chain census and drand round, published at its operator's <api>/sn/ctf</api> from epoch {first}.",
+        publishedUnannounced: "Once capture the flag starts, every draw can be checked against its on-chain census and drand round, published at its operator's <api>/sn/ctf</api>.",
         chance: "Chance to win shows where all five of a role's slots at an operator were won last epoch. Its entries are last epoch's eligible units in that role at that operator plus you, and it is 5 ÷ entries, the exact odds of that operator's draw of five winners; with five entries or fewer, everyone wins.{drawn}",
         chanceDrawn: " Where an operator's slot went unclaimed, a new miner with that operator wins by default.",
         disclosure: "Rewards are paid in alpha, the token of Bittensor subnet 25, whose value changes and can fall. They depend on uptime, on how many others run in each country and on the network's emission. They are not wages, a salary, a guaranteed income or an investment, and you pay your own costs, such as power and data. Local law applies.",
@@ -200,6 +208,8 @@ export default {
         aria: 'This epoch',
         tag: 'Epoch {epoch}',
         tagFirst: 'Epoch {epoch} · the first',
+        // while the first epoch is not announced, in place of an epoch
+        tagUnannounced: 'Not started',
         starts: 'Starts',
         startsIn: 'Starts in',
         draw: 'Draw',
@@ -247,6 +257,7 @@ export default {
         yourCountry: 'Your country',
         none: 'Every network operator has five provider slots and five extender slots in every country each epoch. Pick yours to see what is up for grabs there.',
         nonePrelaunch: 'Every network operator has five provider slots and five extender slots in every country each epoch, from epoch {first}. Pick yours to see what is up for grabs there.',
+        noneUnannounced: 'Every network operator will have five provider slots and five extender slots in every country each epoch, once capture the flag starts. Pick yours to see the providers online there.',
         earning: 'Earning in {the}: questions and how to start',
         upForGrabs: 'up for grabs this epoch',
         // beside the count of providers online: {noun} is onlineNoun's form for that count
@@ -269,6 +280,7 @@ export default {
     roleLine: {
         // {count}: the country's slots of the role, five at each operator
         prelaunch: { other: '{count} slots each epoch from epoch {first}' },
+        unannounced: { other: '{count} slots each epoch, once capture the flag starts' },
         first: { other: '{count} slots this epoch · drawn about {draw}' },
         drawing: { other: "{count} slots each epoch · epoch {first}'s draw under way" },
         undrawn: 'no draw last epoch · pot {pot} α',
@@ -286,6 +298,7 @@ export default {
     // a country's message to a newcomer this epoch, by phase
     message: {
         prelaunch: "Capture the flag starts with epoch {first}, about {start}: every network operator has five provider slots and five extender slots in {the} each epoch, and each operator's first draw follows the epoch's end, about {draw}.",
+        unannounced: 'Capture the flag has not started: its first epoch will be announced once its pool is registered on chain. Then every network operator will have five provider slots and five extender slots in {the} each epoch.',
         first: "Epoch {epoch} is capture the flag's first: every network operator has five provider slots and five extender slots in {the}, drawn after the epoch ends, about {draw}.",
         drawing: "Epoch {first}, capture the flag's first, has ended and its draw is under way: the winners and pots in {the} appear here once the operators' roots are committed. Each epoch every network operator has five provider slots and five extender slots in {the}.",
         undrawn: 'Epoch {epoch} had no draw, so every slot in {the} carried into its pots: {p} α for providers and {x} α for extenders.',
@@ -448,6 +461,7 @@ export default {
         noDraw: 'no draw last epoch',
         seen: 'seen {seen}/{days} days',
         fromEpoch: 'from epoch {first}',
+        unannounced: 'not started yet',
         // {count}: the miners who left early
         near: { one: 'So close: {count} miner here left early last epoch.', other: 'So close: {count} miners here left early last epoch.' },
         countryPage: 'Country page',
@@ -560,9 +574,10 @@ export default {
         earnDrawn: "Yes, in small amounts. {worth}, and the pots carried in {the} are <b>{p} α</b> for providers and <b>{x} α</b> for extenders. Each winner takes its slot and a fifth of its role's pot. Last epoch, {pe} and {xe}{took}. Rewards are paid in alpha, whose value changes, and nothing is guaranteed.",
         took: ', and its winners took {amount} α',
         earnUndrawn: "Yes, in small amounts. Epoch {epoch} had no draw, so every slot carried: the pots in {the} are now <b>{p} α</b> for providers and <b>{x} α</b> for extenders. {worth}, and each winner takes its slot and a fifth of its role's pot. Rewards are paid in alpha, whose value changes, and nothing is guaranteed.",
-        // {when} is one of the three below
+        // {when} is one of the four below
         earnSoon: "Yes, in small amounts, {when}. Each epoch every network operator has five provider slots and five extender slots in {the}. {worth}. A slot nobody wins rolls into the country's pot at its operator, and each winner takes its slot and a fifth of its role's pot. Rewards are paid in alpha, whose value changes, and nothing is guaranteed.",
         whenPrelaunch: 'once capture the flag starts with epoch {first}, at about {clock} on {day}',
+        whenUnannounced: 'once capture the flag starts',
         whenFirst: "from epoch {epoch}, capture the flag's first, which is drawn about {draw}",
         whenDrawing: "from epoch {first}, capture the flag's first, whose draw is under way",
         // last epoch's entries in a role; {count}: the role's units
@@ -594,6 +609,7 @@ export default {
     og: {
         title: 'Earn by sharing internet',
         prelaunch: 'From epoch {first} · {day}',
+        unannounced: 'Not started yet',
         first: 'Epoch {epoch} · first draw ≈ {draw}',
         drawing: "Epoch {first}'s draw under way",
         // {count}: the countries with an open provider slot

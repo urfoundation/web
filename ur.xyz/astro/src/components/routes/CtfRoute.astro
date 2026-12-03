@@ -22,7 +22,9 @@
 // the visitor's clock (ctf/Countdown.jsx, a small island that brings its words
 // with it and hydrates when the browser is idle, within a second, so the page
 // preloads nothing for it); the build of a snapshot from after the start
-// leaves it out (model.js startNote).
+// leaves it out (model.js startNote). While its first epoch is not announced
+// the note says only that, with no date or countdown (model.js
+// unannouncedNote, in the page itself).
 // The snapshot combines every network operator of the operator list
 // (scripts/ctf-import.mjs), so the Dataset's distribution is each operator's
 // GET /sn/ctf, and the page names its JSON as its alternate only while there
@@ -57,7 +59,8 @@ const islandLang = lang === 'en' ? {} : { lang };
 const copy = ctfCopy(lang);
 const url = `${SITE}${pagePath(lang, '/ctf')}`;
 const description = hubDescription(m);
-// the note until capture the flag starts: null once the snapshot is from after the start
+// the note until capture the flag starts: null once the snapshot is from after the start, or before its first
+// epoch is announced (the page writes that note itself: model.js unannouncedNote)
 const note = startNote(m);
 // The data as a Dataset (Dataset Search), its distribution each operator's
 // JSON API; a translation's is the same data described in its language.
@@ -73,8 +76,8 @@ const jsonLd = [{
     isAccessibleForFree: true,
     creator: { '@id': `${SITE}/#org` },
     spatialCoverage: { '@type': 'Place', name: copy.dataset.coverage },
-    // from the first epoch's start, on the site's time basis, onwards
-    temporalCoverage: `${new Date(epochBounds(CTF.firstEpoch).startMs).toISOString().slice(0, 10)}/..`,
+    // from the first epoch's start, on the site's time basis, onwards (not until the first epoch is announced)
+    ...(CTF.firstEpoch === null ? {} : { temporalCoverage: `${new Date(epochBounds(CTF.firstEpoch).startMs).toISOString().slice(0, 10)}/..` }),
     variableMeasured: copy.dataset.measured,
     distribution: m.api.state.map((contentUrl) => ({ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl })),
 }];

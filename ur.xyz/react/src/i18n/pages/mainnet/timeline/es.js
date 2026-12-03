@@ -401,6 +401,13 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
+        'dead-hop-bench': {
+            title: 'Proveedores sin respuesta, menos seleccionados',
+            detail: 'Desde la versión del servidor del operador de red del 3 de diciembre, un proveedor que confirma como máximo uno de cada diez de al menos 20 saltos de validación en 24 horas queda fuera de la selección aleatoria para los rastros de los validadores, salvo un salto cada 8 horas. El primer salto que confirma lo devuelve a la selección aleatoria con un recuento nuevo. Los saltos seleccionados al azar durante una interrupción del servicio no cuentan para nadie, y como máximo la mitad de la cohorte medida de la época queda fuera a la vez. El pago del pool depende únicamente del uso verificado y no cambia.',
+            sources: [
+                'La regla, VALIDATOR.md §5.1 en el repositorio sn',
+            ],
+        },
         'compensation-epoch-8-funding': {
             title: 'Financiación compensatoria de la época 8',
             detail: 'El Safe de gobernanza programó este cambio a través del timelock público de 72 horas el 30 de noviembre. Puede ejecutarse desde el 3 de diciembre a las 21:13 UTC, antes del cierre de la época 8. Después, la raíz de la época 8 paga los depósitos que faltaron y la parte de la época 7, repartidos según el uso medido de cada proveedor en la época 8; si no se ejecuta a tiempo, se pagan directamente a la wallet de pago de cada proveedor.',

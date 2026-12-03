@@ -1349,7 +1349,9 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     // in date order, in epoch 8: after the zero price, before epoch 8's draw; neither is a key milestone
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf('compensation-in-v2-vault'), ids.indexOf('epoch-8-zero-price') + 1);
-    assert.equal(ids.indexOf('compensation-epoch-8-funding'), ids.indexOf('compensation-in-v2-vault') + 1);
+    // (the dead-hop bench's entry of December 3, a day without an hour, sorts before the funding's 21:13 UTC)
+    assert.equal(ids.indexOf('dead-hop-bench'), ids.indexOf('compensation-in-v2-vault') + 1);
+    assert.equal(ids.indexOf('compensation-epoch-8-funding'), ids.indexOf('dead-hop-bench') + 1);
     assert.equal(ids.indexOf('compensation-epoch-8-funding') + 1, ids.indexOf('capture-the-flag-first-draw'));
     for (const id of ['compensation-in-v2-vault', 'compensation-epoch-8-funding']) {
         assert.equal(groupOf(id), 'epoch-8', id);
@@ -1367,4 +1369,21 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     for (const words of [vault.title, vault.detail, funding.title, funding.detail, update, ...vault.sources.map((s) => s.label), ...funding.sources.map((s) => s.label)]) {
         assert.doesNotMatch(words, /\$|USDC|\bUSD\b|\bfarm|\babus|\bpump/i, words);
     }
+});
+
+test('the dead-hop bench: planned for December 3, the rule as VALIDATOR.md gives it, and pool pay unchanged', () => {
+    // the owner's wording of 2026-12-03 (the short version)
+    const bench = events.find((e) => e.id === 'dead-hop-bench');
+    assert.ok(bench, 'the bench is listed');
+    assert.equal(bench.date, '2026-12-03');
+    assert.ok(['planned', 'done'].includes(bench.status), 'the bench is planned until the release serves, then done');
+    assert.equal(bench.title, 'Unresponsive providers drawn less');
+    assert.ok(bench.title.split(' ').length <= 4, 'a title is at most four words');
+    assert.equal(bench.detail, "From the network operator's server release of December 3, a provider that confirms at most one in ten of at least 20 validation hops in 24 hours is left out of the draw of the validators' trails, except for one hop every 8 hours. The first one it confirms returns it to the draw with a fresh count. Hops drawn in an outage count for nobody, and at most half of the epoch's measured cohort is left out at once. Pool pay is by verified usage alone and does not change.");
+    assert.deepEqual(bench.sources, [
+        { label: 'The rule, VALIDATOR.md §5.1 in the sn repo', kind: 'doc', ref: 'https://github.com/urfoundation/sn/blob/main/VALIDATOR.md' },
+    ]);
+    assert.equal(bench.key, undefined);
+    const group = groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === 'dead-hop-bench'));
+    assert.equal(group.id, 'epoch-8');
 });

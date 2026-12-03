@@ -587,6 +587,17 @@
       ]
     },
     {
+      "id": "dead-hop-bench",
+      "date": "2026-12-03",
+      "status": "planned",
+      "approximate": true,
+      "title": "Unresponsive providers drawn less",
+      "detail": "From the network operator's server release of December 3, a provider that confirms at most one in ten of at least 20 validation hops in 24 hours is left out of the draw of the validators' trails, except for one hop every 8 hours. The first one it confirms returns it to the draw with a fresh count. Hops drawn in an outage count for nobody, and at most half of the epoch's measured cohort is left out at once. Pool pay is by verified usage alone and does not change.",
+      "sources": [
+        { "label": "The rule, VALIDATOR.md §5.1 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/VALIDATOR.md" }
+      ]
+    },
+    {
       "id": "compensation-epoch-8-funding",
       "date": "2026-12-03T21:13:00Z",
       "status": "scheduled",

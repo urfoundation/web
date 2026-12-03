@@ -401,6 +401,13 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
+        'dead-hop-bench': {
+            title: 'Nicht reagierende Provider seltener ausgewählt',
+            detail: 'Ab dem Server-Release des Netzbetreibers vom 3. Dezember wird ein Provider, der in 24 Stunden von mindestens 20 Validierungs-Hops höchstens einen von zehn bestätigt, bei der Zufallsauswahl für die Trails der Validatoren ausgelassen, abgesehen von einem Hop alle 8 Stunden. Der erste Hop, den er bestätigt, bringt ihn mit neu beginnender Zählung in die Zufallsauswahl zurück. Hops, die während eines Ausfalls zufällig ausgewählt werden, zählen für niemanden, und höchstens die Hälfte der gemessenen Kohorte der Epoche wird gleichzeitig ausgelassen. Die Pool-Auszahlung richtet sich allein nach der verifizierten Nutzung und ändert sich nicht.',
+            sources: [
+                'Die Regel, VALIDATOR.md §5.1 im sn-Repo',
+            ],
+        },
         'compensation-epoch-8-funding': {
             title: 'Entschädigung für Epoche 8',
             detail: 'Der Governance-Safe hat diese Änderung am 30. November über den öffentlichen 72-Stunden-Timelock eingeplant. Sie kann ab dem 3. Dezember um 21:13 UTC ausgeführt werden, bevor Epoche 8 abgeschlossen wird. Der Root von Epoche 8 zahlt dann die verpassten Einlagen und den Anteil von Epoche 7 aus, aufgeteilt nach der gemessenen Nutzung jedes Providers in Epoche 8; wird die Änderung nicht rechtzeitig ausgeführt, werden sie direkt an die Auszahlungs-Wallet jedes Providers gezahlt.',

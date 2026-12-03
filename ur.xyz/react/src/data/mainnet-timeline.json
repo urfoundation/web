@@ -456,15 +456,6 @@
       ]
     },
     {
-      "id": "capture-the-flag-presence-sampling",
-      "date": "2026-11-20",
-      "status": "planned",
-      "approximate": true,
-      "title": "Capture-the-flag presence sampling",
-      "detail": "Before epoch 6 ends at block 9,549,628, the network operator's servers start sampling every provider and extender each quarter hour: whether it is online and passing the operator's checks, and in which country. Epoch 7 then runs in full as a shadow epoch: after it ends, the operator builds its list of entries, draw and payouts from the real samples without committing them, and publishes an unsigned report that the validator's checks run on. Capture the flag starts with epoch 8 only if the sampling is running when epoch 8 starts.",
-      "sources": []
-    },
-    {
       "id": "demand-deposits-priced",
       "date": "2026-11-20T18:25:00Z",
       "status": "scheduled",
@@ -489,50 +480,8 @@
       ]
     },
     {
-      "id": "capture-the-flag-pool-registration",
-      "date": "2026-11-22/2026-11-25",
-      "status": "planned",
-      "approximate": true,
-      "title": "Capture-the-flag pool registered",
-      "detail": "By about November 22, the governance Safe schedules one operation through the 72-hour public timelock: it upgrades STSettlement2 and registers network operator 1's capture the flag pool, pool 4,294,967,297, from epoch 8. Around November 25, two days before epoch 8, anyone can execute it once its 72 hours have passed. The pool then takes one SN25 UID, early enough to earn weight before its immunity ends, under a hotkey derived only at execution, so it is not public during the 72-hour wait; a failed execution runs again in a later block, and if it cannot run before epoch 8 starts, capture the flag starts with epoch 9. The carry contract, which moves each epoch's pots back to the pool, is created after it, and vault2, which holds the funds, does not change. To execute before epoch 8 starts, the operation has to be scheduled by about November 24, 18:25 UTC.",
-      "sources": [
-        { "label": "Timelock", "kind": "evm_address", "ref": "0x5529dfe070f73A96C14b5aFCf4fb3DdeA6122fAc" },
-        { "label": "STSettlement2", "kind": "evm_address", "ref": "0xB5e3e23CD1A733410d769b0C95e1c4CA25e821b0" },
-        { "label": "Operation scheduled", "kind": "evm_tx", "ref": "" },
-        { "label": "Operation executed: the pool registered", "kind": "evm_tx", "ref": "" },
-        { "label": "Carry contract", "kind": "evm_address", "ref": "" }
-      ]
-    },
-    {
-      "id": "extender-pool-epoch-8",
-      "date": "2026-11-27T18:25:00Z",
-      "status": "scheduled",
-      "title": "Extender pool starts",
-      "detail": "From block 9,600,028, the first of epoch 8, the part of each contract's traffic that no provider earns counts for extenders instead. That covers traffic between a client and its network operator's platform, and traffic between devices of one network: a provider, intermediary or extender on the network of the device that opened a contract is no longer credited its share of that contract, on the free plan or a paid one, and the share goes to the extender pool, while the contract's other hops keep theirs. Only traffic that a data balance funded counts, never the network operator's own measurement and test traffic, and same-network credit earned before epoch 8 is kept. Each operator's pool spreads half of it evenly over each /29 IPv4 or /48 IPv6 block that holds an eligible extender, then evenly over the extenders in it, and the other half over the eligible extenders in proportion to the bytes each relayed in the epoch, as the subnet owner decided on November 16, up to the epoch's eligible provider usage, so extenders earn at most half of a pool; with no eligible extender, it is dropped, and with none that relayed, all of it goes by block. An extender is eligible when, at the end of the epoch, it is active with at least one address that passes the operator's five-minute challenge, has a payout wallet, is not bound to a top-level miner's fleet and is not on one of the operator's own networks, and records that share a provider client, an IPv4 address or an IPv6 /64 count once. An extender that carries a contract keeps its own share of it, as one of the contract's hops, as the subnet owner decided on November 11. From epoch 8, each epoch's ledger header lists the pool's bytes, the census of the operator's extenders, by keyed /29 or /48 prefix hash and never by address, the bytes each relayed, and their shares, and the epoch's usage statement, version 2, adds the pool's two parts, its weight after the cap and the contracts and payer networks behind it. Epochs 6 and 7 run in shadow first: after each, the operator publishes an unsigned report of what the pool would have paid, which the validator's checks run on and which is never paid. Approved by the subnet owner on November 10, it takes effect once the signed amendment entry is published before epoch 8 starts.",
-      "sources": [
-        { "label": "The amendment, WHITEPAPER.md §8.6", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md" },
-        { "label": "Signed amendment entry", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
-        { "label": "The amendments file in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/amendments.yml" },
-        { "label": "Epoch 8's first block, 9,600,028", "kind": "evm_block", "ref": "" }
-      ]
-    },
-    {
-      "id": "capture-the-flag-epoch-8",
-      "date": "2026-11-27T18:25:00Z",
-      "status": "scheduled",
-      "key": true,
-      "title": "Capture the flag starts",
-      "detail": "From block 9,600,028, the first of epoch 8, each network operator has a second pool beside its provider pool, capture the flag, which pays for being present in a country. Each of the 249 ISO 3166-1 countries has five provider slots and five extender slots each epoch, each worth the pool's new funding for the epoch divided by 2,490. A provider or extender enters its country's draw when it was online, passing its operator's checks and in that country for at least half of the epoch, and is active at its end. Each operator commits its list of entries on chain, and a drand round published after it draws up to five winners per country and role. A slot with no winner carries forward into its country's pot, and each winner takes its own slot and a fifth of that pot. The provider pool gets 9/10 of the providers' share instead of all of it, 1,076.26 α instead of 1,195.84 α at epoch 4's scale, and 4/10 once top-level fleets are weighted. UR's validator, which holds the stake majority, weights the pool from epoch 8's first tempo. Approved by the subnet owner on November 11, it takes effect once the signed amendment entry is published before epoch 8 starts.",
-      "sources": [
-        { "label": "The design, CAPTURETHEFLAG.md", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/CAPTURETHEFLAG.md" },
-        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-11-capture-the-flag.md" },
-        { "label": "Signed amendment entry", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
-        { "label": "Epoch 8's first block, 9,600,028", "kind": "evm_block", "ref": "" }
-      ]
-    },
-    {
       "id": "measured-cohort-rotates-epoch-8",
-      "date": "2026-11-27T18:25:00Z",
+      "date": "2026-11-27T18:33:24Z",
       "status": "scheduled",
       "title": "Measured cohort rotates",
       "detail": "From block 9,600,028, the first of epoch 8, the validator drops the quality score of a provider it measured not at all in a whole epoch, and the network operator counts a device in its measured cohort only until two epochs after it was last measured. Room that frees goes first to claimed fleets, at most 7 devices each, then to one device of each unclaimed network the board ranks in its top 400, so a network ranked inside the head becomes measurable within about two hours of each epoch's start. Quality scores only weigh pools against each other, so no one's pay changes.",
@@ -569,6 +518,17 @@
       "sources": [
         { "label": "The signed price sheet", "kind": "doc", "ref": "https://ur.xyz/price.yml" },
         { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md" }
+      ]
+    },
+    {
+      "id": "capture-the-flag-epoch-8",
+      "date": "2026-12-01",
+      "status": "done",
+      "title": "Capture the flag postponed",
+      "detail": "Capture the flag does not start with epoch 8, as earlier notices said, or with epoch 9. Its first epoch will be announced once its pool is registered on chain.",
+      "sources": [
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md" },
+        { "label": "The design, CAPTURETHEFLAG.md", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/CAPTURETHEFLAG.md" }
       ]
     },
     {
@@ -612,25 +572,16 @@
       ]
     },
     {
-      "id": "capture-the-flag-first-draw",
-      "date": "2026-12-04T18:25:00Z/2026-12-04T22:25:00Z",
-      "status": "planned",
-      "title": "Epoch 8 flag draw",
-      "detail": "Epoch 8 ends at block 9,650,428. The network operator commits its list of entries by block 9,651,028, a drand round published at least a minute later draws the winners, and the capture the flag root is committed with the provider pool's by block 9,651,628. If the draw is not ready by then, the operator commits no list for epoch 8: every slot carries forward into its country's pot, and the first winners are drawn in epoch 9.",
+      "id": "extender-pool-epoch-8",
+      "date": "2026-12-04T18:33:24Z",
+      "status": "scheduled",
+      "title": "Extender pool starts",
+      "detail": "From block 9,650,428, the first of epoch 9, and not from epoch 8 as first announced, the part of each contract's traffic that no provider earns counts for extenders instead. That covers traffic between a client and its network operator's platform, and traffic between devices of one network: a provider, intermediary or extender on the network of the device that opened a contract is no longer credited its share of that contract, on the free plan or a paid one, and the share goes to the extender pool, while the contract's other hops keep theirs. Only traffic that a data balance funded counts, never the network operator's own measurement and test traffic, and same-network credit earned before epoch 9 is kept. Each operator's pool spreads half of it evenly over each /29 IPv4 or /48 IPv6 block that holds an eligible extender, then evenly over the extenders in it, and the other half over the eligible extenders in proportion to the bytes each relayed in the epoch, as the subnet owner decided on November 16, up to the epoch's eligible provider usage, so extenders earn at most half of a pool; with no eligible extender, it is dropped, and with none that relayed, all of it goes by block. An extender is eligible when, at the end of the epoch, it is active with at least one address that passes the operator's five-minute challenge, has a payout wallet, is not bound to a top-level miner's fleet and is not on one of the operator's own networks, and records that share a provider client, an IPv4 address or an IPv6 /64 count once. An extender that carries a contract keeps its own share of it, as one of the contract's hops, as the subnet owner decided on November 11. From epoch 9, each epoch's ledger header lists the pool's bytes, the census of the operator's extenders, by keyed /29 or /48 prefix hash and never by address, the bytes each relayed, and their shares, and the epoch's usage statement, version 2, adds the pool's two parts, its weight after the cap and the contracts and payer networks behind it. Approved by the subnet owner on November 10. Its signed amendment entry starts it with epoch 9.",
       "sources": [
-        { "label": "Epoch 8's list of entries committed", "kind": "evm_tx", "ref": "" },
-        { "label": "Epoch 8's capture the flag root", "kind": "evm_tx", "ref": "" }
-      ]
-    },
-    {
-      "id": "capture-the-flag-first-claims",
-      "date": "2026-12-07",
-      "status": "planned",
-      "approximate": true,
-      "title": "First capture-the-flag claims",
-      "detail": "Epoch 8's capture the flag claims open once the validator has approved its root and the 14,400-block challenge period has passed, at about the same time as epoch 8's pool claims. The validator release that checks and approves capture the flag roots is due by about December 1, and the approval by the end of epoch 9, about December 11, 18:25 UTC. Winners are paid to the payout wallet the provider pool already uses, and claim in the same claim flow. Until the app releases that name it, an app shows a capture the flag account as \"Pool 4294967297\" and claims it like any pool.",
-      "sources": [
-        { "label": "First capture the flag claims", "kind": "evm_tx", "ref": "" }
+        { "label": "The amendment, WHITEPAPER.md §8.6", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md" },
+        { "label": "Signed amendment entry", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
+        { "label": "The amendments file in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/amendments.yml" },
+        { "label": "Epoch 9's first block, 9,650,428", "kind": "evm_block", "ref": "" }
       ]
     }
   ]

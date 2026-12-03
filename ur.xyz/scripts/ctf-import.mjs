@@ -57,11 +57,16 @@
 // each of the eight weeks before it: the country's own figures, which set its
 // page apart from every other country's.
 //
-// Before capture the flag starts (epoch 8, the owner's decision) there is no
-// answer to import: --prelaunch writes the pre-launch aggregate from the
-// server's country table (the 249 codes of ISO 3166-1 that the CTF pool's
-// country list is), the site's time basis for epoch 8 (lib/epoch.js) and the
-// operator list, with the sentence names the API gives (design.html's table).
+// Before capture the flag starts there is no answer to import: --prelaunch
+// writes the pre-launch aggregate from the server's country table (the 249
+// codes of ISO 3166-1 that the CTF pool's country list is) and the operator
+// list, with the sentence names the API gives (design.html's table). Its
+// first epoch is not announced yet: it will be announced once its pool is
+// registered on chain (the notice of December 1, 2026), so the aggregate has
+// no first epoch, no start and no draw time, and the pages say that it has
+// not started (model.js, phase `unannounced`). Set FIRST_EPOCH to its epoch
+// when it is announced: the aggregate then has its start, on the site's time
+// basis (lib/epoch.js), and the pages count down to it.
 //
 // Usage (from ur.xyz):
 //   node scripts/ctf-import.mjs                          read each listed operator's GET <api_url>/sn/ctf
@@ -100,9 +105,9 @@ export const SLOTS_PER_ROLE = 5;
 export const TOTAL_SLOTS = 2 * SLOTS_PER_ROLE * COUNTRY_COUNT;
 // the seven territories without a permanent population (CAPTURETHEFLAG.md §4.1)
 export const UNINHABITED = Object.freeze(['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um']);
-// CTF's first epoch and its bounds on the site's time basis (lib/epoch.js:
-// block 9,600,028 at about 18:25 UTC on November 27, as /mainnet gives it)
-export const FIRST_EPOCH = 8;
+// CTF's first epoch, null until it is announced: then its bounds are on the
+// site's time basis (lib/epoch.js)
+export const FIRST_EPOCH = null;
 const PRESENCE_DAYS = 90;
 // the weeks before the presence day that a country's weekly counts go back
 const WEEKS = 8;
@@ -215,8 +220,13 @@ const ABOUT = 'The capture the flag pages (ur.xyz/ctf and /ctf/<cc>): every netw
     + 'the included operators\' sums; with more than one, each role also keeps every included operator\'s own figures (ops, in the order of '
     + `operators), since each operator draws among its own miners. ${FIGURES}`;
 
-/** The aggregate before capture the flag starts: no draw, no pots, the epoch 8 schedule, and every listed operator taking part. */
-export function prelaunch({ names, presence, now, bounds, operators }) {
+/**
+ * The aggregate before capture the flag starts: no draw, no pots, and every
+ * listed operator taking part. `firstEpoch` and its `bounds` are its start's
+ * epoch and schedule; with no first epoch announced (null, the default until
+ * it is) the aggregate has no first epoch, start, current epoch or draw.
+ */
+export function prelaunch({ names, presence, now, bounds = null, operators, firstEpoch = FIRST_EPOCH }) {
     const countries = [...names].map(([code, name]) => withPresence({
         code,
         name,
@@ -234,10 +244,10 @@ export function prelaunch({ names, presence, now, bounds, operators }) {
         schema: AGGREGATE_SCHEMA,
         source: OPERATORS_URL,
         as_of: iso(now),
-        first_epoch: FIRST_EPOCH,
-        prelaunch: { start_block: bounds.startBlock, starts_at: iso(bounds.startMs) },
+        first_epoch: firstEpoch,
+        prelaunch: firstEpoch === null ? {} : { start_block: bounds.startBlock, starts_at: iso(bounds.startMs) },
         operators: operators.map((op) => operatorEntry(op, { status: 'prelaunch' })),
-        current_epoch: { epoch: FIRST_EPOCH, start_block: bounds.startBlock, end_block: bounds.endBlock - 1, draw_at: iso(bounds.endMs) },
+        current_epoch: firstEpoch === null ? null : { epoch: firstEpoch, start_block: bounds.startBlock, end_block: bounds.endBlock - 1, draw_at: iso(bounds.endMs) },
         last_epoch: null,
         pending_draw: null,
         totals: { flags_held: 0, not_fully_captured: null },
@@ -623,7 +633,13 @@ export function snapshotProblems(s) {
     if (codes.includes('xk')) bad('xk is not an ISO 3166-1 code');
     const drawn = Boolean(s.last_epoch?.drawn);
     const potsKnown = Boolean(s.last_epoch);
-    if (s.prelaunch && (s.last_epoch || s.pending_draw || s.current_epoch?.epoch !== s.first_epoch)) bad('a pre-launch snapshot with a draw');
+    // a pre-launch snapshot has no draw; it knows its first epoch, start and schedule, or (not announced) none of them
+    if (s.prelaunch) {
+        const announced = s.prelaunch.starts_at !== undefined;
+        if (s.last_epoch || s.pending_draw) bad('a pre-launch snapshot with a draw');
+        if (announced ? s.first_epoch === null || s.current_epoch?.epoch !== s.first_epoch || !/Z$/.test(s.current_epoch?.draw_at || '') || !isInt(s.prelaunch.start_block)
+            : s.first_epoch !== null || s.current_epoch !== null || Object.keys(s.prelaunch).length > 0) bad('a pre-launch snapshot with part of a start');
+    } else if (s.first_epoch === null || s.current_epoch === null) bad('a snapshot without its first epoch or its current epoch');
     if (s.pending_draw && s.last_epoch) bad(`epoch ${s.pending_draw.epoch}'s draw is pending after a drawn epoch: import once its root is committed`);
     let won = 0;
     let pots = 0;
@@ -772,7 +788,7 @@ async function main() {
         if (names.size !== COUNTRY_COUNT) throw new Error(`${namesFile} names ${names.size} countries, not ${COUNTRY_COUNT}`);
         const now = opt('--now') ? Date.parse(opt('--now')) : Date.now();
         const { epochBounds } = await import('../react/src/lib/epoch.js');
-        snapshot = prelaunch({ names, presence: presenceFrom(history, dayOf(iso(now))), now, bounds: epochBounds(FIRST_EPOCH), operators: list });
+        snapshot = prelaunch({ names, presence: presenceFrom(history, dayOf(iso(now))), now, bounds: FIRST_EPOCH === null ? null : epochBounds(FIRST_EPOCH), operators: list });
     } else {
         let from = null;
         if (args.includes('--from')) {
@@ -827,7 +843,7 @@ async function main() {
         changed = true;
     }
     const included = snapshot.operators.filter((o) => o.status === 'included').map((o) => o.domain);
-    console.log(`ctf-import: epoch ${snapshot.current_epoch.epoch}${snapshot.prelaunch ? ', pre-launch' : `, ${included.length} of ${snapshot.operators.length} operators included (${included.join(', ')})`}`);
+    console.log(`ctf-import: ${snapshot.current_epoch ? `epoch ${snapshot.current_epoch.epoch}` : 'the first epoch is not announced'}${snapshot.prelaunch ? ', pre-launch' : `, ${included.length} of ${snapshot.operators.length} operators included (${included.join(', ')})`}`);
     if (changed) console.log('ctf-import: now render its social card: node scripts/generate-og.mjs --ctf');
 }
 

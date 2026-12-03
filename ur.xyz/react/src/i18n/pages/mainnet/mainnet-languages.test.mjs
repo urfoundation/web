@@ -109,9 +109,9 @@ test('dates and blocks are written in each language, at the same UTC times, with
         // across days, with the arrow that points on in the language
         const two = at('2026-10-21T18:09:00Z/2026-10-22T18:09:00Z', t, { approxStart: true });
         assert.ok(two.includes(` ${t.labels.arrow} `) && two.includes('≈18:09') && two.endsWith(' UTC'), `${lang}: ${two}`);
-        // a planned milestone keeps its ≈
-        const planned = events.find((e) => e.id === 'capture-the-flag-epoch-8');
-        assert.match(whenText(parseWhen(planned.date), { approxStart: isApproximate(planned), t }), /≈18:25 UTC$/, lang);
+        // a scheduled milestone keeps its ≈
+        const scheduled = events.find((e) => e.id === 'extender-pool-epoch-8');
+        assert.match(whenText(parseWhen(scheduled.date), { approxStart: isApproximate(scheduled), t }), /≈18:33 UTC$/, lang);
         // 50,400 blocks and 7 days, and epoch 0's 7,200 blocks and 1 day, each as the language writes figures
         const week = epochBlocks(mainnetEpochs[1], { lang, t });
         assert.ok([9247228, 9297628, 50400, 7].every((n) => week.includes(figure(n, lang))), `${lang}: ${week}`);

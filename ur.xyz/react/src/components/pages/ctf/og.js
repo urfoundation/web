@@ -15,7 +15,8 @@ export function ctfCard(m, lang = m.lang || 'en') {
     const o = t.og;
     const f = formats(lang);
     let footer;
-    if (m.phase === 'prelaunch') footer = interpolate(o.prelaunch, { first: m.firstEpoch, day: f.utcDay(m.startsAt) });
+    if (m.phase === 'unannounced') footer = o.unannounced;
+    else if (m.phase === 'prelaunch') footer = interpolate(o.prelaunch, { first: m.firstEpoch, day: f.utcDay(m.startsAt) });
     else if (m.phase === 'first') footer = interpolate(o.first, { epoch: m.epoch, draw: f.utcTime(m.drawAt) });
     else if (m.phase === 'drawing') footer = interpolate(o.drawing, { first: m.firstEpoch });
     else if (m.drawn) footer = f.count(o.drawn, m.totals.openP, { epoch: m.epoch });
@@ -33,5 +34,6 @@ export function ctfCardAlt(m, lang = m.lang || 'en') {
 export function ctfOgImage(m, lang = m.lang || 'en') {
     const card = ctfCard(m, lang);
     const digest = createHash('sha256').update(JSON.stringify(card)).digest('hex').slice(0, 8);
-    return `/ctf/og/epoch-${m.epoch}-${digest}.png`;
+    // before its first epoch is announced there is no epoch to name
+    return `/ctf/og/${m.epoch === null ? 'unannounced' : `epoch-${m.epoch}`}-${digest}.png`;
 }

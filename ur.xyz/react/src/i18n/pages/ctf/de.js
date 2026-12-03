@@ -51,6 +51,7 @@ export default {
         startPrelaunch: '{In} gibt es ab Epoche {first} am {day} jede Epoche je fünf Belohnungs-Slots für Provider und Extender.',
         startFirst: '{In} gibt es in Epoche {epoch}, der ersten, je fünf Belohnungs-Slots für Provider und Extender; Zufallsauswahl etwa am {day}.',
         startDrawing: '{In} gibt es jede Epoche je fünf Belohnungs-Slots für Provider und Extender; für Epoche {first}, die erste, läuft die Zufallsauswahl.',
+        startUnannounced: '{In} wird es, sobald Capture the Flag beginnt, jede Epoche je fünf Belohnungs-Slots für Provider und Extender geben.',
         startPrelaunchMany: {
             one: '{In} gibt es ab Epoche {first} am {day} jede Epoche je {count} Belohnungs-Slot für Provider und Extender.',
             other: '{In} gibt es ab Epoche {first} am {day} jede Epoche je {count} Belohnungs-Slots für Provider und Extender.',
@@ -62,6 +63,10 @@ export default {
         startDrawingMany: {
             one: '{In} gibt es jede Epoche je {count} Belohnungs-Slot für Provider und Extender; für Epoche {first}, die erste, läuft die Zufallsauswahl.',
             other: '{In} gibt es jede Epoche je {count} Belohnungs-Slots für Provider und Extender; für Epoche {first}, die erste, läuft die Zufallsauswahl.',
+        },
+        startUnannouncedMany: {
+            one: '{In} wird es, sobald Capture the Flag beginnt, jede Epoche je {count} Belohnungs-Slot für Provider und Extender geben.',
+            other: '{In} wird es, sobald Capture the Flag beginnt, jede Epoche je {count} Belohnungs-Slots für Provider und Extender geben.',
         },
         seen: {
             one: 'Am {day} war dort {count} Provider online.',
@@ -92,6 +97,7 @@ export default {
         blocks: 'Blöcke bis zum Start',
         go: 'Läuft',
         about: 'Noch etwa {time} bis zum Start.',
+        unannounced: 'Capture the Flag hat noch nicht begonnen. Seine erste Epoche wird angekündigt, sobald sein Pool on-chain registriert ist.',
     },
 
     rule: {
@@ -119,6 +125,7 @@ export default {
         whatQ: 'Was ist Capture the Flag?',
         whatA: 'Eine wöchentliche Belohnung, die Teil des Protokolls von Bittensor-Subnet 25 (UR) ist: Jeder Netzbetreiber betreibt neben seinem Provider-Pool einen Capture-the-Flag-Pool mit fünf Provider-Slots und fünf Extender-Slots pro Land und Epoche (eine Woche), und die Gewinner werden in Alpha bezahlt, dem Token des Subnets. Ein Slot, den niemand gewinnt, fließt mit seinem Betrag in den Topf dieses Landes, sodass ein Neuling in einem leeren Land jede Epoche, die er bleibt, ein Fünftel des Topfes erhält.{starts}',
         whatStarts: ' Es beginnt mit Epoche {first} am {day} gegen {clock}.',
+        whatUnannounced: ' Es hat noch nicht begonnen: Seine erste Epoche wird angekündigt, sobald sein Pool on-chain registriert ist.',
         winQ: 'Wie gewinne ich einen Slot?',
         winDrawn: 'Betreibe einen Miner oder die kostenlose URnetwork-App als Provider oder Extender, bleib damit in deinem Land mindestens die halbe Epoche online und sei online, wenn sie endet. Wo in der letzten Epoche ein Slot deines Betreibers nicht vergeben wurde, gewinnt ein Neuling ohne Zufallsauswahl. Wo alle fünf vergeben wurden, bestimmt die öffentliche Zufallsauswahl deines Betreibers fünf Gewinner.',
         winOpen: 'Betreibe einen Miner oder die kostenlose URnetwork-App als Provider oder Extender, bleib damit in deinem Land mindestens die halbe Epoche online und sei online, wenn sie endet. Die öffentliche Zufallsauswahl jedes Betreibers bestimmt dann bis zu fünf Gewinner pro Land und Rolle, und bei fünf oder weniger Teilnehmern gewinnen alle.',
@@ -136,12 +143,14 @@ export default {
         agentsA: 'Ja. {lead} dem öffentlichen JSON, das jeder Netzbetreiber unter <api>/sn/ctf</api> bereitstellt, dokumentiert in <spec><code>sn/api/operator.yml</code></spec>, mit Zeiten in UTC und Beträgen in α; die <list>Betreiberliste</list> nennt die API jedes Betreibers. Sie ändern sich einmal pro Epoche.',
         agentsLive: 'Die Zahlen auf dieser Seite sind Summen aus',
         agentsSoon: 'Ab Epoche {first} sind die Zahlen auf dieser Seite Summen aus',
+        agentsUnannounced: 'Sobald Capture the Flag beginnt, sind die Zahlen auf dieser Seite Summen aus',
     },
 
     fine: {
         estimate: '„Zu gewinnen“ ist eine Schätzung: die übertragenen Töpfe plus die zehn Slots dieser Epoche zum Slot-Betrag der letzten Epoche von {slot} α. Jede Zufallsauswahl lässt sich anhand ihrer On-Chain-Teilnehmerliste und ihrer drand-Runde prüfen, die ihr Betreiber unter <api>/sn/ctf</api> veröffentlicht.',
         estimateMany: '„Zu gewinnen“ ist eine Schätzung: die übertragenen Töpfe aller Betreiber plus die zehn Slots dieser Epoche bei jedem zu seinem letzten Slot-Betrag ({min} bis {max} α). Jede Zufallsauswahl lässt sich anhand ihrer On-Chain-Teilnehmerliste und ihrer drand-Runde prüfen, die ihr Betreiber unter <api>/sn/ctf</api> veröffentlicht.',
         published: 'Jede Zufallsauswahl lässt sich anhand ihrer On-Chain-Teilnehmerliste und ihrer drand-Runde prüfen, die ihr Betreiber ab Epoche {first} unter <api>/sn/ctf</api> veröffentlicht.',
+        publishedUnannounced: 'Sobald Capture the Flag beginnt, lässt sich jede Zufallsauswahl anhand ihrer On-Chain-Teilnehmerliste und ihrer drand-Runde prüfen, die ihr Betreiber unter <api>/sn/ctf</api> veröffentlicht.',
         chance: 'Die Gewinnchance wird angezeigt, wo in der letzten Epoche alle fünf Slots einer Rolle bei einem Betreiber vergeben wurden. Gezählt werden dabei die berechtigten Teilnehmer dieser Rolle bei diesem Betreiber aus der letzten Epoche plus du, und die Gewinnchance beträgt 5 ÷ Teilnehmerzahl, die genaue Wahrscheinlichkeit bei der Zufallsauswahl von fünf Gewinnern dieses Betreibers; bei fünf oder weniger Teilnehmern gewinnen alle.{drawn}',
         chanceDrawn: ' Wo ein Slot eines Betreibers nicht vergeben wurde, gewinnt ein neuer Miner bei diesem Betreiber ohne Zufallsauswahl.',
         disclosure: 'Belohnungen werden in Alpha ausgezahlt, dem Token von Bittensor-Subnet 25, dessen Wert sich ändert und fallen kann. Sie hängen von der Online-Zeit ab, davon, wie viele andere in jedem Land mitmachen, und von der Emission des Netzwerks. Sie sind kein Lohn, kein Gehalt, kein garantiertes Einkommen und keine Geldanlage, und du trägst deine eigenen Kosten, etwa für Strom und Daten. Es gilt das örtliche Recht.',
@@ -160,6 +169,7 @@ export default {
         aria: 'Diese Epoche',
         tag: 'Epoche {epoch}',
         tagFirst: 'Epoche {epoch} · die erste',
+        tagUnannounced: 'Noch nicht begonnen',
         starts: 'Start',
         startsIn: 'Start in',
         draw: 'Zufallsauswahl',
@@ -204,6 +214,7 @@ export default {
         yourCountry: 'Dein Land',
         none: 'Jeder Netzbetreiber hat pro Epoche in jedem Land fünf Provider-Slots und fünf Extender-Slots. Wähle dein Land, um zu sehen, was es dort zu gewinnen gibt.',
         nonePrelaunch: 'Jeder Netzbetreiber hat ab Epoche {first} pro Epoche in jedem Land fünf Provider-Slots und fünf Extender-Slots. Wähle dein Land, um zu sehen, was es dort zu gewinnen gibt.',
+        noneUnannounced: 'Sobald Capture the Flag beginnt, wird jeder Netzbetreiber pro Epoche in jedem Land fünf Provider-Slots und fünf Extender-Slots haben. Wähle dein Land, um zu sehen, wie viele Provider dort online sind.',
         earning: 'Verdienen {in}: Fragen und Einstieg',
         upForGrabs: 'diese Epoche zu gewinnen',
         online: '{noun} online zum Ende des {day}',
@@ -223,6 +234,10 @@ export default {
         prelaunch: {
             one: '{count} Slot pro Epoche ab Epoche {first}',
             other: '{count} Slots pro Epoche ab Epoche {first}',
+        },
+        unannounced: {
+            one: '{count} Slot pro Epoche, sobald Capture the Flag beginnt',
+            other: '{count} Slots pro Epoche, sobald Capture the Flag beginnt',
         },
         first: {
             one: '{count} Slot in dieser Epoche · Zufallsauswahl etwa am {draw}',
@@ -252,6 +267,7 @@ export default {
 
     message: {
         prelaunch: 'Capture the Flag beginnt mit Epoche {first}, etwa am {start}: Jeder Netzbetreiber hat {in} jede Epoche fünf Provider-Slots und fünf Extender-Slots, und die erste Zufallsauswahl jedes Betreibers folgt auf das Ende der Epoche, etwa am {draw}.',
+        unannounced: 'Capture the Flag hat noch nicht begonnen: Seine erste Epoche wird angekündigt, sobald sein Pool on-chain registriert ist. Danach wird jeder Netzbetreiber {in} pro Epoche fünf Provider-Slots und fünf Extender-Slots haben.',
         first: 'Epoche {epoch} ist die erste von Capture the Flag: Jeder Netzbetreiber hat {in} fünf Provider-Slots und fünf Extender-Slots, deren Gewinner nach dem Ende der Epoche zufällig ausgewählt werden, etwa am {draw}.',
         drawing: 'Epoche {first}, die erste von Capture the Flag, ist zu Ende, und ihre Zufallsauswahl läuft: Die Gewinner und Töpfe {in} erscheinen hier, sobald die Betreiber ihre Roots festgeschrieben haben. Jeder Netzbetreiber hat {in} jede Epoche fünf Provider-Slots und fünf Extender-Slots.',
         undrawn: 'In Epoche {epoch} gab es keine Zufallsauswahl, also wanderten alle Slots {in} in die Töpfe: {p} α für Provider und {x} α für Extender.',
@@ -410,6 +426,7 @@ export default {
         noDraw: 'keine Zufallsauswahl letzte Epoche',
         seen: 'gesehen an {seen}/{days} Tagen',
         fromEpoch: 'ab Epoche {first}',
+        unannounced: 'noch nicht begonnen',
         near: {
             one: 'Knapp verpasst: {count} Miner hier ist letzte Epoche zu früh gegangen.',
             other: 'Knapp verpasst: {count} Miner hier sind letzte Epoche zu früh gegangen.',
@@ -528,6 +545,7 @@ export default {
         earnUndrawn: 'Ja, in kleinen Beträgen. In Epoche {epoch} gab es keine Zufallsauswahl, also wurde jeder Slot übertragen: Die Töpfe {in} betragen jetzt <b>{p} α</b> für Provider und <b>{x} α</b> für Extender. {worth}, und jeder Gewinner erhält seinen Slot und ein Fünftel des Topfes seiner Rolle. Belohnungen werden in Alpha ausgezahlt, dessen Wert sich ändert, und nichts ist garantiert.',
         earnSoon: 'Ja, in kleinen Beträgen, {when}. Jeder Netzbetreiber hat {in} jede Epoche fünf Provider-Slots und fünf Extender-Slots. {worth}. Ein Slot, den niemand gewinnt, wandert in den Topf des Landes bei seinem Betreiber, und jeder Gewinner erhält seinen Slot und ein Fünftel des Topfes seiner Rolle. Belohnungen werden in Alpha ausgezahlt, dessen Wert sich ändert, und nichts ist garantiert.',
         whenPrelaunch: 'sobald Capture the Flag mit Epoche {first} beginnt, am {day} gegen {clock}',
+        whenUnannounced: 'sobald Capture the Flag beginnt',
         whenFirst: 'ab Epoche {epoch}, der ersten von Capture the Flag, deren Gewinner etwa am {draw} zufällig ausgewählt werden',
         whenDrawing: 'ab Epoche {first}, der ersten von Capture the Flag, deren Zufallsauswahl läuft',
         pNone: 'keine Provider-Teilnehmer',
@@ -559,6 +577,7 @@ export default {
     og: {
         title: 'Mit deinem Internet verdienen',
         prelaunch: 'Ab Epoche {first} · {day}',
+        unannounced: 'Noch nicht begonnen',
         first: 'Epoche {epoch} · erste Zufallsauswahl ≈ {draw}',
         drawing: 'Zufallsauswahl von Epoche {first} läuft',
         drawn: {

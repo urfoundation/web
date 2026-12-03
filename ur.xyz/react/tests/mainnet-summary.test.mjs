@@ -60,24 +60,25 @@ test('the bands are the data\'s epochs, which agree with the epoch clock', () =>
     // version 1 settles epochs 0 to 3; settlement v2 pays from epoch 4, block 9,398,428, and every epoch after it
     assert.deepEqual(model.bands.map((b) => b.settlement), ['v1', 'v1', 'v1', 'v1', 'v2', 'v2', 'v2', 'v2', 'v2']);
     assert.equal(mainnetEpochs[4].start.block, 9_398_428);
-    // no tail: the last key milestone, capture the flag's start, begins epoch 8,
-    // the last epoch listed, so the axis ends with that epoch
+    // no tail: the last key milestone, the first priced demand deposits, begins epoch 7, and the
+    // milestone listed after the last epoch, the extender pool's start with epoch 9, is not key, so
+    // the axis ends with epoch 8, the last epoch listed
     assert.equal(model.bands.some((b) => b.tail), false);
-    assert.equal(parseWhen(byId('capture-the-flag-epoch-8').date).start.ms, Date.parse(mainnetEpochs.at(-1).start.time));
+    assert.equal(parseWhen(byId('demand-deposits-priced').date).start.ms, Date.parse(mainnetEpochs.at(-2).start.time));
     assert.equal(model.startMs, model.bands[0].startMs);
     assert.equal(model.endMs, Date.parse(mainnetEpochs.at(-1).end.time));
     // each band is one of the list's groups (epoch 6 has the epoch 5 claims); and
     // each group after launch is a band, but for the
     // group after the last epoch, which is a band, the tail, exactly when it holds
-    // a key milestone. Capture the flag's first draw and claims, after epoch 8,
-    // are not key, so the list shows them after epoch 8 and the axis ends with it
+    // a key milestone. The extender pool's start with epoch 9, after epoch 8, is
+    // not key, so the list shows it after epoch 8 and the axis ends with it
     const grouped = groupByEpoch(events, mainnetEpochs);
     const groups = grouped.map((g) => g.id);
     assert.deepEqual(model.bands.map((b) => b.group).filter((g) => !groups.includes(g)), []);
     const after = `after-epoch-${mainnetEpochs.at(-1).number}`;
     for (const group of groups.filter((g) => g !== 'before-launch' && g !== after)) assert.ok(model.bands.some((b) => b.group === group), `${group} is a band`);
     const afterGroup = grouped.find((g) => g.id === after);
-    assert.deepEqual(afterGroup.events.map((e) => e.id), ['capture-the-flag-first-draw', 'capture-the-flag-first-claims']);
+    assert.deepEqual(afterGroup.events.map((e) => e.id), ['extender-pool-epoch-8']);
     assert.equal(model.bands.some((b) => b.group === after), afterGroup.events.some((e) => e.key === true), `${after} is a band only for a key milestone`);
 });
 
@@ -86,12 +87,12 @@ test('the key milestones are marked: the ones the sn summary marks, numbered in 
     assert.deepEqual(keyed, [
         'v1-contracts-deployed', 'epoch-1-begins', 'last-usdc-payout-batch', 'v2-contracts-deployed',
         'v2-pool-registered', 'settlement-v2-active', 'first-v2-claim', 'fp2-modern-provider-gate',
-        'demand-deposits-priced', 'capture-the-flag-epoch-8',
+        'demand-deposits-priced',
     ]);
     // the pending registration runs until epoch 4: a span; the others are numbered points
     assert.deepEqual(model.spans.map((s) => s.id), ['v2-pool-registered']);
     assert.deepEqual(model.markers.map((m) => m.id), keyed.filter((id) => id !== 'v2-pool-registered'));
-    assert.deepEqual(model.markers.map((m) => m.n), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    assert.deepEqual(model.markers.map((m) => m.n), [1, 2, 3, 4, 5, 6, 7, 8]);
     for (const item of [...model.markers, ...model.spans]) {
         const event = byId(item.id);
         assert.ok(event, `${item.id} is a milestone, so its link lands on it`);
@@ -101,11 +102,12 @@ test('the key milestones are marked: the ones the sn summary marks, numbered in 
     }
     // a milestone not marked key is not on the summary
     assert.equal(marker('bittensor-runtime-478'), undefined);
-    // three milestones start at epoch 8's first block: the extender pool, capture the flag and the measured cohort's
-    // rotation, in that order, and capture the flag alone marks it
+    // capture the flag is postponed, and its milestone, dated the day it was, is not key: nothing marks epoch 8's
+    // first block, where the measured cohort's rotation and the late-binding window start, neither of them key
+    assert.equal(byId('capture-the-flag-epoch-8').key, undefined);
     const epoch8 = Date.parse(mainnetEpochs.at(-1).start.time);
-    assert.deepEqual(events.filter((e) => parseWhen(e.date).start.ms === epoch8).map((e) => e.id), ['extender-pool-epoch-8', 'capture-the-flag-epoch-8', 'measured-cohort-rotates-epoch-8']);
-    assert.deepEqual(model.markers.filter((m) => instantOf(m) === epoch8).map((m) => m.id), ['capture-the-flag-epoch-8']);
+    assert.deepEqual(events.filter((e) => parseWhen(e.date).start.ms === epoch8).map((e) => e.id), ['measured-cohort-rotates-epoch-8', 'epoch-8-late-binding']);
+    assert.deepEqual(model.markers.filter((m) => instantOf(m) === epoch8).map((m) => m.id), []);
 });
 
 test('a marker sits in the band of its date, as far through it as its date is', () => {
@@ -123,11 +125,10 @@ test('a marker sits in the band of its date, as far through it as its date is', 
     }
     // the version 1 deployment starts 9 minutes before epoch 0: at the axis's start
     assert.deepEqual([marker('v1-contracts-deployed').band, marker('v1-contracts-deployed').at], [0, 0]);
-    // epoch 1, settlement v2, the first priced demand deposits and capture the flag begin their bands
+    // epoch 1, settlement v2 and the first priced demand deposits begin their bands
     assert.deepEqual([marker('epoch-1-begins').band, marker('epoch-1-begins').at], [1, 0]);
     assert.deepEqual([marker('settlement-v2-active').band, marker('settlement-v2-active').at], [4, 0]);
     assert.deepEqual([marker('demand-deposits-priced').band, marker('demand-deposits-priced').at], [7, 0]);
-    assert.deepEqual([marker('capture-the-flag-epoch-8').band, marker('capture-the-flag-epoch-8').at], [8, 0]);
     // the gate, retired, was due at 00:00 UTC on Nov 11, 4 days 5 h 35 min into epoch 5
     assert.equal(marker('fp2-modern-provider-gate').band, 5);
     close(marker('fp2-modern-provider-gate').at, (4 * 24 + 5 + 35 / 60) / (7 * 24), 'the gate');
@@ -165,10 +166,8 @@ test('markers in one lane are far enough apart never to overlap', () => {
     // and so does the gate, 2 days 4 h 50 min after the first v2 claims
     assert.equal(marker('first-v2-claim').lane, 1);
     assert.equal(marker('fp2-modern-provider-gate').lane, 2);
-    // the priced deposits, 12 days after the first v2 claim, are back in the first lane,
-    // and capture the flag, a week after them, stays in it
+    // the priced deposits, 12 days after the first v2 claim, are back in the first lane
     assert.equal(marker('demand-deposits-priced').lane, 1);
-    assert.equal(marker('capture-the-flag-epoch-8').lane, 1);
 });
 
 test('the text: what a screen reader reads, the key dates\' days and the legend', () => {
@@ -178,14 +177,13 @@ test('the text: what a screen reader reads, the key dates\' days and the legend'
     assert.equal(marker('v1-contracts-deployed').label, '1. Version 1 contracts deployed, Thu Oct 8 · 17:59–18:16 UTC, Done');
     assert.equal(marker('settlement-v2-active').label, '5. Settlement v2 active, Fri Oct 30 · ≈18:25 UTC, Done');
     assert.equal(marker('demand-deposits-priced').label, '8. Signed price goes live, Fri Nov 20 · ≈18:25 UTC, Scheduled');
-    assert.equal(marker('capture-the-flag-epoch-8').label, '9. Capture the flag starts, Fri Nov 27 · ≈18:25 UTC, Scheduled');
-    assert.deepEqual(model.markers.map((m) => m.day), ['Oct 8', 'Oct 9', 'Oct 11', 'Oct 23', 'Oct 30', 'Nov 8', 'Nov 11', 'Nov 20', 'Nov 27']);
+    assert.deepEqual(model.markers.map((m) => m.day), ['Oct 8', 'Oct 9', 'Oct 11', 'Oct 23', 'Oct 30', 'Nov 8', 'Nov 11', 'Nov 20']);
     assert.deepEqual(model.markers.map((m) => m.dateTime), model.markers.map((m) => byId(m.id).date.split('/')[0]));
     const registration = model.spans[0];
     assert.equal(registration.days, 'Oct 24–30');
     assert.equal(registration.label, 'Settlement v2 pool registered, Sat Oct 24 · ≈16:40 → Fri Oct 30 · ≈18:24 UTC, Done');
     assert.deepEqual(model.settlements, [{ settlement: 'v1', label: 'Version 1' }, { settlement: 'v2', label: 'Settlement v2' }]);
-    // every key milestone but the priced deposits and capture the flag is done, and those are scheduled
+    // every key milestone but the priced deposits is done, and those are scheduled
     assert.deepEqual(model.looks, [{ look: 'filled', label: 'Done' }, { look: 'outlined', label: 'Scheduled' }]);
     // the model is plain data, for the static page to hand to its island
     assert.deepEqual(JSON.parse(JSON.stringify(model)), model);
@@ -236,10 +234,10 @@ test('a key milestone past the last epoch draws a tail out to it', () => {
     const tail = m.bands.at(-1);
     assert.equal(tail.tail, true);
     assert.deepEqual([tail.name, tail.short, tail.settlement, tail.days], [`After epoch ${last.number}`, 'After', last.settlement, 'Dec 4']);
-    // from the last epoch's end, Dec 4 18:25 UTC, to the milestone at Dec 8 00:00 UTC: 3 days 5 h 35 min
+    // from the last epoch's end, Dec 4 18:33:24 UTC, to the milestone at Dec 8 00:00 UTC: 3 days 5 h 26 min 36 s
     assert.equal(tail.startMs, Date.parse(last.end.time));
     assert.equal(tail.endMs, utc(2026, 11, 8));
-    close(tail.hours, 3 * 24 + 5 + 35 / 60, 'tail hours');
+    close(tail.hours, 3 * 24 + 5 + 26 / 60 + 36 / 3600, 'tail hours');
     assert.equal(m.endMs, tail.endMs);
     // the last key milestone, a single instant, ends the tail and the axis
     const mark = m.markers.find((x) => x.id === 'later');

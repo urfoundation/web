@@ -2,7 +2,7 @@ import React from 'react';
 import { CTF } from './ctf/data';
 import Board from './ctf/Board';
 import Countdown from './ctf/Countdown';
-import { EPOCH4_SLOT_RAO, EXTENDER_URL, FLAGS_LICENSE, METHOD_URL, OPERATORS_PATH, OPERATOR_YML, SOURCE_URL, defaultWinRule, localModel, startNote } from './ctf/model';
+import { EPOCH4_SLOT_RAO, EXTENDER_URL, FLAGS_LICENSE, METHOD_URL, OPERATORS_PATH, OPERATOR_YML, SOURCE_URL, defaultWinRule, localModel, startNote, unannouncedNote } from './ctf/model';
 import { ctfCopy, formats, interpolate } from './ctf/i18n';
 import { pagePath } from './ctf/links';
 import { rich } from './ctf/rich';
@@ -37,11 +37,12 @@ export default function CtfPage({ lang = 'en', updated = null, board = null, cou
     const m = localModel(CTF, lang);
     const t = ctfCopy(m.lang);
     const note = startNote(m);
+    const unannounced = unannouncedNote(m);
     return (
         <div className="ctf-page">
             <div className="ctf-shell">
-                {note && (countdown || <Countdown {...note} />)}
-                <header className={note ? 'ctf-hdr ctf-hdr-noted' : 'ctf-hdr'}>
+                {unannounced ? <UnannouncedNote text={unannounced} /> : note && (countdown || <Countdown {...note} />)}
+                <header className={note || unannounced ? 'ctf-hdr ctf-hdr-noted' : 'ctf-hdr'}>
                     <div className="ctf-label ctf-label-acc">{t.hub.eyebrow}</div>
                     <h1>{t.program}</h1>
                     <p className="ctf-mission">{t.hub.mission}</p>
@@ -59,6 +60,11 @@ export default function CtfPage({ lang = 'en', updated = null, board = null, cou
             </div>
         </div>
     );
+}
+
+/** The note over the heading while the first epoch is not announced (ctf/model.js unannouncedNote): a sentence, no countdown. */
+export function UnannouncedNote({ text }) {
+    return <p className="ctf-unannounced" role="note">{text}</p>;
 }
 
 export function HowItWorks({ m }) {
@@ -110,7 +116,8 @@ export const apiHref = (m) => (m.api.state.length === 1 ? m.api.state[0] : OPERA
 function HubQuestions({ m }) {
     const t = ctfCopy(m.lang).hubFaq;
     const f = formats(m.lang);
-    const live = m.phase !== 'prelaunch';
+    const live = m.phase !== 'prelaunch' && m.phase !== 'unannounced';
+    const unannounced = m.phase === 'unannounced';
     const links = {
         ext: (kids) => <a href={pagePath(m.lang, EXTENDER_URL)}>{kids}</a>,
         miners: (kids) => <a href={pagePath(m.lang, '/miners')}>{kids}</a>,
@@ -123,14 +130,14 @@ function HubQuestions({ m }) {
         <Questions
             title={t.title}
             items={[
-                [t.whatQ, rich(t.whatA, { starts: !live && rich(t.whatStarts, { first: m.firstEpoch, clock: f.utcClock(m.startsAt), day: f.utcDay(m.startsAt) }) })],
+                [t.whatQ, rich(t.whatA, { starts: unannounced ? t.whatUnannounced : !live && rich(t.whatStarts, { first: m.firstEpoch, clock: f.utcClock(m.startsAt), day: f.utcDay(m.startsAt) }) })],
                 [t.winQ, m.drawn ? t.winDrawn : t.winOpen],
                 [t.earnQ, rich(t.earnA, { worth: slotWorth(m) })],
                 [t.passiveQ, t.passiveA],
                 [t.paidQ, t.paidA],
                 [t.rolesQ, rich(t.rolesA, {}, links)],
                 [t.fairQ, t.fairA],
-                [t.agentsQ, rich(t.agentsA, { lead: live ? t.agentsLive : interpolate(t.agentsSoon, { first: m.firstEpoch }) }, links)],
+                [t.agentsQ, rich(t.agentsA, { lead: unannounced ? t.agentsUnannounced : live ? t.agentsLive : interpolate(t.agentsSoon, { first: m.firstEpoch }) }, links)],
             ]}
         />
     );
@@ -155,7 +162,7 @@ export function FinePrint({ m, updated }) {
                 ? <p>{m.multi && m.slotMin !== m.slotMax
                     ? rich(t.estimateMany, { min: f.alpha(m.slotMin, 3), max: f.alpha(m.slotMax, 3) }, links)
                     : rich(t.estimate, { slot: f.alpha(m.multi ? m.slotMax : m.slot, 3) }, links)}</p>
-                : <p>{rich(t.published, { first: m.firstEpoch }, links)}</p>}
+                : <p>{rich(m.phase === 'unannounced' ? t.publishedUnannounced : t.published, { first: m.firstEpoch }, links)}</p>}
             <p id="chance-to-win">{rich(t.chance, { drawn: m.drawn && t.chanceDrawn })}</p>
             <p>{t.disclosure}</p>
             <p>

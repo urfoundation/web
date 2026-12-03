@@ -18,9 +18,11 @@
  * `settlement` is what pays the epoch: 'v1' (version 1) or 'v2' (settlement
  * v2, from epoch 4: epoch 3 began before the v2 pool was registered, so it
  * stayed on version 1, and its funding is recovered: see its notice below).
- * `captureTheFlag` marks an epoch in which capture the flag pays beside the
- * provider pool, from epoch 8 (the capture the flag notice below); the page
- * flags it in the epoch's row and over its milestones.
+ * `captureTheFlag: true` marks an epoch in which capture the flag pays beside
+ * the provider pool, and the page flags it in the epoch's row and over its
+ * milestones. No epoch carries it yet: capture the flag does not start with
+ * epoch 8 or 9, and its first epoch will be announced once its pool is
+ * registered on chain (the capture the flag notice below).
  *
  * Plain data with no imports: the page, the SPA and the node test
  * (tests/mainnet-timeline.test.mjs) all read it. Its one rule is the order of
@@ -82,23 +84,22 @@ export const mainnetEpochs = [
         settlement: 'v2',
         summary: 'The first epoch with priced demand deposits',
         start: { block: 9549628, time: '2026-11-20T18:25:00Z', projected: true },
-        end: { block: 9600028, time: '2026-11-27T18:25:00Z', projected: true },
+        end: { block: 9600028, time: '2026-11-27T18:33:24Z' },
     },
     {
         number: 8,
         settlement: 'v2',
-        captureTheFlag: true,
-        summary: 'The first capture the flag epoch: ten slots in every country',
-        start: { block: 9600028, time: '2026-11-27T18:25:00Z', projected: true },
-        end: { block: 9650428, time: '2026-12-04T18:25:00Z', projected: true },
+        summary: 'Zero price as a bridge; its root also pays epoch 7',
+        start: { block: 9600028, time: '2026-11-27T18:33:24Z' },
+        end: { block: 9650428, time: '2026-12-04T18:33:24Z', projected: true },
     },
 ];
 
 // the milestones before the first epoch listed above, and after the last
 // (the page names that group after the last epoch's number). The epochs run to
-// epoch 8, the first in which capture the flag pays: its draw and its first
-// claims, after epoch 8 ends, are listed after it. The first settlement v2
-// cycle, which once came after the last epoch, is epoch 5's.
+// epoch 8: the extender pool, which starts with epoch 9, is listed after it.
+// The first settlement v2 cycle, which once came after the last epoch, is
+// epoch 5's.
 export const mainnetBeforeEpochs = { title: 'Before launch' };
 export const mainnetAfterEpochs = {};
 
@@ -152,9 +153,9 @@ export const mainnetActions = {
 // November 17, then the share of extenders reached only over WebRTC, of
 // November 16, then the providers without UDP or IPv6, offered for the traffic
 // they carry as the next releases roll out, of November 13, then the extender
-// pool from epoch 8 and the extenders' share on
-// the contracts they can relay, both of November 12, then capture the flag from
-// epoch 8 and Pro data on each network's own cycle, both of November 11, then
+// pool, which starts with epoch 9, and the extenders' share on the contracts
+// they can relay, both of November 12, then capture the flag, whose start is
+// postponed, and Pro data on each network's own cycle, both of November 11, then
 // epoch 3's delayed payout and its recovery, with the updates that followed,
 // which the milestones and the box point to as "the epoch 3 notice at the
 // top". Their dates are the
@@ -195,8 +196,9 @@ const NOTICES = [
     {
         id: 'notice-capture-the-flag',
         date: 'November 11, 2026',
-        title: 'Capture the flag starts with epoch 8: ten slots in every country, beside the provider pool.',
+        title: 'Capture the flag: ten slots in every country, beside the provider pool. Its start is postponed.',
         paragraphs: [
+            'Update, December 3: capture the flag does not start with epoch 8, as earlier notices said, or with epoch 9. Its first epoch will be announced once its pool is registered on chain. The dates below no longer hold.',
             "From epoch 8, which starts at block 9,600,028 around November 27, 18:25 UTC, each network operator gets a second SN25 pool beside its provider pool: capture the flag. The provider pool pays for usage, and capture the flag pays for being present in a country. Each of the 249 ISO 3166-1 countries has ten slots each epoch (one week), five for providers and five for extenders, and every slot is worth the same: the pool's new funding for the epoch divided by 2,490.",
             "A provider or extender enters its country's draw when it was online, passing its network operator's checks and in that country for at least half of the epoch, and is active at its end. Each operator commits its list of entries on chain, and a drand round published after it draws up to five winners per country and role. Miners in one /29 IPv4 or /48 IPv6 block share one entry. With five entries or fewer, each wins a slot; with more, each entry's chance is 5 in the number of entries.",
             "A slot with no winner carries forward into its country's pot for that role. Each winner takes its own slot and a fifth of that pot, so a miner alone in a country takes a fifth of what is left for each epoch it stays.",
@@ -221,8 +223,9 @@ const NOTICES = [
     {
         id: 'notice-extender-pool',
         date: 'November 12, 2026',
-        title: 'The extender pool starts with epoch 8. Bytes served within one network count for extenders, not providers.',
+        title: 'The extender pool starts with epoch 9. Bytes served within one network count for extenders, not providers.',
         paragraphs: [
+            'Update, December 3: the extender pool starts with epoch 9, at block 9,650,428, due on December 4 at 18:33 UTC, and not with epoch 8. Where this notice gives epoch 8 as the start, read epoch 9.',
             "From epoch 8, which starts at block 9,600,028 around November 27, 18:25 UTC, the part of each contract's usage that no provider earns counts for extenders instead, as the subnet owner approved on November 10. A provider, intermediary or extender on the network of the device that opened a contract is no longer credited its share of that contract, on the free plan or a paid one: the share goes to the extender pool, and the contract's other hops keep theirs. A share held by a platform endpoint the network operator registers, such as sidecar's edges, goes there too; sidecar has not shipped, so until it does, the pool's bytes come from same-network traffic alone. Same-network credit earned before epoch 8 is kept.",
             "Only contracts that a data balance funded count, on the free plan or a paid one, and never the network operator's own measurement and test traffic, which keeps paying the providers that carry it. Each epoch, half of the pool's bytes is spread evenly over each /29 IPv4 or /48 IPv6 block that holds an eligible extender, then evenly over the extenders in it, and the other half goes to the eligible extenders in proportion to the bytes each relayed in the epoch, as the subnet owner decided on November 16; with none that relayed, all of it goes by block. The bytes are weighted beside the provider rows up to the epoch's eligible provider usage, so extenders take at most half of a pool. With no eligible extender, the bytes are dropped. An extender that carries a contract keeps its own share of it, as one of the contract's n hops, unless it is on the network of the device that opened the contract.",
             "An extender counts when, at the end of the epoch, it is in the active pool, with at least one address that passes the network operator's five-minute challenge; it has a payout wallet and is not bound to a top-level miner's fleet; and it is not on one of the network operator's own networks. Records that share a provider client, an IPv4 address or an IPv6 /64 count once.",

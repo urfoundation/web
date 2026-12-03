@@ -84,6 +84,20 @@
 }
 [dir="rtl"] .ctf-page .ctf-start { background: radial-gradient(ellipse 300px 220px at 100% 100%, rgba(237, 143, 255, 0.13), transparent 70%), #151215; }
 .ctf-page .ctf-hdr.ctf-hdr-noted { padding-top: 52px; }
+
+/* the note above the heading while the first epoch is not announced (Ctf.jsx UnannouncedNote): the countdown note's
+   frame, with a sentence and nothing else */
+.ctf-page .ctf-unannounced {
+    margin: 88px 0 0;
+    padding: 22px 28px;
+    border: 1px solid rgba(237, 143, 255, 0.3);
+    border-radius: 18px;
+    background: radial-gradient(ellipse 300px 220px at 0% 100%, rgba(237, 143, 255, 0.13), transparent 70%), #151215;
+    font: 400 clamp(19px, 1.85vw, 23px)/1.32 'PPNeueMontreal', sans-serif;
+    letter-spacing: -0.01em;
+    color: var(--ctf-ink);
+}
+[dir="rtl"] .ctf-page .ctf-unannounced { background: radial-gradient(ellipse 300px 220px at 100% 100%, rgba(237, 143, 255, 0.13), transparent 70%), #151215; letter-spacing: 0; }
 /* the pole, its finial, and a notch where each of the last epochs before the start begins */
 .ctf-page .ctf-start-pole { grid-area: pole; align-self: stretch; position: relative; width: calc(var(--ctf-flag-w) + 6px); min-height: 118px; }
 .ctf-page .ctf-start-pole::before { content: ""; position: absolute; inset-inline-start: 2px; top: 4px; bottom: 0; width: 3px; border-radius: 2px; background: var(--ctf-muted); }
@@ -483,6 +497,7 @@ html.ctf-vt-on::view-transition-old(root), html.ctf-vt-on::view-transition-new(r
     .ctf-page .ctf-start-compact { --ctf-start-digit: clamp(18px, 6vw, 24px); --ctf-flag-w: 26px; --ctf-flag-h: 19px; gap: 12px 12px; padding-block: 14px 14px; padding-inline: 12px 14px; border-radius: 14px; }
     .ctf-page .ctf-start-compact .ctf-start-line { font-size: 15.5px; }
     .ctf-page .ctf-start-line { font-size: 17px; }
+    .ctf-page .ctf-unannounced { padding: 18px 16px; border-radius: 16px; font-size: 17px; }
     .ctf-page .ctf-start-tiles { gap: 3px; }
     .ctf-page .ctf-start-num { border-radius: 8px; }
     .ctf-page .ctf-start-uname { font-size: 9px; letter-spacing: 0.06em; }

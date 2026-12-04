@@ -1253,11 +1253,12 @@ test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridg
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
 });
 
-test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added to epoch 8\'s funding from December 3 at 21:13 UTC, and the notice\'s updates of December 2 and 3', () => {
+test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added to epoch 8\'s funding on December 3 at 22:07 UTC, and the notice\'s updates of December 2 and 3', () => {
     // read on chain (Bittensor EVM, chain 964): the operator's alpha reached vault2 in two transfers, each taken into
     // the vault's escrow, 6,000 α on November 30 and 1,292.39 α on December 2, the last at block 9,630,768 at
     // 01:01:24 UTC; the governance Safe scheduled the change that adds it to epoch 8's funding through the 72-hour
-    // timelock at block 9,622,426, at 21:13:00 UTC on November 30
+    // timelock at block 9,622,426, at 21:13:00 UTC on November 30, and it was executed at block 9,644,288, at 22:07:12
+    // UTC on December 3
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md';
     const byId = (id) => events.find((e) => e.id === id);
     const shown = (event) => whenText(parseWhen(event.date), { approxStart: isApproximate(event) });
@@ -1292,24 +1293,28 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     ]);
     assert.equal(sourceRows(vault.sources, explorers).folded.length, 4);
 
-    // ready 72 hours after the schedule, at an exact time, so the page shows it without ≈, and before epoch 8 ends
+    // done, dated by the block that executed it, so the page shows its time without ≈: once the 72 hours after the
+    // schedule were over, and before epoch 8 ends
     const funding = byId('compensation-epoch-8-funding');
     assert.ok(funding, 'the addition to epoch 8 is listed');
-    assert.equal(funding.status, 'scheduled');
-    assert.equal(funding.approximate, false);
-    assert.equal(funding.date, new Date(Date.parse('2026-11-30T21:13:00Z') + 259_200 * 1000).toISOString().replace('.000Z', 'Z'));
-    assert.equal(shown(funding), 'Thu Dec 3 · 21:13 UTC');
-    assert.ok(Date.parse(funding.date) < Date.parse(mainnetEpochs.at(-1).end.time), 'ready before epoch 8 ends');
+    assert.equal(funding.status, 'done');
+    assert.equal(funding.approximate, undefined);
+    assert.equal(funding.date, '2026-12-03T22:07:12Z');
+    assert.equal(shown(funding), 'Thu Dec 3 · 22:07 UTC');
+    assert.ok(Date.parse(funding.date) >= Date.parse('2026-11-30T21:13:00Z') + 259_200 * 1000, 'executed once the 72 hours were over');
+    assert.ok(Date.parse(funding.date) < Date.parse(mainnetEpochs.at(-1).end.time), 'executed before epoch 8 ends');
     assert.equal(funding.title, "Epoch 8 compensation funding");
     assert.match(funding.detail, /^The governance Safe scheduled this change through the 72-hour public timelock on November 30\. /);
-    assert.match(funding.detail, / It can be executed from December 3 at 21:13 UTC, before epoch 8 closes\. /);
-    assert.match(funding.detail, / Epoch 8's root then pays the missed deposits and epoch 7's share, shared by each provider's measured usage in epoch 8; /);
-    assert.match(funding.detail, /; if it is not executed in time, they are paid directly to each provider's payout wallet\.$/);
+    assert.match(funding.detail, / It was executed on December 3 at 22:07 UTC, before epoch 8 closes\. /);
+    assert.match(funding.detail, / Epoch 8's root then pays the missed deposits and epoch 7's share, shared by each provider's measured usage in epoch 8\.$/);
+    // it is no longer a change to come
+    assert.doesNotMatch(funding.detail, /can be executed|not executed/);
     const timelock = byId('settlement-v2-timelock').sources.find((s) => s.label === 'Timelock');
+    const executed = { label: 'Change executed, block 9,644,288', kind: 'evm_tx', ref: '0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c' };
     assert.deepEqual(funding.sources, [
         { label: 'Scheduled through the governance Safe, block 9,622,426', kind: 'evm_tx', ref: '0x157850b0401f87d3e039fc1567f603ba14eaa4afb1e7d05950646580452aa513' },
         timelock,
-        { label: 'Change executed', kind: 'evm_tx', ref: '' },
+        executed,
         { label: 'The full notice in the sn repo', kind: 'doc', ref: fullText },
     ]);
 
@@ -1317,7 +1322,7 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     // start with epoch 9; neither is a key milestone
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf('compensation-in-v2-vault'), ids.indexOf('capture-the-flag-epoch-8') + 1);
-    // (the dead-hop bench's entry of December 3, a day without an hour, sorts before the funding's 21:13 UTC)
+    // (the dead-hop bench's entry of December 3, a day without an hour, sorts before the funding's 22:07 UTC)
     assert.equal(ids.indexOf('dead-hop-bench'), ids.indexOf('compensation-in-v2-vault') + 1);
     assert.equal(ids.indexOf('compensation-epoch-8-funding'), ids.indexOf('dead-hop-bench') + 1);
     assert.equal(ids.indexOf('compensation-epoch-8-funding') + 1, ids.indexOf('extender-pool-epoch-8'));
@@ -1333,14 +1338,11 @@ test('the compensation for epochs 7 and 8: in the v2 vault on December 2, added 
     assert.match(update, / A change through the 72-hour public timelock, executable from December 3 at 21:13 UTC, adds the deposits and epoch 7's share to epoch 8's funding, and epoch 8's root then pays them by each provider's measured usage in epoch 8\. /);
     assert.match(update, / Epoch 8's share is not fixed yet\.$/);
 
-    // and its update of December 3, last, in the owner's words: carried out at 22:07 UTC, once the change was ready and
-    // before epoch 8 ends (block 9,644,288 at 22:07:12 UTC, read on chain), in the transaction that the epoch 3 notice's
-    // update of the same day names
+    // and its update of December 3, last, in the owner's words: carried out at the time the milestone shows, in the
+    // transaction the milestone links, which the epoch 3 notice's update of the same day names too
     const carriedOut = notice.paragraphs.at(-1);
-    assert.equal(carriedOut, `Update, December 3: the change was carried out at 22:07 UTC in the same transaction. The two missed deposits, 3,000 α each, and epoch 7's share, ${alpha(share7)}, are now part of epoch 8's funding. Epoch 8's root pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.`);
-    const carriedOutAt = Date.parse('2026-12-03T22:07:12Z');
-    assert.ok(Date.parse(funding.date) <= carriedOutAt && carriedOutAt < Date.parse(mainnetEpochs.at(-1).end.time));
-    assert.match(mainnetNotices.find((n) => n.id === 'notice').paragraphs.at(-1), /^Update, December 3: .*\(transaction 0x[0-9a-f]{64}\)\. /);
+    assert.equal(carriedOut, `Update, December 3: the change was carried out at ${shown(funding).split(' · ')[1]} (transaction ${executed.ref}). The two missed deposits, 3,000 α each, and epoch 7's share, ${alpha(share7)}, are now part of epoch 8's funding. Epoch 8's root pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.`);
+    assert.ok(mainnetNotices.find((n) => n.id === 'notice').paragraphs.at(-1).startsWith(`Update, December 3: the recovered funds were added to epoch 8's funding (transaction ${executed.ref}). `));
 
     // plain words: no cost, no price of alpha and none of the words kept out of public text
     for (const words of [vault.title, vault.detail, funding.title, funding.detail, update, carriedOut, ...vault.sources.map((s) => s.label), ...funding.sources.map((s) => s.label)]) {

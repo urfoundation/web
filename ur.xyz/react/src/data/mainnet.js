@@ -311,7 +311,7 @@ const NOTICES = [
             "Correction: the extender pool (WHITEPAPER.md §8.6) starts with epoch 9, not epoch 8 as earlier notices said. Capture the flag does not start with epoch 8 or 9: its first epoch will be announced once its pool is registered on chain.",
             "No captured funding is forfeited: settlement v2 balances never expire, and a missed epoch is paid in a later root.",
             "Update, December 2: the network operator has moved 7,292.39 α of its own into the settlement v2 vault: the two missed demand deposits, 3,000 α each, epoch 7's share, 1,292.29 α, and 0.1 α for rounding. A change through the 72-hour public timelock, executable from December 3 at 21:13 UTC, adds the deposits and epoch 7's share to epoch 8's funding, and epoch 8's root then pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
-            "Update, December 3: the change was carried out at 22:07 UTC in the same transaction. The two missed deposits, 3,000 α each, and epoch 7's share, 1,292.29 α, are now part of epoch 8's funding. Epoch 8's root pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
+            "Update, December 3: the change was carried out at 22:07 UTC (transaction 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). The two missed deposits, 3,000 α each, and epoch 7's share, 1,292.29 α, are now part of epoch 8's funding. Epoch 8's root pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md' },
     },

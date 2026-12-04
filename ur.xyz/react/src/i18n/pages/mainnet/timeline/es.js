@@ -382,11 +382,11 @@ export default {
         },
         'compensation-epoch-8-funding': {
             title: 'Financiación compensatoria de la época 8',
-            detail: 'El Safe de gobernanza programó este cambio a través del timelock público de 72 horas el 30 de noviembre. Puede ejecutarse desde el 3 de diciembre a las 21:13 UTC, antes del cierre de la época 8. Después, la raíz de la época 8 paga los depósitos que faltaron y la parte de la época 7, repartidos según el uso medido de cada proveedor en la época 8; si no se ejecuta a tiempo, se pagan directamente a la wallet de pago de cada proveedor.',
+            detail: 'El Safe de gobernanza programó este cambio a través del timelock público de 72 horas el 30 de noviembre. Se ejecutó el 3 de diciembre a las 22:07 UTC, antes del cierre de la época 8. Después, la raíz de la época 8 paga los depósitos que faltaron y la parte de la época 7, repartidos según el uso medido de cada proveedor en la época 8.',
             sources: [
                 'Programado a través del Safe de gobernanza, bloque 9.622.426',
                 'Timelock',
-                'Cambio ejecutado',
+                'Cambio ejecutado, bloque 9.644.288',
                 'El aviso completo en el repositorio sn',
             ],
         },

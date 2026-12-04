@@ -559,15 +559,14 @@
     },
     {
       "id": "compensation-epoch-8-funding",
-      "date": "2026-12-03T21:13:00Z",
-      "status": "scheduled",
-      "approximate": false,
+      "date": "2026-12-03T22:07:12Z",
+      "status": "done",
       "title": "Epoch 8 compensation funding",
-      "detail": "The governance Safe scheduled this change through the 72-hour public timelock on November 30. It can be executed from December 3 at 21:13 UTC, before epoch 8 closes. Epoch 8's root then pays the missed deposits and epoch 7's share, shared by each provider's measured usage in epoch 8; if it is not executed in time, they are paid directly to each provider's payout wallet.",
+      "detail": "The governance Safe scheduled this change through the 72-hour public timelock on November 30. It was executed on December 3 at 22:07 UTC, before epoch 8 closes. Epoch 8's root then pays the missed deposits and epoch 7's share, shared by each provider's measured usage in epoch 8.",
       "sources": [
         { "label": "Scheduled through the governance Safe, block 9,622,426", "kind": "evm_tx", "ref": "0x157850b0401f87d3e039fc1567f603ba14eaa4afb1e7d05950646580452aa513" },
         { "label": "Timelock", "kind": "evm_address", "ref": "0x5529dfe070f73A96C14b5aFCf4fb3DdeA6122fAc" },
-        { "label": "Change executed", "kind": "evm_tx", "ref": "" },
+        { "label": "Change executed, block 9,644,288", "kind": "evm_tx", "ref": "0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c" },
         { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md" }
       ]
     },

@@ -73,7 +73,8 @@
 .mainnet-page .mainnet-notice[data-open] .mainnet-notice-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .mainnet-page .mainnet-notice-clip { min-height: 0; overflow: hidden; }
 .mainnet-page .mainnet-notice-text { padding: 0 32px 22px; }
-.mainnet-page .mainnet-notice-body { margin: 12px 0 0; font-size: 1.02rem; line-height: 1.6; color: var(--brand-ui); }
+/* a transaction's hash breaks over two lines: on a phone the clip would cut its end off */
+.mainnet-page .mainnet-notice-body { margin: 12px 0 0; font-size: 1.02rem; line-height: 1.6; color: var(--brand-ui); overflow-wrap: anywhere; }
 .mainnet-page .mainnet-notice-body:first-child { margin-top: 0; }
 .mainnet-page .mainnet-notice-link { display: inline-block; margin-top: 14px; font-size: 0.85rem; line-height: 1.45; letter-spacing: 0.02em; color: var(--brand-ur); }
 .mainnet-page .mainnet-notice-link:hover { color: var(--brand-white); }

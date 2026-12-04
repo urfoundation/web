@@ -145,8 +145,8 @@ export const mainnetActions = {
 // was posted ("November 11, 2026"), and within a day by the order they were
 // posted, the later first. So it shows that epoch 7's root missed its window,
 // that it is paid with epoch 8's root, and that epoch 8 is at zero price as a
-// bridge, of December 1, with its update of December 2 on the compensation,
-// then that Top 200 bindings that land by
+// bridge, of December 1, with its updates of December 2 and 3 on the
+// compensation, then that Top 200 bindings that land by
 // November 29 count for epoch 8, of November 27, then that proxy slots count
 // like any other provider again, of November 21, then Top 200 fleet binding
 // open on SN25, of
@@ -177,6 +177,7 @@ const NOTICES = [
             "At the end of epoch 4 (around November 6, 18:25 UTC), a recovery root moves these funds to the v2 vault. They are paid out with epoch 5, with epoch 3's funds going to the providers who did epoch 3's work. Claims are expected from around November 15. Epoch 4 is unaffected, and there is nothing you need to do.",
             "Update, November 6: the recovery root was committed at block 9,449,041, and the funds reach the v2 vault after its 48-hour challenge period, around November 8. Changes to the v2 settlement contract now wait 72 hours behind a public timelock, so adding the funds to epoch 5 is scheduled by November 10. The schedule above is unchanged.",
             "Update, November 11: the recovered funds reached the v2 vault on November 8, at 18:30 UTC. Adding them to epoch 5's payout was not scheduled by November 10, 18:25 UTC, and changes to the v2 settlement contract wait 72 hours, so they are not paid with epoch 5. They stay in the v2 vault until they are added to a later epoch's payout, and this notice will be updated when that is scheduled. Epoch 5's regular payout is unaffected.",
+            "Update, December 3: the recovered funds were added to epoch 8's funding (transaction 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). Epoch 3's 4,132.72 α goes to the providers who did epoch 3's work, by epoch 3's own usage, and epoch 1's 3,482.26 α is paid with epoch 8's payout, by epoch 8's usage.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-10-31-epoch-3-payout-recovery.md' },
     },
@@ -310,6 +311,7 @@ const NOTICES = [
             "Correction: the extender pool (WHITEPAPER.md §8.6) starts with epoch 9, not epoch 8 as earlier notices said. Capture the flag does not start with epoch 8 or 9: its first epoch will be announced once its pool is registered on chain.",
             "No captured funding is forfeited: settlement v2 balances never expire, and a missed epoch is paid in a later root.",
             "Update, December 2: the network operator has moved 7,292.39 α of its own into the settlement v2 vault: the two missed demand deposits, 3,000 α each, epoch 7's share, 1,292.29 α, and 0.1 α for rounding. A change through the 72-hour public timelock, executable from December 3 at 21:13 UTC, adds the deposits and epoch 7's share to epoch 8's funding, and epoch 8's root then pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
+            "Update, December 3: the change was carried out at 22:07 UTC (transaction 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). The two missed deposits, 3,000 α each, and epoch 7's share, 1,292.29 α, are now part of epoch 8's funding. Epoch 8's root pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md' },
     },

@@ -382,11 +382,11 @@ export default {
         },
         'compensation-epoch-8-funding': {
             title: 'Entschädigung für Epoche 8',
-            detail: 'Der Governance-Safe hat diese Änderung am 30. November über den öffentlichen 72-Stunden-Timelock eingeplant. Sie kann ab dem 3. Dezember um 21:13 UTC ausgeführt werden, bevor Epoche 8 abgeschlossen wird. Der Root von Epoche 8 zahlt dann die verpassten Einlagen und den Anteil von Epoche 7 aus, aufgeteilt nach der gemessenen Nutzung jedes Providers in Epoche 8; wird die Änderung nicht rechtzeitig ausgeführt, werden sie direkt an die Auszahlungs-Wallet jedes Providers gezahlt.',
+            detail: 'Der Governance-Safe hat diese Änderung am 30. November über den öffentlichen 72-Stunden-Timelock eingeplant. Sie wurde am 3. Dezember um 22:07 UTC ausgeführt, bevor Epoche 8 abgeschlossen wird. Der Root von Epoche 8 zahlt dann die verpassten Einlagen und den Anteil von Epoche 7 aus, aufgeteilt nach der gemessenen Nutzung jedes Providers in Epoche 8.',
             sources: [
                 'Über den Governance-Safe eingeplant, Block 9.622.426',
                 'Timelock',
-                'Änderung ausgeführt',
+                'Änderung ausgeführt, Block 9.644.288',
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },

@@ -11,9 +11,9 @@
 //     it, with its digits and separators, Western digits in Arabic too, and in
 //     Spanish, German and Russian as Intl writes it for the page (9.240.028,
 //     1076,26; 1.076,26; 1 076,26), as /ctf and their other pages do
-//     (timeline.js INTL_FIGURES); every ≈ and UTC; and the
-//     names that are not translated (SN25, STSettlement2, drand, the
-//     governance Safe, …);
+//     (timeline.js INTL_FIGURES); every ≈ and UTC; every transaction hash,
+//     letter for letter; and the names that are not translated (SN25,
+//     STSettlement2, drand, the governance Safe, …);
 //   • capture the flag under the apps' name for it in each language, and never
 //     called a lottery or a game of chance: the draw picks slots, in plain
 //     words, without the words of gambling or of earnings promises
@@ -81,6 +81,9 @@ const placeholders = (text) => [...String(text).matchAll(/\{[A-Za-z][A-Za-z0-9_]
 
 // a figure as the English writes it: 9,240,028, 1,076.26, 18:25, §8.6.7, 2026, 5
 const figures = (text) => [...new Set(String(text).match(/§?\d+(?:[.,:]\d+)*/g) || [])];
+
+// the transaction hashes a text names
+const hashes = (text) => String(text).match(/0x[0-9a-fA-F]+/g) || [];
 
 // the figure as a translation writes it: as the English does, but in a language of INTL_FIGURES (Spanish, German,
 // Russian), whose numbers are Intl's for the page (9.240.028, 1076,26, 0,1); a section (§8.6.7), a time (18:25) and a whole number
@@ -178,6 +181,8 @@ test('the figures and the names are the English\'s own, in Western digits', () =
                 const bare = new RegExp(`(^|[^\\d.,:])${mine.replace(/[.,]/g, '\\$&')}(?![\\d]|[.,:]\\d)`);
                 assert.match(text, bare, `${t.name}: ${key} lacks ${mine}: "${text}"`);
             }
+            // a transaction hash whole: its figures above are only its digits
+            assert.deepEqual(hashes(text), hashes(en), `${t.name}: ${key}: "${text}"`);
             for (const name of NAMES) {
                 if (!en.includes(name)) continue;
                 // "Pro" only as the plan's name, "Safe" only as the governance Safe

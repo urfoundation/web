@@ -175,6 +175,9 @@ export const mainnetActions = {
 // show it (`sources`, each a milestone source's `kind` and `ref`); a column a
 // row leaves out shows a dash. Its words are translated like the paragraphs;
 // its amounts, days and transactions are the same in every language. A
+// notice's `links` are transactions its paragraphs name by {name}: the page
+// shows each there as its short hash, linked to its explorer, in every
+// language (a translation keeps each {name}). A
 // withdrawn notice comes off the top: the
 // notice of November 19, that a proxy slot shows no head, capture the flag or
 // extender unit, was withdrawn on November 21, and its milestone keeps the
@@ -333,11 +336,30 @@ const NOTICES = [
         date: 'December 5, 2026',
         title: "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.",
         paragraphs: [
-            "Epoch 8 ended at block 9,650,428 on December 4 at 18:35 UTC, and its funding, 750.65 α, was in the settlement v2 vault by 18:41 UTC. Epoch 8's pool also holds the 15,406.57 α assigned to it by the change carried out on December 3 (transaction 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c): the demand deposits for epochs 7 and 8, 3,000 α each, which the network operator made from its own funds on November 30; epoch 7's lost pool share, 1,292.29 α; epoch 3's recovered 4,132.72 α; epoch 1's carried 3,482.26 α; and the rest of the vault's surplus, 499.31 α. Each figure is rounded to the hundredth of an alpha.",
-            "Epoch 8's root was committed within its window on December 4 at 18:39 UTC, at block 9,650,447 (transaction 0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380). It pays epochs 7 and 8 together, 16,332.88 α in all, since epoch 7's own root missed its window: epoch 7's own funding, 175.65 α, goes by epoch 7's usage, and epoch 3's recovered funding by epoch 3's; the rest goes by each provider's measured usage in epoch 8. Claims for epochs 7 and 8 open when the root finalizes after its 14,400-block challenge period, from block 9,664,847, about December 6 at 18:39 UTC. Settlement v2 balances never expire.",
+            "Epoch 8 ended at block 9,650,428 on December 4 at 18:35 UTC, and its funding, 750.65 α, was in the settlement v2 vault by 18:41 UTC. Epoch 8's pool also holds the 15,406.57 α assigned to it by the change carried out on December 3 ({assigned}): the demand deposits for epochs 7 and 8, 3,000 α each, which the network operator made from its own funds on November 30; epoch 7's lost pool share, 1,292.29 α; epoch 3's recovered 4,132.72 α; epoch 1's carried 3,482.26 α; and the rest of the vault's surplus, 499.31 α. Each figure is rounded to the hundredth of an alpha.",
+            "The network operator bought the alpha for the deposits with USDC on Solana and staked it on Bittensor: for epoch 7's deposit in {swap7} and {stake7}, block 9,621,670, and for epoch 8's in {swap8} and {stake8}, block 9,622,349. Both deposits, 6,000 α, moved into the payout vault in {transfer}, block 9,622,438, and into its escrow in {escrow}, block 9,622,458. Epoch 7's lost share followed on December 2: {swapShare} and {stakeShare}, block 9,630,745, then {transferShare}, block 9,630,755, and {escrowShare}, block 9,630,768.",
+            "Epoch 8's root was committed within its window on December 4 at 18:39 UTC, at block 9,650,447 ({root}). It pays epochs 7 and 8 together, 16,332.88 α in all, since epoch 7's own root missed its window: epoch 7's own funding, 175.65 α, goes by epoch 7's usage, and epoch 3's recovered funding by epoch 3's; the rest goes by each provider's measured usage in epoch 8. Claims for epochs 7 and 8 open when the root finalizes after its 14,400-block challenge period, from block 9,664,847, about December 6 at 18:39 UTC. Settlement v2 balances never expire.",
             'Claims are open for the epochs through epoch 6: 4,290.79 α finalized, of which 4,253.20 α has been claimed and 37.58 α can still be claimed.',
-            "Epoch 9 began at block 9,650,428 on December 4 at 18:35 UTC, at the published epoch 9 price, and closes at block 9,700,828, about December 11 at 18:35 UTC. The network operator's demand deposit for epoch 9 landed at 18:43 UTC, at block 9,650,468 (transaction 0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf): 3,000 α, the cap, since epoch 8's usage priced it at 7,526.55 α. The operator bought it with 1,767.35 USDC, for 3,018.97 α.",
+            "Epoch 9 began at block 9,650,428 on December 4 at 18:35 UTC, at the published epoch 9 price, and closes at block 9,700,828, about December 11 at 18:35 UTC. The network operator's demand deposit for epoch 9 landed at 18:43 UTC, at block 9,650,468 ({deposit9}): 3,000 α, the cap, since epoch 8's usage priced it at 7,526.55 α. The operator bought it with 1,767.35 USDC, for 3,018.97 α.",
         ],
+        // the transactions the paragraphs name: the purchases of the deposits' alpha (each a USDC swap on Solana and
+        // a stake on Bittensor), their transfer into the payout vault and its escrow, the same for epoch 7's lost
+        // share, the assignment of December 3, epoch 8's root and epoch 9's deposit
+        links: {
+            assigned: { kind: 'evm_tx', ref: '0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c' },
+            swap7: { kind: 'solana_tx', ref: '4marez2LADu532FQ3b5D74crB5YS7DUPcgW98adrF6GA33tGu8pzzmZqJcxN34DC4FDzZoxGiV7yUWBNHVkZx6Df' },
+            stake7: { kind: 'evm_tx', ref: '0x1a006a16b16c027a80e63b4ffda70ead4fcfaa407ad511fe62619f59c0c4e1ca' },
+            swap8: { kind: 'solana_tx', ref: '2AAukK94AySrWk1VEKmcJAHFWbTkdnq9Z6f6GDbiSSTSAsPSLKvq6vyi4feduJUkgDzn9M2rBoVTovqEVszX2eCo' },
+            stake8: { kind: 'evm_tx', ref: '0xf8127748008e9b3d2f0c648c91760c413a1921c0aad3f37f6b0cb14bc1dbb500' },
+            transfer: { kind: 'evm_tx', ref: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22' },
+            escrow: { kind: 'evm_tx', ref: '0x99b0733970476fa96afc8963a0f427774c5842e6d6740fb2c6f28f82a13029ca' },
+            swapShare: { kind: 'solana_tx', ref: '5bXhkUYDNdgJQ7G8NstPGHSxhGnHaW3TDDGSVb9dFGytvwrefe2mxQCr9YLuxsvn2hVJxWZCqFnzdWMDqnLkMRtr' },
+            stakeShare: { kind: 'evm_tx', ref: '0x18c667f306d79dbce4784c365fe1b2634fcff4689051105cfdea0a8f377dfe41' },
+            transferShare: { kind: 'evm_tx', ref: '0x5089862801e619f8e1ab038da426bb5549197fda1c2618eff70c9e4464d97786' },
+            escrowShare: { kind: 'evm_tx', ref: '0xd27dabf5b33171d70928b014ab6b2d2ddfa9c32e315362de78591f952ddbade2' },
+            root: { kind: 'evm_tx', ref: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380' },
+            deposit9: { kind: 'evm_tx', ref: '0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf' },
+        },
         table: {
             caption: 'The demand deposit, the funding and the status of each epoch, with the transactions that show them, as of December 5, 2026.',
             columns: { epoch: 'Epoch', deposit: 'Demand deposit', funding: 'Funding', status: 'Status' },
@@ -349,6 +371,8 @@ const NOTICES = [
                         date: '2026-11-30',
                         text: "From the operator's own funds, in epoch 8's pool",
                         sources: [
+                            { kind: 'solana_tx', ref: '4marez2LADu532FQ3b5D74crB5YS7DUPcgW98adrF6GA33tGu8pzzmZqJcxN34DC4FDzZoxGiV7yUWBNHVkZx6Df' },
+                            { kind: 'evm_tx', ref: '0x1a006a16b16c027a80e63b4ffda70ead4fcfaa407ad511fe62619f59c0c4e1ca' },
                             { kind: 'evm_tx', ref: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22' },
                             { kind: 'evm_tx', ref: '0x99b0733970476fa96afc8963a0f427774c5842e6d6740fb2c6f28f82a13029ca' },
                         ],
@@ -371,6 +395,8 @@ const NOTICES = [
                         date: '2026-11-30',
                         text: "From the operator's own funds, in epoch 8's pool",
                         sources: [
+                            { kind: 'solana_tx', ref: '2AAukK94AySrWk1VEKmcJAHFWbTkdnq9Z6f6GDbiSSTSAsPSLKvq6vyi4feduJUkgDzn9M2rBoVTovqEVszX2eCo' },
+                            { kind: 'evm_tx', ref: '0xf8127748008e9b3d2f0c648c91760c413a1921c0aad3f37f6b0cb14bc1dbb500' },
                             { kind: 'evm_tx', ref: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22' },
                             { kind: 'evm_tx', ref: '0x99b0733970476fa96afc8963a0f427774c5842e6d6740fb2c6f28f82a13029ca' },
                         ],

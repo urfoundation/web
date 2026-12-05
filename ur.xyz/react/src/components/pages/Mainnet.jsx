@@ -154,7 +154,8 @@ function after(sentence, parts) {
  * with its own script (notices.js wireNotices). "Expand" and "Collapse" are
  * the eye's: a screen reader hears the button's state (aria-expanded). A
  * notice with a table (data/mainnet.js `table`) shows it after its
- * paragraphs.
+ * paragraphs, and a notice with `links` puts each in its paragraphs where
+ * they name it ({stake7}), as a transaction's short hash (TxLink).
  */
 function MainnetNotice({ notice, lang, t }) {
     const [open, setOpen] = React.useState(false);
@@ -200,7 +201,7 @@ function MainnetNotice({ notice, lang, t }) {
                 <div className="mainnet-notice-panel" id={textId}>
                     <div className="mainnet-notice-clip">
                         <div className="mainnet-notice-text">
-                            {notice.paragraphs.map((paragraph) => <p className="mainnet-notice-body" key={paragraph}>{paragraph}</p>)}
+                            {notice.paragraphs.map((paragraph) => <p className="mainnet-notice-body" key={paragraph}>{notice.links ? fill(paragraph, noticeLinks(notice.links, t)) : paragraph}</p>)}
                             {notice.table && <NoticeTable id={`${notice.id}-table`} table={notice.table} lang={lang} t={t} />}
                             <a className="mainnet-notice-link" href={notice.link.href} {...external}>{notice.link.label} <span aria-hidden="true">{t.labels.arrow}</span></a>
                         </div>
@@ -271,20 +272,35 @@ function TableCell({ cell, where, lang, t }) {
             {cell.text && <span className="mainnet-table-words">{cell.text}</span>}
             {links.length > 0 && (
                 <span className="mainnet-table-sources">
-                    {links.map(({ source, link }) => {
-                        const external = isExternal(link.href) ? EXTERNAL : {};
-                        const short = shortHex(source.ref);
-                        // its name ends with the hash it shows, so two links in one cell are told apart
-                        return (
-                            <a key={`${source.kind}:${source.ref}`} href={link.href} {...external} aria-label={interpolate(t.labels.sourceAria, { action: link.text, label: `${where} · ${short}` })}>
-                                <code translate="no">{short}</code>{external.target && <span aria-hidden="true"> ↗</span>}
-                            </a>
-                        );
-                    })}
+                    {links.map(({ source }) => <TxLink key={`${source.kind}:${source.ref}`} source={source} where={where} t={t} />)}
                 </span>
             )}
         </>
     );
+}
+
+/**
+ * A transaction as a notice shows it, in its table or its text: its short
+ * hash, in the code face, linked to its explorer (timeline.js sourceLink; a
+ * Solana signature as a Bittensor hash). Its accessible name is the link's
+ * words, then `where` (the table's cell), then the hash it shows, so two links
+ * side by side are told apart. Nothing while the source has no usable ref.
+ */
+function TxLink({ source, where = '', t }) {
+    const link = sourceLink(source, timeline.explorers, t);
+    if (!link) return null;
+    const external = isExternal(link.href) ? EXTERNAL : {};
+    const short = shortHex(source.ref);
+    return (
+        <a className="mainnet-tx" href={link.href} {...external} aria-label={interpolate(t.labels.sourceAria, { action: link.text, label: where ? `${where} · ${short}` : short })}>
+            <code translate="no">{short}</code>{external.target && <span aria-hidden="true"> ↗</span>}
+        </a>
+    );
+}
+
+/** A notice's `links` (data/mainnet.js), by name, as the TxLinks its paragraphs put in place of {name}. */
+function noticeLinks(links, t) {
+    return Object.fromEntries(Object.entries(links).map(([name, source]) => [name, <TxLink source={source} t={t} />]));
 }
 
 /**

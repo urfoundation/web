@@ -244,6 +244,24 @@ export const INTL_FIGURES = Object.freeze(['es', 'de', 'ru']);
 /** A whole number as the page writes it: 9,247,228, or Intl's 9.247.228 in a language of INTL_FIGURES. */
 export const figure = (n, lang = 'en') => (INTL_FIGURES.includes(lang) ? formatNumber(Math.round(n), lang) : thousands(n));
 
+// an amount as the data writes it, in English: 3,000, 1,292.29, 0.1
+const AMOUNT = /^(?:\d{1,3}(?:,\d{3})*|0)(?:\.\d+)?$/;
+
+/**
+ * An amount from the data (a notice's table: "3,000", "1,292.29") as the page
+ * writes it: as given, or, in a language of INTL_FIGURES, as Intl writes it
+ * with the same decimals (German 3.000 and 1.292,29; Spanish 3000 and
+ * 1292,29; Russian 3 000 and 1 292,29). Anything that is not such an amount
+ * is null, so the page shows no figure it cannot read.
+ */
+export function amountText(text, lang = 'en') {
+    const value = String(text ?? '');
+    if (!AMOUNT.test(value)) return null;
+    if (!INTL_FIGURES.includes(lang)) return value;
+    const decimals = (value.split('.')[1] || '').length;
+    return formatNumber(Number(value.replace(/,/g, '')), lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+
 /** An epoch's start and end, as a milestone date (date-times). */
 export const epochWhen = (epoch) => parseWhen(`${epoch.start.time}/${epoch.end.time}`);
 

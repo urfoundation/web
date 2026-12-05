@@ -390,6 +390,13 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
+        'epoch-8-closed': {
+            title: 'Epoche 8 abgeschlossen und finanziert',
+            detail: 'Epoche 8 endete in Block 9.650.428 um 18:35 UTC, und ihre Finanzierung, 750,65 α, war um 18:41 UTC bereits im Tresor von Settlement v2. Ihr Pool enthält außerdem die am 3. Dezember zugewiesenen 15.406,57 α: die Nachfrage-Einlagen für die Epochen 7 und 8, je 3.000 α, den entgangenen Pool-Anteil von Epoche 7, die zurückgewonnene und die übertragene Finanzierung der Epochen 3 und 1 und den Rest des Überschusses im Tresor.',
+            sources: [
+                'Die vollständige Mitteilung im sn-Repo',
+            ],
+        },
         'extender-pool-epoch-8': {
             title: 'Extender-Pool startet',
             detail: 'Ab Block 9.650.428, dem ersten von Epoche 9, und nicht ab Epoche 8, wie zuerst angekündigt, zählt der Teil des Verkehrs jedes Vertrags, den kein Provider verdient, stattdessen für Extender. Das umfasst Verkehr zwischen einem Client und der Plattform seines Netzbetreibers sowie Verkehr zwischen Geräten eines Netzwerks: Einem Provider, Zwischenknoten oder Extender im Netzwerk des Geräts, das einen Vertrag eröffnet hat, wird sein Anteil an diesem Vertrag nicht mehr angerechnet, im kostenlosen wie im bezahlten Tarif, und der Anteil geht an den Extender-Pool, während die anderen Hops des Vertrags ihre Anteile behalten. Es zählt nur Verkehr, den ein Datenguthaben finanziert hat, nie der eigene Mess- und Testverkehr des Netzbetreibers, und Gutschriften für Verkehr innerhalb desselben Netzwerks, die vor Epoche 9 erworben wurden, bleiben erhalten. In jeder Epoche wird die Hälfte der Bytes des Pools gleichmäßig auf jeden /29-Adressblock (IPv4) oder /48-Adressblock (IPv6) verteilt, der einen berechtigten Extender enthält, dann gleichmäßig auf die Extender darin. Die andere Hälfte geht an die berechtigten Extender im Verhältnis zu den Bytes, die jeder in der Epoche weitergeleitet hat, wie der Subnet-Eigentümer am 16. November entschieden hat; hat keiner Verkehr weitergeleitet, wird alles nach Blöcken verteilt. Die Bytes werden neben den Provider-Zeilen bis zur berechtigten Provider-Nutzung der Epoche gewichtet, sodass Extender höchstens die Hälfte eines Pools erhalten. Ohne berechtigten Extender werden die Bytes verworfen. Ein Extender ist berechtigt, wenn er am Ende der Epoche aktiv ist und mindestens eine Adresse hat, die die Fünf-Minuten-Prüfung des Betreibers besteht, wenn er eine Auszahlungs-Wallet hat, nicht an die Flotte eines Top-Level-Miners gebunden ist und sich nicht in einem der eigenen Netzwerke des Betreibers befindet, und Einträge, die einen Provider-Client, eine IPv4-Adresse oder ein IPv6-/64 teilen, zählen nur einmal. Ein Extender, über den ein Vertrag läuft, behält seinen eigenen Anteil daran als einer der Hops des Vertrags, wie der Subnet-Eigentümer am 11. November entschieden hat. Ab Epoche 9 nennt der Ledger-Header jeder Epoche die Bytes des Pools, die Bestandsliste der Extender des Betreibers, nach einem mit Schlüssel gebildeten Hash des /29- oder /48-Präfixes und nie nach Adresse, die Bytes, die jeder weitergeleitet hat, und ihre Anteile, und die Nutzungsaufstellung der Epoche, Version 2, ergänzt die beiden Teile des Pools, sein Gewicht nach der Deckelung sowie die Verträge und zahlenden Netzwerke dahinter. Vom Subnet-Eigentümer am 10. November freigegeben. Sein signierter Amendment-Eintrag lässt den Pool mit Epoche 9 starten.',
@@ -398,6 +405,31 @@ export default {
                 'Signierter Amendment-Eintrag',
                 'Die Amendment-Datei im sn-Repo',
                 'Erster Block von Epoche 9, 9.650.428',
+            ],
+        },
+        'epoch-8-root': {
+            title: 'Root von Epoche 8 festgeschrieben',
+            detail: 'Der Root von Epoche 8 wurde innerhalb seines Fensters festgeschrieben, in Block 9.650.447. Er zahlt die Epochen 7 und 8 zusammen aus, 16.332,88 α, Epoche 7 aus ihrer eigenen Nutzung, da der Root von Epoche 7 sein Fenster verpasst hat. Die Claims öffnen, wenn er nach seiner Anfechtungsfrist von 14.400 Blöcken finalisiert ist.',
+            sources: [
+                'Root festgeschrieben, Block 9.650.447',
+                'Die vollständige Mitteilung im sn-Repo',
+            ],
+        },
+        'epoch-9-demand-deposit': {
+            title: 'Nachfrage-Einlage für Epoche 9',
+            detail: 'Die Nachfrage-Einlage des Netzbetreibers für Epoche 9 ging in Block 9.650.468 ein: 3.000 α, die Obergrenze, da die Nutzung von Epoche 8 sie nach dem veröffentlichten Preis für Epoche 9 mit 7.526,55 α bepreist hat. Der Betreiber hat sie mit 1.767,35 USDC gekauft, für 3.018,97 α.',
+            sources: [
+                'Einlage, Block 9.650.468',
+                'Das signierte Preisblatt',
+                'Die vollständige Mitteilung im sn-Repo',
+            ],
+        },
+        'epoch-8-claims': {
+            title: 'Claims für die Epochen 7 und 8',
+            detail: 'Die Claims für die Epochen 7 und 8 öffnen, wenn der Root von Epoche 8 nach seiner Anfechtungsfrist von 14.400 Blöcken finalisiert ist, ab Block 9.664.847.',
+            sources: [
+                'Block 9.664.847',
+                'Die vollständige Mitteilung im sn-Repo',
             ],
         },
     },

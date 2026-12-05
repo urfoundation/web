@@ -390,6 +390,13 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
+        'epoch-8-closed': {
+            title: 'Época 8 cerrada y financiada',
+            detail: 'La época 8 terminó en el bloque 9.650.428 a las 18:35 UTC, y su financiación, 750,65 α, ya estaba en la bóveda de la liquidación v2 a las 18:41 UTC. Su pool también contiene los 15.406,57 α que se le asignaron el 3 de diciembre: los depósitos de demanda de las épocas 7 y 8, 3000 α cada uno, la parte perdida del pool en la época 7, la financiación recuperada y arrastrada de las épocas 3 y 1, y el resto del excedente de la bóveda.',
+            sources: [
+                'El aviso completo en el repositorio sn',
+            ],
+        },
         'extender-pool-epoch-8': {
             title: 'Empieza el pool de extensores',
             detail: 'Desde el bloque 9.650.428, el primero de la época 9, y no desde la época 8 como se anunció al principio, la parte del tráfico de cada contrato que no gana ningún proveedor cuenta en su lugar para los extensores. Eso abarca el tráfico entre un cliente y la plataforma de su operador de red, y el tráfico entre dispositivos de una misma red: a un proveedor, intermediario o extensor que está en la red del dispositivo que abrió un contrato ya no se le acredita su parte de ese contrato, en el plan gratuito o en uno de pago, y esa parte va al pool de extensores, mientras que los demás saltos del contrato conservan las suyas. Solo cuenta el tráfico que financió un saldo de datos, nunca el propio tráfico de medición y de prueba del operador de red, y se conserva el crédito por tráfico dentro de una misma red ganado antes de la época 9. En cada época, la mitad de los bytes del pool se reparte a partes iguales entre todos los bloques de direcciones /29 IPv4 o /48 IPv6 que contienen un extensor elegible, y luego a partes iguales entre los extensores de cada bloque. La otra mitad se reparte entre los extensores elegibles en proporción a los bytes que retransmitió cada uno en la época, según decidió el propietario de la subred el 16 de noviembre; si ninguno retransmitió tráfico, todo se reparte por bloque. Los bytes se ponderan junto a las filas de los proveedores hasta el uso elegible de los proveedores en la época, así que los extensores se llevan como mucho la mitad de un pool. Si no hay ningún extensor elegible, los bytes se descartan. Un extensor es elegible cuando, al final de la época, está activo con al menos una dirección que supera el desafío de cinco minutos del operador, tiene una wallet de pago, no está vinculado a la flota de un minero de nivel superior y no está en una de las propias redes del operador, y los registros que comparten un cliente de proveedor, una dirección IPv4 o un /64 IPv6 cuentan una sola vez. Un extensor que transporta un contrato conserva su propia parte de él, como uno de los saltos del contrato, según decidió el propietario de la subred el 11 de noviembre. Desde la época 9, el encabezado del libro mayor de cada época indica los bytes del pool, el censo de los extensores del operador, por hash con clave del prefijo /29 o /48 y nunca por dirección, los bytes que retransmitió cada uno y sus partes, y la declaración de uso de la época, versión 2, agrega las dos partes del pool, su peso tras el tope y los contratos y las redes pagadoras que hay detrás. Aprobado por el propietario de la subred el 10 de noviembre. Su entrada de enmienda firmada hace que el pool empiece con la época 9.',
@@ -398,6 +405,31 @@ export default {
                 'Entrada de enmienda firmada',
                 'El archivo de enmiendas en el repositorio sn',
                 'Primer bloque de la época 9, 9.650.428',
+            ],
+        },
+        'epoch-8-root': {
+            title: 'Raíz de la época 8 registrada',
+            detail: 'La raíz de la época 8 se registró dentro de su ventana, en el bloque 9.650.447. Paga juntas las épocas 7 y 8, 16.332,88 α, la época 7 a partir de su propio uso, porque la raíz de la época 7 no se registró dentro de su ventana. Las reclamaciones se abren cuando se finaliza tras su período de impugnación de 14.400 bloques.',
+            sources: [
+                'Raíz registrada, bloque 9.650.447',
+                'El aviso completo en el repositorio sn',
+            ],
+        },
+        'epoch-9-demand-deposit': {
+            title: 'Depósito de demanda de la época 9',
+            detail: 'El depósito de demanda del operador de red para la época 9 llegó en el bloque 9.650.468: 3000 α, el tope, porque el uso de la época 8 lo valoró en 7526,55 α según el precio publicado para la época 9. El operador lo compró con 1767,35 USDC, por 3018,97 α.',
+            sources: [
+                'Depósito, bloque 9.650.468',
+                'La hoja de precios firmada',
+                'El aviso completo en el repositorio sn',
+            ],
+        },
+        'epoch-8-claims': {
+            title: 'Reclamaciones de las épocas 7 y 8',
+            detail: 'Las reclamaciones de las épocas 7 y 8 se abren cuando la raíz de la época 8 se finaliza tras su período de impugnación de 14.400 bloques, desde el bloque 9.664.847.',
+            sources: [
+                'Bloque 9.664.847',
+                'El aviso completo en el repositorio sn',
             ],
         },
     },

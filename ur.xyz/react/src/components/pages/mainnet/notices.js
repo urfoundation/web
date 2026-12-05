@@ -12,8 +12,10 @@
  * and its button claims no state; "Expand" and "Collapse" are hidden from a
  * screen reader, which hears the state); a tap anywhere on the card does the
  * same, but a tap on a link inside follows the link, a click that ends a text
- * selection leaves the card as it is, and a click on an open notice's text
- * waits a moment, so a double-click selects a word instead of closing it.
+ * selection leaves the card as it is, a tap on a notice's table leaves it
+ * open (the table scrolls sideways on a narrow screen, and a reader taps it
+ * to read along a row), and a click on an open notice's text waits a
+ * moment, so a double-click selects a word instead of closing it.
  * The SPA keeps each notice's state in React; the static page, which renders
  * the body without React in the browser, runs wireNotices over the same
  * markup (astro/src/components/routes/MainnetRoute.astro). Both decide with
@@ -38,14 +40,15 @@ function selectedIn(card) {
  * or closes it at once (its button, by a pointer or by Enter or Space; or the
  * header around it); 'later' closes it unless a second click follows (a click
  * on an open notice's text, DOUBLE_CLICK_MS); null does nothing (a link or
- * another control inside, or the click that ends selecting some text).
+ * another control inside, the notice's table, or the click that ends
+ * selecting some text).
  */
 export function noticeClick(event) {
     const card = event.currentTarget;
     const target = event.target;
     if (!card || !target || typeof target.closest !== 'function') return null;
     if (target.closest(TOGGLE)) return 'toggle';
-    if (target.closest('a[href], button, input, select, textarea, summary, label')) return null;
+    if (target.closest('a[href], button, input, select, textarea, summary, label, .mainnet-notice-table')) return null;
     if (selectedIn(card)) return null;
     return target.closest('.mainnet-notice-text') ? 'later' : 'toggle';
 }

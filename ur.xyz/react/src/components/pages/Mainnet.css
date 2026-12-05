@@ -79,6 +79,24 @@
 .mainnet-page .mainnet-notice-link { display: inline-block; margin-top: 14px; font-size: 0.85rem; line-height: 1.45; letter-spacing: 0.02em; color: var(--brand-ur); }
 .mainnet-page .mainnet-notice-link:hover { color: var(--brand-white); }
 .mainnet-page .mainnet-notice a:focus-visible { outline: 2px solid var(--brand-ur); outline-offset: 3px; }
+/* a notice's table (Mainnet.jsx NoticeTable): a row per epoch; where the
+   columns do not fit, it scrolls sideways in its frame, which the keyboard
+   can focus to scroll it */
+.mainnet-page .mainnet-notice-table { margin: 18px 0 0; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid rgba(214, 230, 244, 0.18); cursor: auto; }
+.mainnet-page .mainnet-notice-table:focus-visible { outline: 2px solid var(--brand-ur); outline-offset: 3px; }
+.mainnet-page .mainnet-notice-table table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 0.86rem; line-height: 1.45; color: var(--brand-ui); }
+.mainnet-page .mainnet-notice-table caption { padding: 12px 14px 10px; caption-side: top; text-align: start; font-size: 0.8rem; line-height: 1.45; color: var(--brand-ui); }
+.mainnet-page .mainnet-notice-table th,
+.mainnet-page .mainnet-notice-table td { padding: 10px 14px; border-top: 1px solid rgba(214, 230, 244, 0.14); text-align: start; vertical-align: top; }
+.mainnet-page .mainnet-notice-table thead th { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.35; text-transform: uppercase; color: var(--brand-white); }
+.mainnet-page .mainnet-notice-table tbody th { font-weight: 600; white-space: nowrap; color: var(--brand-white); }
+.mainnet-page .mainnet-table-alpha { display: block; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--brand-white); }
+.mainnet-page .mainnet-table-day,
+.mainnet-page .mainnet-table-words { display: block; }
+.mainnet-page .mainnet-table-sources { display: flex; flex-wrap: wrap; column-gap: 10px; }
+.mainnet-page .mainnet-notice-table a { color: var(--brand-ur); text-decoration: none; white-space: nowrap; }
+.mainnet-page .mainnet-notice-table a:hover { color: var(--brand-white); }
+.mainnet-page .mainnet-notice-table code { font-family: var(--code-font); font-size: 0.93em; letter-spacing: 0; font-variant-ligatures: none; font-variant-numeric: slashed-zero; }
 @media print {
     .mainnet-page .mainnet-notice .mainnet-notice-panel { grid-template-rows: 1fr; visibility: visible; }
     .mainnet-page .mainnet-notice .mainnet-notice-more { display: none; }
@@ -265,6 +283,8 @@
     .mainnet-page .mainnet-notice-more { justify-self: start; margin-top: 12px; }
     .mainnet-page .mainnet-notice-text { padding: 0 18px 16px; }
     .mainnet-page .mainnet-notice-body { font-size: 0.98rem; }
+    .mainnet-page .mainnet-notice-table th,
+    .mainnet-page .mainnet-notice-table td { padding: 9px 12px; }
     .mainnet-page .mainnet-actions-steps li { grid-template-columns: 32px minmax(0, 1fr); gap: 0 8px; }
     .mainnet-page .mainnet-actions-step p,
     .mainnet-page .mainnet-actions-closing { font-size: 0.98rem; }
@@ -321,6 +341,7 @@
     .mainnet-page .mainnet-sources li { align-items: center; min-height: 36px; }
     .mainnet-page .mainnet-sources a { display: inline-flex; align-items: center; min-height: 36px; }
     .mainnet-page .mainnet-sources-more > summary { min-height: 40px; }
+    .mainnet-page .mainnet-notice-table a { display: inline-flex; align-items: center; min-height: 36px; }
     .mainnet-page .mainnet-actions-link { margin-top: 2px; padding: 8px 0; }
     /* a summary marker is small: a larger, invisible target around it */
     .mainnet-page .mainnet-summary-mark .mainnet-summary-dot::after { content: ''; position: absolute; inset: -6px; }

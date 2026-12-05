@@ -45,10 +45,28 @@ export function localizeNotices(notices, d, t = EN) {
             ...notice,
             title: words.title ?? notice.title,
             paragraphs: notice.paragraphs.map((paragraph, i) => words.paragraphs?.[i] ?? paragraph),
+            ...(notice.table ? { table: localizeTable(notice.table, words.table) } : {}),
             link: { ...notice.link, label: words.link ?? notice.link.label },
             dateText: noticeDate(notice, t),
         };
     });
+}
+
+/**
+ * A notice's table (data/mainnet.js) with the words of `words`: its caption,
+ * its columns' headings, and the words of each cell that has some (`text`),
+ * by row and column. Its amounts, days and transactions stay the data's.
+ */
+export function localizeTable(table, words = {}) {
+    return {
+        ...table,
+        caption: words.caption ?? table.caption,
+        columns: Object.fromEntries(Object.entries(table.columns).map(([key, heading]) => [key, words.columns?.[key] ?? heading])),
+        rows: table.rows.map((row, i) => Object.fromEntries(Object.entries(row).map(([key, cell]) => [
+            key,
+            typeof cell?.text === 'string' ? { ...cell, text: words.rows?.[i]?.[key] ?? cell.text } : cell,
+        ]))),
+    };
 }
 
 /**

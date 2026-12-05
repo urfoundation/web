@@ -3,6 +3,25 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept de <key> ...` from react/.
 export default {
     notices: {
+        'notice-epochs-7-9-payouts': {
+            title: 'Der Root von Epoche 8 zahlt die Epochen 7 und 8 aus, mit der Entschädigung. Die Claims öffnen um den 6. Dezember, und die Nachfrage-Einlage für Epoche 9 ist eingegangen.',
+            paragraphs: [
+                'Epoche 8 endete in Block 9.650.428 am 4. Dezember um 18:35 UTC, und ihre Finanzierung, 750,65 α, war um 18:41 UTC bereits im Tresor von Settlement v2. Der Pool von Epoche 8 enthält außerdem die 15.406,57 α, die ihm die am 3. Dezember ausgeführte Änderung zugewiesen hat (Transaktion 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c): die Nachfrage-Einlagen für die Epochen 7 und 8, je 3.000 α, die der Netzbetreiber am 30. November aus eigenen Mitteln geleistet hat; den entgangenen Pool-Anteil von Epoche 7, 1.292,29 α; die zurückgewonnenen 4.132,72 α von Epoche 3; die übertragenen 3.482,26 α von Epoche 1; und den Rest des Überschusses im Tresor, 499,31 α. Jeder Betrag ist auf ein Hundertstel Alpha gerundet.',
+                'Der Root von Epoche 8 wurde am 4. Dezember um 18:39 UTC innerhalb seines Fensters festgeschrieben, in Block 9.650.447 (Transaktion 0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380). Er zahlt die Epochen 7 und 8 zusammen aus, insgesamt 16.332,88 α, da der eigene Root von Epoche 7 sein Fenster verpasst hat: Die eigene Finanzierung von Epoche 7, 175,65 α, geht nach der Nutzung von Epoche 7, und die zurückgewonnene Finanzierung von Epoche 3 nach der von Epoche 3; der Rest geht nach der gemessenen Nutzung jedes Providers in Epoche 8. Die Claims für die Epochen 7 und 8 öffnen, wenn der Root nach seiner Anfechtungsfrist von 14.400 Blöcken finalisiert ist, ab Block 9.664.847, um den 6. Dezember um 18:39 UTC. Guthaben in Settlement v2 verfallen nie.',
+                'Die Claims sind für die Epochen bis einschließlich Epoche 6 offen: 4.290,79 α finalisiert, davon 4.253,20 α eingelöst und 37,58 α noch einlösbar.',
+                'Epoche 9 begann in Block 9.650.428 am 4. Dezember um 18:35 UTC, zum veröffentlichten Preis für Epoche 9, und endet in Block 9.700.828, voraussichtlich am 11. Dezember um 18:35 UTC. Die Nachfrage-Einlage des Netzbetreibers für Epoche 9 ging um 18:43 UTC ein, in Block 9.650.468 (Transaktion 0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf): 3.000 α, die Obergrenze, da die Nutzung von Epoche 8 sie mit 7.526,55 α bepreist hat. Der Betreiber hat sie mit 1.767,35 USDC gekauft, für 3.018,97 α.',
+            ],
+            table: {
+                caption: 'Die Nachfrage-Einlage, die Finanzierung und der Status jeder Epoche, mit den Transaktionen, die sie belegen, Stand 5. Dezember 2026.',
+                columns: { epoch: 'Epoche', deposit: 'Nachfrage-Einlage', funding: 'Finanzierung', status: 'Status' },
+                rows: [
+                    { deposit: 'Aus eigenen Mitteln des Betreibers, im Pool von Epoche 8', funding: 'Beim Abschluss aufgenommen', status: 'Wird mit dem Root von Epoche 8 ausgezahlt, festgeschrieben am 4. Dezember. Die Claims öffnen um den 6. Dezember, 18:39 UTC' },
+                    { deposit: 'Aus eigenen Mitteln des Betreibers, im Pool von Epoche 8', funding: 'Beim Abschluss aufgenommen, neben den am 3. Dezember zugewiesenen 15.406,57 α', status: 'Root am 4. Dezember festgeschrieben. Die Claims öffnen um den 6. Dezember, 18:39 UTC' },
+                    { deposit: 'Die Obergrenze: Die Nutzung von Epoche 8 hat sie mit 7.526,55 α bepreist', funding: 'Wird beim Abschluss aufgenommen', status: 'Läuft. Endet voraussichtlich am 11. Dezember, 18:35 UTC' },
+                ],
+            },
+            link: 'Die vollständige Mitteilung lesen',
+        },
         'notice-epoch-7-root-epoch-8-zero-price': {
             title: 'Der Root von Epoche 7 hat sein Fenster verpasst. Epoche 7 wird mit dem Root von Epoche 8 ausgezahlt, und für Epoche 8 gilt als Überbrückung ein Preis von null.',
             paragraphs: [

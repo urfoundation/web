@@ -549,7 +549,7 @@
     {
       "id": "dead-hop-bench",
       "date": "2026-12-03",
-      "status": "planned",
+      "status": "done",
       "approximate": true,
       "title": "Unresponsive providers drawn less",
       "detail": "From the network operator's server release of December 3, a provider that confirms at most one in ten of at least 20 validation hops in 24 hours is left out of the draw of the validators' trails, except for one hop every 8 hours. The first one it confirms returns it to the draw with a fresh count. Hops drawn in an outage count for nobody, and at most half of the epoch's measured cohort is left out at once. Pool pay is by verified usage alone and does not change.",
@@ -571,16 +571,60 @@
       ]
     },
     {
+      "id": "epoch-8-closed",
+      "date": "2026-12-04",
+      "status": "done",
+      "title": "Epoch 8 closed and funded",
+      "detail": "Epoch 8 ended at block 9,650,428, at 18:35 UTC, and its funding, 750.65 α, was in the settlement v2 vault by 18:41 UTC. Its pool also holds the 15,406.57 α assigned to it on December 3: the demand deposits for epochs 7 and 8, 3,000 α each, epoch 7's lost pool share, the recovered and carried funding of epochs 3 and 1, and the rest of the vault's surplus.",
+      "sources": [
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md" }
+      ]
+    },
+    {
       "id": "extender-pool-epoch-8",
-      "date": "2026-12-04T18:33:24Z",
-      "status": "scheduled",
+      "date": "2026-12-04T18:35:24Z",
+      "status": "done",
       "title": "Extender pool starts",
       "detail": "From block 9,650,428, the first of epoch 9, and not from epoch 8 as first announced, the part of each contract's traffic that no provider earns counts for extenders instead. That covers traffic between a client and its network operator's platform, and traffic between devices of one network: a provider, intermediary or extender on the network of the device that opened a contract is no longer credited its share of that contract, on the free plan or a paid one, and the share goes to the extender pool, while the contract's other hops keep theirs. Only traffic that a data balance funded counts, never the network operator's own measurement and test traffic, and same-network credit earned before epoch 9 is kept. Each operator's pool spreads half of it evenly over each /29 IPv4 or /48 IPv6 block that holds an eligible extender, then evenly over the extenders in it, and the other half over the eligible extenders in proportion to the bytes each relayed in the epoch, as the subnet owner decided on November 16, up to the epoch's eligible provider usage, so extenders earn at most half of a pool; with no eligible extender, it is dropped, and with none that relayed, all of it goes by block. An extender is eligible when, at the end of the epoch, it is active with at least one address that passes the operator's five-minute challenge, has a payout wallet, is not bound to a top-level miner's fleet and is not on one of the operator's own networks, and records that share a provider client, an IPv4 address or an IPv6 /64 count once. An extender that carries a contract keeps its own share of it, as one of the contract's hops, as the subnet owner decided on November 11. From epoch 9, each epoch's ledger header lists the pool's bytes, the census of the operator's extenders, by keyed /29 or /48 prefix hash and never by address, the bytes each relayed, and their shares, and the epoch's usage statement, version 2, adds the pool's two parts, its weight after the cap and the contracts and payer networks behind it. Approved by the subnet owner on November 10. Its signed amendment entry starts it with epoch 9.",
       "sources": [
         { "label": "The amendment, WHITEPAPER.md §8.6", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md" },
         { "label": "Signed amendment entry", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
         { "label": "The amendments file in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/amendments.yml" },
-        { "label": "Epoch 9's first block, 9,650,428", "kind": "evm_block", "ref": "" }
+        { "label": "Epoch 9's first block, 9,650,428", "kind": "evm_block", "ref": "9650428" }
+      ]
+    },
+    {
+      "id": "epoch-8-root",
+      "date": "2026-12-04T18:39:12Z",
+      "status": "done",
+      "title": "Epoch 8 root committed",
+      "detail": "Epoch 8's root was committed within its window, at block 9,650,447. It pays epochs 7 and 8 together, 16,332.88 α, epoch 7 from its own usage, since epoch 7's root missed its window. Claims open when it finalizes after its 14,400-block challenge period.",
+      "sources": [
+        { "label": "Root committed, block 9,650,447", "kind": "evm_tx", "ref": "0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380" },
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md" }
+      ]
+    },
+    {
+      "id": "epoch-9-demand-deposit",
+      "date": "2026-12-04T18:43:24Z",
+      "status": "done",
+      "title": "Epoch 9 demand deposit",
+      "detail": "The network operator's demand deposit for epoch 9 landed at block 9,650,468: 3,000 α, the cap, since epoch 8's usage priced it at 7,526.55 α under the published epoch 9 price. The operator bought it with 1,767.35 USDC, for 3,018.97 α.",
+      "sources": [
+        { "label": "Deposit, block 9,650,468", "kind": "evm_tx", "ref": "0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf" },
+        { "label": "The signed price sheet", "kind": "doc", "ref": "https://ur.xyz/price.yml" },
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md" }
+      ]
+    },
+    {
+      "id": "epoch-8-claims",
+      "date": "2026-12-06T18:39:12Z",
+      "status": "scheduled",
+      "title": "Epoch 7 and 8 claims",
+      "detail": "Claims for epochs 7 and 8 open when epoch 8's root finalizes after its 14,400-block challenge period, from block 9,664,847.",
+      "sources": [
+        { "label": "Block 9,664,847", "kind": "evm_block", "ref": "" },
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md" }
       ]
     }
   ]

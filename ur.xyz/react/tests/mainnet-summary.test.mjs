@@ -61,8 +61,8 @@ test('the bands are the data\'s epochs, which agree with the epoch clock', () =>
     assert.deepEqual(model.bands.map((b) => b.settlement), ['v1', 'v1', 'v1', 'v1', 'v2', 'v2', 'v2', 'v2', 'v2']);
     assert.equal(mainnetEpochs[4].start.block, 9_398_428);
     // no tail: the last key milestone, the first priced demand deposits, begins epoch 7, and the
-    // milestone listed after the last epoch, the extender pool's start with epoch 9, is not key, so
-    // the axis ends with epoch 8, the last epoch listed
+    // milestones listed after the last epoch, the extender pool's start with epoch 9 and epoch 9's
+    // demand deposit, are not key, so the axis ends with epoch 8, the last epoch listed
     assert.equal(model.bands.some((b) => b.tail), false);
     assert.equal(parseWhen(byId('demand-deposits-priced').date).start.ms, Date.parse(mainnetEpochs.at(-2).start.time));
     assert.equal(model.startMs, model.bands[0].startMs);
@@ -70,15 +70,16 @@ test('the bands are the data\'s epochs, which agree with the epoch clock', () =>
     // each band is one of the list's groups (epoch 6 has the epoch 5 claims); and
     // each group after launch is a band, but for the
     // group after the last epoch, which is a band, the tail, exactly when it holds
-    // a key milestone. The extender pool's start with epoch 9, after epoch 8, is
-    // not key, so the list shows it after epoch 8 and the axis ends with it
+    // a key milestone. The extender pool's start with epoch 9 and epoch 9's demand
+    // deposit, after epoch 8, are not key, so the list shows them after epoch 8 and
+    // the axis ends with it
     const grouped = groupByEpoch(events, mainnetEpochs);
     const groups = grouped.map((g) => g.id);
     assert.deepEqual(model.bands.map((b) => b.group).filter((g) => !groups.includes(g)), []);
     const after = `after-epoch-${mainnetEpochs.at(-1).number}`;
     for (const group of groups.filter((g) => g !== 'before-launch' && g !== after)) assert.ok(model.bands.some((b) => b.group === group), `${group} is a band`);
     const afterGroup = grouped.find((g) => g.id === after);
-    assert.deepEqual(afterGroup.events.map((e) => e.id), ['extender-pool-epoch-8']);
+    assert.deepEqual(afterGroup.events.map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims']);
     assert.equal(model.bands.some((b) => b.group === after), afterGroup.events.some((e) => e.key === true), `${after} is a band only for a key milestone`);
 });
 
@@ -234,10 +235,10 @@ test('a key milestone past the last epoch draws a tail out to it', () => {
     const tail = m.bands.at(-1);
     assert.equal(tail.tail, true);
     assert.deepEqual([tail.name, tail.short, tail.settlement, tail.days], [`After epoch ${last.number}`, 'After', last.settlement, 'Dec 4']);
-    // from the last epoch's end, Dec 4 18:33:24 UTC, to the milestone at Dec 8 00:00 UTC: 3 days 5 h 26 min 36 s
+    // from the last epoch's end, Dec 4 18:35:24 UTC, to the milestone at Dec 8 00:00 UTC: 3 days 5 h 24 min 36 s
     assert.equal(tail.startMs, Date.parse(last.end.time));
     assert.equal(tail.endMs, utc(2026, 11, 8));
-    close(tail.hours, 3 * 24 + 5 + 26 / 60 + 36 / 3600, 'tail hours');
+    close(tail.hours, 3 * 24 + 5 + 24 / 60 + 36 / 3600, 'tail hours');
     assert.equal(m.endMs, tail.endMs);
     // the last key milestone, a single instant, ends the tail and the axis
     const mark = m.markers.find((x) => x.id === 'later');

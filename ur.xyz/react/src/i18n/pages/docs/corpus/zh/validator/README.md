@@ -217,9 +217,11 @@ validator run --config=/etc/ur-validator/release.yml \
 
 ### 磁盘、历史与备份
 
-验证者保留其全部历史，并在每次启动时完整读取，限于 32 GiB 的预算之内（配置中 `evidence_v2` 界限里的 `max_history_bytes`）。不会删除任何内容：历史超出预算的启动会被拒绝。UR 的验证者每天新增约 50 MB 历史，按此速度约 23 个月达到预算。`validator history --config=/etc/ur-validator/release.yml` 会显示历史大小与预算的对比；它只读取，因此在验证者运行时使用也是安全的。请按预算、声明中的可用空间下限（默认 100 GiB）以及尝试账本自身的界限来规划存储：250 GiB 或更多。
+验证者保留其全部历史，并在每次启动时完整读取，限于 32 GiB 的预算之内（配置中 `evidence_v2` 界限里的 `max_history_bytes`）。不会删除任何内容：历史超出预算的启动会被拒绝。验证者每测量一个提供者，历史每天约增长 30 KB：按 UR 的 1,947 个提供者计算，约为每天 60 MB，约 19 个月达到预算；在 4,096 的上限下，约为每天 120 MB，约 9 个月达到预算。请按预算、声明中的可用空间下限（默认 100 GiB）、尝试账本的 18 GiB 以及重放临时空间来规划存储：250 GiB 或更多。
 
-请离线备份 hotkey，并把验证者的存储备份为其文件系统的块级镜像，在服务停止时制作。验证者把其状态绑定到文件系统的 UUID 和 inode 编号上，因此会拒绝逐个文件复制出来的副本。切勿在两台主机上运行同一个 hotkey。[独立验证者指南](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups)完整介绍了容量规划、封存、恢复以及预算。
+每个运营商的尝试账本保留每一条遍历路径，其上限覆盖账本的整个生命周期：默认 1,310,720 条遍历路径、10,485,760 条记录、32 GiB 记录字节，以及磁盘上最多 10,000 个文件中的 18 GiB。达到上限时，账本会拒绝新的遍历路径或记录，测量随之停止。按默认同时运行 4 条遍历路径计算，新账本约 7 个月达到遍历路径上限，早于一年期的批准窗口结束。`validator history --config=/etc/ur-validator/release.yml` 会显示历史和每个账本相对其上限的使用情况，以及按最近一周的速度各自达到上限的日期；它只读取，因此在验证者运行时使用也是安全的。上限临近时，请通过 support@ur.io 联系我们。
+
+请离线备份 hotkey，并把验证者的存储备份为其文件系统的块级镜像，在服务停止时制作。验证者把其状态绑定到文件系统的 UUID 和 inode 编号上，因此会拒绝逐个文件复制出来的副本。切勿在两台主机上运行同一个 hotkey。[独立验证者指南](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups)完整介绍了容量规划、封存、恢复以及这些上限。
 
 ### 不写入权重的测量
 

@@ -2,6 +2,7 @@
   "explorers": {
     "evm_tx": "https://evm.taostats.io/tx/{hash}",
     "substrate_extrinsic": "https://taostats.io/extrinsic/{block}-{index}",
+    "solana_tx": "https://explorer.solana.com/tx/{signature}",
     "evm_address": "https://evm.taostats.io/address/{address}",
     "evm_block": "https://evm.taostats.io/block/{number}",
     "substrate_block": "https://taostats.io/block/{number}/extrinsics"

@@ -94,9 +94,10 @@
 .mainnet-page .mainnet-table-day,
 .mainnet-page .mainnet-table-words { display: block; }
 .mainnet-page .mainnet-table-sources { display: flex; flex-wrap: wrap; column-gap: 10px; }
-.mainnet-page .mainnet-notice-table a { color: var(--brand-ur); text-decoration: none; white-space: nowrap; }
-.mainnet-page .mainnet-notice-table a:hover { color: var(--brand-white); }
-.mainnet-page .mainnet-notice-table code { font-family: var(--code-font); font-size: 0.93em; letter-spacing: 0; font-variant-ligatures: none; font-variant-numeric: slashed-zero; }
+/* a transaction, in a notice's table or its text (Mainnet.jsx TxLink): its short hash in the code face */
+.mainnet-page .mainnet-tx { color: var(--brand-ur); text-decoration: none; white-space: nowrap; }
+.mainnet-page .mainnet-tx:hover { color: var(--brand-white); }
+.mainnet-page .mainnet-tx code { font-family: var(--code-font); font-size: 0.93em; letter-spacing: 0; font-variant-ligatures: none; font-variant-numeric: slashed-zero; }
 @media print {
     .mainnet-page .mainnet-notice .mainnet-notice-panel { grid-template-rows: 1fr; visibility: visible; }
     .mainnet-page .mainnet-notice .mainnet-notice-more { display: none; }
@@ -341,7 +342,7 @@
     .mainnet-page .mainnet-sources li { align-items: center; min-height: 36px; }
     .mainnet-page .mainnet-sources a { display: inline-flex; align-items: center; min-height: 36px; }
     .mainnet-page .mainnet-sources-more > summary { min-height: 40px; }
-    .mainnet-page .mainnet-notice-table a { display: inline-flex; align-items: center; min-height: 36px; }
+    .mainnet-page .mainnet-notice-table .mainnet-tx { display: inline-flex; align-items: center; min-height: 36px; }
     .mainnet-page .mainnet-actions-link { margin-top: 2px; padding: 8px 0; }
     /* a summary marker is small: a larger, invisible target around it */
     .mainnet-page .mainnet-summary-mark .mainnet-summary-dot::after { content: ''; position: absolute; inset: -6px; }

@@ -34,9 +34,9 @@ export function isApproximate(event, when = parseWhen(event?.date)) {
 }
 
 export const SETTLEMENT_LABEL = Object.freeze({ ...EN.labels.settlement });
-export const SOURCE_KINDS = Object.freeze(['evm_tx', 'substrate_extrinsic', 'evm_address', 'evm_block', 'substrate_block', 'doc']);
+export const SOURCE_KINDS = Object.freeze(['evm_tx', 'substrate_extrinsic', 'solana_tx', 'evm_address', 'evm_block', 'substrate_block', 'doc']);
 // the kinds that are transactions: the page folds more than a few of them away
-export const TRANSACTION_KINDS = Object.freeze(['evm_tx', 'substrate_extrinsic']);
+export const TRANSACTION_KINDS = Object.freeze(['evm_tx', 'substrate_extrinsic', 'solana_tx']);
 
 // What a source's ref must look like before the page links it. A source whose
 // ref is empty (not known yet) or malformed is not shown at all.
@@ -44,6 +44,8 @@ export const REF_FORMATS = Object.freeze({
     evm_tx: /^0x[0-9a-fA-F]{64}$/,
     // block-index: 9276925-0010 (the page pads the index to 4 digits)
     substrate_extrinsic: /^\d+-\d+$/,
+    // a Solana transaction's signature: 64 bytes in base58 (the swaps that bought the operator's alpha with USDC)
+    solana_tx: /^[1-9A-HJ-NP-Za-km-z]{86,88}$/,
     evm_address: /^0x[0-9a-fA-F]{40}$/,
     // a block number
     evm_block: /^\d+$/,
@@ -57,6 +59,7 @@ export const REF_FORMATS = Object.freeze({
 export const EXPLORER_PLACEHOLDERS = Object.freeze({
     evm_tx: ['{hash}'],
     substrate_extrinsic: ['{block}', '{index}'],
+    solana_tx: ['{signature}'],
     evm_address: ['{address}'],
     evm_block: ['{number}'],
     substrate_block: ['{number}'],
@@ -64,6 +67,7 @@ export const EXPLORER_PLACEHOLDERS = Object.freeze({
 const VIEW = Object.freeze({
     evm_tx: 'transaction',
     substrate_extrinsic: 'transaction',
+    solana_tx: 'transaction',
     evm_address: 'contract',
     evm_block: 'block',
     substrate_block: 'block',

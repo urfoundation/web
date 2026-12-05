@@ -95,6 +95,32 @@ test('a notice\'s table: one row per epoch, in order, and every cell an amount, 
     }
 });
 
+test('a notice\'s links: each {name} its paragraphs give is one of its transactions, each used, each linked to its explorer', () => {
+    const NAME = /\{([A-Za-z][A-Za-z0-9_]*)\}/g;
+    const withLinks = mainnetNotices.filter((n) => n.links);
+    assert.ok(withLinks.length > 0, 'a notice has links');
+    for (const notice of mainnetNotices) {
+        const named = new Set(notice.paragraphs.flatMap((p) => [...p.matchAll(NAME)].map((m) => m[1])));
+        if (!notice.links) {
+            assert.deepEqual([...named], [], `${notice.id}: a {name} with no links`);
+            continue;
+        }
+        assert.deepEqual([...named].sort(), Object.keys(notice.links).sort(), `${notice.id}: every link named once at least, and every name a link`);
+        for (const [name, source] of Object.entries(notice.links)) {
+            assert.deepEqual(Object.keys(source).sort(), ['kind', 'ref'], `${notice.id}: ${name}`);
+            assert.ok(['evm_tx', 'solana_tx'].includes(source.kind), `${notice.id}: ${name} is a transaction`);
+            const link = sourceLink(source, explorers);
+            assert.ok(link && link.href.startsWith('https://'), `${notice.id}: ${name} links its explorer`);
+        }
+    }
+    // a Solana signature links the Solana explorer the site links already (/reserve), and only a well-formed one
+    const sig = '4marez2LADu532FQ3b5D74crB5YS7DUPcgW98adrF6GA33tGu8pzzmZqJcxN34DC4FDzZoxGiV7yUWBNHVkZx6Df';
+    assert.equal(sourceLink({ kind: 'solana_tx', ref: sig }, explorers).href, `https://explorer.solana.com/tx/${sig}`);
+    for (const bad of ['', '0x1a006a16b16c027a80e63b4ffda70ead4fcfaa407ad511fe62619f59c0c4e1ca', sig.slice(0, 40), `${sig.slice(0, 80)}0OIl0OIl`]) {
+        assert.equal(sourceLink({ kind: 'solana_tx', ref: bad }, explorers), null, bad);
+    }
+});
+
 test('a tap on a notice\'s table leaves the notice open; a tap on its text closes it after a moment', () => {
     // the card's click handler (notices.js noticeClick), with the element tapped as `closest` finds it
     const tapOn = (...inside) => noticeClick({
@@ -631,8 +657,8 @@ test('Pro data on each network\'s own cycle: a milestone and a notice for the su
     // the notice, one of those at the top (their order is the next test's)
     assert.equal(new Set(mainnetNotices.map((n) => n.id)).size, mainnetNotices.length);
     for (const notice of mainnetNotices) {
-        // a notice may also have a table, after its paragraphs (its own test, above)
-        assert.deepEqual(Object.keys(notice).filter((key) => key !== 'table').sort(), ['date', 'id', 'link', 'paragraphs', 'title'], `${notice.id}: fields`);
+        // a notice may also have a table, after its paragraphs, and links its paragraphs name (their own tests, above)
+        assert.deepEqual(Object.keys(notice).filter((key) => key !== 'table' && key !== 'links').sort(), ['date', 'id', 'link', 'paragraphs', 'title'], `${notice.id}: fields`);
         assert.match(notice.id, /^notice(?:-[a-z0-9]+)*$/, `${notice.id}: a slug that starts with notice`);
         assert.ok(!ids.includes(notice.id), `${notice.id}: a milestone's id`);
     }
@@ -1493,14 +1519,46 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     assert.equal(notice.date, 'December 5, 2026');
     assert.equal(notice.link.href, 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md');
     assert.equal(notice.title, "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.");
-    const [funding, root, claimsNow, epoch9] = notice.paragraphs;
-    assert.equal(notice.paragraphs.length, 4);
-    assert.equal(funding, `Epoch 8 ended at block 9,650,428 on December 4 at 18:35 UTC, and its funding, 750.65 α, was in the settlement v2 vault by 18:41 UTC. Epoch 8's pool also holds the ${alpha(assigned)} α assigned to it by the change carried out on December 3 (transaction ${executed.ref}): the demand deposits for epochs 7 and 8, 3,000 α each, which the network operator made from its own funds on November 30; epoch 7's lost pool share, ${alpha(parts.share7)} α; epoch 3's recovered ${alpha(parts.epoch3)} α; epoch 1's carried ${alpha(parts.epoch1)} α; and the rest of the vault's surplus, ${alpha(parts.rest)} α. Each figure is rounded to the hundredth of an alpha.`);
-    assert.equal(root, `Epoch 8's root was committed within its window on December 4 at 18:39 UTC, at block 9,650,447 (transaction ${ROOT.ref}). It pays epochs 7 and 8 together, 16,332.88 α in all, since epoch 7's own root missed its window: epoch 7's own funding, 175.65 α, goes by epoch 7's usage, and epoch 3's recovered funding by epoch 3's; the rest goes by each provider's measured usage in epoch 8. Claims for epochs 7 and 8 open when the root finalizes after its 14,400-block challenge period, from block 9,664,847, about December 6 at 18:39 UTC. Settlement v2 balances never expire.`);
+    const [funding, bought, root, claimsNow, epoch9] = notice.paragraphs;
+    assert.equal(notice.paragraphs.length, 5);
+    assert.equal(funding, `Epoch 8 ended at block 9,650,428 on December 4 at 18:35 UTC, and its funding, 750.65 α, was in the settlement v2 vault by 18:41 UTC. Epoch 8's pool also holds the ${alpha(assigned)} α assigned to it by the change carried out on December 3 ({assigned}): the demand deposits for epochs 7 and 8, 3,000 α each, which the network operator made from its own funds on November 30; epoch 7's lost pool share, ${alpha(parts.share7)} α; epoch 3's recovered ${alpha(parts.epoch3)} α; epoch 1's carried ${alpha(parts.epoch1)} α; and the rest of the vault's surplus, ${alpha(parts.rest)} α. Each figure is rounded to the hundredth of an alpha.`);
+    // every demand deposit's transactions, linked where the text names them (the funder's records, read on chain): each
+    // deposit's alpha bought with USDC on Solana and staked on Bittensor, then moved into the payout vault and its escrow
+    assert.equal(bought, 'The network operator bought the alpha for the deposits with USDC on Solana and staked it on Bittensor: for epoch 7\'s deposit in {swap7} and {stake7}, block 9,621,670, and for epoch 8\'s in {swap8} and {stake8}, block 9,622,349. Both deposits, 6,000 α, moved into the payout vault in {transfer}, block 9,622,438, and into its escrow in {escrow}, block 9,622,458. Epoch 7\'s lost share followed on December 2: {swapShare} and {stakeShare}, block 9,630,745, then {transferShare}, block 9,630,755, and {escrowShare}, block 9,630,768.');
+    const SWAP = {
+        epoch7: '4marez2LADu532FQ3b5D74crB5YS7DUPcgW98adrF6GA33tGu8pzzmZqJcxN34DC4FDzZoxGiV7yUWBNHVkZx6Df',
+        epoch8: '2AAukK94AySrWk1VEKmcJAHFWbTkdnq9Z6f6GDbiSSTSAsPSLKvq6vyi4feduJUkgDzn9M2rBoVTovqEVszX2eCo',
+        share: '5bXhkUYDNdgJQ7G8NstPGHSxhGnHaW3TDDGSVb9dFGytvwrefe2mxQCr9YLuxsvn2hVJxWZCqFnzdWMDqnLkMRtr',
+    };
+    const STAKE = {
+        epoch7: '0x1a006a16b16c027a80e63b4ffda70ead4fcfaa407ad511fe62619f59c0c4e1ca',
+        epoch8: '0xf8127748008e9b3d2f0c648c91760c413a1921c0aad3f37f6b0cb14bc1dbb500',
+        share: '0x18c667f306d79dbce4784c365fe1b2634fcff4689051105cfdea0a8f377dfe41',
+    };
+    const shareTransfer = byId('compensation-in-v2-vault').sources.find((s) => s.label === '1,292.39 α transferred to the vault, block 9,630,755');
+    const shareEscrow = byId('compensation-in-v2-vault').sources.find((s) => s.label === "1,292.39 α taken into the vault's escrow, block 9,630,768");
+    const sol = (ref) => ({ kind: 'solana_tx', ref });
+    const evm = (ref) => ({ kind: 'evm_tx', ref });
+    assert.deepEqual(notice.links, {
+        assigned: evm(executed.ref),
+        swap7: sol(SWAP.epoch7),
+        stake7: evm(STAKE.epoch7),
+        swap8: sol(SWAP.epoch8),
+        stake8: evm(STAKE.epoch8),
+        transfer: evm(transfer.ref),
+        escrow: evm(escrow.ref),
+        swapShare: sol(SWAP.share),
+        stakeShare: evm(STAKE.share),
+        transferShare: evm(shareTransfer.ref),
+        escrowShare: evm(shareEscrow.ref),
+        root: evm(ROOT.ref),
+        deposit9: evm(DEPOSIT9.ref),
+    });
+    assert.equal(root, `Epoch 8's root was committed within its window on December 4 at 18:39 UTC, at block 9,650,447 ({root}). It pays epochs 7 and 8 together, 16,332.88 α in all, since epoch 7's own root missed its window: epoch 7's own funding, 175.65 α, goes by epoch 7's usage, and epoch 3's recovered funding by epoch 3's; the rest goes by each provider's measured usage in epoch 8. Claims for epochs 7 and 8 open when the root finalizes after its 14,400-block challenge period, from block 9,664,847, about December 6 at 18:39 UTC. Settlement v2 balances never expire.`);
     assert.equal(claimsNow, 'Claims are open for the epochs through epoch 6: 4,290.79 α finalized, of which 4,253.20 α has been claimed and 37.58 α can still be claimed.');
     // epoch 9: from epoch 8's end, 50,400 blocks, at the published price; its deposit at the cap
     assert.equal(new Date(Date.parse(epoch8.end.time) + 50_400 * SECONDS_PER_BLOCK * 1000).toISOString(), '2026-12-11T18:35:24.000Z');
-    assert.equal(epoch9, `Epoch 9 began at block 9,650,428 on December 4 at 18:35 UTC, at the published epoch 9 price, and closes at block 9,700,828, about December 11 at 18:35 UTC. The network operator's demand deposit for epoch 9 landed at 18:43 UTC, at block 9,650,468 (transaction ${DEPOSIT9.ref}): 3,000 α, the cap, since epoch 8's usage priced it at 7,526.55 α. The operator bought it with 1,767.35 USDC, for 3,018.97 α.`);
+    assert.equal(epoch9, `Epoch 9 began at block 9,650,428 on December 4 at 18:35 UTC, at the published epoch 9 price, and closes at block 9,700,828, about December 11 at 18:35 UTC. The network operator's demand deposit for epoch 9 landed at 18:43 UTC, at block 9,650,468 ({deposit9}): 3,000 α, the cap, since epoch 8's usage priced it at 7,526.55 α. The operator bought it with 1,767.35 USDC, for 3,018.97 α.`);
 
     // the table: a row for each of epochs 7, 8 and 9, with the transactions the milestones give
     const { caption, columns, rows } = notice.table;
@@ -1509,9 +1567,9 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     assert.deepEqual(rows.map((row) => row.epoch), [7, 8, 9]);
     const [seven, eight, nine] = rows;
     const tx = (ref) => ({ kind: 'evm_tx', ref });
-    for (const row of [seven, eight]) {
-        assert.deepEqual(row.deposit, { alpha: '3,000', date: '2026-11-30', text: "From the operator's own funds, in epoch 8's pool", sources: [tx(transfer.ref), tx(escrow.ref)] });
-    }
+    // each deposit with all its transactions: its swap and stake, then the transfer and escrow both deposits share
+    assert.deepEqual(seven.deposit, { alpha: '3,000', date: '2026-11-30', text: "From the operator's own funds, in epoch 8's pool", sources: [sol(SWAP.epoch7), tx(STAKE.epoch7), tx(transfer.ref), tx(escrow.ref)] });
+    assert.deepEqual(eight.deposit, { alpha: '3,000', date: '2026-11-30', text: "From the operator's own funds, in epoch 8's pool", sources: [sol(SWAP.epoch8), tx(STAKE.epoch8), tx(transfer.ref), tx(escrow.ref)] });
     assert.deepEqual(seven.funding, { alpha: '175.65', date: '2026-11-27', text: 'Captured at its close', sources: [tx(close7.ref)] });
     assert.match(byId('epoch-7-root-missed').detail, /^Epoch 7 closed at block 9,600,031, capturing 175\.65 α, /);
     assert.deepEqual(seven.status, { text: "Paid with epoch 8's root, committed on December 4. Claims open about December 6, 18:39 UTC", sources: [tx(ROOT.ref)] });

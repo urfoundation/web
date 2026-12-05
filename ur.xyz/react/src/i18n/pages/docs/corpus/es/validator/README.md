@@ -215,6 +215,12 @@ Vigila stderr y el [registro de progreso](https://github.com/urfoundation/sn/blo
 
 Esperar una época puede ser normal; un heartbeat reciente por sí solo no demuestra una validación correcta. El `validator status --config` actual rechaza schema 3, así que usa el registro de progreso, los registros del servicio y las lecturas nativas de la cadena para esta ruta de producción. Sin `--config`, `validator run` es un modo heredado solo de medición y nunca escribe pesos de la versión.
 
+### Disco, historial y copias de seguridad
+
+El validador conserva todo su historial y lo lee completo en cada arranque, dentro de un presupuesto de 32 GiB (`max_history_bytes` en los límites `evidence_v2` de la configuración). No se elimina nada: un arranque cuyo historial supera el presupuesto se rechaza. El validador de UR añade unos 50 MB de historial al día, así que alcanza el presupuesto en unos 23 meses. `validator history --config=/etc/ur-validator/release.yml` muestra el tamaño del historial frente al presupuesto; solo lee, así que es seguro mientras el validador se ejecuta. Dimensiona el almacenamiento para el presupuesto, el mínimo de espacio libre de la declaración (100 GiB por defecto) y los límites propios del registro de intentos: 250 GiB o más.
+
+Haz una copia de seguridad de la hotkey sin conexión, y del almacenamiento del validador como imagen a nivel de bloque de su sistema de archivos, tomada con el servicio detenido. El validador vincula su estado al UUID y a los números de inodo del sistema de archivos, así que rechaza una copia hecha archivo por archivo. Nunca ejecutes una hotkey en dos hosts. La [guía para validadores independientes](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups) trata en detalle el dimensionamiento, el sellado, la restauración y el presupuesto.
+
 ### Medir sin pesos
 
 `validator run --all-operators` mide todos los operadores de la lista de operadores publicada y nunca escribe pesos. Cada operador tiene su propio estado en `<state_dir>/operators/<domain>/`: el token `jwt`, la clave de medición `.validator.key` y el JWT de cliente `.validator.jwt`. No se usan el `<state_dir>/.validator.key` ni el `~/.urnetwork/jwt` de un solo operador.

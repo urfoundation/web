@@ -91,7 +91,7 @@ export const mainnetEpochs = [
         settlement: 'v2',
         summary: 'Zero price as a bridge; its root also pays epoch 7',
         start: { block: 9600028, time: '2026-11-27T18:33:24Z' },
-        end: { block: 9650428, time: '2026-12-04T18:33:24Z', projected: true },
+        end: { block: 9650428, time: '2026-12-04T18:35:24Z' },
     },
 ];
 
@@ -143,7 +143,11 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that epoch 7's root missed its window,
+// posted, the later first. So it shows that epoch 8's root pays epochs 7 and 8,
+// with the compensation, that their claims open about December 6, and that
+// epoch 9's demand deposit is in, of December 5, with a table of each epoch's
+// demand deposit, funding and status, then
+// that epoch 7's root missed its window,
 // that it is paid with epoch 8's root, and that epoch 8 is at zero price as a
 // bridge, of December 1, with its updates of December 2 and 3 on the
 // compensation, then that Top 200 bindings that land by
@@ -162,7 +166,16 @@ export const mainnetActions = {
 // epochs' and the milestones' (tests/mainnet-timeline.test.mjs holds them
 // together). `id` is the anchor of the notice's box. `link` opens a notice's
 // full text in the sn repo once that is on sn's main branch, and until then the
-// notice's milestone on this page. A withdrawn notice comes off the top: the
+// notice's milestone on this page. A notice may also have a `table`, shown
+// after its paragraphs (components/pages/Mainnet.jsx NoticeTable): its
+// `caption`, its `columns`' headings by key, the first `epoch`, and its `rows`,
+// one per epoch in order, each its `epoch` number and a cell per column, which
+// may hold an amount of alpha as English writes it (`alpha`: '3,000',
+// '750.65'), a day or time (`date`), words (`text`) and the transactions that
+// show it (`sources`, each a milestone source's `kind` and `ref`); a column a
+// row leaves out shows a dash. Its words are translated like the paragraphs;
+// its amounts, days and transactions are the same in every language. A
+// withdrawn notice comes off the top: the
 // notice of November 19, that a proxy slot shows no head, capture the flag or
 // extender unit, was withdrawn on November 21, and its milestone keeps the
 // record, marked withdrawn.
@@ -314,6 +327,79 @@ const NOTICES = [
             "Update, December 3: the change was carried out at 22:07 UTC (transaction 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). The two missed deposits, 3,000 α each, and epoch 7's share, 1,292.29 α, are now part of epoch 8's funding. Epoch 8's root pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md' },
+    },
+    {
+        id: 'notice-epochs-7-9-payouts',
+        date: 'December 5, 2026',
+        title: "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.",
+        paragraphs: [
+            "Epoch 8 ended at block 9,650,428 on December 4 at 18:35 UTC, and its funding, 750.65 α, was in the settlement v2 vault by 18:41 UTC. Epoch 8's pool also holds the 15,406.57 α assigned to it by the change carried out on December 3 (transaction 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c): the demand deposits for epochs 7 and 8, 3,000 α each, which the network operator made from its own funds on November 30; epoch 7's lost pool share, 1,292.29 α; epoch 3's recovered 4,132.72 α; epoch 1's carried 3,482.26 α; and the rest of the vault's surplus, 499.31 α. Each figure is rounded to the hundredth of an alpha.",
+            "Epoch 8's root was committed within its window on December 4 at 18:39 UTC, at block 9,650,447 (transaction 0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380). It pays epochs 7 and 8 together, 16,332.88 α in all, since epoch 7's own root missed its window: epoch 7's own funding, 175.65 α, goes by epoch 7's usage, and epoch 3's recovered funding by epoch 3's; the rest goes by each provider's measured usage in epoch 8. Claims for epochs 7 and 8 open when the root finalizes after its 14,400-block challenge period, from block 9,664,847, about December 6 at 18:39 UTC. Settlement v2 balances never expire.",
+            'Claims are open for the epochs through epoch 6: 4,290.79 α finalized, of which 4,253.20 α has been claimed and 37.58 α can still be claimed.',
+            "Epoch 9 began at block 9,650,428 on December 4 at 18:35 UTC, at the published epoch 9 price, and closes at block 9,700,828, about December 11 at 18:35 UTC. The network operator's demand deposit for epoch 9 landed at 18:43 UTC, at block 9,650,468 (transaction 0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf): 3,000 α, the cap, since epoch 8's usage priced it at 7,526.55 α. The operator bought it with 1,767.35 USDC, for 3,018.97 α.",
+        ],
+        table: {
+            caption: 'The demand deposit, the funding and the status of each epoch, with the transactions that show them, as of December 5, 2026.',
+            columns: { epoch: 'Epoch', deposit: 'Demand deposit', funding: 'Funding', status: 'Status' },
+            rows: [
+                {
+                    epoch: 7,
+                    deposit: {
+                        alpha: '3,000',
+                        date: '2026-11-30',
+                        text: "From the operator's own funds, in epoch 8's pool",
+                        sources: [
+                            { kind: 'evm_tx', ref: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22' },
+                            { kind: 'evm_tx', ref: '0x99b0733970476fa96afc8963a0f427774c5842e6d6740fb2c6f28f82a13029ca' },
+                        ],
+                    },
+                    funding: {
+                        alpha: '175.65',
+                        date: '2026-11-27',
+                        text: 'Captured at its close',
+                        sources: [{ kind: 'evm_tx', ref: '0xd05d720c28e16f8425ee951cef825ae9a82846feb38897ff992545c9479e9424' }],
+                    },
+                    status: {
+                        text: "Paid with epoch 8's root, committed on December 4. Claims open about December 6, 18:39 UTC",
+                        sources: [{ kind: 'evm_tx', ref: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380' }],
+                    },
+                },
+                {
+                    epoch: 8,
+                    deposit: {
+                        alpha: '3,000',
+                        date: '2026-11-30',
+                        text: "From the operator's own funds, in epoch 8's pool",
+                        sources: [
+                            { kind: 'evm_tx', ref: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22' },
+                            { kind: 'evm_tx', ref: '0x99b0733970476fa96afc8963a0f427774c5842e6d6740fb2c6f28f82a13029ca' },
+                        ],
+                    },
+                    funding: {
+                        alpha: '750.65',
+                        date: '2026-12-04',
+                        text: 'Captured at its close, beside the 15,406.57 α assigned on December 3',
+                        sources: [{ kind: 'evm_tx', ref: '0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c' }],
+                    },
+                    status: {
+                        text: 'Root committed on December 4. Claims open about December 6, 18:39 UTC',
+                        sources: [{ kind: 'evm_tx', ref: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380' }],
+                    },
+                },
+                {
+                    epoch: 9,
+                    deposit: {
+                        alpha: '3,000',
+                        date: '2026-12-04',
+                        text: "The cap: epoch 8's usage priced it at 7,526.55 α",
+                        sources: [{ kind: 'evm_tx', ref: '0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf' }],
+                    },
+                    funding: { text: 'Captured when it closes' },
+                    status: { text: 'Under way. Closes about December 11, 18:35 UTC' },
+                },
+            ],
+        },
+        link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md' },
     },
 ];
 

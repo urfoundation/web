@@ -2,28 +2,28 @@
   "about": "The day each page of the ur.xyz page group mainnet (react/src/i18n/pages/mainnet/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/ar/mainnet": {
-      "fingerprint": "98abce828ea19ce1",
-      "lastmod": "2026-12-03"
+      "fingerprint": "e0f127bc9ad5eaad",
+      "lastmod": "2026-12-04"
     },
     "/de/mainnet": {
-      "fingerprint": "618f61768a9afdf2",
-      "lastmod": "2026-12-03"
+      "fingerprint": "293995f078c0e12a",
+      "lastmod": "2026-12-04"
     },
     "/es/mainnet": {
-      "fingerprint": "da538ff39e1db46f",
-      "lastmod": "2026-12-03"
+      "fingerprint": "2c02a79cef3974e6",
+      "lastmod": "2026-12-04"
     },
     "/mainnet": {
-      "fingerprint": "3982fd9a5af9b55f",
-      "lastmod": "2026-12-03"
+      "fingerprint": "e6b8575cb7f195fe",
+      "lastmod": "2026-12-04"
     },
     "/ru/mainnet": {
-      "fingerprint": "a6a4b147839e5b5d",
-      "lastmod": "2026-12-03"
+      "fingerprint": "b797185fc2a874b9",
+      "lastmod": "2026-12-04"
     },
     "/zh/mainnet": {
-      "fingerprint": "5ea5a0d6bce51204",
-      "lastmod": "2026-12-03"
+      "fingerprint": "4d63715cdd03f7b8",
+      "lastmod": "2026-12-04"
     }
   }
 }

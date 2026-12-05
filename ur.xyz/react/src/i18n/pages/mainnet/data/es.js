@@ -3,6 +3,25 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-epochs-7-9-payouts': {
+            title: 'La raíz de la época 8 paga las épocas 7 y 8, con la compensación. Las reclamaciones se abren hacia el 6 de diciembre, y el depósito de demanda de la época 9 ya está hecho.',
+            paragraphs: [
+                'La época 8 terminó en el bloque 9.650.428 el 4 de diciembre a las 18:35 UTC, y su financiación, 750,65 α, ya estaba en la bóveda de la liquidación v2 a las 18:41 UTC. El pool de la época 8 también contiene los 15.406,57 α que le asignó el cambio ejecutado el 3 de diciembre (transacción 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c): los depósitos de demanda de las épocas 7 y 8, 3000 α cada uno, que el operador de red hizo con fondos propios el 30 de noviembre; la parte perdida del pool en la época 7, 1292,29 α; los 4132,72 α recuperados de la época 3; los 3482,26 α arrastrados de la época 1; y el resto del excedente de la bóveda, 499,31 α. Cada cifra está redondeada a la centésima de alfa.',
+                'La raíz de la época 8 se registró dentro de su ventana el 4 de diciembre a las 18:39 UTC, en el bloque 9.650.447 (transacción 0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380). Paga juntas las épocas 7 y 8, 16.332,88 α en total, porque la raíz propia de la época 7 no se registró dentro de su ventana: la financiación propia de la época 7, 175,65 α, se reparte según el uso de la época 7, y la financiación recuperada de la época 3 según el de la época 3; el resto, según el uso medido de cada proveedor en la época 8. Las reclamaciones de las épocas 7 y 8 se abren cuando la raíz se finaliza tras su período de impugnación de 14.400 bloques, desde el bloque 9.664.847, hacia el 6 de diciembre a las 18:39 UTC. Los saldos de la liquidación v2 nunca caducan.',
+                'Las reclamaciones están abiertas para las épocas hasta la 6: 4290,79 α finalizados, de los que se han reclamado 4253,20 α y aún pueden reclamarse 37,58 α.',
+                'La época 9 comenzó en el bloque 9.650.428 el 4 de diciembre a las 18:35 UTC, al precio publicado para la época 9, y termina en el bloque 9.700.828, hacia el 11 de diciembre a las 18:35 UTC. El depósito de demanda del operador de red para la época 9 llegó a las 18:43 UTC, en el bloque 9.650.468 (transacción 0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf): 3000 α, el tope, porque el uso de la época 8 lo valoró en 7526,55 α. El operador lo compró con 1767,35 USDC, por 3018,97 α.',
+            ],
+            table: {
+                caption: 'El depósito de demanda, la financiación y el estado de cada época, con las transacciones que los acreditan, a 5 de diciembre de 2026.',
+                columns: { epoch: 'Época', deposit: 'Depósito de demanda', funding: 'Financiación', status: 'Estado' },
+                rows: [
+                    { deposit: 'Con fondos propios del operador, en el pool de la época 8', funding: 'Captada en su cierre', status: 'Se paga con la raíz de la época 8, registrada el 4 de diciembre. Las reclamaciones se abren hacia el 6 de diciembre, 18:39 UTC' },
+                    { deposit: 'Con fondos propios del operador, en el pool de la época 8', funding: 'Captada en su cierre, junto a los 15.406,57 α asignados el 3 de diciembre', status: 'Raíz registrada el 4 de diciembre. Las reclamaciones se abren hacia el 6 de diciembre, 18:39 UTC' },
+                    { deposit: 'El tope: el uso de la época 8 lo valoró en 7526,55 α', funding: 'Se captará en su cierre', status: 'En curso. Termina hacia el 11 de diciembre, 18:35 UTC' },
+                ],
+            },
+            link: 'Leer el aviso completo',
+        },
         'notice-epoch-7-root-epoch-8-zero-price': {
             title: 'La raíz de la época 7 no se registró dentro de su ventana. La época 7 se paga con la raíz de la época 8, y la época 8 tiene precio cero como puente.',
             paragraphs: [

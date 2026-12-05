@@ -215,6 +215,12 @@ Watch stderr and the bounded [progress record](https://github.com/urfoundation/s
 
 An epoch wait can be normal; a fresh heartbeat alone does not establish successful validation. The current `validator status --config` rejects schema 3, so use the progress record, service logs and native chain reads for this production path. Without `--config`, `validator run` is a legacy measurement-only mode and never writes release weights.
 
+### Disk, history and backups
+
+The validator keeps its whole history and reads all of it at every start, within a 32 GiB budget (`max_history_bytes` in the configuration's `evidence_v2` bounds). Nothing is pruned: a start whose history passes the budget refuses. UR's validator adds about 50 MB of history a day, which reaches the budget in about 23 months. `validator history --config=/etc/ur-validator/release.yml` prints the history's size against the budget; it only reads, so it is safe while the validator runs. Size the storage for the budget, the declaration's free-space floor (100 GiB by default) and the ledger's own bounds: 250 GiB or more.
+
+Back up the hotkey offline, and the validator's storage as a block-level image of its filesystem, taken with the service stopped. The validator binds its state to the filesystem's UUID and inode numbers, so it refuses a copy made file by file. Never run one hotkey on two hosts. The [independent validator guide](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups) covers sizing, sealing, restore and the budget in full.
+
 ### Measure without weights
 
 `validator run --all-operators` measures every operator in the published operator list and never writes weights. Each operator has its own state under `<state_dir>/operators/<domain>/`: the token `jwt`, the measurement key `.validator.key` and the client JWT `.validator.jwt`. The single-operator `<state_dir>/.validator.key` and `~/.urnetwork/jwt` are not used.

@@ -215,6 +215,12 @@ Beobachte stderr und den in der Größe begrenzten [Fortschrittseintrag](https:/
 
 Das Warten auf eine Epoche kann normal sein; ein frischer Heartbeat allein belegt keine erfolgreiche Validierung. Das aktuelle `validator status --config` lehnt Schema 3 ab, also verwende für diesen Produktionsweg den Fortschrittseintrag, die Dienst-Logs und native Chain-Abfragen. Ohne `--config` ist `validator run` ein Alt-Modus, der nur misst, und schreibt nie Release-Gewichte.
 
+### Festplatte, Verlauf und Sicherungen
+
+Der Validator behält seinen gesamten Verlauf und liest ihn bei jedem Start vollständig, innerhalb eines Budgets von 32 GiB (`max_history_bytes` in den `evidence_v2`-Grenzen der Konfiguration). Nichts wird gelöscht: Ein Start, dessen Verlauf das Budget überschreitet, wird verweigert. Der Validator von UR fügt etwa 50 MB Verlauf pro Tag hinzu und erreicht das Budget damit in etwa 23 Monaten. `validator history --config=/etc/ur-validator/release.yml` gibt die Größe des Verlaufs im Verhältnis zum Budget aus; der Befehl liest nur und ist daher sicher, während der Validator läuft. Bemiss den Speicher für das Budget, die Untergrenze an freiem Platz aus der Deklaration (standardmäßig 100 GiB) und die eigenen Grenzen des Versuchsjournals: 250 GiB oder mehr.
+
+Sichere den Hotkey offline und den Speicher des Validators als blockweises Abbild seines Dateisystems, aufgenommen bei gestopptem Dienst. Der Validator bindet seinen Zustand an die UUID und die Inode-Nummern des Dateisystems und verweigert daher eine Kopie, die Datei für Datei angelegt wurde. Betreibe einen Hotkey nie auf zwei Hosts. Der [Leitfaden für unabhängige Validatoren](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups) behandelt Dimensionierung, Versiegelung, Wiederherstellung und das Budget ausführlich.
+
 ### Ohne Gewichte messen
 
 `validator run --all-operators` misst jeden Betreiber der veröffentlichten Betreiberliste und schreibt nie Gewichte. Jeder Betreiber hat seinen eigenen Zustand unter `<state_dir>/operators/<domain>/`: das Token `jwt`, den Messschlüssel `.validator.key` und das Client-JWT `.validator.jwt`. Das Einzelbetreiber-`<state_dir>/.validator.key` und `~/.urnetwork/jwt` werden nicht verwendet.

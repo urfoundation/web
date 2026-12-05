@@ -215,6 +215,12 @@ validator run --config=/etc/ur-validator/release.yml \
 
 等待一个周期可能是正常的；仅有新的心跳并不能证明验证成功。当前的 `validator status --config` 会拒绝 schema 3，因此对于这条生产路径，请使用进度记录、服务日志和原生链读取。不带 `--config` 时，`validator run` 是旧版的仅测量模式，永远不会写入版本权重。
 
+### 磁盘、历史与备份
+
+验证者保留其全部历史，并在每次启动时完整读取，限于 32 GiB 的预算之内（配置中 `evidence_v2` 界限里的 `max_history_bytes`）。不会删除任何内容：历史超出预算的启动会被拒绝。UR 的验证者每天新增约 50 MB 历史，按此速度约 23 个月达到预算。`validator history --config=/etc/ur-validator/release.yml` 会显示历史大小与预算的对比；它只读取，因此在验证者运行时使用也是安全的。请按预算、声明中的可用空间下限（默认 100 GiB）以及尝试账本自身的界限来规划存储：250 GiB 或更多。
+
+请离线备份 hotkey，并把验证者的存储备份为其文件系统的块级镜像，在服务停止时制作。验证者把其状态绑定到文件系统的 UUID 和 inode 编号上，因此会拒绝逐个文件复制出来的副本。切勿在两台主机上运行同一个 hotkey。[独立验证者指南](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups)完整介绍了容量规划、封存、恢复以及预算。
+
 ### 不写入权重的测量
 
 `validator run --all-operators` 会测量公布的运营商列表中的每个运营商，并且永远不会写入权重。每个运营商在 `<state_dir>/operators/<domain>/` 下都有自己的状态：令牌 `jwt`、测量密钥 `.validator.key` 和客户端 JWT `.validator.jwt`。单运营商的 `<state_dir>/.validator.key` 和 `~/.urnetwork/jwt` 不会被使用。

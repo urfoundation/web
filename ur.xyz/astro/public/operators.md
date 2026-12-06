@@ -20,7 +20,7 @@ Each settlement period an operator commits a Merkle payout list that splits its 
 
 Register a network-operator key and run the /verify server to begin; no deposit is due while the published rate is 0. Operator admission is owner-gated during the launch phase. [Operator guide](https://ur.xyz/docs/operator)
 
-## What does a network operator run?
+## What operators run
 
 ### What do you run?
 
@@ -40,8 +40,8 @@ Operator admission is owner-gated during the launch phase, so the first step is 
 
 ## The guides
 
-- [How to run a miner](https://ur.xyz/docs/miner) ([markdown](https://ur.xyz/docs-md/miner.md))
+- [Run a miner](https://ur.xyz/docs/miner) ([markdown](https://ur.xyz/docs-md/miner.md))
 - [Get paid for mining](https://ur.xyz/docs/miner/rewards) ([markdown](https://ur.xyz/docs-md/miner/rewards.md))
-- [How to run a validator](https://ur.xyz/docs/validator) ([markdown](https://ur.xyz/docs-md/validator.md))
-- [How to become a network operator](https://ur.xyz/docs/operator) ([markdown](https://ur.xyz/docs-md/operator.md))
+- [Run a validator](https://ur.xyz/docs/validator) ([markdown](https://ur.xyz/docs-md/validator.md))
+- [Become a network operator](https://ur.xyz/docs/operator) ([markdown](https://ur.xyz/docs-md/operator.md))
 - [The litepaper](https://ur.xyz/docs/litepaper) ([markdown](https://ur.xyz/litepaper.md))

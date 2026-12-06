@@ -223,6 +223,6 @@ To keep the state in a folder on the host instead of a volume, give each contain
 
 `docker exec urnetwork bringyour-provider status` shows whether it's signed in and connected; `docker exec urnetwork bringyour-provider doctor` also checks that the state directory outlives the container, DNS, the connection and the clock, and says when a newer release is out. The extender needs the container's ports published; see [Run an extender](https://ur.xyz/docs/miner/extender#docker). A container never updates itself; see [Updates](https://ur.xyz/docs/miner/updates#docker).
 
-## A binary from your operator
+## Your operator's binary
 
 You can also run a `provider` binary your operator builds from the same release source.

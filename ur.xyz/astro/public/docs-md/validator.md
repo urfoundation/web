@@ -1,5 +1,5 @@
 
-# How to run a validator
+# Run a validator
 
 The UR validator runs on **Bittensor SN25, netuid 25**. The current [`sn/validator`](https://github.com/urfoundation/sn/tree/main/validator) measures providers through `/verify` trails, retains signed evidence, and submits the resulting miner weights through native commit-reveal. One `validator` process performs both measurement and weight submission.
 
@@ -7,7 +7,7 @@ Validators earn **native Bittensor dividends**. These are separate from the prov
 
 This guide covers an SN25 validator. A **root validator on netuid 0** has separate registration, operation and basket claims; registering on root does not start UR validation. See the [miner guide](https://ur.xyz/docs/miner) and [network operator guide](https://ur.xyz/docs/operator) for the other UR roles.
 
-## What do you need before you start?
+## Before you start
 
 You need a Linux host, a funded Bittensor coldkey, a registered SN25 hotkey with a validator permit, and a provisioned schema-3 production configuration for the deployment you intend to join:
 
@@ -67,7 +67,7 @@ This creates `/var/lib/ur-validator/hotkey.seed` and a `no-<id>/client.key` for 
 
 The state-directory form of `init` works before a production config exists. If you already operate the registered hotkey, provision its existing seed instead of generating a different identity. The hotkey seed file accepts 32 raw bytes or 64 hexadecimal characters, with an optional `0x` prefix. Keep the per-operator client seed files in their generated form. Do not pass seed material as a shell argument or place it in the YAML configuration.
 
-## 3. Register and stake on SN25
+## 3. Register and stake
 
 On your **coldkey wallet machine**, install the current Bittensor CLI using its [official installation instructions](https://www.bittensor.com/docs/quickstart). The following examples use the current v11 command surface; check `btcli --version` and the [migration guide](https://www.bittensor.com/docs/migration) if your installation has older `--wallet.name` flags.
 
@@ -125,7 +125,7 @@ For another operator, use its actual API and login flow, then copy the newly iss
 
 Each operator configuration names `network_jwt_file`, `client_jwt_file` and `client_key_seed_file`. The client JWT is tied to the original client key and identity. A production configuration can explicitly authorize first registration with `allow_client_registration: true`; without that signed permission, provide the existing client credential. An unsupported registration API, missing login or identity mismatch can leave measurement waiting. Preserve the existing identity when recovering authentication.
 
-## 5. Provision the production configuration and evidence
+## 5. Provision configuration and evidence
 
 Use the complete approved `release.yml`, not a hand-edited version of a signed configuration. The following is the input checklist for the current [`ReleaseConfig`](https://github.com/urfoundation/sn/blob/main/validator/config.go):
 
@@ -174,7 +174,7 @@ Keep paths stable when provisioning. Relative paths resolve against the config d
 
 These are example paths, not a substitute for the paths in your approved bundle. Private files need protected ownership and permissions; protocol directories must use the prepared durable storage. Creating empty directories alone does not prepare attempt ledgers or replace their retained history. Put the progress file outside every protocol, key, credential and evidence directory, with an existing parent that is not writable by group or others.
 
-## 6. Run and monitor the validator
+## 6. Run and monitor
 
 Set the durable declaration's **independently accepted SHA-256**; do not substitute a freshly computed hash to bypass a mismatch. Inspect the prepared directories before startup:
 
@@ -212,7 +212,15 @@ Watch stderr and the bounded [progress record](https://github.com/urfoundation/s
 
 An epoch wait can be normal; a fresh heartbeat alone does not establish successful validation. The current `validator status --config` rejects schema 3, so use the progress record, service logs and native chain reads for this production path. Without `--config`, `validator run` is a legacy measurement-only mode and never writes release weights.
 
-### Measure every listed operator without weights
+### Disk, history and backups
+
+The validator keeps its whole history and reads all of it at every start, within a 32 GiB budget (`max_history_bytes` in the configuration's `evidence_v2` bounds). Nothing is pruned: a start whose history passes the budget refuses. The history grows by about 30 KB a day for each provider the validator measures: at UR's 1,947 that is about 60 MB a day and the budget in about 19 months, at the cap of 4,096 about 120 MB a day and the budget in about 9 months. Size the storage for the budget, the declaration's free-space floor (100 GiB by default), the ledger's 18 GiB and replay scratch: 250 GiB or more.
+
+Each operator's attempt ledger keeps every trail, and its caps last the ledger's whole life: by default 1,310,720 trails, 10,485,760 records, 32 GiB of record bytes and 18 GiB on disk in at most 10,000 files. At a cap the ledger refuses new trails or records, and measurement stops. At the default of 4 trails at a time a new ledger reaches the trail cap after about 7 months, before a one-year approval window ends. `validator history --config=/etc/ur-validator/release.yml` prints the history and each ledger against its limits, with the day each would be reached at the last week's rate; it only reads, so it is safe while the validator runs. When a limit nears, contact us at support@ur.io.
+
+Back up the hotkey offline, and the validator's storage as a block-level image of its filesystem, taken with the service stopped. The validator binds its state to the filesystem's UUID and inode numbers, so it refuses a copy made file by file. Never run one hotkey on two hosts. The [independent validator guide](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups) covers sizing, sealing, restore and these limits in full.
+
+### Measure without weights
 
 `validator run --all-operators` measures every operator in the published operator list and never writes weights. Each operator has its own state under `<state_dir>/operators/<domain>/`: the token `jwt`, the measurement key `.validator.key` and the client JWT `.validator.jwt`. The single-operator `<state_dir>/.validator.key` and `~/.urnetwork/jwt` are not used.
 

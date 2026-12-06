@@ -102,6 +102,9 @@ export default {
         decaying: "متناقص",
         reserveBalance: "رصيد الاحتياطي",
         reserveShort: "الاحتياطي",
+        deposits: "إيداعات المشغّلين",
+        depositsByEpoch: "حسب الحقبة",
+        depositsTotal: "إجمالي الإيداعات",
         walletAndHotkeys: "المحفظة ومفاتيح hotkeys",
         throughput: "معدل النقل",
         connectedDevices: "الأجهزة المتصلة",
@@ -157,6 +160,7 @@ export default {
 
     subnet: {
         payoutsLede: "تدفع SN25 للمزوّدين كل 7 أيام.",
+        depositsLede: "يدفع مشغّلو الشبكة بعملة alpha مقابل حركة المرور التي يستخدمونها.",
         convictionLede: "alpha المقفل لدعم SN25 بموجب آلية conviction في Bittensor.",
         reserveLede: "يموّل الاحتياطي سعة الشبكة. {link}",
         reserveLink: "التفاصيل ↖",

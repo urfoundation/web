@@ -316,6 +316,12 @@ UR.part(()=>{const E=S.EPOCH,f=(k,v,d)=>`<div><span class="k">${k}</span><span c
   html('#oe-figs',f(esc(TX.epoch.usersThisEpoch),nf(E.users),esc(UR.f(TX.epoch.inEpoch,{value:nf(E.prevUsers),n:EP.n-1})))+f(esc(TX.epoch.dataThisEpoch),tbF(epTB(E.dataGiB)),esc(UR.f(TX.epoch.inEpoch,{value:tbF(epTB(E.prevDataGiB)),n:EP.n-1})))+f(esc(TX.epoch.timeLeft),esc(EP.leftTxt),esc(UR.f(TX.epoch.ends,{when:when(EP.end)}))))});
 UR.part(()=>{if(EP.n==null)return;const W=7*UR.DAY,eps=[];for(let n=Math.max(0,EP.n-1);n<=EP.n+2;n++){const st=n===0?EP.start-(EP.n-1)*W-UR.DAY:EP.start+(n-EP.n)*W;eps.push({n,start:st,state:n<EP.n?'done':n===EP.n?'now':'sch'})}
   html('#e-tl',eps.map(e=>`<div class="${e.state}"${e.state==='now'?` style="--p:${(EP.p*100).toFixed(1)}%"`:''}><span>${esc(UR.f(e.state==='now'?TX.epoch.shortNow:e.state==='sch'?TX.epoch.shortOn:TX.epoch.short,{n:e.n,date:e.state==='sch'?fmtD(e.start):''}))}</span></div>`).join(''));$('#e-tl').style.gridTemplateColumns=eps.map((e,i)=>e.n===0?'minmax(max-content,1.5fr)':e.state==='sch'?'minmax(max-content,4fr)':'7fr').join(' ')});
+// operator deposits by epoch, in α: set by hand where the stats feed and the history can't show them (epochs
+// paid late), otherwise the feed's figure for this epoch and the last, then the history's
+// (missing lists the epochs none of them has, so a total over them would be partial)
+const depositsBy=()=>{const X=S.EXTRA,D=X.deposits||{},DE=D.epochs||{},EV=X.epochs||{},out={},missing=[];if(EP.n==null||D.from==null)return{out,missing};
+  for(let n=D.from;n<=EP.n;n++){const a=DE[n]??(n===EP.n?X.depositAlpha:n===EP.n-1?X.prevDepositAlpha??(EV[n]||{}).deposits:(EV[n]||{}).deposits);if(a!=null)out[n]=a;else missing.push(n)}
+  return{out,missing}};
 // what providers earned in epoch n: everything paid to miner UIDs but the reserve's (total, from the chain, once the
 // daily history has it), and the part paid through the operator pool (pool, the vault's capture, from the stats feed)
 const earnedIn=n=>{const X=S.EXTRA,p=((X.payouts&&X.payouts.epochs)||{})[n]||{},e=(X.epochs||{})[n]||{};if(p.testing)return null;
@@ -345,12 +351,10 @@ UR.part(()=>{if(EP.n==null)return;const H=36e5,DAY=UR.DAY,hr=(a,b)=>UR.hourT.red
     prevRows=[[EP.n-1,{tb:prevTB,users:S.EPOCH.prevUsers,dep:X.prevDepositAlpha}],[EP.n-2,{tb:null,users:null,dep:null}]].forEach(([n,f])=>{
       if(n<0||rows.some(r=>r.n===n))return;const at=rows.findIndex(r=>r.n<n);
       rows.splice(at<0?rows.length:at,0,{n,a:EP.start-(EP.n-n)*7*DAY,b:EP.start-(EP.n-n-1)*7*DAY,...f})}),
-    // operator deposits get their own column once any epoch has them (demand deposits start with epoch 7)
-    depCol=rows.some(r=>r.dep>0),
     dash='<span class="muted">—</span>',
-    row=r=>`<tr class="${r.n<EP.n-2?'ep-old':''}${(PE[r.n]||{}).testing?' ep-test':''}"${(PE[r.n]||{}).testing?` title="${esc(TX.epoch.testing)}"`:''}><td class="l">${r.n}</td><td class="l">${esc(UR.f(TX.time.days,{from:fmtD(r.a),to:r.cur?TX.epoch.now:fmtD(r.b)}))}</td><td>${r.tb!=null?tbF(r.tb):dash}</td><td>${r.users!=null?nf(r.users):dash}</td>${depCol?`<td>${r.dep!=null?`${nf(Math.round(r.dep))} α`:dash}</td>`:''}<td>${r.cur?`<span class="muted">${esc(TX.epoch.atSettlement)}</span>`:earn(r)}</td></tr>`,
+    row=r=>`<tr class="${r.n<EP.n-2?'ep-old':''}${(PE[r.n]||{}).testing?' ep-test':''}${r.cur?' cur':''}"${(PE[r.n]||{}).testing?` title="${esc(TX.epoch.testing)}"`:''}><td class="l">${r.n}</td><td class="l">${esc(UR.f(TX.time.days,{from:fmtD(r.a),to:r.cur?TX.epoch.now:fmtD(r.b)}))}</td><td>${r.tb!=null?tbF(r.tb):dash}</td><td>${r.users!=null?nf(r.users):dash}</td><td>${r.cur?`<span class="muted">${esc(TX.epoch.atSettlement)}</span>`:earn(r)}</td></tr>`,
     old=rows.filter(r=>r.n<EP.n-2);
-  html('#e-tbl',`<thead><tr><th class="l">${esc(TX.epoch.tableEpoch)}</th><th class="l">${esc(TX.epoch.tableDates)}</th><th>${esc(PG.titles.dataCarried)}</th><th>${esc(PG.titles.users)}</th>${depCol?`<th>${esc(TX.epoch.deposits)}</th>`:''}<th>${esc(PG.titles.earned)}</th></tr></thead><tbody>${rows.map(row).join('')}</tbody>`);
+  html('#e-tbl',`<thead><tr><th class="l">${esc(TX.epoch.tableEpoch)}</th><th class="l">${esc(TX.epoch.tableDates)}</th><th>${esc(PG.titles.dataCarried)}</th><th>${esc(PG.titles.users)}</th><th>${esc(PG.titles.earned)}</th></tr></thead><tbody>${rows.map(row).join('')}</tbody>`);
   if(old.length){const lo=Math.min(...old.map(r=>r.n)),hi=Math.max(...old.map(r=>r.n)),lab=on=>lo===hi?UR.f(on?TX.epoch.hide:TX.epoch.show,{n:lo}):UR.f(on?TX.epoch.hideRange:TX.epoch.showRange,{from:lo,to:hi});
     if(!$('#e-more')){$('#e-tbl').closest('.tw').insertAdjacentHTML('afterend',`<button class="more" id="e-more" aria-expanded="false" aria-controls="e-tbl"></button>`);
       $('#e-more').addEventListener('click',e=>{const on=$('#e-tbl').classList.toggle('show-old');e.currentTarget.setAttribute('aria-expanded',on);e.currentTarget.textContent=e.currentTarget._lab(on)})}
@@ -362,7 +366,25 @@ UR.part(()=>{if(!need($('#p-tot'),EP.n!=null))return;const X=S.EXTRA,PE=(X.payou
     got=ns.map(earnedIn).filter(Boolean),sum=f=>got.reduce((s,a)=>s+(f(a)||0),0),
     tot=sum(a=>a.total??a.pool),paid=sum(a=>a.paid),pend=sum(a=>(a.pool||0)-a.paid),own=sum(a=>a.own),b=x=>`<b>${nf(Math.round(x))} α</b>`;
   set('#p-tot',nf(Math.round(tot)));
-  html('#p-pend',[[paid>=.5?UR.h(TX.epoch.poolPaidValue,{value:b(paid)}):'',pend>=.5?UR.h(TX.epoch.poolPendingValue,{value:b(pend)}):'',`<a href="/mainnet">${esc(TX.epoch.schedule)}</a>`].filter(Boolean).join(' · '),own>=.5?UR.h(TX.epoch.ownValue,{value:b(own)}):''].filter(Boolean).join('<br>'))});
+  html('#p-pend',[paid>=.5?UR.h(TX.epoch.poolPaidValue,{value:b(paid)}):'',pend>=.5?UR.h(TX.epoch.poolPendingValue,{value:b(pend)}):'',own>=.5?UR.h(TX.epoch.ownValue,{value:b(own)}):'',`<a href="/mainnet">${esc(TX.epoch.schedule)}</a>`].filter(Boolean).map(x=>`<span>${x}</span>`).join(''))});
+// operator deposits: each epoch's deposit since they started, newest first, with its transaction, and the all-time total
+UR.part(()=>{const ok=EP.n!=null;need($('#d-tot'),ok);if(!need($('#d-tbl'),ok))return;const X=S.EXTRA,D=X.deposits||{},{out:by,missing}=depositsBy(),ns=Object.keys(by).map(Number).sort((p,q)=>q-p),
+    // an epoch's dates: the history's (the chain's bounds), else its neighbours' edges, else counted from this epoch's start
+    EV=X.epochs||{},v=x=>`${nf(Math.round(x))} α`,
+    start=n=>(EV[n]||{}).start??(EV[n-1]||{}).end??(n===EP.n?EP.start:EP.start-(EP.n-n)*7*UR.DAY),
+    end=n=>(EV[n]||{}).end??(EV[n+1]||{}).start??(n+1===EP.n?EP.start:start(n)+7*UR.DAY),
+    // each deposit's transaction on Bittensor, shortened like the wallets elsewhere on the page
+    TXS=D.tx||{},short=h=>`${h.slice(0,6)}…${h.slice(-4)}`,
+    link=n=>{const h=TXS[n];if(!h)return'<span class="muted">—</span>';const sh=(D.shared||{})[n];
+      return`<a class="dtx" href="${esc(D.explorer+h)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(UR.f(TX.deposits.txAria,{n}))}"${sh?` title="${esc(UR.f(TX.deposits.txShared,{value:v(sh)}))}"`:''}>${esc(short(h))} ↗</a>`},
+    row=n=>`<tr${n===EP.n?' class="cur"':''}><td class="l">${n}</td><td class="l">${esc(UR.f(TX.time.days,{from:fmtD(start(n)),to:n===EP.n?TX.epoch.now:fmtD(end(n))}))}</td><td>${v(by[n])}</td><td>${link(n)}</td></tr>`;
+  html('#d-tbl',`<thead><tr><th class="l">${esc(TX.epoch.tableEpoch)}</th><th class="l">${esc(TX.epoch.tableDates)}</th><th>${esc(TX.deposits.deposit)}</th><th>${esc(TX.deposits.tx)}</th></tr></thead><tbody>${ns.map(row).join('')}</tbody>`);
+  html('#d-n',D.from!=null?esc(UR.f(TX.deposits.started,{n:D.from})):'');
+  // the all-time total only when every epoch since deposits started has its figure
+  if(!need($('#d-tot'),!missing.length))return;
+  const tot=ns.reduce((s,n)=>s+by[n],0),cur=by[EP.n];
+  set('#d-tot',nf(Math.round(tot)));
+  html('#d-split',cur>=.5?`<span>${UR.h(TX.deposits.thisEpoch,{value:`<b>${v(cur)}</b>`})}</span>`:'')});
 // reserve balance: its own period (7D / 30D / All); the reserve is daily and SN25 has no page-wide period
 {let RP=30;
   const rd=()=>{const r=UR.D.reserve,n=r.length,i0=r.findIndex(x=>x!=null),a=r[n-1],bi=RP?n-1-RP:-1,b=bi>=i0&&i0>=0?r[bi]:null;html('#r-d',a==null||i0<0?'':b!=null?`<b class="up">+${nf(Math.round(a-b))} α</b>${esc(UR.f(UR.pl(TX.reserve.inLastDays,RP),{count:RP}))}`:`<b class="up">+${nf(Math.round(a-r[i0]))} α</b>${esc(UR.f(TX.change.since,{date:fmtD(UR.dayT[i0])}))}`)};

@@ -210,7 +210,6 @@ export default {
         rowPoolPending: "{value} a través del pool del operador BringYour, pago pendiente",
         rowPoolPaid: "{value} a través del pool del operador BringYour, pagado",
         rowOwn: "{value} a mineros de nivel superior",
-        deposits: "Depósitos de los operadores",
         testing: "Época de prueba: a los proveedores todavía se les pagaba en USDC",
         show: "Mostrar la época {n}",
         showRange: "Mostrar las épocas {from}–{to}",
@@ -221,6 +220,15 @@ export default {
         ownValue: "{value} a mineros de nivel superior, pagado a medida que se gana",
         schedule: "Calendario de pagos →",
     },
+    deposits: {
+        deposit: "Depósito",
+        tx: "Transacción",
+        txAria: "Transacción del depósito de la época {n} en Bittensor",
+        txShared: "Una transferencia de {value} pagó las épocas 7 y 8",
+        started: "Los depósitos empezaron con la época {n}.",
+        thisEpoch: "{value} en esta época",
+    },
+
     conviction: {
         ofOutstanding: "{percent} del alpha en circulación",
         perpetualLocks: {

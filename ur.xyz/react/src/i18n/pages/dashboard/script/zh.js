@@ -205,7 +205,6 @@ export default {
         rowPoolPending: "{value} 经由 BringYour 运营商池，待支付",
         rowPoolPaid: "{value} 经由 BringYour 运营商池，已支付",
         rowOwn: "{value} 发往顶级矿工",
-        deposits: "运营商存款",
         testing: "测试周期：当时提供者仍以 USDC 获得报酬",
         show: "显示周期 {n}",
         showRange: "显示周期 {from}–{to}",
@@ -216,6 +215,15 @@ export default {
         ownValue: "{value} 发往顶级矿工，随赚随付",
         schedule: "支付时间表 →",
     },
+    deposits: {
+        deposit: "存款",
+        tx: "交易",
+        txAria: "周期 {n} 存款在 Bittensor 上的交易",
+        txShared: "周期 7 和 8 通过一笔 {value} 的转账支付",
+        started: "存款从周期 {n} 开始。",
+        thisEpoch: "本周期 {value}",
+    },
+
     conviction: {
         ofOutstanding: "占流通 Alpha 的 {percent}",
         perpetualLocks: {

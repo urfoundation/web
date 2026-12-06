@@ -160,7 +160,6 @@ export default {
         rowPoolPending: '{value} über den Betreiber-Pool von BringYour, Auszahlung ausstehend',
         rowPoolPaid: '{value} über den Betreiber-Pool von BringYour, ausgezahlt',
         rowOwn: '{value} an Top-Level-Miner',
-        deposits: 'Einlagen der Betreiber',
         testing: 'Testepoche: Provider wurden noch in USDC bezahlt',
         show: 'Epoche {n} anzeigen',
         showRange: 'Epochen {from}–{to} anzeigen',
@@ -170,6 +169,15 @@ export default {
         poolPaidValue: '{value} über den Betreiber-Pool von BringYour, ausgezahlt',
         ownValue: '{value} an Top-Level-Miner, laufend ausgezahlt',
         schedule: 'Auszahlungsplan →',
+    },
+
+    deposits: {
+        deposit: 'Einlage',
+        tx: 'Transaktion',
+        txAria: 'Transaktion der Einlage für Epoche {n} auf Bittensor',
+        txShared: 'Eine Überweisung von {value} zahlte die Epochen 7 und 8',
+        started: 'Die Einlagen begannen mit Epoche {n}.',
+        thisEpoch: '{value} in dieser Epoche',
     },
 
     conviction: {

@@ -89,6 +89,9 @@ export default {
         decaying: "递减",
         reserveBalance: "储备余额",
         reserveShort: "储备",
+        deposits: "运营商存款",
+        depositsByEpoch: "按周期",
+        depositsTotal: "存款总额",
         walletAndHotkeys: "钱包和 hotkey",
         throughput: "吞吐量",
         connectedDevices: "已连接设备",
@@ -137,6 +140,7 @@ export default {
     },
     subnet: {
         payoutsLede: "SN25 每 7 天向提供者支付一次。",
+        depositsLede: "网络运营商以 Alpha 为其使用的流量付费。",
         convictionLede: "依据 Bittensor 的 conviction 机制锁定在 SN25 上的 Alpha。",
         reserveLede: "储备为网络容量提供资金。{link}",
         reserveLink: "详情 ↗",

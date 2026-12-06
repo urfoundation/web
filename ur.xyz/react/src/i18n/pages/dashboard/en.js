@@ -138,6 +138,9 @@ export default {
         decaying: 'Decaying',
         reserveBalance: 'Reserve balance',
         reserveShort: 'Reserve',
+        deposits: 'Operator deposits',
+        depositsByEpoch: 'By epoch',
+        depositsTotal: 'Total deposited',
         walletAndHotkeys: 'Wallet and hotkeys',
         throughput: 'Throughput',
         connectedDevices: 'Connected devices',
@@ -205,6 +208,7 @@ export default {
 
     subnet: {
         payoutsLede: 'SN25 pays providers every 7 days.',
+        depositsLede: 'Network operators pay in alpha for the traffic they use.',
         convictionLede: "Alpha locked behind SN25 under Bittensor's conviction mechanism.",
         // {link} is the link `reserveLink` (to ur.xyz/reserve), after the sentence in English
         reserveLede: 'The reserve funds network capacity. {link}',

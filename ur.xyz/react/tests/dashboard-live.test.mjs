@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { CHAIN_READS, assembleLive, buildHistory, buildLive, epochClock, grafana, liveReads, providersEarned } from '../src/lib/dashboardData.js';
+import { CHAIN_READS, DEPOSITS, assembleLive, buildHistory, buildLive, epochClock, grafana, liveReads, providersEarned } from '../src/lib/dashboardData.js';
 import { EPOCH_ZERO_START_MS } from '../src/lib/epoch.js';
 import { COUNTRIES, grafanaPanel, grafanaStats } from './dashboard-fixture.mjs';
 
@@ -209,4 +209,25 @@ test("what providers earned in an epoch: the miner allocation less what the rese
     assert.equal(providersEarned({ startAlpha: 0, endAlpha: 30_000, minerPerBlock }), null);
     assert.equal(providersEarned({ startAlpha: 50_000, endAlpha: 40_000, minerPerBlock }), null);
     assert.equal(providersEarned({ startAlpha: null, endAlpha: 1, minerPerBlock }), null);
+});
+
+test('operator deposits: set by hand only from the first epoch, each with a transaction the explorer can open', () => {
+    assert.equal(DEPOSITS.from, 7);
+    for (const [n, a] of Object.entries(DEPOSITS.epochs)) {
+        assert.ok(+n >= DEPOSITS.from, `epoch ${n} is before deposits started`);
+        assert.ok(a > 0 && a <= 3000, `epoch ${n}: ${a} α is outside the 3,000 α cap`);
+    }
+    assert.match(DEPOSITS.explorer, /^https:\/\/[^/]+\/tx\/$/);
+    for (const [n, h] of Object.entries(DEPOSITS.tx)) assert.match(h, /^0x[0-9a-f]{64}$/, `epoch ${n}'s transaction`);
+    // a transaction shared by epochs carries their total, and every epoch sharing it links the same one
+    for (const [n, total] of Object.entries(DEPOSITS.shared || {})) {
+        const same = Object.keys(DEPOSITS.shared).filter((k) => DEPOSITS.tx[k] === DEPOSITS.tx[n]);
+        assert.ok(same.length > 1, `epoch ${n} is marked shared but no other epoch links its transaction`);
+        assert.equal(same.reduce((s, k) => s + DEPOSITS.epochs[k], 0), total);
+    }
+});
+
+test('the page gets the operator deposits with the live data, even with nothing answered', () => {
+    const S = assembleLive({}, { history, now: Date.parse(`${history.end}T12:00:00Z`) + DAY });
+    assert.deepEqual(S.EXTRA.deposits, DEPOSITS);
 });

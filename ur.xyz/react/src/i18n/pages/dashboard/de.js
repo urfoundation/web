@@ -102,6 +102,9 @@ export default {
         decaying: 'Abklingend',
         reserveBalance: 'Saldo der Reserve',
         reserveShort: 'Reserve',
+        deposits: 'Einlagen der Betreiber',
+        depositsByEpoch: 'Nach Epoche',
+        depositsTotal: 'Insgesamt eingezahlt',
         walletAndHotkeys: 'Wallet und Hotkeys',
         throughput: 'Durchsatz',
         connectedDevices: 'Verbundene Geräte',
@@ -159,6 +162,7 @@ export default {
 
     subnet: {
         payoutsLede: 'SN25 bezahlt Provider alle 7 Tage.',
+        depositsLede: 'Netzbetreiber zahlen in Alpha für den Datenverkehr, den sie nutzen.',
         convictionLede: 'Alpha, das über den Conviction-Mechanismus von Bittensor zugunsten von SN25 gesperrt ist.',
         reserveLede: 'Die Reserve finanziert Netzkapazität. {link}',
         reserveLink: 'Mehr dazu ↗',

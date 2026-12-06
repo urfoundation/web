@@ -89,6 +89,9 @@ export default {
         decaying: "Decreciente",
         reserveBalance: "Saldo de la reserva",
         reserveShort: "Reserva",
+        deposits: "Depósitos de los operadores",
+        depositsByEpoch: "Por época",
+        depositsTotal: "Total depositado",
         walletAndHotkeys: "Billetera y hotkeys",
         throughput: "Caudal",
         connectedDevices: "Dispositivos conectados",
@@ -137,6 +140,7 @@ export default {
     },
     subnet: {
         payoutsLede: "SN25 paga a los proveedores cada 7 días.",
+        depositsLede: "Los operadores de red pagan en alpha por el tráfico que usan.",
         convictionLede: "Alpha bloqueado en SN25 con el mecanismo de conviction de Bittensor.",
         reserveLede: "La reserva financia capacidad de red. {link}",
         reserveLink: "Detalles ↗",

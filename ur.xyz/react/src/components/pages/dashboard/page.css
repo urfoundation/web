@@ -607,3 +607,15 @@ section[data-tab="overview"] #o-big-leg{min-height:16px}
 @media (max-width:620px){#oe-figs:empty{min-height:158px}}
 /* the period bar fills in only once it sticks; at rest its fill showed as a dark box over the page's glow */
 .pbar:not(.stuck){background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* operator deposits: each deposit's transaction link, in the wallets' mono style */
+#d-tbl .dtx{font:400 12px var(--f-mono);color:var(--muted);text-decoration:none;white-space:nowrap}#d-tbl .dtx:hover{color:var(--ink);text-decoration:underline}
+/* Payouts and Operator deposits tables: values sit on the row's first line, the epoch and dates columns line up
+   across both tables, and the current epoch's row is tinted (bleeding past the flush first cell) */
+:is(#e-tbl,#d-tbl) td{vertical-align:top}
+@media (min-width:621px){:is(#e-tbl,#d-tbl){table-layout:auto}:is(#e-tbl,#d-tbl) tr>:nth-child(1){width:9%}:is(#e-tbl,#d-tbl) tr>:nth-child(2){width:22%}}
+:is(#e-tbl,#d-tbl) tr.cur td{background:rgba(var(--acc-rgb),.07)}
+:is(#e-tbl,#d-tbl) tr.cur td:first-child{box-shadow:-10px 0 0 rgba(var(--acc-rgb),.07)}
+/* the all-time cards' lines under the total: one per line, with room between them */
+:is(#p-pend,#d-split){display:flex;flex-direction:column;gap:10px;line-height:1.5;margin-top:6px}
+/* an epoch's dates stay on one line, on phones too */
+:is(#e-tbl,#d-tbl) td:nth-child(2){white-space:nowrap}

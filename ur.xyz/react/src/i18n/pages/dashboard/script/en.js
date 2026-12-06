@@ -232,8 +232,6 @@ export default {
         rowPoolPending: '{value} via the BringYour operator pool, payout pending',
         rowPoolPaid: '{value} via the BringYour operator pool, paid',
         rowOwn: '{value} to top-level miners',
-        // the epoch table's column of operator deposits, shown once any epoch has them
-        deposits: 'Operator deposits',
         // a testing epoch's row, on hover
         testing: 'Testing epoch: providers were still paid in USDC',
         // the button that shows the earlier epochs: one ({n}) or a range ({from}–{to})
@@ -246,6 +244,21 @@ export default {
         poolPaidValue: '{value} via the BringYour operator pool, paid',
         ownValue: '{value} to top-level miners, paid as it’s earned',
         schedule: 'Payout schedule →',
+    },
+
+    // operator deposits (dashboard unit titles.deposits): the table under it and the all-time card
+    deposits: {
+        // the table's amount column
+        deposit: 'Deposit',
+        // the column of links to each deposit's transaction on Bittensor, and the link's accessible name ({n} the epoch)
+        tx: 'Transaction',
+        txAria: 'Epoch {n}’s deposit transaction on Bittensor',
+        // the link's tooltip when two epochs' deposits went in one transfer ({value} is "6,000 α")
+        txShared: 'One transfer of {value} paid epochs 7 and 8',
+        // under the table: the first epoch with deposits
+        started: 'Deposits started with epoch {n}.',
+        // under the all-time total ({value} is "3,000 α", in bold)
+        thisEpoch: '{value} this epoch',
     },
 
     conviction: {

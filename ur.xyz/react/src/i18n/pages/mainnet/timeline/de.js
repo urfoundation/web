@@ -333,9 +333,10 @@ export default {
         },
         'epoch-8-late-binding': {
             title: 'Top-200-Bindungen, die bis zum 29. November landen, zählen für Epoche 8',
-            detail: 'Das Laufzeit-Autoritätsdokument für Flotten für die Laufzeit 497 wurde am 27. November gegen 20:40 UTC veröffentlicht, nachdem Epoche 8 bei Block 9.600.028 begonnen hatte, sodass keine Flotte rechtzeitig dafür binden konnte. Einmalig und nur für Epoche 8 zählt eine ab Epoche 9 signierte Bindung, die in den Blöcken 9.600.028 bis 9.615.060 landet, ab dem Block, in dem sie landet, für Epoche 8. Block 9.615.061 wird am 29. November um 20:40 UTC oder etwas später erwartet, nie früher, und eine Bindung, die darin oder später landet, wartet auf Epoche 9. Ein im Zeitfenster gebundenes Gerät zählt ab dann zum Score seiner Flotte und verlässt wie jedes gebundene Gerät den Provider-Pool von Epoche 8. Die Ausnahme gilt mit den Releases des Validators und des Servers, die sie enthalten.',
+            detail: 'Das Laufzeit-Autoritätsdokument für Flotten für die Laufzeit 497 wurde am 27. November gegen 20:40 UTC veröffentlicht, nachdem Epoche 8 bei Block 9.600.028 begonnen hatte, sodass keine Flotte rechtzeitig dafür binden konnte. Einmalig und nur für Epoche 8 zählt eine ab Epoche 9 signierte Bindung, die in den Blöcken 9.600.028 bis 9.615.060 landet, ab dem Block, in dem sie landet, für Epoche 8. Block 9.615.061 wird am 29. November um 20:40 UTC oder etwas später erwartet, nie früher, und eine Bindung, die darin oder später landet, wartet auf Epoche 9. Das Release des Validators, das das Zeitfenster enthält, ging am 30. November in Block 9.617.575 live, später als geplant. Ein im Zeitfenster gebundenes Gerät behält deshalb seinen Pool-Anteil in Epoche 8 für seine Arbeit vor diesem Block, und ab diesem Block zählt es zum Score seiner Flotte. Die Auszahlung von Epoche 8 wendet das an.',
             sources: [
                 'Die vollständige Mitteilung im sn-Repo',
+                'Die Mitteilung vom 7. Dezember im sn-Repo',
             ],
         },
         'epoch-7-root-missed': {
@@ -343,6 +344,14 @@ export default {
             detail: 'Epoche 7 wurde in Block 9.600.031 abgeschlossen und nahm 175,65 α auf, aber ihr Auszahlungs-Root wurde nicht bis Block 9.601.228, dem Ende ihres Fensters, festgeschrieben. Ihre Finanzierung bleibt im v2-Tresor und wird aus der eigenen Nutzung von Epoche 7 im Root von Epoche 8 ausgezahlt.',
             sources: [
                 'Abschluss von Epoche 7',
+            ],
+        },
+        'epoch-8-late-binding-validator-release': {
+            title: 'Validator-Release für späte Bindungen live',
+            detail: 'Das Release des SN25-Validators, das das Zeitfenster für späte Bindungen von Epoche 8 enthält, ging in Block 9.617.575 live, dem ersten Block zum oder nach seinem Start, später als geplant. Ein im Zeitfenster gebundenes Gerät behält seinen Pool-Anteil in Epoche 8 für den Verkehr seiner Verträge, die vor diesem Block abgeschlossen wurden, und ab diesem Block zählt es zum Score seiner Flotte. Die Auszahlung von Epoche 8 wendet das an.',
+            sources: [
+                'Block 9.617.575',
+                'Die vollständige Mitteilung im sn-Repo',
             ],
         },
         'epoch-8-zero-price': {

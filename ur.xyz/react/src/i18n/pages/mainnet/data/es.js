@@ -3,6 +3,15 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-epoch-8-late-binding-release': {
+            title: 'Un dispositivo vinculado dentro de la ventana de la época 8 conservó su parte del pool hasta que la versión del validador entró en funcionamiento, en el bloque 9.617.575. El pago de la época 8 lo aplica.',
+            paragraphs: [
+                'La versión del validador de SN25 que incluye la ventana de vinculación tardía de la época 8 entró en funcionamiento el 30 de noviembre a las 05:02 UTC, en el bloque 9.617.575, el primer bloque en el momento de su arranque o después. Llegó más tarde de lo previsto, y el retraso fue nuestro. El validador puntúa el trabajo que mide una vez que su versión está en funcionamiento, así que un dispositivo vinculado dentro de la ventana contó para la puntuación de su flota solo desde ese bloque.',
+                'El aviso del 27 de noviembre decía que un dispositivo vinculado dentro de la ventana saldría del pool de proveedores durante toda la época 8, así que, con la versión retrasada, no habría ganado nada hasta entonces, ni en el pool ni con la puntuación de su flota. En cambio, conservó su parte del pool de la época 8 por el tráfico de sus contratos cerrados antes del bloque 9.617.575, y desde ese bloque su trabajo cuenta para la puntuación de su flota y no gana parte del pool. Ningún otro dispositivo ni ninguna otra época cambia.',
+                'El pago de la época 8 se calculó y se verificó con esta regla. Su raíz, registrada el 4 de diciembre a las 18:39 UTC ({root}), fue aprobada por el validador a las 18:44 UTC, en el bloque 9.650.471 ({approved}), y finalizada el 6 de diciembre a las 18:40 UTC, en el bloque 9.664.853 ({finalized}). Las reclamaciones de las épocas 7 y 8 están abiertas, y no tienes que hacer nada.',
+            ],
+            link: 'Leer el aviso completo',
+        },
         'notice-epochs-7-9-payouts': {
             title: 'La raíz de la época 8 paga las épocas 7 y 8, con la compensación. Las reclamaciones se abren hacia el 6 de diciembre, y el depósito de demanda de la época 9 ya está hecho.',
             paragraphs: [
@@ -47,6 +56,7 @@ export default {
                 'Por única vez y solo para la época 8, una vinculación firmada para empezar en la época 9 que entra en cualquier bloque del 9.600.028 al 9.615.060 cuenta también para la época 8, desde el bloque en el que entra. El bloque 9.615.061 se espera el 29 de noviembre hacia las 20:40 UTC, y no antes. Una vinculación que entra en ese bloque o después espera a la época 9, como dice la regla normal.',
                 'Un dispositivo vinculado dentro de la ventana cuenta en la puntuación de su flota desde el bloque en el que entra su vinculación. Como cualquier dispositivo vinculado, sale del pool de proveedores durante toda la época 8, así que tenlo en cuenta antes de vincular un dispositivo que gana bien en el pool. Las vinculaciones hechas antes de la época 8, y todas las demás épocas, no cambian.',
                 'La excepción entra en vigor con las versiones del validador de SN25 y del servidor del operador de red que la incluyen, y el trabajo que el validador midió antes conserva su puntuación. Para usar la ventana, vincula antes del bloque 9.615.061 con --valid_from_epoch 9.',
+                'Actualización, 7 de diciembre: la versión del validador que incluye la ventana entró en funcionamiento el 30 de noviembre a las 05:02 UTC, en el bloque 9.617.575, más tarde de lo previsto. Por eso, un dispositivo vinculado dentro de la ventana conservó su parte del pool de la época 8 por su trabajo anterior a ese bloque, y desde ese bloque cuenta para la puntuación de su flota. El pago de la época 8 lo aplica, y el aviso del 7 de diciembre da los detalles.',
             ],
             link: 'Leer el aviso completo',
         },

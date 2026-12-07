@@ -1606,10 +1606,15 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     assert.equal(whenText(parseWhen(deposit9.date), { approxStart: isApproximate(deposit9) }), 'Fri Dec 4 · 18:43 UTC');
     assert.deepEqual(deposit9.sources[0], { label: 'Deposit, block 9,650,468', kind: 'evm_tx', ref: DEPOSIT9.ref });
     assert.equal(deposit9.detail, "The network operator's demand deposit for epoch 9 landed at block 9,650,468: 3,000 α, the cap, since epoch 8's usage priced it at 7,526.55 α under the published epoch 9 price. The operator bought it with 1,767.35 USDC, for 3,018.97 α.");
+    // the claims opened when the root finalized, at block 9,664,853 at 18:40:24 UTC on December 6 (read on chain on
+    // December 7), done: no earlier than its challenge period allowed, 14,400 blocks after the commit
+    const FINALIZED = { block: 9_664_853, at: '2026-12-06T18:40:24Z', ref: '0x25bb1efd3a34620b4f28a422c5edcd9eecf1dcfab2fb3fa337b527f2f933f769' };
+    assert.ok(FINALIZED.block >= ROOT.block + CHALLENGE && Date.parse(FINALIZED.at) >= Date.parse(claimsAt));
     const claims = byId('epoch-8-claims');
-    assert.deepEqual([claims.date, claims.status, claims.title], [claimsAt.replace('.000Z', 'Z'), 'scheduled', 'Epoch 7 and 8 claims']);
-    assert.equal(whenText(parseWhen(claims.date), { approxStart: isApproximate(claims) }), 'Sun Dec 6 · ≈18:39 UTC');
-    assert.equal(claims.detail, "Claims for epochs 7 and 8 open when epoch 8's root finalizes after its 14,400-block challenge period, from block 9,664,847.");
+    assert.deepEqual([claims.date, claims.status, claims.title], [FINALIZED.at, 'done', 'Epoch 7 and 8 claims']);
+    assert.equal(whenText(parseWhen(claims.date), { approxStart: isApproximate(claims) }), 'Sun Dec 6 · 18:40 UTC');
+    assert.deepEqual(claims.sources[0], { label: 'Root finalized, block 9,664,853', kind: 'evm_tx', ref: FINALIZED.ref });
+    assert.equal(claims.detail, "Claims for epochs 7 and 8 opened when epoch 8's root finalized after its 14,400-block challenge period, at block 9,664,853.");
     const groupOf = (id) => groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === id)).id;
     assert.equal(groupOf('epoch-8-closed'), 'epoch-8');
     for (const event of [rootEvent, deposit9, claims]) assert.equal(groupOf(event.id), 'after-epoch-8', event.id);
@@ -1643,8 +1648,9 @@ test('the notice of December 7: the epoch 8 late-binding window\'s validator rel
     assert.equal(Date.parse(APPROVED.at) - Date.parse(ROOT.at), (APPROVED.block - ROOT.block) * SECONDS_PER_BLOCK * 1000);
     assert.ok(FINALIZED.block >= ROOT.block + 14_400 && Date.parse(FINALIZED.at) > Date.parse(ROOT.at));
     for (const ref of [ROOT.ref, APPROVED.ref, FINALIZED.ref]) assert.match(ref, REF_FORMATS.evm_tx);
-    // the root the notice of December 5 and its milestone name
+    // the root the notice of December 5 and its milestone name, and the finalization the claims' milestone links
     assert.equal(events.find((e) => e.id === 'epoch-8-root').sources[0].ref, ROOT.ref);
+    assert.equal(events.find((e) => e.id === 'epoch-8-claims').sources[0].ref, FINALIZED.ref);
 
     // the newest notice, at the top, dated the day it was posted; its full text in the sn repo is named by that day
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md';

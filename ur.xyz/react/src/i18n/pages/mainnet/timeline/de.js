@@ -435,9 +435,9 @@ export default {
         },
         'epoch-8-claims': {
             title: 'Claims für die Epochen 7 und 8',
-            detail: 'Die Claims für die Epochen 7 und 8 öffnen, wenn der Root von Epoche 8 nach seiner Anfechtungsfrist von 14.400 Blöcken finalisiert ist, ab Block 9.664.847.',
+            detail: 'Die Claims für die Epochen 7 und 8 sind offen, seit der Root von Epoche 8 nach seiner Anfechtungsfrist von 14.400 Blöcken in Block 9.664.853 finalisiert wurde.',
             sources: [
-                'Block 9.664.847',
+                'Root finalisiert, Block 9.664.853',
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },

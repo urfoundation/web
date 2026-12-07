@@ -435,9 +435,9 @@ export default {
         },
         'epoch-8-claims': {
             title: 'Reclamaciones de las épocas 7 y 8',
-            detail: 'Las reclamaciones de las épocas 7 y 8 se abren cuando la raíz de la época 8 se finaliza tras su período de impugnación de 14.400 bloques, desde el bloque 9.664.847.',
+            detail: 'Las reclamaciones de las épocas 7 y 8 se abrieron cuando la raíz de la época 8 se finalizó tras su período de impugnación de 14.400 bloques, en el bloque 9.664.853.',
             sources: [
-                'Bloque 9.664.847',
+                'Raíz finalizada, bloque 9.664.853',
                 'El aviso completo en el repositorio sn',
             ],
         },

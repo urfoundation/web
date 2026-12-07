@@ -631,12 +631,12 @@
     },
     {
       "id": "epoch-8-claims",
-      "date": "2026-12-06T18:39:12Z",
-      "status": "scheduled",
+      "date": "2026-12-06T18:40:24Z",
+      "status": "done",
       "title": "Epoch 7 and 8 claims",
-      "detail": "Claims for epochs 7 and 8 open when epoch 8's root finalizes after its 14,400-block challenge period, from block 9,664,847.",
+      "detail": "Claims for epochs 7 and 8 opened when epoch 8's root finalized after its 14,400-block challenge period, at block 9,664,853.",
       "sources": [
-        { "label": "Block 9,664,847", "kind": "evm_block", "ref": "" },
+        { "label": "Root finalized, block 9,664,853", "kind": "evm_tx", "ref": "0x25bb1efd3a34620b4f28a422c5edcd9eecf1dcfab2fb3fa337b527f2f933f769" },
         { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md" }
       ]
     }

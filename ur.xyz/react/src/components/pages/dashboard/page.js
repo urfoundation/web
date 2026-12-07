@@ -318,7 +318,9 @@ UR.part(()=>{if(EP.n==null)return;const W=7*UR.DAY,eps=[];for(let n=Math.max(0,E
   html('#e-tl',eps.map(e=>`<div class="${e.state}"${e.state==='now'?` style="--p:${(EP.p*100).toFixed(1)}%"`:''}><span>${esc(UR.f(e.state==='now'?TX.epoch.shortNow:e.state==='sch'?TX.epoch.shortOn:TX.epoch.short,{n:e.n,date:e.state==='sch'?fmtD(e.start):''}))}</span></div>`).join(''));$('#e-tl').style.gridTemplateColumns=eps.map((e,i)=>e.n===0?'minmax(max-content,1.5fr)':e.state==='sch'?'minmax(max-content,4fr)':'7fr').join(' ')});
 // operator deposits by epoch, in α: set by hand where the stats feed and the history can't show them (epochs
 // paid late), otherwise the feed's figure for this epoch and the last, then the history's
-// (missing lists the epochs none of them has, so a total over them would be partial)
+// (missing lists the epochs none of them has, so a total over them would be partial). The chain's deposits
+// give links only: a run that found some of an epoch's deposits and not all would understate its amount
+const chainDeposits=n=>(S.EXTRA.chainDeposits||[]).filter(d=>d.epoch===n);
 const depositsBy=()=>{const X=S.EXTRA,D=X.deposits||{},DE=D.epochs||{},EV=X.epochs||{},out={},missing=[];if(EP.n==null||D.from==null)return{out,missing};
   for(let n=D.from;n<=EP.n;n++){const a=DE[n]??(n===EP.n?X.depositAlpha:n===EP.n-1?X.prevDepositAlpha??(EV[n]||{}).deposits:(EV[n]||{}).deposits);if(a!=null)out[n]=a;else missing.push(n)}
   return{out,missing}};
@@ -373,10 +375,12 @@ UR.part(()=>{const ok=EP.n!=null;need($('#d-tot'),ok);if(!need($('#d-tbl'),ok))r
     EV=X.epochs||{},v=x=>`${nf(Math.round(x))} α`,
     start=n=>(EV[n]||{}).start??(EV[n-1]||{}).end??(n===EP.n?EP.start:EP.start-(EP.n-n)*7*UR.DAY),
     end=n=>(EV[n]||{}).end??(EV[n+1]||{}).start??(n+1===EP.n?EP.start:start(n)+7*UR.DAY),
-    // each deposit's transaction on Bittensor, shortened like the wallets elsewhere on the page
+    // each deposit's transaction on Bittensor (set by hand, else read from the coordinator), shortened like the wallets
+    // elsewhere on the page; an epoch paid in more than one transaction lists each
     TXS=D.tx||{},short=h=>`${h.slice(0,6)}…${h.slice(-4)}`,
-    link=n=>{const h=TXS[n];if(!h)return'<span class="muted">—</span>';const sh=(D.shared||{})[n];
-      return`<a class="dtx" href="${esc(D.explorer+h)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(UR.f(TX.deposits.txAria,{n}))}"${sh?` title="${esc(UR.f(TX.deposits.txShared,{value:v(sh)}))}"`:''}>${esc(short(h))} ↗</a>`},
+    hashes=n=>TXS[n]?[TXS[n]]:[...new Set(chainDeposits(n).map(d=>d.tx))].filter(h=>/^0x[0-9a-f]{64}$/i.test(h)),
+    link=n=>{const hs=hashes(n);if(!hs.length)return'<span class="muted">—</span>';const sh=(D.shared||{})[n];
+      return hs.map(h=>`<a class="dtx" href="${esc(D.explorer+h)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(UR.f(TX.deposits.txAria,{n}))}"${sh?` title="${esc(UR.f(TX.deposits.txShared,{value:v(sh)}))}"`:''}>${esc(short(h))} ↗</a>`).join('<br>')},
     row=n=>`<tr${n===EP.n?' class="cur"':''}><td class="l">${n}</td><td class="l">${esc(UR.f(TX.time.days,{from:fmtD(start(n)),to:n===EP.n?TX.epoch.now:fmtD(end(n))}))}</td><td>${v(by[n])}</td><td>${link(n)}</td></tr>`;
   html('#d-tbl',`<thead><tr><th class="l">${esc(TX.epoch.tableEpoch)}</th><th class="l">${esc(TX.epoch.tableDates)}</th><th>${esc(TX.deposits.deposit)}</th><th>${esc(TX.deposits.tx)}</th></tr></thead><tbody>${ns.map(row).join('')}</tbody>`);
   html('#d-n',D.from!=null?esc(UR.f(TX.deposits.started,{n:D.from})):'');
@@ -384,7 +388,14 @@ UR.part(()=>{const ok=EP.n!=null;need($('#d-tot'),ok);if(!need($('#d-tbl'),ok))r
   if(!need($('#d-tot'),!missing.length))return;
   const tot=ns.reduce((s,n)=>s+by[n],0),cur=by[EP.n];
   set('#d-tot',nf(Math.round(tot)));
-  html('#d-split',cur>=.5?`<span>${UR.h(TX.deposits.thisEpoch,{value:`<b>${v(cur)}</b>`})}</span>`:'')});
+  // under it: this epoch's deposit, the contract deposits are locked in (linked, with no figure: what it holds grows past
+  // the deposits), and the epochs whose deposits went to providers instead, with their transactions
+  const ext=(href,aria,text)=>`<a class="dtx" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${text} ↗</a>`,
+    TP=D.toProviders,tp=TP&&TP.epochs&&TP.epochs.length===2?{from:TP.epochs[0],to:TP.epochs[1]}:null;
+  html('#d-split',[cur>=.5?UR.h(TX.deposits.thisEpoch,{value:`<b>${v(cur)}</b>`}):'',
+    D.lock?UR.h(TX.deposits.locked,{contract:ext(D.lock,TX.deposits.lockedAria,esc(TX.deposits.lockContract))}):'',
+    tp?`${esc(UR.f(TX.deposits.toProviders,{...tp,value:v(TP.alpha)}))} ${ext(D.explorer+TP.transfer,UR.f(TX.deposits.transferAria,tp),esc(TX.deposits.transfer))} · ${ext(D.explorer+TP.payout,TX.deposits.payoutAria,esc(TX.deposits.payout))}`:'']
+    .filter(Boolean).map(x=>`<span>${x}</span>`).join(''))});
 // reserve balance: its own period (7D / 30D / All); the reserve is daily and SN25 has no page-wide period
 {let RP=30;
   const rd=()=>{const r=UR.D.reserve,n=r.length,i0=r.findIndex(x=>x!=null),a=r[n-1],bi=RP?n-1-RP:-1,b=bi>=i0&&i0>=0?r[bi]:null;html('#r-d',a==null||i0<0?'':b!=null?`<b class="up">+${nf(Math.round(a-b))} α</b>${esc(UR.f(UR.pl(TX.reserve.inLastDays,RP),{count:RP}))}`:`<b class="up">+${nf(Math.round(a-r[i0]))} α</b>${esc(UR.f(TX.change.since,{date:fmtD(UR.dayT[i0])}))}`)};

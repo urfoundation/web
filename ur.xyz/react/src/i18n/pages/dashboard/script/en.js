@@ -259,6 +259,20 @@ export default {
         started: 'Deposits started with epoch {n}.',
         // under the all-time total ({value} is "3,000 α", in bold)
         thisEpoch: '{value} this epoch',
+        // under the all-time total: where deposits are locked ({contract} is a link, lockContract)
+        locked: 'Demand deposits locked in {contract}',
+        // the link inside it, to the contract's account on Taostats
+        lockContract: 'contract',
+        // that link's accessible name
+        lockedAria: 'The contract’s α on Taostats',
+        // under the all-time total: the two epochs whose deposits went to providers ({from} 7, {to} 8, {value} "6,000 α")
+        toProviders: 'Epochs {from} and {to} ({value}) went to providers instead of the contract, due to an error on our side.',
+        // links after it: the transfer, and the payout to providers, each on Bittensor
+        transfer: 'Transfer',
+        payout: 'Payout',
+        // their accessible names
+        transferAria: 'The transfer for epochs {from} and {to} on Bittensor',
+        payoutAria: 'The payout to providers on Bittensor',
     },
 
     conviction: {

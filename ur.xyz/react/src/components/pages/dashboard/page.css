@@ -619,3 +619,5 @@ section[data-tab="overview"] #o-big-leg{min-height:16px}
 :is(#p-pend,#d-split){display:flex;flex-direction:column;gap:10px;line-height:1.5;margin-top:6px}
 /* an epoch's dates stay on one line, on phones too */
 :is(#e-tbl,#d-tbl) td:nth-child(2){white-space:nowrap}
+/* the Total deposited card: its links and figures read like the Earned card's */
+#d-split a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}#d-split b{color:var(--ink);font-weight:500}

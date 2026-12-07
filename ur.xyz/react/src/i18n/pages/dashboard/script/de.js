@@ -178,6 +178,14 @@ export default {
         txShared: 'Eine Überweisung von {value} zahlte die Epochen 7 und 8',
         started: 'Die Einlagen begannen mit Epoche {n}.',
         thisEpoch: '{value} in dieser Epoche',
+        locked: 'Einlagen der Betreiber sind im {contract} gesperrt',
+        lockContract: 'Vertrag',
+        lockedAria: 'Das α des Vertrags auf Taostats',
+        toProviders: 'Die Epochen {from} und {to} ({value}) gingen durch einen Fehler auf unserer Seite an Provider statt in den Vertrag.',
+        transfer: 'Transfer',
+        payout: 'Auszahlung',
+        transferAria: 'Der Transfer für die Epochen {from} und {to} auf Bittensor',
+        payoutAria: 'Die Auszahlung an Provider auf Bittensor',
     },
 
     conviction: {

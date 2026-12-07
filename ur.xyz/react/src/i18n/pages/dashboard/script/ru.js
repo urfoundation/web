@@ -207,6 +207,14 @@ export default {
         txShared: 'Эпохи 7 и 8 оплачены одним переводом на {value}',
         started: 'Депозиты начались с эпохи {n}.',
         thisEpoch: '{value} в этой эпохе',
+        locked: 'Депозиты операторов заблокированы в {contract}',
+        lockContract: 'контракте',
+        lockedAria: 'α контракта на Taostats',
+        toProviders: 'Эпохи {from} и {to} ({value}) из-за ошибки с нашей стороны ушли провайдерам, а не в контракт.',
+        transfer: 'Перевод',
+        payout: 'Выплата',
+        transferAria: 'Перевод за эпохи {from} и {to} в Bittensor',
+        payoutAria: 'Выплата провайдерам в Bittensor',
     },
 
     conviction: {

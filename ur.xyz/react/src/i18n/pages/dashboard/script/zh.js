@@ -222,6 +222,14 @@ export default {
         txShared: "周期 7 和 8 通过一笔 {value} 的转账支付",
         started: "存款从周期 {n} 开始。",
         thisEpoch: "本周期 {value}",
+        locked: "运营方存款锁定在{contract}中",
+        lockContract: "合约",
+        lockedAria: "该合约在 Taostats 上的 α",
+        toProviders: "由于我们这边的失误，第 {from} 和 {to} 周期（{value}）支付给了提供者，而没有进入合约。",
+        transfer: "转账",
+        payout: "支付",
+        transferAria: "第 {from} 和 {to} 周期在 Bittensor 上的转账",
+        payoutAria: "在 Bittensor 上向提供者的支付",
     },
 
     conviction: {

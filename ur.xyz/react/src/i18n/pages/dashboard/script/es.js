@@ -227,6 +227,14 @@ export default {
         txShared: "Una transferencia de {value} pagó las épocas 7 y 8",
         started: "Los depósitos empezaron con la época {n}.",
         thisEpoch: "{value} en esta época",
+        locked: "Depósitos de los operadores bloqueados en el {contract}",
+        lockContract: "contrato",
+        lockedAria: "El α del contrato en Taostats",
+        toProviders: "Las épocas {from} y {to} ({value}) fueron a los proveedores en lugar del contrato, por un error de nuestra parte.",
+        transfer: "Transferencia",
+        payout: "Pago",
+        transferAria: "La transferencia de las épocas {from} y {to} en Bittensor",
+        payoutAria: "El pago a los proveedores en Bittensor",
     },
 
     conviction: {

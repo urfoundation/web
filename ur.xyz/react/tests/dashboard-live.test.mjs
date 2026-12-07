@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { CHAIN_READS, DEPOSITS, assembleLive, buildHistory, buildLive, epochClock, grafana, liveReads, providersEarned } from '../src/lib/dashboardData.js';
 import { EPOCH_ZERO_START_MS } from '../src/lib/epoch.js';
+import { COORDINATOR, CONVICTION_TOPIC, DEPOSIT_TOPIC, LOCK_ACCOUNT, decodeDepositLog, readDeposits } from '../src/lib/deposits.js';
 import { COUNTRIES, grafanaPanel, grafanaStats } from './dashboard-fixture.mjs';
 
 const history = JSON.parse(readFileSync(new URL('../public/dashboard/history.json', import.meta.url), 'utf8'));
@@ -217,7 +218,7 @@ test('operator deposits: set by hand only from the first epoch, each with a tran
         assert.ok(+n >= DEPOSITS.from, `epoch ${n} is before deposits started`);
         assert.ok(a > 0 && a <= 3000, `epoch ${n}: ${a} α is outside the 3,000 α cap`);
     }
-    assert.match(DEPOSITS.explorer, /^https:\/\/[^/]+\/tx\/$/);
+    assert.match(DEPOSITS.explorer, /^https:\/\/[^?#\s]+\/tx\/$/);
     for (const [n, h] of Object.entries(DEPOSITS.tx)) assert.match(h, /^0x[0-9a-f]{64}$/, `epoch ${n}'s transaction`);
     // a transaction shared by epochs carries their total, and every epoch sharing it links the same one
     for (const [n, total] of Object.entries(DEPOSITS.shared || {})) {
@@ -230,4 +231,94 @@ test('operator deposits: set by hand only from the first epoch, each with a tran
 test('the page gets the operator deposits with the live data, even with nothing answered', () => {
     const S = assembleLive({}, { history, now: Date.parse(`${history.end}T12:00:00Z`) + DAY });
     assert.deepEqual(S.EXTRA.deposits, DEPOSITS);
+});
+
+// epoch 9's deposit as the coordinator logged it (block 9,650,468, read from the archive node 2026-12-07)
+const EPOCH9_LOG = {
+    address: COORDINATOR, blockNumber: '0x934124', removed: false,
+    transactionHash: '0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf',
+    topics: [DEPOSIT_TOPIC, `0x${'1'.padStart(64, '0')}`, `0x${'9'.padStart(64, '0')}`, '0x000000000000000000000000672b0dd503c5066ab2e3fb41b84fc818e646c21b'],
+    data: '0x000000000000000000000000000000000000000000000000000002ba7def30006b188830b47e3b7dbfafc2839d7e1f460125115c9fbded053fa46293c79130a20000000000000000000000000000000000000000000000000000000000000000',
+};
+
+test("a coordinator log: the operator's deposit or conviction, its epoch, α and transaction; anything else is not one", () => {
+    assert.deepEqual(decodeDepositLog(EPOCH9_LOG), { nonce: 0, kind: 'deposit', epoch: 9, alpha: 3000, block: 9650468, tx: EPOCH9_LOG.transactionHash });
+    assert.equal(decodeDepositLog({ ...EPOCH9_LOG, topics: [CONVICTION_TOPIC, ...EPOCH9_LOG.topics.slice(1)] }).kind, 'conviction');
+    assert.equal(decodeDepositLog(EPOCH9_LOG, 2), null, 'another operator');
+    assert.equal(decodeDepositLog({ ...EPOCH9_LOG, address: '0x134a70cbe45ea14324536feca4d6f08fddee9245' }), null, 'another contract');
+    assert.equal(decodeDepositLog({ ...EPOCH9_LOG, removed: true }), null, 'a log a reorg removed');
+    assert.equal(decodeDepositLog({ ...EPOCH9_LOG, topics: ['0x' + 'ab'.repeat(32), ...EPOCH9_LOG.topics.slice(1)] }), null, 'another event');
+});
+
+// a chain whose coordinator has two calls by the operator: the epoch 9 deposit at block 1,000 and a conviction add at
+// 1,500 (each next to a transaction to another contract), its newest block 4,096; `fail` makes reads past a block fail
+function fakeChain({ fail = Infinity } = {}) {
+    const calls = [];
+    const nonceAt = (b) => (b >= 1500 ? 2 : b >= 1000 ? 1 : 0);
+    const other = { hash: '0x' + '11'.repeat(32), to: '0x' + '22'.repeat(20) };
+    const blocks = {
+        1000: [other, { hash: '0x' + 'aa'.repeat(32), to: COORDINATOR.toUpperCase().replace('0X', '0x') }],
+        1500: [{ hash: '0x' + 'bb'.repeat(32), to: COORDINATOR }, other],
+    };
+    const receipts = {
+        ['0x' + 'aa'.repeat(32)]: { status: '0x1', logs: [{ ...EPOCH9_LOG, blockNumber: '0x3e8', transactionHash: '0x' + 'aa'.repeat(32) }] },
+        ['0x' + 'bb'.repeat(32)]: { status: '0x1', logs: [{ ...EPOCH9_LOG, blockNumber: '0x5dc', transactionHash: '0x' + 'bb'.repeat(32), topics: [CONVICTION_TOPIC, ...EPOCH9_LOG.topics.slice(1)], data: EPOCH9_LOG.data.slice(0, -1) + '1' }] },
+        [other.hash]: { status: '0x1', logs: [] },
+    };
+    const answer = ({ method, params }) => {
+        calls.push(method);
+        if (method === 'eth_blockNumber') return '0x1000';
+        const b = method === 'eth_call' || method === 'eth_getBlockByNumber' ? Number(params[method === 'eth_call' ? 1 : 0]) : null;
+        if (b != null && b > fail) return { error: { message: 'header not found' } };
+        if (method === 'eth_call') return `0x${nonceAt(b).toString(16).padStart(64, '0')}`;
+        if (method === 'eth_getBlockByNumber') return { transactions: blocks[b] || [] };
+        if (method === 'eth_getTransactionReceipt') return receipts[params[0]];
+        return { error: { message: 'unknown' } };
+    };
+    const fetchImpl = async (url, init) => {
+        const body = JSON.parse(init.body);
+        return new Response(JSON.stringify(body.map((req) => {
+            const r = answer(req);
+            return r && r.error ? { jsonrpc: '2.0', id: req.id, error: r.error } : { jsonrpc: '2.0', id: req.id, result: r };
+        })), { status: 200 });
+    };
+    return { calls, fetchImpl };
+}
+
+async function withFetch(fetchImpl, fn) {
+    const real = globalThis.fetch;
+    globalThis.fetch = fetchImpl;
+    try { return await fn(); } finally { globalThis.fetch = real; }
+}
+
+test("deposits on chain: each of the operator's calls is found in its block, and one found before isn't searched again", async () => {
+    const chain = fakeChain();
+    const got = await withFetch(chain.fetchImpl, () => readDeposits({ from: 0, endpoints: ['http://chain'] }));
+    assert.deepEqual(got.map(({ nonce, kind, epoch, alpha, block }) => ({ nonce, kind, epoch, alpha, block })), [
+        { nonce: 0, kind: 'deposit', epoch: 9, alpha: 3000, block: 1000 },
+        { nonce: 1, kind: 'conviction', epoch: 9, alpha: 3000, block: 1500 },
+    ]);
+    assert.equal(got[0].tx, '0x' + 'aa'.repeat(32));
+    const again = fakeChain();
+    const kept = await withFetch(again.fetchImpl, () => readDeposits({ known: got.slice(0, 1), from: 0, endpoints: ['http://chain'] }));
+    assert.deepEqual(kept, got);
+    assert.ok(again.calls.filter((m) => m === 'eth_call').length < chain.calls.filter((m) => m === 'eth_call').length, 'call 0 is not searched for again');
+});
+
+test('deposits on chain: a read that fails keeps what was found, and the page gets only the deposits, by epoch', async () => {
+    const chain = fakeChain({ fail: 1200 });
+    const known = [{ nonce: 0, kind: 'deposit', epoch: 9, alpha: 3000, block: 1000, tx: '0x' + 'aa'.repeat(32) }];
+    const got = await withFetch(chain.fetchImpl, () => readDeposits({ known, from: 0, endpoints: ['http://chain'], retryMs: 0 }));
+    assert.deepEqual(got, known);
+    const S = assembleLive({}, { history: { ...history, deposits: [...known, { nonce: 1, kind: 'conviction', epoch: 9, alpha: 5, block: 1500, tx: '0x' + 'bb'.repeat(32) }] }, now: Date.parse(`${history.end}T12:00:00Z`) + DAY });
+    assert.deepEqual(S.EXTRA.chainDeposits, [{ epoch: 9, alpha: 3000, tx: '0x' + 'aa'.repeat(32) }]);
+});
+
+test("epochs 7 and 8: their proof links are transactions, and the lock's link opens the contract's account", () => {
+    const P = DEPOSITS.toProviders;
+    assert.deepEqual(P.epochs, [7, 8]);
+    assert.equal(P.alpha, P.epochs.reduce((s, n) => s + DEPOSITS.epochs[n], 0));
+    for (const h of [P.transfer, P.payout]) assert.match(h, /^0x[0-9a-f]{64}$/);
+    assert.equal(P.transfer, DEPOSITS.tx[7]);
+    assert.ok(DEPOSITS.lock.endsWith(`/account/${LOCK_ACCOUNT}`));
 });

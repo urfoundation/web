@@ -211,6 +211,14 @@ export default {
         txShared: "دُفعت الحقبتان 7 و8 بتحويل واحد قدره {value}",
         started: "بدأت الإيداعات مع الحقبة {n}.",
         thisEpoch: "{value} في هذه الحقبة",
+        locked: "إيداعات المشغّلين مقفلة في {contract}",
+        lockContract: "العقد",
+        lockedAria: "ألفا العقد على Taostats",
+        toProviders: "ذهبت الحقبتان {from} و{to} ({value}) إلى المزوّدين بدلًا من العقد، بسبب خطأ من جانبنا.",
+        transfer: "التحويل",
+        payout: "الدفع",
+        transferAria: "تحويل الحقبتين {from} و{to} على Bittensor",
+        payoutAria: "الدفع إلى المزوّدين على Bittensor",
     },
 
     conviction: {

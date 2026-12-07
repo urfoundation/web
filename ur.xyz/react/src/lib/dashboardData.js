@@ -28,6 +28,7 @@
  */
 import { FINNEY_ARCHIVE, FINNEY_RPC, readEmissionAt, readReserve, readReserveAt } from './subtensor.js';
 import { readConviction } from './conviction.js';
+import { readDeposits } from './deposits.js';
 import {
     BLOCK_SECONDS, EPOCH_BLOCKS, EPOCH_ONE_START_BLOCK, EPOCH_ONE_START_MS, EPOCH_ZERO_START_BLOCK, EPOCH_ZERO_START_MS,
     LATEST_ANCHOR_BLOCK, LATEST_ANCHOR_MS, epochStartBlock,
@@ -86,8 +87,8 @@ export const PAYOUTS = {
  * Epochs 7 and 8 were paid late, on 30 Nov, so the stats feed and the history don't show them; they are set here from
  * the sn notice of 5 Dec 2026. Later epochs take the stats feed's demand_deposits_alpha.
  * tx: each epoch's deposit transaction on Bittensor EVM (from the notice, checked on chain 2026-12-06). Epochs 7 and 8
- * went in one transfer of 6,000 α to the settlement vault; epoch 9's is the deposit call on the coordinator. The
- * stats feed has no transaction, so a later epoch's row has no link until one is added here or read from chain.
+ * went in one transfer of 6,000 α to the settlement vault, outside the coordinator; from epoch 9 the daily history
+ * reads each deposit on the coordinator and its transaction from the chain (deposits.js), and a hash set here wins.
  */
 export const DEPOSITS = {
     from: 7,
@@ -99,7 +100,16 @@ export const DEPOSITS = {
     },
     // epochs whose deposits share one transaction: the link's tooltip says so
     shared: { 7: 6000, 8: 6000 },
-    explorer: 'https://evm.taostats.io/tx/',
+    // the contract deposits are locked in (deposits.js LOCK), linked where its α can be seen
+    lock: 'https://taostats.io/account/5GLxFKwdQ5oSMA1UVJFPtNHXQyJFqnqiEsX6mF8JRaKUoMJe',
+    // epochs 7 and 8 went to providers instead of the contract (an error on our side, Lemz 2026-12-07): the 6,000 α
+    // transfer to the payout vault, and the epoch 8 root that paid it out (block 9,650,447, checked on chain 2026-12-06)
+    toProviders: {
+        epochs: [7, 8], alpha: 6000,
+        transfer: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22',
+        payout: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380',
+    },
+    explorer: 'https://taostats.io/evm/tx/',
 };
 
 /**
@@ -438,6 +448,9 @@ export async function buildHistory({ g = grafana(), prev = null, now = Date.now(
                 else log(`epoch ${k} providers: not read`);
             }
         } catch (e) { log(`reserve history: ${e.message}`); }
+        // the operator's deposits on the coordinator, each with its transaction (read once, then kept)
+        h.deposits = await readDeposits({ known: h.deposits || [], endpoints: archive, log });
+        log(`deposits: ${h.deposits.length} on chain`);
     }
     return finish();
 
@@ -581,6 +594,8 @@ export function assembleLive(answers = {}, { history = null, now = Date.now(), p
             epochs,
             payouts: PAYOUTS,
             deposits: DEPOSITS,
+            // the deposits the daily history read from the coordinator: { epoch, alpha, tx }
+            chainDeposits: (hist.deposits || []).filter((d) => d.kind === 'deposit').map(({ epoch, alpha, tx }) => ({ epoch, alpha, tx })),
             conviction: answers.conviction || null,
         },
         HISTORY: { end: hist.end, updated: hist.updated, rebuilt: !!answers.history && answers.history !== history },

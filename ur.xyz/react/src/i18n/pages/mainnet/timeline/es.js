@@ -333,9 +333,10 @@ export default {
         },
         'epoch-8-late-binding': {
             title: 'Las vinculaciones del Top 200 que lleguen hasta el 29 de noviembre cuentan para la época 8',
-            detail: 'El documento de autoridad de runtime de flotas para el runtime 497 se publicó el 27 de noviembre hacia las 20:40 UTC, después de que la época 8 empezara en el bloque 9.600.028, así que ninguna flota pudo vincularse a tiempo. Por única vez y solo para la época 8, una vinculación firmada desde la época 9 que entra en los bloques 9.600.028 a 9.615.060 cuenta para la época 8 desde el bloque en el que entra. El bloque 9.615.061 se espera el 29 de noviembre a las 20:40 UTC o un poco después, nunca antes, y una vinculación que entra en él o después espera a la época 9. Un dispositivo vinculado dentro de la ventana cuenta desde entonces en la puntuación de su flota y, como cualquier dispositivo vinculado, sale del pool de proveedores de la época 8. Entra en vigor con las versiones del validador y del servidor que la incluyen.',
+            detail: 'El documento de autoridad de runtime de flotas para el runtime 497 se publicó el 27 de noviembre hacia las 20:40 UTC, después de que la época 8 empezara en el bloque 9.600.028, así que ninguna flota pudo vincularse a tiempo. Por única vez y solo para la época 8, una vinculación firmada desde la época 9 que entra en los bloques 9.600.028 a 9.615.060 cuenta para la época 8 desde el bloque en el que entra. El bloque 9.615.061 se espera el 29 de noviembre a las 20:40 UTC o un poco después, nunca antes, y una vinculación que entra en él o después espera a la época 9. La versión del validador que incluye la ventana entró en funcionamiento el 30 de noviembre, en el bloque 9.617.575, más tarde de lo previsto, así que un dispositivo vinculado dentro de la ventana conserva su parte del pool de la época 8 por su trabajo anterior a ese bloque, y desde ese bloque cuenta para la puntuación de su flota. El pago de la época 8 lo aplica.',
             sources: [
                 'El aviso completo en el repositorio sn',
+                'El aviso del 7 de diciembre en el repositorio sn',
             ],
         },
         'epoch-7-root-missed': {
@@ -343,6 +344,14 @@ export default {
             detail: 'La época 7 se cerró en el bloque 9.600.031, captando 175,65 α, pero su raíz de pagos no se registró antes del bloque 9.601.228, el final de su ventana. Su financiación permanece en la bóveda v2 y se paga a partir del propio uso de la época 7 en la raíz de la época 8.',
             sources: [
                 'Cierre de la época 7',
+            ],
+        },
+        'epoch-8-late-binding-validator-release': {
+            title: 'Validador de vinculación tardía activo',
+            detail: 'La versión del validador de SN25 que incluye la ventana de vinculación tardía de la época 8 entró en funcionamiento en el bloque 9.617.575, el primer bloque en su arranque o después, más tarde de lo previsto. Un dispositivo vinculado dentro de la ventana conserva su parte del pool de la época 8 por el tráfico de sus contratos cerrados antes de este bloque, y desde este bloque cuenta para la puntuación de su flota. El pago de la época 8 lo aplica.',
+            sources: [
+                'Bloque 9.617.575',
+                'El aviso completo en el repositorio sn',
             ],
         },
         'epoch-8-zero-price': {
@@ -426,9 +435,9 @@ export default {
         },
         'epoch-8-claims': {
             title: 'Reclamaciones de las épocas 7 y 8',
-            detail: 'Las reclamaciones de las épocas 7 y 8 se abren cuando la raíz de la época 8 se finaliza tras su período de impugnación de 14.400 bloques, desde el bloque 9.664.847.',
+            detail: 'Las reclamaciones de las épocas 7 y 8 se abrieron cuando la raíz de la época 8 se finalizó tras su período de impugnación de 14.400 bloques, en el bloque 9.664.853.',
             sources: [
-                'Bloque 9.664.847',
+                'Raíz finalizada, bloque 9.664.853',
                 'El aviso completo en el repositorio sn',
             ],
         },

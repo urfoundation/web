@@ -3,6 +3,15 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept de <key> ...` from react/.
 export default {
     notices: {
+        'notice-epoch-8-late-binding-release': {
+            title: 'Ein im Zeitfenster von Epoche 8 gebundenes Gerät behielt seinen Pool-Anteil, bis das Release des Validators in Block 9.617.575 live ging. Die Auszahlung von Epoche 8 wendet das an.',
+            paragraphs: [
+                'Das Release des SN25-Validators, das das Zeitfenster für späte Bindungen von Epoche 8 enthält, ging am 30. November um 05:02 UTC in Block 9.617.575 live, dem ersten Block zum oder nach dem Zeitpunkt seines Starts. Es kam später als geplant, und die Verzögerung lag bei uns. Der Validator bewertet die Arbeit, die er misst, sobald sein Release live ist. Deshalb zählte ein im Zeitfenster gebundenes Gerät erst ab diesem Block zum Score seiner Flotte.',
+                'Die Mitteilung vom 27. November sagte, dass ein im Zeitfenster gebundenes Gerät den Provider-Pool für die ganze Epoche 8 verlässt. Mit dem verspäteten Release hätte es bis dahin also weder im Pool noch über den Score seiner Flotte etwas verdient. Stattdessen behielt es seinen Pool-Anteil in Epoche 8 für den Verkehr seiner Verträge, die vor Block 9.617.575 abgeschlossen wurden, und ab diesem Block zählt seine Arbeit zum Score seiner Flotte und bringt keinen Pool-Anteil. Alle anderen Geräte und alle anderen Epochen bleiben unverändert.',
+                'Die Auszahlung von Epoche 8 wurde nach dieser Regel erstellt und geprüft. Ihr Root, am 4. Dezember um 18:39 UTC festgeschrieben ({root}), wurde um 18:44 UTC in Block 9.650.471 vom Validator genehmigt ({approved}) und am 6. Dezember um 18:40 UTC in Block 9.664.853 finalisiert ({finalized}). Die Claims für die Epochen 7 und 8 sind offen, und du musst nichts tun.',
+            ],
+            link: 'Die vollständige Mitteilung lesen',
+        },
         'notice-epochs-7-9-payouts': {
             title: 'Der Root von Epoche 8 zahlt die Epochen 7 und 8 aus, mit der Entschädigung. Die Claims öffnen um den 6. Dezember, und die Nachfrage-Einlage für Epoche 9 ist eingegangen.',
             paragraphs: [
@@ -47,6 +56,7 @@ export default {
                 'Einmalig und nur für Epoche 8 zählt eine Bindung, die ab Epoche 9 signiert ist und in einem Block von 9.600.028 bis 9.615.060 landet, auch für Epoche 8, ab dem Block, in dem sie landet. Block 9.615.061 wird am 29. November gegen 20:40 UTC erwartet, nicht früher. Eine Bindung, die in diesem Block oder später landet, wartet auf Epoche 9, wie es die normale Regel vorsieht.',
                 'Ein im Zeitfenster gebundenes Gerät zählt ab dem Block, in dem seine Bindung landet, zum Score seiner Flotte. Wie jedes gebundene Gerät verlässt es den Provider-Pool für die ganze Epoche 8. Wäge das also ab, bevor du ein Gerät bindest, das im Pool gut verdient. Bindungen von vor Epoche 8 und alle anderen Epochen bleiben unverändert.',
                 'Die Ausnahme gilt mit den Releases des SN25-Validators und des Servers des Netzbetreibers, die sie enthalten, und Arbeit, die der Validator davor gemessen hat, behält ihren Score. Um das Zeitfenster zu nutzen, binde vor Block 9.615.061 mit --valid_from_epoch 9.',
+                'Update, 7. Dezember: Das Release des Validators, das das Zeitfenster enthält, ging am 30. November um 05:02 UTC in Block 9.617.575 live, später als geplant. Ein im Zeitfenster gebundenes Gerät behielt deshalb seinen Pool-Anteil in Epoche 8 für seine Arbeit vor diesem Block, und ab diesem Block zählt seine Arbeit zum Score seiner Flotte. Die Auszahlung von Epoche 8 wendet das an, und die Mitteilung vom 7. Dezember nennt die Einzelheiten.',
             ],
             link: 'Die vollständige Mitteilung lesen',
         },

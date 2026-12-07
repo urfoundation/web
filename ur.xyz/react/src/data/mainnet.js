@@ -309,6 +309,7 @@ const NOTICES = [
             'Once, for epoch 8 only, a binding signed to start at epoch 9 that lands in any block from 9,600,028 through 9,615,060 counts for epoch 8 as well, from the block it lands in. Block 9,615,061 is due on November 29 at about 20:40 UTC, and no earlier. A binding that lands in it or later waits for epoch 9, as the normal rule says.',
             "A device bound in the window counts in its fleet's head score from the block it lands in. Like any bound device, it leaves the provider pool for all of epoch 8, so weigh that before binding a device that earns well in the pool. Bindings made before epoch 8, and every other epoch, are unchanged.",
             "It takes effect with the SN25 validator and the network operator's server releases that carry it, and work the validator measured before then keeps its score. To use the window, bind before block 9,615,061 with --valid_from_epoch 9.",
+            "Update, December 7: the validator release that carries the window went live at block 9,617,575 on November 30 at 05:02 UTC, later than we planned. So a device bound in the window kept its epoch 8 pool share for its work before that block, and its fleet's head score counts from that block on. Epoch 8's payout applies it, and the notice of December 7 has the details.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-27-epoch-8-late-binding.md' },
     },
@@ -426,6 +427,23 @@ const NOTICES = [
             ],
         },
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md' },
+    },
+    {
+        id: 'notice-epoch-8-late-binding-release',
+        date: 'December 7, 2026',
+        title: "A device bound in the epoch 8 window kept its pool share until the validator release went live, at block 9,617,575. Epoch 8's payout applies it.",
+        paragraphs: [
+            "The SN25 validator release that carries the epoch 8 late-binding window went live at block 9,617,575 on November 30 at 05:02 UTC, the first block at or after the moment it started. It was later than we planned, and the delay was on our side. The validator scores the work it measures once its release is live, so a device bound in the window counted toward its fleet's head score only from that block.",
+            "The notice of November 27 said that a device bound in the window would leave the provider pool for all of epoch 8, so with the release late it would have earned in neither tier until then. Instead, it kept its epoch 8 pool share for the traffic of its contracts that closed before block 9,617,575, and from that block on its fleet's head score counts its work, which earns no pool share. Every other device and every other epoch is unchanged.",
+            "Epoch 8's payout was built and checked with this rule. Its root, committed on December 4 at 18:39 UTC ({root}), was approved by the validator at 18:44 UTC, at block 9,650,471 ({approved}), and finalized on December 6 at 18:40 UTC, at block 9,664,853 ({finalized}). Claims for epochs 7 and 8 are open, and there is nothing you need to do.",
+        ],
+        // the transactions the paragraphs name: epoch 8's root, the validator's approval of it and its finalization
+        links: {
+            root: { kind: 'evm_tx', ref: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380' },
+            approved: { kind: 'evm_tx', ref: '0x6ca55de803c4427f03fd75abf9bd7f9fb9bb1c1063d7d97db40d1cf5a185fa6d' },
+            finalized: { kind: 'evm_tx', ref: '0x25bb1efd3a34620b4f28a422c5edcd9eecf1dcfab2fb3fa337b527f2f933f769' },
+        },
+        link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md' },
     },
 ];
 

@@ -493,11 +493,12 @@
     {
       "id": "epoch-8-late-binding",
       "date": "2026-11-27T18:33:24Z/2026-11-29T20:40:00Z",
-      "status": "in_progress",
+      "status": "done",
       "title": "Top 200 bindings that land by November 29 count for epoch 8",
-      "detail": "The fleet runtime authority document for runtime 497 was published on November 27 at about 20:40 UTC, after epoch 8 began at block 9,600,028, so no fleet could bind in time for it. Once, for epoch 8 only, a binding signed from epoch 9 that lands in blocks 9,600,028 to 9,615,060 counts for epoch 8 from the block it lands in. Block 9,615,061 is due on November 29 at 20:40 UTC or a little later, never earlier, and a binding that lands in it or later waits for epoch 9. A device bound in the window counts in its fleet's head score from then, and it leaves the epoch 8 provider pool like any bound device. It takes effect with the validator and server releases that carry it.",
+      "detail": "The fleet runtime authority document for runtime 497 was published on November 27 at about 20:40 UTC, after epoch 8 began at block 9,600,028, so no fleet could bind in time for it. Once, for epoch 8 only, a binding signed from epoch 9 that lands in blocks 9,600,028 to 9,615,060 counts for epoch 8 from the block it lands in. Block 9,615,061 is due on November 29 at 20:40 UTC or a little later, never earlier, and a binding that lands in it or later waits for epoch 9. The validator release that carries the window went live at block 9,617,575 on November 30, later than planned, so a device bound in the window keeps its epoch 8 pool share for its work before that block, and its fleet's head score counts from that block on. Epoch 8's payout applies it.",
       "sources": [
-        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-27-epoch-8-late-binding.md" }
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-27-epoch-8-late-binding.md" },
+        { "label": "The notice of December 7 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md" }
       ]
     },
     {
@@ -508,6 +509,17 @@
       "detail": "Epoch 7 closed at block 9,600,031, capturing 175.65 α, but its payout root was not committed by block 9,601,228, the end of its window. Its funding stays in the v2 vault and is paid from epoch 7's own usage in epoch 8's root.",
       "sources": [
         { "label": "Epoch 7's close", "kind": "evm_tx", "ref": "0xd05d720c28e16f8425ee951cef825ae9a82846feb38897ff992545c9479e9424" }
+      ]
+    },
+    {
+      "id": "epoch-8-late-binding-validator-release",
+      "date": "2026-11-30T05:02:48Z",
+      "status": "done",
+      "title": "Late-binding validator live",
+      "detail": "The SN25 validator release that carries the epoch 8 late-binding window went live at block 9,617,575, the first block at or after it started, later than planned. A device bound in the window keeps its epoch 8 pool share for the traffic of its contracts that closed before this block, and its fleet's head score counts from this block on. Epoch 8's payout applies it.",
+      "sources": [
+        { "label": "Block 9,617,575", "kind": "evm_block", "ref": "9617575" },
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md" }
       ]
     },
     {

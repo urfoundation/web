@@ -909,7 +909,8 @@ test('extenders reached only over WebRTC: a milestone and a notice as the next s
 });
 
 test('the notices at the top run newest first, by the day each was posted', () => {
-    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): the demand deposits and payouts of epochs
+    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): the epoch 8 late-binding window's
+    // validator release and a window device's pool share, of December 7, then the demand deposits and payouts of epochs
     // 7 to 9, of December 5, then epoch 7's missed root and epoch 8 at
     // zero price as a bridge, of December 1, then Top 200 bindings that land by November
     // 29 counting for epoch 8, of November 27, then proxy slots counting like any other provider again, of
@@ -920,6 +921,7 @@ test('the notices at the top run newest first, by the day each was posted', () =
     // other way round, so this order is the sort's. The notice of November 19, that a proxy slot showed no unit,
     // came off the top when it was withdrawn on November 21; its milestone keeps the record
     assert.deepEqual(mainnetNotices.map((n) => [n.id, n.date]), [
+        ['notice-epoch-8-late-binding-release', 'December 7, 2026'],
         ['notice-epochs-7-9-payouts', 'December 5, 2026'],
         ['notice-epoch-7-root-epoch-8-zero-price', 'December 1, 2026'],
         ['notice-epoch-8-late-binding', 'November 27, 2026'],
@@ -1191,9 +1193,9 @@ test('proxy slots count like any other provider again: a milestone and a notice,
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-proxy-slots-count-again');
     assert.ok(notice, 'the notice is listed');
-    // posted the day of the milestone, below the notices of December 5, December 1 and November 27, and the full text
-    // in the sn repo is named by that day
-    assert.equal(mainnetNotices[3], notice);
+    // posted the day of the milestone, below the notices of December 7, December 5, December 1 and November 27, and the
+    // full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[4], notice);
     assert.equal(notice.date, 'November 21, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 21));
     assert.equal(notice.title, 'Proxy slots count like any other provider again.');
@@ -1251,7 +1253,8 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
     // 9,600,763 at 21:00:24 UTC, so it comes no earlier than 20:40:00 UTC
     const milestone = events.find((e) => e.id === 'epoch-8-late-binding');
     assert.ok(milestone, 'the milestone is listed');
-    assert.equal(milestone.status, 'in_progress');
+    // done: the window closed on November 29, and epoch 8's payout applies it (the notice of December 7)
+    assert.equal(milestone.status, 'done');
     assert.equal(milestone.approximate, undefined);
     assert.equal(milestone.key, undefined);
     assert.equal(milestone.date, '2026-11-27T18:33:24Z/2026-11-29T20:40:00Z');
@@ -1263,23 +1266,31 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
     assert.equal(ids.indexOf(milestone.id), ids.indexOf('measured-cohort-rotates-epoch-8') + 1);
     assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('epoch-7-root-missed'));
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-27-epoch-8-late-binding.md';
-    assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
+    const update = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md';
+    assert.deepEqual(milestone.sources, [
+        { label: 'The full notice in the sn repo', kind: 'doc', ref: fullText },
+        { label: 'The notice of December 7 in the sn repo', kind: 'doc', ref: update },
+    ]);
     assert.equal(milestone.title, 'Top 200 bindings that land by November 29 count for epoch 8');
     assert.ok(milestone.detail.startsWith('The fleet runtime authority document for runtime 497 was published on November 27 at about 20:40 UTC, after epoch 8 began at block 9,600,028, so no fleet could bind in time for it. '));
     assert.match(milestone.detail, / Once, for epoch 8 only, a binding signed from epoch 9 that lands in blocks 9,600,028 to 9,615,060 counts for epoch 8 from the block it lands in\. Block 9,615,061 is due on November 29 at 20:40 UTC or a little later, never earlier, and a binding that lands in it or later waits for epoch 9\. /);
-    // a device earns in one tier at a time: bound at epoch 8's last boundary, it is out of epoch 8's pool
-    assert.match(milestone.detail, / it leaves the epoch 8 provider pool like any bound device\. It takes effect with the validator and server releases that carry it\.$/);
+    // owner 2026-11-29, "credit pool share until release": the validator release went live after the window closed, so
+    // a window device keeps its epoch 8 pool share for its work before that block, and its head score counts from it
+    assert.match(milestone.detail, / The validator release that carries the window went live at block 9,617,575 on November 30, later than planned, so a device bound in the window keeps its epoch 8 pool share for its work before that block, and its fleet's head score counts from that block on\. Epoch 8's payout applies it\.$/);
+    assert.doesNotMatch(milestone.detail, /leaves the epoch 8 provider pool/);
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding');
     assert.ok(notice, 'the notice is listed');
-    // below the notices of December 5 and December 1: posted the day the window opened, and the full text in the sn
-    // repo is named by that day
-    assert.equal(mainnetNotices[2], notice);
+    // below the notices of December 7, December 5 and December 1: posted the day the window opened, and the full text
+    // in the sn repo is named by that day
+    assert.equal(mainnetNotices[3], notice);
     assert.equal(notice.date, 'November 27, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 27));
     assert.equal(notice.title, 'Top 200 bindings that land by November 29 count for epoch 8.');
-    assert.equal(notice.paragraphs.length, 4);
-    const [why, window, pool, when] = notice.paragraphs;
+    // as posted, then its update of December 7, which replaces the pool paragraph and names the release's block
+    assert.equal(notice.paragraphs.length, 5);
+    const [why, window, pool, when, december7] = notice.paragraphs;
+    assert.equal(december7, "Update, December 7: the validator release that carries the window went live at block 9,617,575 on November 30 at 05:02 UTC, later than we planned. So a device bound in the window kept its epoch 8 pool share for its work before that block, and its fleet's head score counts from that block on. Epoch 8's payout applies it, and the notice of December 7 has the details.");
     assert.match(why, /^The fleet runtime authority document for runtime 497 was published on November 27 at about 20:40 UTC, after epoch 8 began at block 9,600,028, /);
     assert.match(window, /^Once, for epoch 8 only, a binding signed to start at epoch 9 that lands in any block from 9,600,028 through 9,615,060 counts for epoch 8 as well, from the block it lands in\. Block 9,615,061 /);
     assert.match(pool, / it leaves the provider pool for all of epoch 8, /);
@@ -1314,11 +1325,12 @@ test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridg
         { label: 'The signed price sheet', kind: 'doc', ref: 'https://ur.xyz/price.yml' },
         { label: 'The full notice in the sn repo', kind: 'doc', ref: fullText },
     ]);
-    // in date order, in epoch 8: after the late-binding window, before capture the flag's postponement of the same day
-    // and the compensation's milestones of December 2 and 3
+    // in date order, in epoch 8: after the late-binding window and its validator release of November 30, before capture
+    // the flag's postponement of the same day and the compensation's milestones of December 2 and 3
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf('epoch-7-root-missed'), ids.indexOf('epoch-8-late-binding') + 1);
-    assert.equal(ids.indexOf('epoch-8-zero-price'), ids.indexOf('epoch-7-root-missed') + 1);
+    assert.equal(ids.indexOf('epoch-8-late-binding-validator-release'), ids.indexOf('epoch-7-root-missed') + 1);
+    assert.equal(ids.indexOf('epoch-8-zero-price'), ids.indexOf('epoch-8-late-binding-validator-release') + 1);
     assert.equal(ids.indexOf('epoch-8-zero-price') + 1, ids.indexOf('capture-the-flag-epoch-8'));
     for (const id of ['epoch-7-root-missed', 'epoch-8-zero-price']) {
         assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === id)).id, 'epoch-8', id);
@@ -1326,9 +1338,9 @@ test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridg
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-7-root-epoch-8-zero-price');
     assert.ok(notice, 'the notice is listed');
-    // under the notice of December 5 on the payouts of epochs 7 to 9, dated the day it was posted; its full text in the
-    // sn repo is named by that day
-    assert.equal(mainnetNotices[1], notice);
+    // under the notices of December 7 and of December 5 on the payouts of epochs 7 to 9, dated the day it was posted; its
+    // full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[2], notice);
     assert.equal(notice.date, 'December 1, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 1));
     assert.equal(notice.title, "Epoch 7's root missed its window. It is paid with epoch 8's root, and epoch 8 is at zero price as a bridge.");
@@ -1513,9 +1525,9 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     for (const source of [transfer, escrow, executed, close7]) assert.match(source.ref, REF_FORMATS.evm_tx);
     for (const ref of [ROOT.ref, DEPOSIT9.ref]) assert.match(ref, REF_FORMATS.evm_tx);
 
-    // the newest notice, at the top, dated the day it was posted; its full text in the sn repo is named by that day
+    // under the notice of December 7, dated the day it was posted; its full text in the sn repo is named by that day
     const notice = mainnetNotices.find((n) => n.id === 'notice-epochs-7-9-payouts');
-    assert.equal(mainnetNotices[0], notice);
+    assert.equal(mainnetNotices[1], notice);
     assert.equal(notice.date, 'December 5, 2026');
     assert.equal(notice.link.href, 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md');
     assert.equal(notice.title, "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.");
@@ -1609,4 +1621,73 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     // plain words: no price of alpha in dollars, and none of the words kept out of public text
     const words = [notice.title, ...notice.paragraphs, caption, ...Object.values(columns), ...rows.flatMap((row) => Object.values(row).filter((cell) => cell?.text).map((cell) => cell.text)), ...[close8, rootEvent, deposit9, claims].flatMap((e) => [e.title, e.detail, ...e.sources.map((s) => s.label)])];
     for (const text of words) assert.doesNotMatch(text, /\$|\bUSD\b|\bfarm|\babus|\bpump/i, text);
+});
+
+test('the notice of December 7: the epoch 8 late-binding window\'s validator release went live at block 9,617,575, a device bound in the window kept its pool share until then, and epoch 8\'s payout applies it', () => {
+    // read on chain (Bittensor EVM, chain 964; an archive node, 2026-12-07): block 9,617,575 carries 05:02:48 UTC on
+    // November 30 and block 9,617,574 05:02:36 UTC, so 9,617,575 is the first block at or after the moment the
+    // validator release that carries the window started, 05:02:46.94 UTC (server controller
+    // StEpoch8LateBindingValidatorReleaseBlock). Epoch 8's root was committed at block 9,650,447 at 18:39:12 UTC on
+    // December 4, approved by the validator, the only auditor of settlement v2, at block 9,650,471 at 18:44:00 UTC, and
+    // finalized at block 9,664,853 at 18:40:24 UTC on December 6 (owner 2026-11-29, "credit pool share until release")
+    const RELEASE = { block: 9_617_575, at: '2026-11-30T05:02:48Z', before: '2026-11-30T05:02:36Z' };
+    const ROOT = { block: 9_650_447, at: '2026-12-04T18:39:12Z', ref: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380' };
+    const APPROVED = { block: 9_650_471, at: '2026-12-04T18:44:00Z', ref: '0x6ca55de803c4427f03fd75abf9bd7f9fb9bb1c1063d7d97db40d1cf5a185fa6d' };
+    const FINALIZED = { block: 9_664_853, at: '2026-12-06T18:40:24Z', ref: '0x25bb1efd3a34620b4f28a422c5edcd9eecf1dcfab2fb3fa337b527f2f933f769' };
+    // the release came after the window's last block, 9,615,060, inside epoch 8; one 12-second slot separates the
+    // release's block from the one before it
+    const epoch8 = mainnetEpochs.find((e) => e.number === 8);
+    assert.ok(RELEASE.block > 9_615_060 && RELEASE.block > epoch8.start.block && RELEASE.block < epoch8.end.block);
+    assert.equal(Date.parse(RELEASE.at) - Date.parse(RELEASE.before), SECONDS_PER_BLOCK * 1000);
+    // the validator approved the root 24 blocks after it was committed, and it finalized after its challenge period
+    assert.equal(Date.parse(APPROVED.at) - Date.parse(ROOT.at), (APPROVED.block - ROOT.block) * SECONDS_PER_BLOCK * 1000);
+    assert.ok(FINALIZED.block >= ROOT.block + 14_400 && Date.parse(FINALIZED.at) > Date.parse(ROOT.at));
+    for (const ref of [ROOT.ref, APPROVED.ref, FINALIZED.ref]) assert.match(ref, REF_FORMATS.evm_tx);
+    // the root the notice of December 5 and its milestone name
+    assert.equal(events.find((e) => e.id === 'epoch-8-root').sources[0].ref, ROOT.ref);
+
+    // the newest notice, at the top, dated the day it was posted; its full text in the sn repo is named by that day
+    const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md';
+    const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding-release');
+    assert.equal(mainnetNotices[0], notice);
+    assert.equal(notice.date, 'December 7, 2026');
+    assert.equal(noticeDay(notice), Date.UTC(2026, 11, 7));
+    assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
+    assert.equal(notice.title, "A device bound in the epoch 8 window kept its pool share until the validator release went live, at block 9,617,575. Epoch 8's payout applies it.");
+    assert.equal(notice.paragraphs.length, 3);
+    const [release, pool, payout] = notice.paragraphs;
+    assert.equal(release, "The SN25 validator release that carries the epoch 8 late-binding window went live at block 9,617,575 on November 30 at 05:02 UTC, the first block at or after the moment it started. It was later than we planned, and the delay was on our side. The validator scores the work it measures once its release is live, so a device bound in the window counted toward its fleet's head score only from that block.");
+    // it replaces the pool paragraph of the notice of November 27
+    assert.equal(pool, "The notice of November 27 said that a device bound in the window would leave the provider pool for all of epoch 8, so with the release late it would have earned in neither tier until then. Instead, it kept its epoch 8 pool share for the traffic of its contracts that closed before block 9,617,575, and from that block on its fleet's head score counts its work, which earns no pool share. Every other device and every other epoch is unchanged.");
+    assert.match(mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding').paragraphs[2], / it leaves the provider pool for all of epoch 8, /);
+    assert.equal(payout, "Epoch 8's payout was built and checked with this rule. Its root, committed on December 4 at 18:39 UTC ({root}), was approved by the validator at 18:44 UTC, at block 9,650,471 ({approved}), and finalized on December 6 at 18:40 UTC, at block 9,664,853 ({finalized}). Claims for epochs 7 and 8 are open, and there is nothing you need to do.");
+    // the transactions it names, each linked where the text names it, and no other
+    const evm = (ref) => ({ kind: 'evm_tx', ref });
+    assert.deepEqual(notice.links, { root: evm(ROOT.ref), approved: evm(APPROVED.ref), finalized: evm(FINALIZED.ref) });
+    const named = notice.paragraphs.flatMap((p) => [...p.matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
+    assert.deepEqual(named, Object.keys(notice.links));
+
+    // its milestone: done at the release's block, in epoch 8, after epoch 7's missed root and before epoch 8's zero price
+    const milestone = events.find((e) => e.id === 'epoch-8-late-binding-validator-release');
+    assert.ok(milestone, 'the milestone is listed');
+    assert.deepEqual([milestone.date, milestone.status, milestone.title], [RELEASE.at, 'done', 'Late-binding validator live']);
+    assert.equal(milestone.key, undefined);
+    assert.equal(milestone.approximate, undefined);
+    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Mon Nov 30 · 05:02 UTC');
+    assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, 'epoch-8');
+    const ids = events.map((e) => e.id);
+    assert.equal(ids.indexOf(milestone.id), ids.indexOf('epoch-7-root-missed') + 1);
+    assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('epoch-8-zero-price'));
+    assert.deepEqual(milestone.sources, [
+        { label: 'Block 9,617,575', kind: 'evm_block', ref: '9617575' },
+        { label: 'The full notice in the sn repo', kind: 'doc', ref: fullText },
+    ]);
+    assert.equal(sourceLink(milestone.sources[0], explorers).href, 'https://evm.taostats.io/block/9617575');
+    assert.equal(milestone.detail, "The SN25 validator release that carries the epoch 8 late-binding window went live at block 9,617,575, the first block at or after it started, later than planned. A device bound in the window keeps its epoch 8 pool share for the traffic of its contracts that closed before this block, and its fleet's head score counts from this block on. Epoch 8's payout applies it.");
+
+    // the rule moves when a device's work counts, not amounts: no reward figure, and none of the words kept out of
+    // public text
+    const window = events.find((e) => e.id === 'epoch-8-late-binding');
+    const words = [notice.title, ...notice.paragraphs, milestone.title, milestone.detail, ...milestone.sources.map((s) => s.label), window.detail];
+    for (const text of words) assert.doesNotMatch(text, /\d\s?%|\$|\d\s?α|\balpha\b|\bUSD\b|\bfarm|\babus|\bpump/i, text);
 });

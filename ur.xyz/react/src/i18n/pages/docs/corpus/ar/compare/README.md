@@ -1,5 +1,5 @@
 ---
-title: مقارنة شبكات مشاركة النطاق الترددي للمُعدِّنين | UR
+title: مقارنة شبكات مشاركة النطاق الترددي | UR
 description: مُعدِّن UR إلى جانب Mysterium وGrass وSentinel وOrchid وHoneygain وPawns.app: ما تشغّله، وكيف تُحدَّد المكافآت، والدفع، والمصدر المفتوح، والموافقة.
 published: 2026-11-18
 ---
@@ -38,7 +38,7 @@ published: 2026-11-18
 
 ليس لـ Honeygain وPawns.app صفحة خاصة هنا. تأتي حقائقهما من [شروط Honeygain](https://www.honeygain.com/terms-of-use/) و[سياسة الخصوصية](https://www.honeygain.com/privacy-policy/)، ومن [شروط Pawns.app](https://pawns.app/terms-of-use/) و[سياسة الخصوصية](https://pawns.app/privacy-policy/).
 
-## ما تتخلى عنه مع UR
+## ما تتخلى عنه
 
 - **الإعداد عمل على سطر الأوامر.** تثبّت برنامجًا، وتفتح منافذ، وتوقّع بيانًا بمحفظة Bittensor. الشبكات التي تعتمد على التطبيقات تطلب أقل.
 - **تحتاج إلى coldkey في Bittensor، والمطالبات تتطلب خطوات.** تُحتسب المكافآت لكل حقبة، نحو أسبوع على الشبكة الرئيسية، ويُطالَب بها بعد إغلاق الحقبة، بمفتاح مُرحِّل يحمل قليلًا من TAO للرسوم.

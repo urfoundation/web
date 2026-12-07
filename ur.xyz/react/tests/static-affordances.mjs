@@ -35,7 +35,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OFFLINE_CHROMIUM_ARGS } from './offline-chromium.mjs';
 import { SNAPSHOT } from './ctf-fixtures.mjs';
-import { buildModel, localModel, startNote } from '../src/components/pages/ctf/model.js';
+import { buildModel, localModel, startNote, unannouncedNote } from '../src/components/pages/ctf/model.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UR_ENV = process.env.UR_ENV || 'main';
@@ -207,16 +207,32 @@ async function main() {
         }
         {
             // capture the flag before it starts: the note above the heading of the hub and of every country page (Kenya's
-            // checked), in the HTML in every language and counting down on the visitor's clock; once the snapshot is from
-            // after the start, no note
+            // checked), in the HTML in every language and counting down on the visitor's clock; while its first epoch is
+            // not announced, the note says that and nothing counts down; once the snapshot is from after the start, no note
             const LANGS = ['en', 'ru', 'ar', 'zh', 'de', 'es'];
             const notes = Object.fromEntries(LANGS.map((lang) => [lang, startNote(localModel(buildModel(SNAPSHOT), lang))]));
+            const unannounced = Object.fromEntries(LANGS.map((lang) => [lang, unannouncedNote(localModel(buildModel(SNAPSHOT), lang))]));
             const pathOf = (lang, page) => `${lang === 'en' ? '' : `/${lang}`}/ctf${page}`;
             const hub = (lang) => `${base}${pathOf(lang, '')}`;
-            if (!notes.en) {
+            if (unannounced.en) {
+                for (const page of ['', '/ke']) {
+                    for (const lang of LANGS) {
+                        const where = pathOf(lang, page);
+                        const { page: p, close } = await open(browser, `${base}${where}`, false);
+                        check(await p.locator('.ctf-start').count() === 0, `${where} while the first epoch is not announced has no countdown`);
+                        const first = await p.evaluate(() => {
+                            const note = document.querySelector('.ctf-unannounced');
+                            const h1 = document.querySelector('h1');
+                            return Boolean(note && h1 && note.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING);
+                        });
+                        check(await p.textContent('.ctf-unannounced').catch(() => '') === unannounced[lang] && first, `${where} without JavaScript says above its heading that capture the flag has not started: ${unannounced[lang]}`);
+                        await close();
+                    }
+                }
+            } else if (!notes.en) {
                 for (const page of ['', '/ke']) {
                     const { page: p, close } = await open(browser, `${base}/ctf${page}`, false);
-                    check(await p.locator('.ctf-start').count() === 0, `/ctf${page} after the start has no countdown note`);
+                    check(await p.locator('.ctf-start').count() === 0 && await p.locator('.ctf-unannounced').count() === 0, `/ctf${page} after the start has no note`);
                     await close();
                 }
             } else {

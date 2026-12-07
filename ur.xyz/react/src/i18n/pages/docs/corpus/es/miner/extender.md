@@ -60,7 +60,7 @@ Para IPv6, ejecuta las mismas reglas con `ip6tables`.
 
 En macOS y Windows, si el cortafuegos está activado, permite las conexiones entrantes para el minero (`provider`, o `urnetwork` si viene de un instalador) cuando lo pida.
 
-### Cortafuegos en la nube y grupos de seguridad
+### Cortafuegos en la nube
 
 Un servidor en la nube suele tener también un cortafuegos delante. Permite el tráfico entrante TCP 443, UDP 443 y UDP 4053 desde `0.0.0.0/0` y `::/0`:
 
@@ -89,7 +89,7 @@ docker run -p 443:443/tcp -p 443:443/udp -p 4053:4053/udp …
 
 Los cortafuegos de arriba siguen aplicándose al host.
 
-## Linux: permitir que el minero escuche en el puerto 443
+## Linux: permitir el puerto 443
 
 Linux solo permite a los programas con privilegios escuchar en los puertos por debajo de 1024. El instalador y `provider service install` ejecutan el minero con tu usuario, así que su extensor no puede escuchar en el puerto TCP 443 y se queda desactivado. El registro dice entonces `tcp_443_permission_denied`. Un minero que ya se ejecuta como root, como uno instalado con `sudo provider service install --system`, o como root dentro de un contenedor, sí puede. macOS y Windows permiten a cualquier programa escuchar en el puerto 443, así que allí no hay nada que conceder.
 

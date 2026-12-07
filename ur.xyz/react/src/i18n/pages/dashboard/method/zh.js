@@ -2,7 +2,7 @@
 export default {
     headings: {
         usersPerEpoch: "每周期用户",
-        networksAndSignups: "网络与净新增网络",
+        networksAndSignups: "网络与净增长",
         hourlyDataCarried: "每小时承载数据量",
         countriesAndCities: "国家与城市",
         change: "变化",
@@ -24,7 +24,7 @@ export default {
         change: "当前数值与时段开始时数值的对比。如果我们的统计无法追溯那么久，则不显示变化。",
         payoutEpochs: "SN25 每 7 天（50,400 个区块）结算一次支付。每周期的用户和承载数据量使用相同的边界。",
         earned: "提供者在每个已结束周期中获得的 Alpha：SN25 支付给除 Network Capacity Reserve 的两个 UID 以外所有矿工 UID 的全部金额，即 BringYour 运营商池（向其网络上的提供者付款）和顶级矿工（运行自有 UID 的头部提供者）。它等于该周期的矿工分配减去储备 UID 的增加额，在周期的第一个和最后一个区块从 Bittensor mainnet 读取；刚结束的周期在读取完成前显示按当前发行估算的数值。当前周期在结束前没有金额。BringYour 运营商池的部分在确认已支付之前显示为待支付，由提供者自行领取；顶级矿工则随赚随在链上获得支付。周期 2 和 3 的池支付已合并结算，记为周期 3 的支付。支付时间表见 {link}。周期 0 和 1 为测试期，当时提供者仍以 USDC 获得报酬。",
-        operatorDeposits: "网络运营商为其使用的流量向 SN25 支付的 Alpha。",
+        operatorDeposits: "网络运营商为其使用的流量向 SN25 支付的 Alpha：自周期 7 起每个周期一笔存款，最多 3,000 α。每笔存款都链接到其在 Bittensor 上的交易，你可以自行核实。",
         reserve: "由多签（2/3）持有的钱包，通过其拥有的两个 hotkey 接收 SN25 提供者发行的一部分，并为网络容量提供资金。",
         throughput: "每秒通过网络传输的数据，按路由中的每一跳计数，因此高于承载数据量。",
     },

@@ -2,11 +2,11 @@
 description: Einen URnetwork-Betreiber mit einem einzigen Binary ausführen, PostgreSQL-, Redis- und Warp-Ressourcen für main konfigurieren und die SN25-Belohnungspipeline betreiben.
 ---
 
-# So wirst du Netzbetreiber
+# Netzbetreiber werden
 
 Ein Netzbetreiber betreibt die Server des UR-Datenschutznetzwerks: die API- und Connect-Dienste, mit denen sich Nutzer und Miner verbinden, den `/verify`-Endpunkt, den Validatoren durchlaufen, und die Epochen-Pipeline, die die Belohnungen seiner Miner auf **Bittensor SN25 (netuid 25)** abrechnet. Ein Betreiber bringt seine eigenen Nutzer und Produkte mit (die [ur.io-Apps](https://ur.io/products) gehören einem Betreiber), zahlt α als umsatzgedecktes Signal echter Nachfrage ein und legt in jeder Settlement-Epoche die Merkle-Auszahlungsliste fest, die seinen Pool auf seine Miner aufteilt. Er meldet die Nutzung, der die Aufteilung folgt, verwahrt aber nie fremdes α: Der Pool gehört dem unveränderlichen Settlement-Tresor, und jeder Miner beansprucht seinen Anteil direkt von dort.
 
-Der Einstiegspunkt [`server/cli/all/main.go`](https://github.com/urnetwork/server/blob/main/cli/all/main.go) führt die API, Connect und den Produktions-Taskworker gemeinsam aus. Du stellst ein einziges ausführbares Programm für den Betreiber bereit; PostgreSQL, Redis, der Artefaktspeicher und der öffentliche TLS-Ingress bleiben unterstützende Dienste. Für den Mechanismus lies das [Litepaper](/docs/litepaper); für die anderen Rollen siehe [So betreibst du einen Miner](/docs/miner) und [So betreibst du einen Validator](/docs/validator).
+Der Einstiegspunkt [`server/cli/all/main.go`](https://github.com/urnetwork/server/blob/main/cli/all/main.go) führt die API, Connect und den Produktions-Taskworker gemeinsam aus. Du stellst ein einziges ausführbares Programm für den Betreiber bereit; PostgreSQL, Redis, der Artefaktspeicher und der öffentliche TLS-Ingress bleiben unterstützende Dienste. Für den Mechanismus lies das [Litepaper](/docs/litepaper); für die anderen Rollen siehe [Einen Miner betreiben](/docs/miner) und [Einen Validator betreiben](/docs/validator).
 
 ## Für wen das ist
 
@@ -21,7 +21,7 @@ Teams, die einen Netzwerkraum betreiben wollen: eine Bereitstellung des Open-Sou
 - **Egress-Probes.** Der Taskworker im Binary betreibt dauerhafte Probe-Shards, die `config/main/provider_egress_probe.yml` konfiguriert und die messen, was der Exit jedes Miners tatsächlich trägt.
 - **Einen öffentlichen Statistik-Feed** (`stats.json`), damit dich das Betreiberverzeichnis von ur.xyz aufführen kann.
 
-## Schritt 1: das einzelne Betreiber-Binary bauen
+## Schritt 1: Binary bauen
 
 Verwende den aktuellen Quellcode von [`urnetwork/server`](https://github.com/urnetwork/server) sowie die Go-Version und die **exakten Geschwister-Revisionen** aus seinem [Source-Lock](https://github.com/urnetwork/server/blob/main/local/source-graph/lock.yml). Der aktuelle Lock verwendet Go 1.27.3. Seine Geschwister-Checkouts sind `connect`, `glog`, `sdk`, `proxy`, `goidenticons`, `userwireguard`, `warp`, `sn` und `gvisor`; `sn` stammt aus `urfoundation/sn`, die anderen aus `urnetwork`. Lege sie neben `server` ab: `go.mod` verwendet relative Ersetzungen. Folge beim Vorbereiten dieses Quellbaums den [kanonischen Build-Anweisungen](https://github.com/urnetwork/server#canonical-build-sources) des Repositorys.
 
@@ -36,7 +36,7 @@ GOWORK=off GOTOOLCHAIN=local CGO_ENABLED=0 \
 
 Kopiere `build/ur-operator` auf dem Server nach `/usr/local/bin/ur-operator`. Halte die Quellrevision des Binarys in deinen Release-Unterlagen fest. Baue jedes Upgrade aus den Abhängigkeitsrevisionen, die die jeweilige Server-Revision auswählt.
 
-## Schritt 2: das Warp-Layout für main anlegen
+## Schritt 2: Warp-Layout anlegen
 
 Die ausführbare Datei verwendet denselben Resolver wie die einzelnen Server-Dienste. `WARP_ENV=main` wählt die **Bereitstellungsumgebung**; `URNETWORK_ST_PROFILE=mainnet` wählt davon getrennt das **Chain-Profil**. Dieses Beispiel führt den Prozess als eigenen Unix-Benutzer `urnetwork` aus, wobei ein Reverse Proxy auf demselben Host das öffentliche HTTPS terminiert.
 
@@ -127,7 +127,7 @@ routes:
 
 `config/main/settings.yml` liefert, falls vorhanden, gemeinsame `all:`- und hostspezifische Einstellungen, gefolgt von Überschreibungen in `site/settings.yml`. Bewahre Geheimnisse im Vault auf, nicht in einem `env_vars`-Block einer `settings.yml`: Beim Start werden die zusammengeführten Einstellungen ins Log geschrieben. Dieses Beispiel trägt die PostgreSQL-, Redis- und RPC-Authorities fest in Vault-Dateien ein, daher werden `BRINGYOUR_POSTGRES_HOSTNAME`, `BRINGYOUR_REDIS_HOSTNAME` und `BRINGYOUR_SUBTENSOR_HOSTNAME` nicht gebraucht. Sie werden nur gebraucht, wenn deine Ressourcen sie ausdrücklich mit `{{ env:NAME }}` interpolieren.
 
-## Schritt 3: PostgreSQL, Redis und den Artefaktspeicher einrichten
+## Schritt 3: Speicher einrichten
 
 Installiere und starte PostgreSQL und Redis als separate Dienste; das lokale Setup des Server-Repositorys verwendet PostgreSQL 18 und Redis 8. Lege auf einem Host mit installiertem PostgreSQL die eigene Datenbank des Betreibers und ihre Eigentümerrolle an:
 
@@ -483,7 +483,7 @@ url_probe:
 
 Lege `vault/main/provider_egress.yml` mit `ingest_secret: "<a separate random ingest secret>"` an. Jeder aktive Probe-Shard erzeugt bei der Zulassung zur Ausführung seine eigenen Zugangsdaten und sein eigenes Guthaben; der wiederkehrende Task `ProberBootstrap` räumt nach Abstürzen die Konten beendeter Shards auf. Führe `ur-operator init-tasks` erneut aus, nachdem du die Shard-Konfiguration geändert hast. Aktuelle Produktions-Probes verwenden `url_probe`; die älteren Task-Felder `full` und `blackhole` bleiben aus Kompatibilitätsgründen erhalten. Überwache Probe-Ergebnisse und Wiederholungen in der Warteschlange, bevor du Miner zulässt: Eine erreichbare API beweist nicht, dass der Egress der Miner nutzbar ist.
 
-## Schritt 8: deinen Statistik-Feed veröffentlichen und gelistet werden
+## Schritt 8: gelistet werden
 
 Das Betreiberverzeichnis von ur.xyz ist das Register, das unter `web/ur.xyz/react/src/lib/network.js` (`NETWORK_OPERATORS`) fest in die Website eingebaut ist: Ein Betreiber trägt sich ein, indem er dort per Pull-Request einen Eintrag mit seinem Namen, seiner Website, seinem App-Namen, den URLs von Dashboard und GitHub, seinen Store-Einträgen und seiner `statsUrl` hinzufügt. Die Website liest die Live-Summen aus jedem gelisteten Feed im Browser des Besuchers, daher muss der Feed öffentliches JSON mit genau einem `Access-Control-Allow-Origin` sein (`*` oder ein gespiegelter Wert, der `https://ur.xyz` einschließt):
 
@@ -512,7 +512,7 @@ Das Betreiberverzeichnis von ur.xyz ist das Register, das unter `web/ur.xyz/reac
 
 `epoch` ist die aktuelle Settlement-Epoche, `epoch_start` und `epoch_end` sind ihre Grenzen in Unix-Sekunden, und `epoch_start_block` und `epoch_end_block` sind ihre Grenzen in Chain-Blöcken: Im Mainnet läuft Epoche n ≥ 1 ab Block 9.247.228 + (n − 1) × 50.400 für 50.400 Blöcke, und eine Grenze, die die Chain noch nicht erreicht hat, wird mit 12 Sekunden pro Block hochgerechnet. Die Akkumulatoren gelten für diese Epoche und `prev_*` für die vorherige (lass sie weg, wenn es keine abgeschlossene Epoche gibt). `block` ist ein veralteter Alias, der `epoch` entspricht. Die Website liest einen Feed ohne `epoch` als die ältere Form, deren Zeitfenster keine Settlement-Epochen waren: Sie führt dann ihre eigene Epochenuhr und zeigt keine der fensterbezogenen Zahlen dieses Feeds. `alpha_usd` ist der α-Preis, den du beobachtest (die Website bildet den Mittelwert über die Betreiber), und `countries` dient nur der Information. Fehlende Felder werden als null geparst, nie als 0.
 
-## Was der Server in jeder Epoche tut
+## Serveraufgaben jeder Epoche
 
 Sobald `st.yml` vorhanden ist, betreibt der Taskworker die Pipeline selbstständig; nichts davon braucht einen Betreiber an der Tastatur:
 
@@ -541,7 +541,7 @@ bringyourctl st finalize --epoch=<epoch>
 
 Eine manuelle Einlage mit `--alpha_rao` ist weiterhin durch `deposit_epoch_cap_rao` begrenzt. Freiwillige Conviction (`addConviction`, derselbe Einbahnweg, der deine Stufe anhebt, ohne als Nachfrage zu zählen) hat keinen Server-Task; sie ist eine Transaktion von deinem Einlagen-Signer.
 
-## Wie wird ein Netzbetreiber gemessen und bezahlt?
+## Messung und Bezahlung
 
 Die Pool-Emission eines Betreibers gehört seinen Minern, und der Settlement-Tresor zahlt den realisierten, erfassten Betrag gemäß dem Root des Betreibers aus. Provider werden mit **Momentum** bezahlt: dem Anteil der nativen Miner-Zuteilung, der jetzt eingesetzt wird, um das Netzwerk zu betreiben, aufgeteilt zwischen den Pools der Betreiber und den Flotten der Spitzenstufe. Momentum beträgt zum Start 10 %. Die [Network Capacity Reserve](/reserve), das 2-von-3-Multisig `ur-reserve`, erhält den Rest: Miner-Emission × (1 − Momentum). Ihr Anteil ist nicht fest; sie erhält weniger, wenn Momentum wächst. Das sind Routing-Ziele, die dem nativen Konsens und dem Verhalten der Runtime unterliegen, keine garantierten festen Auszahlungen. Die native Reserve ist von der unveränderlichen Einlagen-Senke und den Claim-Guthaben des Settlement-Tresors getrennt. Siehe die [Zuteilung der nativen Reserve](https://github.com/urfoundation/sn/blob/main/mainnet/TREASURY-EMISSIONS.md). Deine Einnahmen als Betreiber stammen aus deinem eigenen Geschäft; das Subnet bezahlt Miner dafür, diesen Verkehr zu tragen.
 

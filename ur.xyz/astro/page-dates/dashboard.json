@@ -2,28 +2,28 @@
   "about": "The day each page of the ur.xyz page group dashboard (react/src/i18n/pages/dashboard/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/ar/dashboard": {
-      "fingerprint": "0357f3409f0870e7",
-      "lastmod": "2026-11-23"
+      "fingerprint": "1e027bd4c7082436",
+      "lastmod": "2026-12-06"
     },
     "/dashboard": {
-      "fingerprint": "930ac2cfea62ba06",
-      "lastmod": "2026-11-23"
+      "fingerprint": "42cebcefc97c2018",
+      "lastmod": "2026-12-06"
     },
     "/de/dashboard": {
-      "fingerprint": "a216b37da0d6ee57",
-      "lastmod": "2026-11-23"
+      "fingerprint": "35b37dbf45b7b1f2",
+      "lastmod": "2026-12-06"
     },
     "/es/dashboard": {
-      "fingerprint": "5e55df41c656d279",
-      "lastmod": "2026-11-23"
+      "fingerprint": "c8496e3e34f6ec29",
+      "lastmod": "2026-12-06"
     },
     "/ru/dashboard": {
-      "fingerprint": "0ec073deaad787f1",
-      "lastmod": "2026-11-23"
+      "fingerprint": "47ff428c65e7fd47",
+      "lastmod": "2026-12-06"
     },
     "/zh/dashboard": {
-      "fingerprint": "cc1f459df36c5cf4",
-      "lastmod": "2026-11-23"
+      "fingerprint": "075cfca096c0601e",
+      "lastmod": "2026-12-06"
     }
   }
 }

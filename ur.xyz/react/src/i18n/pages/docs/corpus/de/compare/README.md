@@ -1,5 +1,5 @@
 ---
-title: Bandbreiten-Sharing-Netzwerke für Miner im Vergleich | UR
+title: Bandbreiten-Sharing-Netzwerke im Vergleich | UR
 description: Ein UR-Miner neben Mysterium, Grass, Sentinel, Orchid, Honeygain und Pawns.app: was du betreibst, wie Belohnungen festgelegt werden, Auszahlung, Open Source.
 published: 2026-11-18
 ---
@@ -38,7 +38,7 @@ Für UR stammt jede Angabe aus [Einen Miner betreiben](/docs/miner), [Für das M
 
 Honeygain und Pawns.app haben hier keine eigene Seite. Ihre Angaben stammen aus den [Bedingungen von Honeygain](https://www.honeygain.com/terms-of-use/) und der [Datenschutzerklärung](https://www.honeygain.com/privacy-policy/) sowie aus den [Bedingungen von Pawns.app](https://pawns.app/terms-of-use/) und der [Datenschutzerklärung](https://pawns.app/privacy-policy/).
 
-## Worauf du bei UR verzichtest
+## Worauf du verzichtest
 
 - **Die Einrichtung ist Kommandozeilenarbeit.** Du installierst ein Programm, öffnest Ports und signierst eine Erklärung mit einer Bittensor-Wallet. App-orientierte Netzwerke verlangen weniger.
 - **Du brauchst einen Bittensor-Coldkey, und das Beanspruchen erfordert Schritte.** Belohnungen werden pro Epoche gezählt, im Mainnet etwa eine Woche, und nach dem Ende der Epoche beansprucht, mit einem Relayer-Schlüssel, der ein wenig TAO für Gas hält.

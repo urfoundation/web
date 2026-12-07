@@ -10,7 +10,7 @@
 export default {
     headings: {
         usersPerEpoch: 'Users per epoch',
-        networksAndSignups: 'Networks and net new networks',
+        networksAndSignups: 'Networks and net growth',
         hourlyDataCarried: 'Hourly data carried',
         countriesAndCities: 'Countries and cities',
         change: 'Change',
@@ -40,7 +40,7 @@ export default {
         payoutEpochs: 'SN25 settles payouts every 7 days (50,400 blocks). Users and data carried per epoch use the same boundaries.',
         // {link} is a link to the payout schedule, written ur.xyz/mainnet
         earned: "Alpha earned by providers in each finished epoch: everything SN25 pays to miner UIDs other than the Network Capacity Reserve's two. That is the BringYour operator pool, which pays the providers on its network, and the top-level miners: top providers that run their own UIDs. It is the epoch's miner allocation less what the reserve's UIDs gained, read from Bittensor mainnet at the epoch's first and last blocks; the epoch just finished shows an estimate from today's emission until that reading is in. The current epoch has no amount until it closes. The BringYour operator pool's part shows as pending until the payout is confirmed paid, and providers claim it themselves; top-level miners are paid on chain as it's earned. The pool's payout for epochs 2 and 3 was settled together, as epoch 3's. The payout schedule is on {link}. Epochs 0 and 1 were testing, when providers were still paid in USDC.",
-        operatorDeposits: 'Alpha that network operators pay into SN25 for the traffic they use.',
+        operatorDeposits: 'Alpha that network operators pay into SN25 for the traffic they use: one deposit each epoch since epoch 7, at most 3,000 α. Each deposit links to its transaction on Bittensor, so you can check it yourself.',
         reserve: "A wallet held by a 2-of-3 multisig that receives part of SN25's provider emissions through two hotkeys it owns, and funds network capacity.",
         // More stats (the other three repeat the More stats tab's notes, unit dashboard, notes)
         throughput: 'Data moving through the network each second, counted on every hop of a route, so it runs higher than data carried.',

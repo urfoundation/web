@@ -7,6 +7,7 @@ import { loadPageCopy } from '../../i18n/page-copy.js';
 import { interpolate, plural } from '../../i18n/format.js';
 import { groupPageHref } from '../../../../astro/src/lib/route-localization.js';
 import {
+    amountText,
     epochBlocks,
     epochDays,
     epochWhen,
@@ -14,6 +15,7 @@ import {
     isApproximate,
     runs,
     shortHex,
+    sourceLink,
     sourceRows,
     whenParts,
 } from './mainnet/timeline';
@@ -71,7 +73,7 @@ export default function MainnetPage({ lang = 'en', updated = null, summary = nul
 
     return (
         <div className="mainnet-page">
-            {notices.map((notice) => <MainnetNotice key={notice.id} notice={notice} t={t} />)}
+            {notices.map((notice) => <MainnetNotice key={notice.id} notice={notice} lang={lang} t={t} />)}
             <MinerActions actions={localizeActions(mainnetActions, data)} lang={lang} t={t} />
 
             <Section id="mainnet" eyebrow={t.intro.eyebrow} title={t.intro.title} headingLevel="h1">
@@ -150,9 +152,12 @@ function after(sentence, parts) {
  * it (/mainnet#notice). The text stays in the HTML, closed with CSS, and the
  * static page, which runs no React here, opens and closes the same markup
  * with its own script (notices.js wireNotices). "Expand" and "Collapse" are
- * the eye's: a screen reader hears the button's state (aria-expanded).
+ * the eye's: a screen reader hears the button's state (aria-expanded). A
+ * notice with a table (data/mainnet.js `table`) shows it after its
+ * paragraphs, and a notice with `links` puts each in its paragraphs where
+ * they name it ({stake7}), as a transaction's short hash (TxLink).
  */
-function MainnetNotice({ notice, t }) {
+function MainnetNotice({ notice, lang, t }) {
     const [open, setOpen] = React.useState(false);
     // the button states aria-expanded only once script runs: the static HTML, open without script, claims no state
     const [live, setLive] = React.useState(false);
@@ -196,7 +201,8 @@ function MainnetNotice({ notice, t }) {
                 <div className="mainnet-notice-panel" id={textId}>
                     <div className="mainnet-notice-clip">
                         <div className="mainnet-notice-text">
-                            {notice.paragraphs.map((paragraph) => <p className="mainnet-notice-body" key={paragraph}>{paragraph}</p>)}
+                            {notice.paragraphs.map((paragraph) => <p className="mainnet-notice-body" key={paragraph}>{notice.links ? fill(paragraph, noticeLinks(notice.links, t)) : paragraph}</p>)}
+                            {notice.table && <NoticeTable id={`${notice.id}-table`} table={notice.table} lang={lang} t={t} />}
                             <a className="mainnet-notice-link" href={notice.link.href} {...external}>{notice.link.label} <span aria-hidden="true">{t.labels.arrow}</span></a>
                         </div>
                     </div>
@@ -204,6 +210,97 @@ function MainnetNotice({ notice, t }) {
             </div>
         </section>
     );
+}
+
+/**
+ * A notice's table (data/mainnet.js `table`, copy.js localizeTable): its
+ * caption, a heading per column, and a row per epoch, headed by the epoch's
+ * name. A cell holds what the data gives it, in this order: an amount of
+ * alpha (`alpha`, written as the page writes figures, timeline.js
+ * amountText), a day (`date`, as the summary writes a day), words (`text`)
+ * and the transactions that show it (`sources`, as a milestone's), each
+ * linked to its explorer by its short hash; a cell the data leaves out is a
+ * dash. On a narrow screen the table scrolls sideways in its frame, which
+ * takes the keyboard's focus for that, and a tap on it leaves the notice
+ * open (notices.js noticeClick).
+ */
+function NoticeTable({ id, table, lang, t }) {
+    const captionId = `${id}-caption`;
+    const columns = Object.keys(table.columns).filter((key) => key !== 'epoch');
+    return (
+        <div className="mainnet-notice-table" id={id} role="region" aria-labelledby={captionId} tabIndex={0}>
+            <table>
+                <caption id={captionId}>{table.caption}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{table.columns.epoch}</th>
+                        {columns.map((key) => <th scope="col" key={key}>{table.columns[key]}</th>)}
+                    </tr>
+                </thead>
+                <tbody>
+                    {table.rows.map((row) => {
+                        const name = runs(t.labels.epoch, { number: row.epoch }).join('');
+                        return (
+                            <tr key={row.epoch}>
+                                <th scope="row">{name}</th>
+                                {columns.map((key) => (
+                                    <td key={key}><TableCell cell={row[key]} where={`${name} · ${table.columns[key]}`} lang={lang} t={t} /></td>
+                                ))}
+                            </tr>
+                        );
+                    })}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
+/** One cell of a notice's table: its amount, day, words and transactions, or a dash. `where` names it for a screen reader. */
+function TableCell({ cell, where, lang, t }) {
+    const amount = cell?.alpha === undefined ? null : amountText(cell.alpha, lang);
+    const day = cell?.date ? new Date(Date.parse(cell.date)) : null;
+    const links = (cell?.sources || []).map((source) => ({ source, link: sourceLink(source, timeline.explorers, t) })).filter(({ link }) => link);
+    if (!amount && !day && !cell?.text && links.length === 0) return <span className="mainnet-table-none">—</span>;
+    return (
+        <>
+            {amount && <span className="mainnet-table-alpha">{amount}{'\u00a0'}α</span>}
+            {day && (
+                <span className="mainnet-table-day">
+                    <time dateTime={cell.date}>{interpolate(t.dates.monthDay, { month: t.dates.months[day.getUTCMonth()], date: day.getUTCDate() })}</time>
+                </span>
+            )}
+            {cell.text && <span className="mainnet-table-words">{cell.text}</span>}
+            {links.length > 0 && (
+                <span className="mainnet-table-sources">
+                    {links.map(({ source }) => <TxLink key={`${source.kind}:${source.ref}`} source={source} where={where} t={t} />)}
+                </span>
+            )}
+        </>
+    );
+}
+
+/**
+ * A transaction as a notice shows it, in its table or its text: its short
+ * hash, in the code face, linked to its explorer (timeline.js sourceLink; a
+ * Solana signature as a Bittensor hash). Its accessible name is the link's
+ * words, then `where` (the table's cell), then the hash it shows, so two links
+ * side by side are told apart. Nothing while the source has no usable ref.
+ */
+function TxLink({ source, where = '', t }) {
+    const link = sourceLink(source, timeline.explorers, t);
+    if (!link) return null;
+    const external = isExternal(link.href) ? EXTERNAL : {};
+    const short = shortHex(source.ref);
+    return (
+        <a className="mainnet-tx" href={link.href} {...external} aria-label={interpolate(t.labels.sourceAria, { action: link.text, label: where ? `${where} · ${short}` : short })}>
+            <code translate="no">{short}</code>{external.target && <span aria-hidden="true"> ↗</span>}
+        </a>
+    );
+}
+
+/** A notice's `links` (data/mainnet.js), by name, as the TxLinks its paragraphs put in place of {name}. */
+function noticeLinks(links, t) {
+    return Object.fromEntries(Object.entries(links).map(([name, source]) => [name, <TxLink source={source} t={t} />]));
 }
 
 /**
@@ -244,8 +341,9 @@ function MinerActions({ actions, lang, t }) {
 
 /**
  * Capture the flag beside an epoch's settlement: an epoch in which it pays
- * beside the provider pool (data/mainnet.js `captureTheFlag`, from epoch 8),
- * in its row of the epoch list and over its milestones, with a pennant.
+ * beside the provider pool (data/mainnet.js `captureTheFlag`), in its row of
+ * the epoch list and over its milestones, with a pennant. No epoch carries it
+ * yet: its first epoch is to be announced, and the epoch then takes the flag.
  */
 function FlagTag({ t }) {
     return (

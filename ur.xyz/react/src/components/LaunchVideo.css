@@ -11,7 +11,7 @@
     align-items: center;
     justify-content: center;
     background: #050506;
-    font-family: 'PPNeueMontreal', system-ui, sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', system-ui, sans-serif;
 }
 .lv-overlay:focus { outline: none; }
 .lv-overlay.is-open { animation: lv-fade-in 0.9s cubic-bezier(0.33, 0, 0.2, 1) both; }

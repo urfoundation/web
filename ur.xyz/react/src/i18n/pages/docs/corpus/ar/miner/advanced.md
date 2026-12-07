@@ -48,7 +48,7 @@ provider provide --all-operators --allow-client-registration
 
 لتشغيله [كخدمة خاصة بك](/docs/miner/run#a-service-of-your-own)، استخدم `ExecStart=%h/.local/bin/provider provide --all-operators --auto-register --hotkey_seed_file=/absolute/private/hotkey.seed`. في الوضع التلقائي تحتفظ الخدمة بـ `--auto-register`، فيسجّل كل مشغّل مُدرَج حديثًا أول جهاز له؛ ولا يستبدل ذلك أبدًا هوية يملكها المُعدِّن بالفعل. إن كنت تسجّل الدخول لدى المشغّلين بنفسك، فاحذف `--auto-register`، وأبقِ `--hotkey_seed_file` إن كنت تستخدم الدفع عبر الـ hotkey الموضح أدناه، ولا تضف `--allow-client-registration` إلا للبدء الأول بعد تسجيل الدخول لدى مشغّل جديد.
 
-### وقّع مرة واحدة لكل مشغّل مُدرَج
+### وقّع لجميع المشغّلين
 
 مع `--all-operators`، يضبط توقيع واحد من coldkey محفظة الدفع لدى كل مشغّل. يوقّع كلٌّ من coldkey والـ hotkey بيانًا عامًا واحدًا يربط الـ hotkey بـ coldkey، ويُحفظ كسلسلة في `~/.urnetwork/hotkey-wallet/`. ثم يخزّن كل مشغّل مسجّل الدخول لديه هذه السلسلة، ويوقّع الـ hotkey وحده هناك تفويضًا لشبكتك إلى آخر مدخل في السلسلة. لا يوقّع coldkey أبدًا لكل مشغّل على حدة.
 
@@ -86,7 +86,7 @@ provider claim --epoch='<settlement_epoch>' --rpc='https://<evm-json-rpc>' \
   --api_url='<operator api_url>'
 ```
 
-## عدة نقاط خروج على مضيف واحد
+## عدة مخارج لكل مضيف
 
 يدعم المُعدِّن نقاط خروج SOCKS5، بجهاز منفصل لكل عنوان وكيل:
 
@@ -102,7 +102,7 @@ provider provide --allow-client-registration
 
 ## المطالبة تلقائيًا
 
-### إرسال المطالبات من حاسوب آخر
+### المطالبة من حاسوب آخر
 
 لإبقاء مفتاح relayer بعيدًا عن المُعدِّن، تحقق من المطالبة على المُعدِّن باستخدام `provider claim`، ثم أرسل بيانات المطالبة نفسها بالضبط وعنوان الخزينة من حاسوب آخر باستخدام `snclaim`. ابنِه من المصدر نفسه:
 
@@ -158,7 +158,7 @@ provider claim-daemon --config=/absolute/path/claim.yml \
 
 لحسابات التسوية v2، يطالب `provider claim-daemon-v2` بحساب بمجرد أن يبلغ رصيده القابل للمطالبة `--threshold-rao` (الافتراضي 1.9 α)، ويطالب `--claim-now` بكل ما هو قابل للمطالبة مرة واحدة عند البدء. يشغّل `--v1-config` خدمة v1 أعلاه في العملية نفسها، بمفتاح relayer واحد مشترك. راجع `provider claim-daemon-v2 --help` لخياراته.
 
-## طالب بـ UID مُعدِّن خاص بك (المستوى الأعلى)
+## طالب بـ UID مُعدِّن
 
 افتراضيًا يكسب كل مُعدِّن في **مجمّع** مشغّله: يُدفع لـ UID مجمّع المشغّل، ويُقسَّم المجمّع بين أجهزته. يمكن للأسطول الكبير بدلًا من ذلك المطالبة بـ **UID مُعدِّن خاص به** على الشبكة الفرعية. حينها يرجّح المُصادِقون ذلك الـ UID مباشرة وتدفع له السلسلة أصليًا، كـ α مرهونة على hotkey الأسطول نفسه تحت coldkey الخاص به، في كل tempo. لا مجمّع ولا مشغّل ولا مطالبة في مسار الدفع.
 
@@ -174,7 +174,7 @@ provider claim-daemon --config=/absolute/path/claim.yml \
 
 لمعرفة موقعك، تعرض صفحة **Top 200** على ur.io الدرجة والترتيب التقديريين لحسابك مقارنةً بحد القطع، وهل رُبطت أجهزتك بـ hotkey بعد.
 
-### ما يكلّفه، والمخاطر
+### التكاليف والمخاطر
 
 - **التسجيل يحرق TAO، ولا يُستردّ.** يدفع coldkey الأسطول رسم الحرق الحالي للتسجيل في الشبكة الفرعية، وهو 0.0005 TAO عند حده الأدنى. يرفعه كل تسجيل جديد بنحو الربع، وينخفض إلى النصف كل 72 دقيقة تقريبًا. يعرض `provider fleet register` قيمة الحرق الحالية قبل أن يوقّع أي شيء.
 - **الربط يكلّف رسوم غاز.** نحو 263,640 وحدة غاز لكل جهاز، أي 0.0013 TAO عند 5 gwei.
@@ -198,4 +198,4 @@ provider claim-daemon --config=/absolute/path/claim.yml \
    - شغّل `provider fleet bind` لكل جهاز، وهو يرسل الربط بنفسه باستخدام مفتاح relayer لـ EVM ونقاط النهاية `--rpc`.
 5. **تحقق منه وحافظ عليه.** يعرض `provider fleet status` ربط الجهاز والـ UID. ويزيل `provider fleet revoke` جهازًا ابتداءً من حقبة مستقبلية. اربط الأجهزة الجديدة بالطريقة نفسها، وجدّد الربط قبل آخر حقبة فيه.
 
-على الشبكة الرئيسية، تحتاج `register` و`publish` و`bind` و`status` و`revoke` أيضًا إلى وثيقة صلاحية وقت التشغيل المراجَعة لأسطول الشبكة (`--mainnet-runtime-authority` و`--mainnet-runtime-authority-sha256` الخاص بها)، وتحتاج عمليات الكتابة إلى إعلان وحدة تخزين دائمة (`--durable-volumes` و`--durable-volumes-sha256`)، يُعدّه `provider fleet storage` على الجهاز الذي يشغّلها ([تجهيز التخزين لعمليات الكتابة على الشبكة الرئيسية](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md#preparing-storage-for-mainnet-writes)). بصمة SHA-256 لـ[وثيقة الصلاحية](https://raw.githubusercontent.com/urfoundation/sn/main/mainnet/fleet-runtime-authority/runtime-497.json) الحالية هي `12ed60d088a9402ea5edfeeb023ffa8f916c4f9f0dd12d98366fa27fe5b2b9f1`. ولكل الأوامر بالترتيب، راجع [احجز مكانًا في أفضل 200 من سطر الأوامر](https://ur.io/docs/top200-claim-btcli). راجع [عقد صلاحية الأسطول واستعادته](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md) و`provider fleet --help` لكل خيار. وطريقة تقييم المستوى الأعلى ومستوى المجمّعات موجودة في [الورقة البيضاء](https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md)، القسمان 8.4 و11.4.
+على الشبكة الرئيسية، تحتاج `register` و`publish` و`bind` و`status` و`revoke` أيضًا إلى وثيقة صلاحية وقت التشغيل المراجَعة لأسطول الشبكة (`--mainnet-runtime-authority` و`--mainnet-runtime-authority-sha256` الخاص بها)، وتحتاج عمليات الكتابة إلى إعلان وحدة تخزين دائمة (`--durable-volumes` و`--durable-volumes-sha256`)، يُعدّه `provider fleet storage` على الجهاز الذي يشغّلها ([تجهيز التخزين لعمليات الكتابة على الشبكة الرئيسية](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md#preparing-storage-for-mainnet-writes)). بصمة SHA-256 لـ[وثيقة الصلاحية](https://raw.githubusercontent.com/urfoundation/sn/main/mainnet/fleet-runtime-authority/runtime-498.json) الحالية هي `2e7608700cad1080f38031802fd1ecbb0ebe8b9297c6b598155d1296aebd64ba`. ولكل الأوامر بالترتيب، راجع [احجز مكانًا في أفضل 200 من سطر الأوامر](https://ur.io/docs/top200-claim-btcli). راجع [عقد صلاحية الأسطول واستعادته](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md) و`provider fleet --help` لكل خيار. وطريقة تقييم المستوى الأعلى ومستوى المجمّعات موجودة في [الورقة البيضاء](https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md)، القسمان 8.4 و11.4.

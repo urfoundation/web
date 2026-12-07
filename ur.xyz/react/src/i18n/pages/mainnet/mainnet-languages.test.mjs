@@ -99,6 +99,41 @@ test('every milestone, step and epoch is translated, with the data\'s dates, sta
     }
 });
 
+test('a notice\'s table is in each language\'s words, with the data\'s amounts, days and transactions', () => {
+    const tables = mainnetNotices.filter((n) => n.table);
+    assert.ok(tables.length > 0, 'a notice has a table');
+    for (const lang of LANGS) {
+        const t = page(lang);
+        const words = data(lang);
+        for (const notice of localizeNotices(tables, words, t)) {
+            const own = tables.find((n) => n.id === notice.id);
+            const copy = words.notices[notice.id].table;
+            const where = `${lang}: ${notice.id}`;
+            // the caption and the headings are the language's copy, in the data's columns
+            assert.equal(notice.table.caption, copy.caption, where);
+            assert.deepEqual(Object.keys(notice.table.columns), Object.keys(own.table.columns), where);
+            for (const key of Object.keys(own.table.columns)) assert.equal(notice.table.columns[key], copy.columns[key], `${where}: ${key}`);
+            if (lang !== 'en') assert.notEqual(notice.table.caption, own.table.caption, `${where}: the caption is translated`);
+            // each row the data's, but for the words of its cells, which are the language's copy
+            assert.equal(notice.table.rows.length, own.table.rows.length, where);
+            notice.table.rows.forEach((row, i) => {
+                const mine = own.table.rows[i];
+                assert.deepEqual(Object.keys(row), Object.keys(mine), `${where}: row ${i}`);
+                assert.equal(row.epoch, mine.epoch, `${where}: row ${i}`);
+                for (const key of Object.keys(mine).filter((k) => k !== 'epoch')) {
+                    const { text, ...figures } = row[key];
+                    const { text: english, ...ownFigures } = mine[key];
+                    assert.deepEqual(figures, ownFigures, `${where}: epoch ${mine.epoch} ${key}`);
+                    if (typeof english === 'string') {
+                        assert.equal(text, copy.rows[i][key], `${where}: epoch ${mine.epoch} ${key}`);
+                        if (lang !== 'en') assert.notEqual(text, english, `${where}: epoch ${mine.epoch} ${key} is translated`);
+                    }
+                }
+            });
+        }
+    }
+});
+
 test('dates and blocks are written in each language, at the same UTC times, with the English figures (Spanish, German and Russian: Intl\'s)', () => {
     const at = (value, t, options = {}) => whenText(parseWhen(value), { ...options, t });
     for (const lang of LANGS) {
@@ -109,9 +144,9 @@ test('dates and blocks are written in each language, at the same UTC times, with
         // across days, with the arrow that points on in the language
         const two = at('2026-10-21T18:09:00Z/2026-10-22T18:09:00Z', t, { approxStart: true });
         assert.ok(two.includes(` ${t.labels.arrow} `) && two.includes('≈18:09') && two.endsWith(' UTC'), `${lang}: ${two}`);
-        // a planned milestone keeps its ≈
-        const planned = events.find((e) => e.id === 'capture-the-flag-epoch-8');
-        assert.match(whenText(parseWhen(planned.date), { approxStart: isApproximate(planned), t }), /≈18:25 UTC$/, lang);
+        // a scheduled milestone keeps its ≈
+        const scheduled = events.find((e) => e.id === 'epoch-8-claims');
+        assert.match(whenText(parseWhen(scheduled.date), { approxStart: isApproximate(scheduled), t }), /≈18:39 UTC$/, lang);
         // 50,400 blocks and 7 days, and epoch 0's 7,200 blocks and 1 day, each as the language writes figures
         const week = epochBlocks(mainnetEpochs[1], { lang, t });
         assert.ok([9247228, 9297628, 50400, 7].every((n) => week.includes(figure(n, lang))), `${lang}: ${week}`);

@@ -57,7 +57,9 @@ import {
     presenceSentence,
     roleDetail,
     roleLine,
+    startNote,
     staticSeed,
+    unannouncedNote,
     uninhabitedSentence,
     localModel,
     opsLine,
@@ -68,7 +70,7 @@ import {
 } from '../src/components/pages/ctf/model.js';
 import { PLACEHOLDER_CODE, countryIndexing, countryIndexingProblems, ownContent, placeholderModel } from '../src/components/pages/ctf/indexing.js';
 import { CTF_LOCAL_NOTES } from '../src/data/ctf-local-notes.js';
-import { ctfCardAlt, ctfOgImage } from '../src/components/pages/ctf/og.js';
+import { ctfCard, ctfCardAlt, ctfOgImage } from '../src/components/pages/ctf/og.js';
 import { ctfCopy, ctfNames, formats } from '../src/components/pages/ctf/i18n.js';
 import { ctaLink, pagePath } from '../src/components/pages/ctf/links.js';
 import group from '../src/i18n/pages/ctf/group.js';
@@ -120,19 +122,60 @@ test('the committed snapshot keeps the pages\' invariants', () => {
     assert.equal(fs.readFileSync(path.join(ROOT, 'react/src/data/ctf-epoch.json'), 'utf8'), serialize(SNAPSHOT), 'the file is as the import writes it');
 });
 
-test('before the first CTF epoch the snapshot is the pre-launch state of epoch 8, on the site\'s time basis', () => {
+test('before its first epoch is announced the snapshot is the pre-launch state with no start, epoch or draw; once announced, its first epoch, start and schedule go together', () => {
     if (!SNAPSHOT.prelaunch) return;
-    assert.equal(SNAPSHOT.first_epoch, 8);
-    assert.equal(SNAPSHOT.current_epoch.epoch, 8);
-    assert.equal(SNAPSHOT.prelaunch.start_block, 9_600_028);
-    // /mainnet's projection: block 9,600,028 at about 18:25 UTC on November 27
-    assert.match(SNAPSHOT.prelaunch.starts_at, /^2026-11-27T18:25:\d\dZ$/);
-    assert.match(SNAPSHOT.current_epoch.draw_at, /^2026-12-04T18:25:\d\dZ$/);
-    assert.equal(SNAPSHOT.current_epoch.end_block, 9_650_427);
+    const m = MODELS.committed;
+    if (SNAPSHOT.prelaunch.starts_at === undefined) {
+        // not announced: its first epoch will be announced once its pool is registered on chain (the notice of
+        // December 1, 2026), so the snapshot has no first epoch, start, epoch or draw, and nothing can be counted to
+        assert.deepEqual(SNAPSHOT.prelaunch, {});
+        assert.equal(SNAPSHOT.first_epoch, null);
+        assert.equal(SNAPSHOT.current_epoch, null);
+        assert.equal(m.phase, 'unannounced');
+        assert.deepEqual([m.epoch, m.firstEpoch, m.startsAt, m.startBlock, m.drawAt], [null, null, null, null, null]);
+    } else {
+        assert.equal(m.phase, 'prelaunch');
+        assert.equal(SNAPSHOT.current_epoch.epoch, SNAPSHOT.first_epoch);
+        assert.ok(Date.parse(SNAPSHOT.prelaunch.starts_at) < Date.parse(SNAPSHOT.current_epoch.draw_at));
+    }
     assert.equal(SNAPSHOT.last_epoch, null);
     assert.equal(SNAPSHOT.pending_draw, null);
     assert.equal(SNAPSHOT.totals.not_fully_captured, null);
     assert.ok(SNAPSHOT.countries.every((c) => c.providers.pot === 0 && c.extenders.pot === 0 && c.providers.won === null));
+});
+
+test('while its first epoch is not announced, every page says so in every language, with no start, draw, epoch or countdown', () => {
+    // the committed snapshot, or one like it
+    const base = { ...SNAPSHOT, first_epoch: null, prelaunch: {}, current_epoch: null, last_epoch: null, pending_draw: null };
+    const committed = buildModel(base);
+    // a year, a time of day, an approximate time, a block of the epoch or the epoch's number in any language
+    const DATES = /\b20\d\d\b|\d{1,2}:\d\d|≈|UTC|9[,.\s\u00a0]?600[,.\s\u00a0]?028|9[,.\s\u00a0]?650[,.\s\u00a0]?428|(?:epoch|Epoche|época|эпох\S*|الحقبة|周期)\s*8(?!\d)/iu;
+    for (const lang of LANGS) {
+        const m = localModel(committed, lang);
+        const t = ctfCopy(lang);
+        assert.equal(m.phase, 'unannounced');
+        assert.equal(startNote(m), null, `${lang}: no countdown`);
+        const note = unannouncedNote(m);
+        assert.equal(note, t.start.unannounced);
+        assert.equal(hubDescription(m), note, `${lang}: the hub's description says it`);
+        assert.ok(!/\d/.test(note), `${lang}: ${note}`);
+        assert.equal(ctfCard(m).footer, t.og.unannounced);
+        // every page's own text: no date, block, epoch number or placeholder, in any language
+        for (const c of m.countries) {
+            const said = [countryMessage(m, c), roleLine(m, c, 'p'), countryDescription(m, c, '2026-12-03').replace(/2026-12-03/g, '')].join(' ');
+            assert.ok(!/null|undefined|NaN|\{[A-Za-z]/.test(said), `${lang} ${c.code}: ${said}`);
+            assert.ok(!DATES.test([countryMessage(m, c), roleLine(m, c, 'p'), roleLine(m, c, 'x')].join(' ')), `${lang} ${c.code}: ${countryMessage(m, c)} ${roleLine(m, c, 'p')}`);
+        }
+        assert.ok(!/null|undefined|\{[A-Za-z]/.test(JSON.stringify(ctfCard(m))), `${lang}: ${JSON.stringify(ctfCard(m))}`);
+        assert.ok(!ctfOgImage(m).includes('epoch-'), `${lang}: the card names no epoch`);
+    }
+    // an announced pre-launch, and every phase after the start, has no such note
+    assert.equal(unannouncedNote(MODELS.drawn), null);
+    assert.equal(unannouncedNote(MODELS.undrawn), null);
+    const announced = buildModel({ ...base, first_epoch: 8, prelaunch: { start_block: 9_600_028, starts_at: '2026-11-27T18:33:24Z' }, current_epoch: { epoch: 8, start_block: 9_600_028, end_block: 9_650_427, draw_at: '2026-12-04T18:33:24Z' } });
+    assert.equal(announced.phase, 'prelaunch');
+    assert.equal(unannouncedNote(announced), null);
+    assert.ok(startNote(announced), 'an announced start counts down');
 });
 
 test('sentence names follow the API\'s table', () => {
@@ -158,13 +201,20 @@ test('the pre-launch import reads the server\'s country table and the dashboard\
     const weeks = (last) => [null, null, null, null, null, null, null, null, last];
     assert.deepEqual(presence.byCode.ad, { online: 1, seen_days: 2, last_seen: '2026-11-10', peak: 2, peak_day: '2026-11-09', first_seen: '2026-11-09', weekly: weeks(1) });
     assert.deepEqual(presence.byCode.cd, { online: 0, seen_days: 0, last_seen: null, peak: 0, peak_day: null, first_seen: null, weekly: weeks(0) });
-    const s = prelaunch({ names, presence, now: Date.UTC(2026, 10, 11), bounds: { startBlock: 9_600_028, endBlock: 9_650_428, startMs: Date.UTC(2026, 10, 27, 18, 25, 24), endMs: Date.UTC(2026, 11, 4, 18, 25, 24) }, operators: [OP, OP2] });
+    const bounds = { startBlock: 9_600_028, endBlock: 9_650_428, startMs: Date.UTC(2026, 10, 27, 18, 25, 24), endMs: Date.UTC(2026, 11, 4, 18, 25, 24) };
+    const now = Date.UTC(2026, 10, 11);
+    // its first epoch is not announced: an import writes no first epoch, no start and no draw, and a re-import keeps it
+    const open = prelaunch({ names, presence, now, operators: [OP, OP2] });
+    assert.deepEqual([open.first_epoch, open.prelaunch, open.current_epoch], [null, {}, null]);
+    // once it is announced, with its start on the site's time basis
+    const s = prelaunch({ names, presence, now, bounds, operators: [OP, OP2], firstEpoch: 8 });
     assert.equal(s.countries.find((c) => c.code === 'cd').online, 0);
     assert.equal(s.countries.find((c) => c.code === 'ci').seen_days, 0);
     assert.deepEqual(s.countries.find((c) => c.code === 'ci').weekly, weeks(0));
     assert.equal(s.prelaunch.starts_at, '2026-11-27T18:25:24Z');
     // every listed operator takes part from the start; none has been read
     assert.deepEqual(s.operators.map((o) => [o.domain, o.status, o.no]), [[OP.domain, 'prelaunch', null], [OP2.domain, 'prelaunch', null]]);
+    assert.deepEqual(open.operators, s.operators, 'every listed operator takes part, with no start announced');
 });
 
 test('every phase\'s answer imports to a snapshot that keeps the invariants', () => {
@@ -508,9 +558,9 @@ test('titles fit 60 graphemes and descriptions 175 characters, and none repeats,
     }
     // the templates of SEO.md §2.2, longest first
     const byCode = MODELS.committed.byCode;
-    assert.equal(countryTitle(byCode.get('ke')), 'Earn crypto in Kenya: open slots and pots | UR');
+    assert.equal(countryTitle(byCode.get('ke')), 'Earn crypto in Kenya | UR');
     assert.equal(countryTitle(byCode.get('vc')), 'Earn crypto in Saint Vincent and the Grenadines | UR');
-    assert.equal(countryTitle(byCode.get('cd')), 'Earn crypto in the DR Congo: open slots and pots | UR');
+    assert.equal(countryTitle(byCode.get('cd')), 'Earn crypto in the DR Congo | UR');
 });
 
 test('the flags wave out of step as design.html staggers them: by the flag\'s place in its sprite, the same wherever it is shown', () => {
@@ -612,7 +662,9 @@ test('every country has its flag, with flag-icons\' licence, and the snapshot it
     }
     for (const lang of LANGS) {
         const alt = ctfCardAlt(localModel(MODELS.committed, lang));
-        assert.ok(alt.includes(String(MODELS.committed.firstEpoch)) && !/\{[A-Za-z]/.test(alt), `${lang}: ${alt}`);
+        assert.ok(!/\{[A-Za-z]|null|undefined/.test(alt), `${lang}: ${alt}`);
+        const first = MODELS.committed.firstEpoch;
+        if (first !== null) assert.ok(alt.includes(String(first)), `${lang}: ${alt}`);
     }
 });
 
@@ -841,6 +893,18 @@ test('the seo-audit holds the built pages to the decision, and reads the figures
     const problems = countryIndexingProblems(hidden, hiddenDecision, hidden.countries.map((c) => ({ lang: 'en', code: c.code, noindex: hiddenDecision.decided.get(c.code).noindex })));
     assert.equal(problems.length, 1);
     assert.match(problems[0], /^\/ctf\/ad, \/ctf\/ae, \/ctf\/af and \d+ more: read the same but for the country's name, though the figures they print differ \(a page leaves out its own figures\)$/);
+});
+
+test('the litepaper: the provider pool has no slot to win, and capture the flag\'s pool beside it is not started', () => {
+    const litepaper = fs.readFileSync(path.join(ROOT, 'docs/litepaper.md'), 'utf8');
+    assert.match(litepaper, /\. There is no slot to win and nothing to burn\. It is where a miner starts and earns a baseline reward\.\n\nBeside the pool, in the same tier, each operator will also have a capture the flag pool, with ten reward slots in every country: five for providers and five for extenders\. Capture the flag's first epoch will be announced once its pool is registered on chain\. /);
+    const flag = litepaper.split('\n').find((line) => line.startsWith('Beside the pool, in the same tier,'));
+    assert.match(flag, / The operator's miners enter it with the pool's registration and burn nothing\. /);
+    assert.match(flag, / online, passing the operator's checks and in the country for at least half of the epoch, and active at its end; /);
+    assert.match(flag, / Capture the flag takes a tenth of the providers' share\.$/);
+    // no date, epoch or block for its start, and no earnings promises (sn design/ctf/SEO.md §2.3)
+    assert.doesNotMatch(flag, /epoch [89]|\b20\d\d\b/i);
+    assert.doesNotMatch(flag, /guarantee|risk-free|\breturns?\b|\byield|\bAPY\b|lottery|jackpot|\bbet\b|invest|passive income|get rich|easy money|financial freedom|quit your job|\bjobs?\b|hiring|salary|wage|\$\s?\d/i);
 });
 
 test('the questions that read the same in every country are answered once, on the hub, and every country page links them', () => {

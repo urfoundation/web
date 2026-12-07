@@ -193,7 +193,6 @@ export default {
         rowPoolPending: "{value} عبر مجمّع المشغّل BringYour، بانتظار الدفع",
         rowPoolPaid: "{value} عبر مجمّع المشغّل BringYour، تم الدفع",
         rowOwn: "{value} إلى مُعدِّني المستوى الأعلى",
-        deposits: "إيداعات المشغّلين",
         testing: "حقبة تجريبية: كانت دفعات المزوّدين لا تزال بـ USDC",
         show: "اعرض الحقبة {n}",
         showRange: "اعرض الحقب {from}–{to}",
@@ -203,6 +202,15 @@ export default {
         poolPaidValue: "{value} عبر مجمّع المشغّل BringYour، تم الدفع",
         ownValue: "{value} إلى مُعدِّني المستوى الأعلى، تُدفع أولًا بأول",
         schedule: "جدول الدفعات ←",
+    },
+
+    deposits: {
+        deposit: "الإيداع",
+        tx: "المعاملة",
+        txAria: "معاملة إيداع الحقبة {n} على Bittensor",
+        txShared: "دُفعت الحقبتان 7 و8 بتحويل واحد قدره {value}",
+        started: "بدأت الإيداعات مع الحقبة {n}.",
+        thisEpoch: "{value} في هذه الحقبة",
     },
 
     conviction: {

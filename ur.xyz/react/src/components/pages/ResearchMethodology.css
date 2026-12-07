@@ -76,11 +76,11 @@
 .rm-stages-wide .rm-flow { fill: none; stroke: rgba(214, 230, 244, 0.32); stroke-width: 1.2; }
 .rm-stages-wide .rm-stage-name { font: 400 11px var(--rm-mono); letter-spacing: 0.12em; fill: var(--brand-ur); }
 .rm-stages-wide .rm-stage-n { font: 400 11px var(--rm-mono); fill: var(--rm-faint); }
-.rm-stages-wide .rm-stage-desc { font: 400 13px 'PPNeueMontreal', sans-serif; fill: var(--brand-ui); }
+.rm-stages-wide .rm-stage-desc { font: 400 13px 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; fill: var(--brand-ui); }
 .rm-stages-wide .rm-rail { fill: none; stroke: var(--brand-white); stroke-width: 1.4; }
 .rm-stages-wide .rm-rail.is-process { stroke: rgba(248, 248, 248, 0.75); stroke-dasharray: 5 5; }
 .rm-stages-wide .rm-rail-key { font: 400 10.5px var(--rm-mono); letter-spacing: 0.12em; fill: var(--brand-white); }
-.rm-stages-wide .rm-rail-label { font: 400 12.5px 'PPNeueMontreal', sans-serif; fill: var(--rm-muted); }
+.rm-stages-wide .rm-rail-label { font: 400 12.5px 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif; fill: var(--rm-muted); }
 .rm-stages-list, .rm-rails-list { display: none; margin: 0; padding: 0; list-style: none; }
 .rm-stages-list { position: relative; padding-inline-start: 28px; counter-reset: rm-stage; }
 .rm-stages-list::before { content: ""; position: absolute; inset-inline-start: 6px; top: 10px; bottom: 28px; border-inline-start: 1px solid rgba(214, 230, 244, 0.32); }

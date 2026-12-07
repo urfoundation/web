@@ -227,6 +227,6 @@ Para guardar el estado en una carpeta del host en lugar de un volumen, da a cada
 
 `docker exec urnetwork bringyour-provider status` muestra si ha iniciado sesión y está conectado; `docker exec urnetwork bringyour-provider doctor` además comprueba si el directorio de estado sobrevive al contenedor, el DNS, la conexión y el reloj, e indica cuándo hay una versión más reciente. El extensor necesita que los puertos del contenedor estén publicados; consulta [Ejecutar un extensor](/docs/miner/extender#docker). Un contenedor nunca se actualiza solo; consulta [Actualizaciones](/docs/miner/updates#docker).
 
-## Un binario de tu operador
+## El binario de tu operador
 
 También puedes ejecutar un binario de `provider` que tu operador compile a partir del código fuente de la misma versión.

@@ -14,7 +14,7 @@ export default {
     types: {
         // the section's number and name, shown in capitals
         kicker: '02 / Program types',
-        title: 'What the reserve pays for.',
+        title: 'What it pays for.',
         sub: 'Programs buy services from providers, not equipment.',
         // the two labels of each type's details (shown in capitals)
         verifiedBy: 'Verified by',

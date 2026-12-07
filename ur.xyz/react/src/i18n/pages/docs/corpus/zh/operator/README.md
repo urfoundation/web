@@ -2,11 +2,11 @@
 description: 用一个二进制文件运行 URnetwork 运营商，为 main 环境配置 PostgreSQL、Redis 和 Warp 资源，并运营 SN25 奖励流水线。
 ---
 
-# 如何成为网络运营商
+# 成为网络运营商
 
 网络运营商运行 UR 隐私网络的服务器：供用户和矿工接入的 API 和 Connect 服务、验证者遍历的 `/verify` 端点，以及在 **Bittensor SN25（netuid 25）**上为其矿工结算奖励的周期流水线。运营商带来自己的用户和产品（[ur.io 的各款应用](https://ur.io/products)就属于其中一个运营商），存入 α 作为有收入支撑的真实需求信号，并在每个结算周期提交 Merkle 支付清单，把自己的池分配给旗下矿工。它报告分配所依据的使用量，但从不持有任何他人的 α：不可变的结算金库拥有该池，每个矿工都直接从中领取。
 
-[`server/cli/all/main.go`](https://github.com/urnetwork/server/blob/main/cli/all/main.go) 入口点同时运行 API、Connect 和生产 taskworker。你只需部署一个运营商可执行文件；PostgreSQL、Redis、工件存储和公网 TLS 入口仍然是后端服务。机制请阅读 [Litepaper](/docs/litepaper)；其他角色请参阅[如何运行矿工](/docs/miner)和[如何运行验证者](/docs/validator)。
+[`server/cli/all/main.go`](https://github.com/urnetwork/server/blob/main/cli/all/main.go) 入口点同时运行 API、Connect 和生产 taskworker。你只需部署一个运营商可执行文件；PostgreSQL、Redis、工件存储和公网 TLS 入口仍然是后端服务。机制请阅读 [Litepaper](/docs/litepaper)；其他角色请参阅[运行矿工](/docs/miner)和[运行验证者](/docs/validator)。
 
 ## 适用对象
 
@@ -21,7 +21,7 @@ description: 用一个二进制文件运行 URnetwork 运营商，为 main 环�
 - **出口探测。** 该二进制文件的 taskworker 运行由 `config/main/provider_egress_probe.yml` 配置的持久探测分片，测量每个矿工的出口实际承载了什么。
 - **一个公开的统计数据源**（`stats.json`），以便 ur.xyz 的运营商目录能够列出你。
 
-## 第 1 步：构建单一运营商二进制文件
+## 第 1 步：构建二进制文件
 
 使用当前的 [`urnetwork/server`](https://github.com/urnetwork/server) 源码，以及其[源码锁定文件](https://github.com/urnetwork/server/blob/main/local/source-graph/lock.yml)中指定的 Go 版本和**精确的同级仓库修订版本**。当前的锁定文件使用 Go 1.27.3。它的同级检出包括 `connect`、`glog`、`sdk`、`proxy`、`goidenticons`、`userwireguard`、`warp`、`sn` 和 `gvisor`；其中 `sn` 来自 `urfoundation/sn`，其余来自 `urnetwork`。请把它们放在 `server` 旁边：`go.mod` 使用相对路径替换。准备该源码树时，请遵循仓库的[规范构建说明](https://github.com/urnetwork/server#canonical-build-sources)。
 
@@ -36,7 +36,7 @@ GOWORK=off GOTOOLCHAIN=local CGO_ENABLED=0 \
 
 把 `build/ur-operator` 复制到服务器上的 `/usr/local/bin/ur-operator`。把该二进制文件的源码修订版本与你的发布记录保存在一起。每次升级都要基于该 server 修订版本所选定的依赖修订版本来构建。
 
-## 第 2 步：为 main 创建 Warp 目录布局
+## 第 2 步：创建 Warp 布局
 
 该可执行文件使用与各个独立服务器服务相同的解析器。`WARP_ENV=main` 选择**部署环境**；`URNETWORK_ST_PROFILE=mainnet` 则单独选择**链 profile**。本示例以专用的 `urnetwork` Unix 用户运行该进程，公网 HTTPS 由同一主机上的反向代理终止。
 
@@ -127,7 +127,7 @@ routes:
 
 如果存在 `config/main/settings.yml`，它会提供共享的 `all:` 设置和特定于主机的设置，随后由 `site/settings.yml` 覆盖。请把机密保存在 vault 中，而不是 `settings.yml` 的 `env_vars` 块里：启动时会把合并后的设置写入日志。本示例在 vault 文件中使用字面写出的 PostgreSQL/Redis/RPC authority，因此不需要 `BRINGYOUR_POSTGRES_HOSTNAME`、`BRINGYOUR_REDIS_HOSTNAME` 和 `BRINGYOUR_SUBTENSOR_HOSTNAME`。只有当你的资源用 `{{ env:NAME }}` 显式插值引用它们时，才需要这些变量。
 
-## 第 3 步：设置 PostgreSQL、Redis 和工件存储
+## 第 3 步：设置存储
 
 把 PostgreSQL 和 Redis 作为独立的服务安装并启动；server 仓库的本地环境使用 PostgreSQL 18 和 Redis 8。在已安装 PostgreSQL 的主机上，创建运营商自己的数据库和属主角色：
 
@@ -483,7 +483,7 @@ url_probe:
 
 创建 `vault/main/provider_egress.yml`，内容为 `ingest_secret: "<a separate random ingest secret>"`。每个活动的探测分片会在执行准入时创建自己的凭据和额度；周期性的 `ProberBootstrap` 任务会在崩溃后清理已结束分片的账户。更改分片配置后，请重新运行 `ur-operator init-tasks`。当前的生产探测使用 `url_probe`；较旧的 `full` 和 `blackhole` 任务字段为兼容而保留。在接纳矿工之前，请监控探测结果和队列重试：API 可以访问并不能证明矿工的出口可用。
 
-## 第 8 步：发布统计数据源并被列入目录
+## 第 8 步：列入目录
 
 ur.xyz 的运营商目录是内置在网站中的注册表，位于 `web/ur.xyz/react/src/lib/network.js`（`NETWORK_OPERATORS`）：运营商通过拉取请求在其中添加一个条目来列出自己，条目包括名称、网站、应用名称、仪表盘和 GitHub 的 URL、应用商店页面，以及它的 `statsUrl`。网站会在访问者的浏览器中从每个已列出的源读取实时总数，因此该源必须是公开的 JSON，并且恰好带有一个 `Access-Control-Allow-Origin`（`*`，或包含 `https://ur.xyz` 的回显值）：
 
@@ -512,7 +512,7 @@ ur.xyz 的运营商目录是内置在网站中的注册表，位于 `web/ur.xyz/
 
 `epoch` 是当前的结算周期，`epoch_start` 和 `epoch_end` 是它以 unix 秒表示的起止时间，`epoch_start_block` 和 `epoch_end_block` 是它以链上区块表示的起止边界：在主网上，周期 n ≥ 1 从区块 9,247,228 + (n − 1) × 50,400 开始，持续 50,400 个区块；链尚未到达的边界按每个区块 12 秒推算。各累计值针对该周期，`prev_*` 则针对上一个周期（没有已结束的周期时省略它们）。`block` 是已弃用的别名，等于 `epoch`。网站会把没有 `epoch` 的源视为旧格式，其时间窗口并不是结算周期：此时网站会运行自己的周期时钟，并且不显示该源的任何窗口期数据。`alpha_usd` 是你观察到的 α 价格（网站取各运营商的平均值），`countries` 仅供参考。缺失的字段会被解析为 null，而绝不会被解析为零。
 
-## 服务器在每个周期做什么
+## 服务器每周期的工作
 
 只要存在 `st.yml`，taskworker 就会自行运行这条流水线；这里的任何步骤都不需要运营商守在键盘前：
 
@@ -541,7 +541,7 @@ bringyourctl st finalize --epoch=<epoch>
 
 手动指定 `--alpha_rao` 的存款仍受 `deposit_epoch_cap_rao` 限制。自愿信念（`addConviction`，同一条单向路径，它会提高你的档位，但不计为需求）没有对应的服务器任务；它是由你的存款签名者发出的一笔交易。
 
-## 网络运营商如何被衡量和获得报酬？
+## 衡量与报酬
 
 运营商的池发行属于它的矿工，结算金库依据运营商的根支付已实现的捕获金额。提供者获得的是 **momentum**：原生矿工分配中当下用于驱动网络的那部分份额，在运营商池和头部集群之间分配。启动时 momentum 为 10%。[Network Capacity Reserve](/reserve)，即 `ur-reserve` 2-of-3 multisig，获得其余部分：矿工发行 × (1 − momentum)。它的份额并不固定；随着 momentum 增长，它获得的会更少。这些是受原生共识和运行时行为约束的路由目标，而不是有保证的固定支付。原生储备与不可变的存款接收合约以及结算金库中的领取余额是分开的。请参阅[原生储备分配](https://github.com/urfoundation/sn/blob/main/mainnet/TREASURY-EMISSIONS.md)。你作为运营商的收入来自你自己的业务；子网向矿工支付的是承载这些流量的报酬。
 

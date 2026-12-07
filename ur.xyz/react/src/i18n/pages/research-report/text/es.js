@@ -15,15 +15,15 @@ export default {
                 body: 'La mediana de carga de Wikipedia pasó de 2552,3 o 3967,8 ms el 24 ago a 545,7 ms en la última celda en teléfono, una observación histórica y no un A/B.',
             },
             bulk: {
-                headline: 'Velocidad plena para streaming y descargas',
+                headline: 'Descargas a velocidad plena',
                 body: 'Las ventanas adaptativas llevaron una ruta TCP local a una entrega de clase gigabit, 939–942 Mbps sostenidos, y la ruta H1 controlada en teléfono se recuperó de unos 6,1 Mbps a ejecuciones de Fast.com de 38, 41 y 52 Mbps.',
             },
             path: {
-                headline: 'Tráfico cifrado que cuesta menos trabajo',
+                headline: 'Cifrado con menos trabajo',
                 body: 'Los portadores que mueven el tráfico cifrado hacen menos trabajo por paquete: envíos agrupados 2,81×, la ruta de frame único del Framer 2,02×, H1+ 1,19–1,36×, cada uno medido por separado; las ventanas adaptativas (≈4,73× en su modelo) mantienen llena una ruta rápida.',
             },
             memory: {
-                headline: 'Lo bastante ligero para un teléfono',
+                headline: 'Ligero en teléfonos',
                 body: 'Un teléfono da a la red un presupuesto de memoria pequeño, 32 MiB en el perfil de iOS y 64 MiB en Android. Arreglos como la contabilidad de bytes retenidos (−26,4%) mantienen el trabajo dentro de él.',
             },
             fixed: {
@@ -55,7 +55,7 @@ export default {
     ],
     milestone: {
         eyebrow: 'Hito',
-        headline: 'Rendimiento de clase gigabit con ventanas adaptativas',
+        headline: 'Ventanas adaptativas de clase gigabit',
         lede: 'El redimensionado adaptativo de ventanas llevó la ruta TCP local de la red a una entrega de clase gigabit: 939–942 Mbps de carga útil, sostenidos tras el arranque en una ruta con servicio de 1 Gbps, y unos 942–943 Mbps en controles con búferes más grandes. Sustituyó una ventana fija por otra dimensionada según lo realmente entregado y reparó la retroalimentación que mantiene llena una ruta rápida.',
         scope: 'Es una evidencia local del host, no una afirmación de que cada teléfono o proveedor público ofrezca un servicio gigabit. El redimensionado de ventanas sigue activado por defecto: desactivar el espaciado adicional en octubre no lo eliminó.',
         caption: 'La ruta TCP del host, subida de 100 ms con ocho flujos: 626,2 Mbps en el primer segundo medido y luego 939–942 Mbps en cada uno de los nueve siguientes; la media de diez segundos fue de 908,9 Mbps. El segundo de arranque queda en el registro y no es la tasa estable.',
@@ -506,7 +506,7 @@ export default {
     },
     methods: {
         owners: {
-            heading: 'Averiguar qué retiene realmente la memoria',
+            heading: 'Encontrar quién retiene memoria',
             plain: 'Dividir la memoria y el tiempo según lo que realmente los posee antes de cambiar nada, para que un arreglo apunte a lo que de verdad está ahí.',
             title: 'Perfilar y medir los propietarios reales',
             text: 'Las investigaciones de asignaciones/heap/goroutines de Go, la contabilidad de raíces de paquetes, los contadores de máximos/pérdidas de las colas, los ciclos de GC/CPU y las mediciones de procesos distinguieron la carga útil viva, la retención en listas libres, la holgura del asignador, la topología de goroutines y las referencias obsoletas. Las mediciones de memoria mantuvieron separados el heap, el runtime de Go, el RSS y la huella del kernel de iOS. La aritmética de capacidad a nivel de código fuente se contrastó con las raíces realmente retenidas.',
@@ -530,7 +530,7 @@ export default {
             alt: 'Tres ejecuciones del código antiguo con un reloj fijo fallan en el mismo tick; el arreglo pasa en ese tick.',
         },
         ablation: {
-            heading: 'Cambiar una cosa a la vez',
+            heading: 'Cambiar una sola cosa',
             plain: 'Cambiar un factor a la vez frente al comportamiento anterior, y conservar en el registro los tratamientos que fallaron.',
             title: 'Usar ablaciones y controles negativos',
             text: 'Cambiar solo el espaciado, solo los vaciados, solo el dimensionado de ventanas, solo la propiedad de las asignaciones o solo una regla de búfer. Conservar los candidatos fallidos y comparar con el comportamiento anterior. Entre los ejemplos están el tratamiento de navegación solo con vaciado que falló, el aumento de profundidad de raíces que eliminó pérdidas sin aumentar la velocidad y el cambio de socket que ayudó a un mínimo sintético pero perjudicó a un perfil realista.',
@@ -554,7 +554,7 @@ export default {
             alt: 'Dos ejecuciones de código idéntico definen una banda de ruido; un candidato cae dentro de ella y otro más allá.',
         },
         validity: {
-            heading: 'Conservar cada resultado, fallos incluidos',
+            heading: 'Conservar cada resultado',
             plain: 'Conservar cada intento, incluidas las ejecuciones fallidas e inválidas, comprobar los bytes entregados y nunca descartar ejecuciones malas para mejorar una mediana.',
             title: 'Tratar la validez de la evidencia como parte de la prueba',
             text: 'Conservar los hashes de los bytes útiles, los recuentos exactos de intentos, las filas fallidas/inválidas por calibración, las identidades de código fuente/toolchain y los artefactos en bruto. Esperar (join) a que terminen los workers en segundo plano y los grupos de procesos antes de la contabilidad final de memoria. No forzar el GC para crear una pasada de memoria estable, no ampliar en silencio los plazos, no descartar proveedores malos después de ver los resultados ni comparar solo muestras exitosas de la cola. Las reducciones de CPU son hipótesis de energía hasta que se mida la energía real.',

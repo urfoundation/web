@@ -2,128 +2,128 @@
   "about": "The day each ur.xyz page last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The pages of the page groups are in page-dates/<group>.json. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/": {
-      "fingerprint": "c5fadb3f8fd0b94f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "3e33df4ffc127abf",
+      "lastmod": "2026-12-02"
     },
     "/ar": {
-      "fingerprint": "79b83abef55a0afa",
-      "lastmod": "2026-11-18"
+      "fingerprint": "65f18dea630b4555",
+      "lastmod": "2026-12-02"
     },
     "/ar/miners": {
-      "fingerprint": "ec70d5ea3411dd09",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d822b95cb9e4ca1b",
+      "lastmod": "2026-12-02"
     },
     "/ar/operators": {
-      "fingerprint": "1d247eeccf07b05e",
-      "lastmod": "2026-11-18"
+      "fingerprint": "baad42e1520f994b",
+      "lastmod": "2026-12-02"
     },
     "/ar/research": {
-      "fingerprint": "e754c81fa5b1648a",
-      "lastmod": "2026-11-29"
+      "fingerprint": "db98fbadf456c250",
+      "lastmod": "2026-12-02"
     },
     "/ar/validators": {
-      "fingerprint": "39481de7c94e8f4f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "61c2d6e818cf150c",
+      "lastmod": "2026-12-02"
     },
     "/audits/masa-l2-2025.pdf": {
       "fingerprint": "4f992398684c330c",
       "lastmod": "2026-08-18"
     },
     "/de": {
-      "fingerprint": "5a4d8c350406eef6",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4748761559ac7109",
+      "lastmod": "2026-12-02"
     },
     "/de/miners": {
-      "fingerprint": "3cbdd20969164b77",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7fff47de4054c7dd",
+      "lastmod": "2026-12-02"
     },
     "/de/operators": {
-      "fingerprint": "267f0823f7037507",
-      "lastmod": "2026-11-18"
+      "fingerprint": "385d5d33f32eb996",
+      "lastmod": "2026-12-02"
     },
     "/de/research": {
-      "fingerprint": "9b85ca603d90137d",
-      "lastmod": "2026-11-29"
+      "fingerprint": "10d75ec66985a04d",
+      "lastmod": "2026-12-02"
     },
     "/de/validators": {
-      "fingerprint": "09c0afa284194d3c",
-      "lastmod": "2026-11-18"
+      "fingerprint": "7a341c5d682e91d2",
+      "lastmod": "2026-12-02"
     },
     "/es": {
-      "fingerprint": "50aea521f2df6942",
-      "lastmod": "2026-11-18"
+      "fingerprint": "22e0847c28a09cb7",
+      "lastmod": "2026-12-02"
     },
     "/es/miners": {
-      "fingerprint": "7e4a446fd6761dc3",
-      "lastmod": "2026-11-18"
+      "fingerprint": "377b544d93270e13",
+      "lastmod": "2026-12-02"
     },
     "/es/operators": {
-      "fingerprint": "768ea0c0180824a4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "c27b7a0ee97b27aa",
+      "lastmod": "2026-12-02"
     },
     "/es/research": {
-      "fingerprint": "566fc72bab2599ea",
-      "lastmod": "2026-11-29"
+      "fingerprint": "27e7c8e3528943c0",
+      "lastmod": "2026-12-02"
     },
     "/es/validators": {
-      "fingerprint": "cc40ac45f19b8517",
-      "lastmod": "2026-11-18"
+      "fingerprint": "43341f4afd306ebd",
+      "lastmod": "2026-12-02"
     },
     "/miners": {
-      "fingerprint": "1ba7ed90c0b4a54f",
-      "lastmod": "2026-11-18"
+      "fingerprint": "ef0771c1748246fb",
+      "lastmod": "2026-12-02"
     },
     "/operators": {
-      "fingerprint": "7ba0048c2ed7beb7",
-      "lastmod": "2026-11-18"
+      "fingerprint": "d8834b51c8c73ae9",
+      "lastmod": "2026-12-02"
     },
     "/research": {
-      "fingerprint": "aef22a053284f686",
-      "lastmod": "2026-11-29"
+      "fingerprint": "fae282a3c3a75d06",
+      "lastmod": "2026-12-02"
     },
     "/ru": {
-      "fingerprint": "f48dd2f8b22efd2b",
-      "lastmod": "2026-11-18"
+      "fingerprint": "4bb3cdd391e73a01",
+      "lastmod": "2026-12-02"
     },
     "/ru/miners": {
-      "fingerprint": "8e481f1929cf44d4",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a3afab4d5572f65b",
+      "lastmod": "2026-12-02"
     },
     "/ru/operators": {
-      "fingerprint": "5951727a3d5e8478",
-      "lastmod": "2026-11-18"
+      "fingerprint": "20f289241ebf7750",
+      "lastmod": "2026-12-02"
     },
     "/ru/research": {
-      "fingerprint": "d90190a6105112fd",
-      "lastmod": "2026-11-29"
+      "fingerprint": "c0c1aeb4ac57c185",
+      "lastmod": "2026-12-02"
     },
     "/ru/validators": {
-      "fingerprint": "366cd272947bc0f5",
-      "lastmod": "2026-11-18"
+      "fingerprint": "8cf70f2e58962c80",
+      "lastmod": "2026-12-02"
     },
     "/validators": {
-      "fingerprint": "367228db7b526d26",
-      "lastmod": "2026-11-18"
+      "fingerprint": "0561355d43b5842d",
+      "lastmod": "2026-12-02"
     },
     "/zh": {
-      "fingerprint": "0876492b990927e2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "a798a77b85a7d024",
+      "lastmod": "2026-12-02"
     },
     "/zh/miners": {
-      "fingerprint": "54ed4f19e737d926",
-      "lastmod": "2026-11-18"
+      "fingerprint": "97d1ada8a2912f2d",
+      "lastmod": "2026-12-02"
     },
     "/zh/operators": {
-      "fingerprint": "198c067ee643aa1d",
-      "lastmod": "2026-11-18"
+      "fingerprint": "9b0d6b52e7d859f7",
+      "lastmod": "2026-12-02"
     },
     "/zh/research": {
-      "fingerprint": "eae0c1fcbfe07ad7",
-      "lastmod": "2026-11-29"
+      "fingerprint": "4b61a2e38e7e298d",
+      "lastmod": "2026-12-02"
     },
     "/zh/validators": {
-      "fingerprint": "f33e409df02619b2",
-      "lastmod": "2026-11-18"
+      "fingerprint": "aff1eeab51145bbf",
+      "lastmod": "2026-12-02"
     }
   }
 }

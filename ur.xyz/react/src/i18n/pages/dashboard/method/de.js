@@ -4,7 +4,7 @@
 export default {
     headings: {
         usersPerEpoch: 'Nutzer pro Epoche',
-        networksAndSignups: 'Netzwerke und netto neue Netzwerke',
+        networksAndSignups: 'Netzwerke und Nettozuwachs',
         hourlyDataCarried: 'Übertragene Daten pro Stunde',
         countriesAndCities: 'Länder und Städte',
         change: 'Veränderung',
@@ -31,7 +31,7 @@ export default {
         payoutEpochs: 'SN25 rechnet Auszahlungen alle 7 Tage ab (50.400 Blöcke). Nutzer und übertragene Daten pro Epoche verwenden dieselben Grenzen.',
         // {link} is the link ur.xyz/mainnet
         earned: 'Alpha, das Provider in jeder abgeschlossenen Epoche verdient haben: alles, was SN25 an Miner-UIDs außer den zwei UIDs der Network Capacity Reserve zahlt. Das sind der Betreiber-Pool von BringYour, der die Provider in seinem Netzwerk bezahlt, und die Top-Level-Miner: große Provider mit eigenen UIDs. Es ist die Miner-Zuteilung der Epoche abzüglich dessen, was die UIDs der Reserve hinzugewonnen haben, gelesen aus Bittensor mainnet am ersten und letzten Block der Epoche; für die gerade beendete Epoche steht bis dahin eine Schätzung aus der heutigen Emission. Die laufende Epoche hat noch keinen Betrag. Der Teil des Betreiber-Pools von BringYour wird als ausstehend angezeigt, bis die Auszahlung als bezahlt bestätigt ist; Provider beanspruchen ihn selbst. Top-Level-Miner werden laufend on-chain bezahlt. Die Pool-Auszahlung für die Epochen 2 und 3 wurde zusammen abgerechnet, als die von Epoche 3. Der Auszahlungsplan steht auf {link}. Die Epochen 0 und 1 waren Testepochen, in denen Provider noch in USDC bezahlt wurden.',
-        operatorDeposits: 'Alpha, das Netzbetreiber für den Datenverkehr, den sie nutzen, in SN25 einzahlen.',
+        operatorDeposits: 'Alpha, das Netzbetreiber für den Datenverkehr, den sie nutzen, in SN25 einzahlen: eine Einlage pro Epoche seit Epoche 7, höchstens 3.000 α. Jede Einlage verlinkt ihre Transaktion auf Bittensor, damit Sie sie selbst prüfen können.',
         reserve: 'Eine von einem Multisig-Konto (2 von 3) gehaltene Wallet, die über zwei eigene Hotkeys einen Teil der Provider-Emissionen von SN25 erhält und Netzkapazität finanziert.',
         // More stats
         throughput: 'Daten, die pro Sekunde durch das Netzwerk fließen, gezählt auf jedem Hop einer Route; daher liegt der Wert über den übertragenen Daten.',

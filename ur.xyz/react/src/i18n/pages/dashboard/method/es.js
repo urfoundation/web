@@ -2,7 +2,7 @@
 export default {
     headings: {
         usersPerEpoch: "Usuarios por época",
-        networksAndSignups: "Redes y redes nuevas netas",
+        networksAndSignups: "Redes y crecimiento neto",
         hourlyDataCarried: "Datos transportados por hora",
         countriesAndCities: "Países y ciudades",
         change: "Cambio",
@@ -24,7 +24,7 @@ export default {
         change: "El recuento actual frente al del inicio del período. Cuando nuestras estadísticas no llegan tan atrás, no se muestra ningún cambio.",
         payoutEpochs: "SN25 liquida los pagos cada 7 días (50.400 bloques). Los usuarios y los datos transportados por época usan los mismos límites.",
         earned: "Alpha ganado por los proveedores en cada época terminada: todo lo que SN25 paga a los UID de mineros salvo los dos de Network Capacity Reserve. Es decir, el pool del operador BringYour, que paga a los proveedores de su red, y los mineros de nivel superior: grandes proveedores con UID propios. Es la asignación de mineros de la época menos lo que ganaron los UID de la reserva, leído en Bittensor mainnet en el primer y el último bloque de la época; la época recién terminada muestra hasta entonces una estimación a partir de la emisión actual. La época actual no tiene importe hasta que termina. La parte del pool del operador BringYour aparece como pendiente hasta que se confirma el pago, y los proveedores la reclaman por su cuenta; los mineros de nivel superior cobran en la cadena a medida que ganan. El pago del pool de las épocas 2 y 3 se liquidó junto, como el de la época 3. El calendario de pagos está en {link}. Las épocas 0 y 1 fueron de prueba, cuando a los proveedores todavía se les pagaba en USDC.",
-        operatorDeposits: "Alpha que los operadores de red pagan a SN25 por el tráfico que usan.",
+        operatorDeposits: "Alpha que los operadores de red pagan a SN25 por el tráfico que usan: un depósito por época desde la época 7, como máximo 3.000 α. Cada depósito enlaza a su transacción en Bittensor, para que puedas comprobarlo tú mismo.",
         reserve: "Una billetera controlada por una multifirma 2 de 3 que recibe parte de las emisiones de los proveedores de SN25 a través de dos hotkeys propias, y financia capacidad de red.",
         throughput: "Datos que circulan por la red cada segundo, contados en cada salto de una ruta, por eso el caudal supera a los datos transportados.",
     },

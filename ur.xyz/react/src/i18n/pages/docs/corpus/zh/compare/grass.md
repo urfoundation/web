@@ -1,5 +1,5 @@
 ---
-title: UR 矿工与 Grass 对比 | UR
+title: UR 矿工与 Grass | UR
 description: 将 Bittensor SN25 上的 UR 矿工与 Grass 对比：你运行什么、奖励如何确定、支付、开源、你承载谁的流量以及保留哪些数据。
 published: 2026-11-18
 ---
@@ -8,7 +8,7 @@ published: 2026-11-18
 
 事实核查于 2026-11-18。
 
-本页只比较机制：不提供任一网络的收益数字、预测或代币价格。Grass 的事实来自 [Grass 条款](https://www.grass.io/terms-and-conditions)和[隐私政策](https://www.grass.io/privacy-policy)。关于 UR 的事实来自[如何运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。另请参阅[所有网络对比](/docs/compare)。[成为 UR 矿工](/miners)介绍了 UR 这一方。
+本页只比较机制：不提供任一网络的收益数字、预测或代币价格。Grass 的事实来自 [Grass 条款](https://www.grass.io/terms-and-conditions)和[隐私政策](https://www.grass.io/privacy-policy)。关于 UR 的事实来自[运行矿工](/docs/miner)、[通过挖矿获得报酬](/docs/miner/rewards)和[研究方法](/research/methodology)。另请参阅[所有网络对比](/docs/compare)。[成为 UR 矿工](/miners)介绍了 UR 这一方。
 
 ## 并列对比
 
@@ -35,7 +35,7 @@ Grass 的条款称，奖励取决于你所贡献带宽的在线时间、质量�
 - **无需命令行或端口：** Grass 的条款没有描述任何服务器设置。
 - **可选择资产：** 奖励除 Grass 代币外还可能包括 USDC。
 
-## 选择 UR 你要放弃什么
+## 你要放弃什么
 
 - 命令行设置、开放端口，以及一份签名的 Bittensor 钱包声明。
 - 每个周期结束后领取，并使用持有少量 TAO 用作 gas 的中继密钥提交。

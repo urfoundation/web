@@ -3,7 +3,7 @@ published: 2026-10-21
 description: Ejecuta el minero de UR en el día a día. Inícialo y detenlo, elige un operador, mantenlo en segundo plano, lee sus registros y su página de estado, y haz copias de seguridad.
 ---
 
-# Ejecutar y supervisar el minero
+# Ejecutar y supervisar
 
 Esta página da por hecho que has [instalado](/docs/miner/install) el minero y lo has [configurado](/docs/miner#2-run-setup). Si usaste un instalador, escribe `urnetwork` donde esta página diga `provider`.
 

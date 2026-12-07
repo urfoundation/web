@@ -3,7 +3,7 @@ published: 2026-10-21
 description: Den UR-Miner im Alltag betreiben. Starten und stoppen, einen Betreiber wählen, im Hintergrund laufen lassen, Logs und Statusseite lesen und ihn sichern.
 ---
 
-# Den Miner betreiben und überwachen
+# Betreiben und überwachen
 
 Diese Seite setzt voraus, dass du den Miner [installiert](/docs/miner/install) und [eingerichtet](/docs/miner#2-run-setup) hast. Wenn du einen Installer benutzt hast, tippe `urnetwork` überall, wo diese Seite `provider` sagt.
 

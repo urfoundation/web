@@ -60,6 +60,17 @@ export function CellPips({ won, role }) {
     return <span className={cx('ctf-cpips', `ctf-n${won || 0}`, `ctf-cp-${role}`)} aria-hidden="true" />;
 }
 
+/** Mark the grid's cells within a screen of the viewport: only they are captured on their own (Ctf.css), not all 249. */
+function nameNearCells(page) {
+    const h = window.innerHeight;
+    const cells = [...page.querySelectorAll('.ctf-cell')];
+    const near = cells.map((el) => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > -h && r.top < 2 * h;
+    });
+    cells.forEach((el, i) => el.toggleAttribute('data-vt', near[i]));
+}
+
 /**
  * A change that moves the page's sections, as a view transition where the
  * browser has them (design.html): the page's parts are named only while one
@@ -78,9 +89,10 @@ export function useViewTransition() {
             return;
         }
         running.current += 1;
+        nameNearCells(page);
         page.classList.add('ctf-vt');
         document.documentElement.classList.add('ctf-vt-on');
-        const t = document.startViewTransition(() => flushSync(mutate));
+        const t = document.startViewTransition(() => { flushSync(mutate); nameNearCells(page); });
         // a transition skipped by the next one (a quick second tap) rejects `ready`;
         // the change itself has still been made
         t.ready.catch(() => {});
@@ -88,6 +100,7 @@ export function useViewTransition() {
             running.current -= 1;
             if (running.current) return;
             page.classList.remove('ctf-vt');
+            page.querySelectorAll('.ctf-cell[data-vt]').forEach((el) => el.removeAttribute('data-vt'));
             document.documentElement.classList.remove('ctf-vt-on');
         });
     }, []);
@@ -197,8 +210,9 @@ const stepBody = (m, step) => <>{step.act}<b>{step.take}</b>{ctfCopy(m.lang).sto
 
 // ── the live bar ────────────────────────────────────────────────────────────
 
-/** The epoch's clock: before the start, the time to it; then the time to the draw. */
+/** The epoch's clock: before the start, the time to it; then the time to the draw. Null while its first epoch is not announced. */
 function clock(m, now) {
+    if (m.drawAt === null) return null;
     const t = ctfCopy(m.lang).live;
     const f = formats(m.lang);
     const approx = (iso) => rich(t.approx, { time: f.utcTime(iso) }).join('');
@@ -225,11 +239,11 @@ function FocusControl({ m, arg, focus, onFocus, hub, mounted, className, title, 
 export function LiveBar({ m, now, mounted = false, focus = null, onFocus = null, hub = false }) {
     const t = ctfCopy(m.lang).live;
     const f = formats(m.lang);
-    const [clockLabel, clockValue] = clock(m, now);
+    const timer = clock(m, now);
     const items = [];
     const it = (label, value, key = label) => items.push(<div className="ctf-it" key={key}><span className="ctf-label">{label}</span><b>{value}</b></div>);
     const say = (template, values) => rich(template, values).join('');
-    items.push(<div className="ctf-it" key="clock"><span className="ctf-label">{clockLabel}</span><b data-parity-ignore="">{clockValue}</b></div>);
+    if (timer) items.push(<div className="ctf-it" key="clock"><span className="ctf-label">{timer[0]}</span><b data-parity-ignore="">{timer[1]}</b></div>);
     if (m.pending) {
         it(say(t.pending, { epoch: m.pending.epoch }), m.pending.census_block ? say(t.census, { block: f.int(m.pending.census_block) }) : t.waiting, 'pending');
     }
@@ -260,7 +274,7 @@ export function LiveBar({ m, now, mounted = false, focus = null, onFocus = null,
         it(t.slots, say(t.slotsValue, { count: f.int(m.roleSlots) }));
         it(t.countries, t.countriesValue);
     }
-    const tag = say(m.phase === 'prelaunch' || (m.phase === 'first' && !m.pending) ? t.tagFirst : t.tag, { epoch: m.epoch });
+    const tag = m.phase === 'unannounced' ? t.tagUnannounced : say(m.phase === 'prelaunch' || (m.phase === 'first' && !m.pending) ? t.tagFirst : t.tag, { epoch: m.epoch });
     return (
         <section className="ctf-live" aria-label={t.aria}>
             <div className="ctf-tag ctf-label ctf-label-acc"><i aria-hidden="true" />{tag}</div>
@@ -351,7 +365,8 @@ export function CountryCard({ m, c, label, hubLink = false, tips, picker }) {
     const all = ctfCopy(m.lang);
     const t = all.card;
     const f = formats(m.lang);
-    const msg = c ? countryMessage(m, c) : rich(m.phase === 'prelaunch' ? t.nonePrelaunch : t.none, { first: m.firstEpoch }).join('');
+    const none = { prelaunch: t.nonePrelaunch, unannounced: t.noneUnannounced }[m.phase] || t.none;
+    const msg = c ? countryMessage(m, c) : rich(none, { first: m.firstEpoch }).join('');
     const anyClosed = c && (c.p.held || c.x.held);
     // before a draw the dashboard's count is what is known of a country; after one, its draw says more
     const presence = c && !m.potsKnown ? presenceSentence(m, c) : null;
@@ -558,7 +573,7 @@ export const GridCell = React.memo(function GridCell({ m, c, mounted, tipApi, ti
                     ? say(t.wonLine, { won: c.won, amount: f.alpha(c.awarded) })
                     : m.potsKnown ? t.noDraw
                         : c.seenDays !== null ? say(t.seen, { seen: f.int(c.seenDays), days: f.int(m.presence.days) })
-                            : say(t.fromEpoch, { first: m.firstEpoch })}</span>
+                            : m.phase === 'unannounced' ? t.unannounced : say(t.fromEpoch, { first: m.firstEpoch })}</span>
                 {summary && <span className="ctf-sr">{summary}</span>}
             </div>
             {expanded && (

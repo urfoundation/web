@@ -3,11 +3,11 @@ import { CTF } from './ctf/data';
 import { CountryEasyWins, CountryLive } from './ctf/CountryIslands';
 import Countdown from './ctf/Countdown';
 import { Flag } from './ctf/parts';
-import { chanceText, lastEpochFacts, localModel, neighbours, networkFacts, startNote } from './ctf/model';
+import { chanceText, lastEpochFacts, localModel, neighbours, networkFacts, startNote, unannouncedNote } from './ctf/model';
 import { ctfCopy, formats, interpolate, place } from './ctf/i18n';
 import { pagePath } from './ctf/links';
 import { BOLD, rich } from './ctf/rich';
-import { FinePrint, Questions, slotWorth } from './Ctf';
+import { FinePrint, Questions, UnannouncedNote, slotWorth } from './Ctf';
 import './Ctf.css';
 
 /**
@@ -44,11 +44,12 @@ export default function CtfCountryPage({ code, lang = 'en', updated = null, live
     const hub = pagePath(m.lang, '/ctf');
     const values = place(c);
     const note = startNote(m);
+    const unannounced = unannouncedNote(m);
     return (
         <div className="ctf-page">
             <div className="ctf-shell">
-                {note && (countdown || <Countdown {...note} compact />)}
-                <header className={note ? 'ctf-hdr ctf-hdr-noted' : 'ctf-hdr'}>
+                {unannounced ? <UnannouncedNote text={unannounced} /> : note && (countdown || <Countdown {...note} compact />)}
+                <header className={note || unannounced ? 'ctf-hdr ctf-hdr-noted' : 'ctf-hdr'}>
                     <nav className="ctf-crumbs" aria-label={t.country.crumbs}><a href={hub}>{t.program}</a><span aria-hidden="true">›</span><span aria-current="page">{c.short}</span></nav>
                     <h1>{rich(t.country.h1, values)}</h1>
                     <p className="ctf-mission">{m.many ? f.count(t.country.missionMany, m.roleSlots, values) : rich(t.country.mission, values)}</p>
@@ -181,6 +182,7 @@ function CountryQuestions({ m, c }) {
         earn = rich(t.earnUndrawn, { ...values, epoch: m.last.epoch, p: f.alpha(c.p.pot), x: f.alpha(c.x.pot), worth: slotWorth(m) }, BOLD);
     } else {
         const when = {
+            unannounced: () => rich(t.whenUnannounced, {}),
             prelaunch: () => rich(t.whenPrelaunch, { first: m.firstEpoch, clock: f.utcClock(m.startsAt), day: f.utcDay(m.startsAt) }),
             first: () => rich(t.whenFirst, { epoch: m.epoch, draw: f.utcTime(m.drawAt) }),
             drawing: () => rich(t.whenDrawing, { first: m.firstEpoch }),

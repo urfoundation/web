@@ -245,6 +245,7 @@ export default function BuildPage({ lang = 'en' }) {
     const progressRef = useRef(0);
     const draggingRef = useRef(false);
     const parallaxRef = useRef({ x: 0, z: 0, tx: 0, tz: 0 });
+    const wakeRef = useRef(null);
     const traceModeRef = useRef('point');
     const simRef = useRef({ running: false, phase: null, step: -1, timer: 0, subTimers: [] });
     const stageRef = useRef(null);
@@ -411,7 +412,7 @@ export default function BuildPage({ lang = 'en' }) {
     }, [applyProgress, updateRouteBridge]);
 
     // Pointer parallax on the terminal world: eased toward the pointer every
-    // frame, written straight to the element so the scrub's render is not redone.
+    // frame until it gets there, written straight to the element so the scrub's render is not redone.
     useEffect(() => {
         if (!isTerminal || prefersReducedMotion()) return undefined;
         let raf = 0;
@@ -419,13 +420,19 @@ export default function BuildPage({ lang = 'en' }) {
             const par = parallaxRef.current;
             par.x = lerp(par.x, par.tx, .075);
             par.z = lerp(par.z, par.tz, .075);
+            const settled = Math.abs(par.x - par.tx) + Math.abs(par.z - par.tz) < .004;
+            if (settled) { par.x = par.tx; par.z = par.tz; }
             const world = (model === 'terminal3' ? world3Ref : worldRef).current;
             if (world) world.style.transform = worldTransform(model, builder, progressRef.current, par.x, par.z);
-            raf = requestAnimationFrame(tick);
+            raf = settled ? 0 : requestAnimationFrame(tick);
         };
-        raf = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(raf);
+        const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+        wakeRef.current = wake;
+        wake();
+        return () => { wakeRef.current = null; cancelAnimationFrame(raf); };
     }, [isTerminal, model, builder]);
+    // a scrub's render writes the transform: ease on from it
+    useEffect(() => { wakeRef.current?.(); }, [progress]);
 
     /* --- handlers --- */
 
@@ -476,9 +483,18 @@ export default function BuildPage({ lang = 'en' }) {
         setScrubFromPointer(e);
         e.preventDefault();
     };
-    const onScrubPointerMove = (e) => { if (draggingRef.current) setScrubFromPointer(e); };
+    // the page follows a drag once a frame, however often the pointer reports
+    const scrubFrameRef = useRef(0);
+    useEffect(() => () => cancelAnimationFrame(scrubFrameRef.current), []);
+    const onScrubPointerMove = (e) => {
+        if (!draggingRef.current) return;
+        const point = { clientX: e.clientX };
+        cancelAnimationFrame(scrubFrameRef.current);
+        scrubFrameRef.current = requestAnimationFrame(() => setScrubFromPointer(point));
+    };
     const finishScrub = (e) => {
         if (!draggingRef.current) return;
+        cancelAnimationFrame(scrubFrameRef.current);
         setScrubFromPointer(e);
         draggingRef.current = false;
         try { scrubRef.current.releasePointerCapture?.(e.pointerId); } catch { /* not captured */ }
@@ -490,8 +506,9 @@ export default function BuildPage({ lang = 'en' }) {
         const par = parallaxRef.current;
         par.tz = ((e.clientX - r.left) / r.width - .5) * 3.2;
         par.tx = ((e.clientY - r.top) / r.height - .5) * -2.2;
+        wakeRef.current?.();
     };
-    const onStagePointerLeave = () => { parallaxRef.current.tx = 0; parallaxRef.current.tz = 0; };
+    const onStagePointerLeave = () => { parallaxRef.current.tx = 0; parallaxRef.current.tz = 0; wakeRef.current?.(); };
     const onStageClick = (e) => { if (!e.target.closest('[data-component],.system-rail-v11')) setFocus(''); };
 
     /* --- derived --- */
@@ -537,7 +554,7 @@ export default function BuildPage({ lang = 'en' }) {
 
     const layers = isTerminal ? layerTransforms(model, builder, viewport.mobile, progress) : NO_LAYERS;
     const revealed = (key) => progress >= (CALLOUT_THRESHOLDS[model]?.[key] ?? Infinity);
-    const worldStyle = isTerminal ? { transform: worldTransform(model, builder, progress) } : undefined;
+    const worldStyle = isTerminal ? { transform: worldTransform(model, builder, progress, parallaxRef.current.x, parallaxRef.current.z) } : undefined;
     const traceReady = model === 'terminal3' && progress >= .34;
     const scrubLabels = model === 'terminal3'
         ? (builder ? [t.scrub.assembled, t.scrub.revealed] : [t.scrub.assembled, t.scrub.exploded])

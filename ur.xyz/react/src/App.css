@@ -41,6 +41,31 @@
     size-adjust: 109.13%;
 }
 
+/* Stand-ins until the web fonts land: a system face sized to take the same room,
+   so that text does not move when its font arrives (layout shift). ASCII only,
+   so every other character falls through as before. Measured from the font
+   files: advance widths against Arial, ascent and descent. */
+@font-face {
+  font-family: "PPNeueBit Fallback";
+  src: local("Arial"), local("Roboto"), local("Helvetica");
+  font-weight: 400 700;
+  size-adjust: 69.2%;
+  ascent-override: 77.4%;
+  descent-override: 20.6%;
+  line-gap-override: 5.1%;
+  unicode-range: U+20-7E;
+}
+@font-face {
+  font-family: "PPNeueMontreal Fallback";
+  src: local("Arial"), local("Roboto"), local("Helvetica");
+  font-weight: 400 700;
+  size-adjust: 95.5%;
+  ascent-override: 100.3%;
+  descent-override: 25.3%;
+  line-gap-override: 0.0%;
+  unicode-range: U+20-7E;
+}
+
 /* --- Brand tokens --- */
 :root {
     --brand-ur:        #ED8FFF;   /* Pink — token */
@@ -108,7 +133,7 @@ html {
 }
 
 body {
-    font-family: 'PPNeueMontreal', system-ui, -apple-system, Segoe UI, sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', system-ui, -apple-system, Segoe UI, sans-serif;
     line-height: 1.5;
     overflow-x: clip;
 }

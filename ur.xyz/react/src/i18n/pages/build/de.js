@@ -3,7 +3,7 @@
 // Text in capitals stays in capitals; "01 /", "02 /" … stay as they are.
 export default {
     meta: {
-        title: 'Auf UR entwickeln: Chancen für Netzbetreiber | UR',
+        title: 'Auf UR entwickeln | UR',
         description: 'Entwickle als Netzbetreiber Produkte auf UR: mit gemeinsam genutzter Kapazität aus Privatanschlüssen, gemessener Dienstqualität und der Anreizschicht von SN25.',
         breadcrumb: 'Auf UR entwickeln',
     },
@@ -50,7 +50,7 @@ export default {
     },
 
     section: {
-        v12: { number: 'Netzbetreiber-Modell', title: 'Sieh das Netzwerk unter dem Produkt.', copy: 'Wähle eines von sechs Beispielprodukten und lege dann das Provider-Netzwerk und das Fundament des Subnets unter seiner Oberfläche frei. Jedes zeigt eine Möglichkeit, wie Entwickler dieselbe gemeinsame Infrastruktur nutzen könnten.', meta: 'UR / EIN PRODUKT · ZWEI GEMEINSAME EBENEN' },
+        v12: { number: 'Netzbetreiber-Modell', title: 'Sieh das Netzwerk darunter.', copy: 'Wähle eines von sechs Beispielprodukten und lege dann das Provider-Netzwerk und das Fundament des Subnets unter seiner Oberfläche frei. Jedes zeigt eine Möglichkeit, wie Entwickler dieselbe gemeinsame Infrastruktur nutzen könnten.', meta: 'UR / EIN PRODUKT · ZWEI GEMEINSAME EBENEN' },
         v11: { number: 'Sechs Ausgangspunkte', title: 'Was könnte auf UR laufen?', copy: 'Wähle ein Beispiel, um eine beispielhafte Produktoberfläche über demselben Provider-Netzwerk und demselben SN25-Fundament zu sehen. Die sechs sind Anregungen für Entwickler, keine Grenze dessen, was die Infrastruktur tragen kann.', meta: 'UR / AUF GEMEINSAMER INFRASTRUKTUR ENTWICKELN' },
         models: {
             chassis: { number: '05 / Chassis des Austauschknotens', title: 'Öffne den Netzbetreiber.', copy: 'Das Chassis macht aus der Architektur eine zusammenhängende Maschine. Öffne es, um das Kundenprodukt vom Betreiber, vom Subnet-Zugang, von der Validierung, vom Miner-Markt und vom Angebot aus Privatanschlüssen zu trennen.', meta: 'UR / AUSTAUSCHKNOTEN FÜR NETZBETREIBER' },
@@ -200,25 +200,25 @@ export default {
         examples: 'BEISPIELE ZUR INSPIRATION',
         nextExample: 'NÄCHSTES BEISPIEL →',
         chapterOpportunity: '01 / CHANCE',
-        chapterOpportunityTitle: 'Was aus dem Produkt werden könnte',
+        chapterOpportunityTitle: 'Die Produktchance',
         potentialCustomer: 'Potenzieller Kunde',
         problem: 'Das Problem',
         proposition: 'Nutzenversprechen des Produkts',
         chapterInUse: '02 / IM EINSATZ',
-        chapterInUseTitle: 'Wie die Nachfrage das Netzwerk erreicht',
+        chapterInUseTitle: 'Nachfrage trifft Netzwerk',
         scenario: 'Konkretes Nutzungsszenario',
-        path: 'Wie sich die Nachfrage durch das Netzwerk bewegt',
+        path: 'Der Weg der Nachfrage',
         chapterBoundary: '03 / ABGRENZUNG',
-        chapterBoundaryTitle: 'Was du baust. Was SN25 liefert.',
+        chapterBoundaryTitle: 'Rollen von Betreiber und SN25',
         operatorOwns: 'Was der Betreiber verantwortet',
         urSupplies: 'Was UR / SN25 liefert',
-        valueExchange: 'Wo der Wertaustausch stattfindet',
-        constraints: 'Wichtige Einschränkungen und offene Fragen',
+        valueExchange: 'Der Wertaustausch',
+        constraints: 'Einschränkungen und offene Fragen',
     },
 
     proof: {
         eyebrow: 'HEUTE LIVE / BRINGYOUR',
-        title: 'BringYour ist der erste Netzbetreiber.',
+        title: 'Der erste Netzbetreiber',
         body: [
             'Sein erstes Produkt, URnetwork, ist ein VPN für Verbraucher, verfügbar für Mobilgeräte, Desktop und Browser. BringYour verantwortet das Produkterlebnis und die Kundenbeziehung; UR stellt das Netzwerk bereit, auf dem es läuft.',
             'URnetwork hat mehr als 350K monatlich aktive Nutzer. Das zeigt, dass das Modell im Verbrauchermaßstab funktioniert: Nachfrage eines Betreibers, geroutet über gemeinsam genutzte Provider-Kapazität.',
@@ -233,22 +233,22 @@ export default {
 
     flows: {
         eyebrow: 'Das gemeinsame Fundament in drei Pfaden',
-        title: 'Ein Nachfragesignal. Drei Antworten des Netzwerks.',
+        title: 'Ein Signal, drei Antworten',
         cards: [
-            { label: '01 / VERKEHR', title: 'Kundennachfrage wird zum gerouteten Dienst', body: 'Der Betreiber authentifiziert und wendet die Produktrichtlinien an. SN25 koordiniert einen gemessenen Pfad durch Miner-Kapazität und Ingress oder Egress über Privatanschlüsse.', path: 'Produkt → Betreiber → Miner-Pfad → Provider-Exit' },
-            { label: '02 / QUALITÄT', title: 'Validatoren testen den Pfad unabhängig', body: 'Validatoren durchlaufen vom Betreiber zugewiesene Ketten und messen Verfügbarkeit, Übertragung und Transit-Nachweis. Dieses Qualitätssignal fließt in den Konsens ein.', path: 'Validator-Prüfungen → gemessene Qualität → UID-Bewertung' },
-            { label: '03 / ÖKONOMIE', title: 'Nachfrage und Belohnungen bleiben getrennte Ströme', body: 'Einlagen der Betreiber fließen in die Reserve des Subnets. Die Bittensor-Emission belohnt Miner und Validatoren für gemessenen, nützlichen Dienst; Einlagen werden nicht als Miner-Auszahlungen durchgereicht.', path: 'Betreiber-Einlage → Reserve · Emission → gemessenes Angebot' },
+            { label: '01 / VERKEHR', title: 'Nachfrage wird gerouteter Dienst', body: 'Der Betreiber authentifiziert und wendet die Produktrichtlinien an. SN25 koordiniert einen gemessenen Pfad durch Miner-Kapazität und Ingress oder Egress über Privatanschlüsse.', path: 'Produkt → Betreiber → Miner-Pfad → Provider-Exit' },
+            { label: '02 / QUALITÄT', title: 'Validatoren testen den Pfad', body: 'Validatoren durchlaufen vom Betreiber zugewiesene Ketten und messen Verfügbarkeit, Übertragung und Transit-Nachweis. Dieses Qualitätssignal fließt in den Konsens ein.', path: 'Validator-Prüfungen → gemessene Qualität → UID-Bewertung' },
+            { label: '03 / ÖKONOMIE', title: 'Nachfrage und Belohnungen getrennt', body: 'Einlagen der Betreiber fließen in die Reserve des Subnets. Die Bittensor-Emission belohnt Miner und Validatoren für gemessenen, nützlichen Dienst; Einlagen werden nicht als Miner-Auszahlungen durchgereicht.', path: 'Betreiber-Einlage → Reserve · Emission → gemessenes Angebot' },
         ],
     },
 
     responsibility: {
         eyebrow: 'Gemeinsame Infrastruktur / unabhängige Produkte',
         eyebrowV11: 'Ein gemeinsames Fundament, kein fertiges Geschäft',
-        title: 'Du schaffst den Grund, das Netzwerk zu nutzen.',
+        title: 'Du schaffst den Grund.',
         body: 'SN25 ist das Bittensor-Subnet von UR: die Koordinations- und Anreizschicht unter dem Provider-Netzwerk. Es gibt Entwicklern Infrastruktur an die Hand, ohne vorzugeben, was das Kundenprodukt sein soll.',
         operator: {
             label: 'DER NETZBETREIBER BRINGT MIT',
-            title: 'Das Produkt und die Kundenbeziehung',
+            title: 'Produkt und Kunden',
             body: 'Produkterlebnis, Marke, Nutzer, Identität, Rechnungsstellung, Richtlinien, Support, Compliance und den geschäftlichen Grund für Netzwerknachfrage.',
             bodyV11: 'Produkterlebnis, Marke, Nutzer, Identität, Rechnungsstellung, Richtlinien, Support und den geschäftlichen Grund für Netzwerknachfrage.',
         },

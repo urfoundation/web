@@ -41,10 +41,10 @@ export default {
         glance: 'At a glance',
         kpiNote: 'Each figure is its own workload. They cannot be added or multiplied into one app speedup, and the report claims none.',
         kpiNoteLink: 'Why there is no single number',
-        entriesByDate: { one: 'The {count} entry, by date', other: 'The {count} entries, by date' },
+        entriesByDate: { one: 'The {count} entry', other: 'The {count} entries' },
         legendAria: 'Markers',
         why: 'Why it matters',
-        openLink: 'What is not yet shown',
+        openLink: 'Not yet shown',
     },
 
     // the months of the timeline, and a month's span of days ("Aug 24–31")
@@ -83,7 +83,7 @@ export default {
 
     milestone: {
         changed: 'What changed',
-        impact: 'Recorded impact and evidence strength',
+        impact: 'Impact and evidence',
         experiment: 'Experiment',
         result: 'Before → after',
         establishes: 'What it establishes',
@@ -101,7 +101,7 @@ export default {
 
     end: {
         eyebrow: 'Start to end',
-        title: 'How far each kind of gain went',
+        title: 'Gains by kind',
         intro: 'The report’s own estimates, axis by axis, with the confidence each one deserves.',
         confidence: 'Confidence',
         inReport: 'In the report',
@@ -113,7 +113,7 @@ export default {
 
     methods: {
         eyebrow: 'Methods',
-        title: 'How the research was done',
+        title: 'Research methods',
         intro: 'The program moved from exploratory tuning toward tests that tell competing causes apart. Each method has a short schematic animation, and the example beside it comes from the timeline.',
         seenIn: 'Seen in',
         seen: '{date}: {title}',
@@ -124,21 +124,21 @@ export default {
 
     instruments: {
         eyebrow: 'Instruments',
-        title: 'What changed in the tests themselves',
+        title: 'Changes to the tests',
         intro: 'The test coverage improved substantially, even where performance is still open.',
         inReport: 'In the report',
     },
 
     open: {
         eyebrow: 'Open questions',
-        title: 'What is not yet shown',
+        title: 'Not yet shown',
         intro: 'No cumulative app-speed or battery improvement is claimed. These are the gaps the next qualification has to close.',
         latest: 'The latest result, summarized',
     },
 
     glossary: {
         eyebrow: 'Glossary',
-        title: 'Terms used in this report',
+        title: 'Terms',
         source: 'Source: {link}, in urnetwork/connect.',
         sourceNote: 'Every figure is quoted from it unrounded; percentages and ratios appear only where the report states them.',
         updated: 'Updated {date}.',

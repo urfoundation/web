@@ -1,14 +1,14 @@
 ---
-title: Minero de UR frente a nodo de Mysterium | UR
+title: Minero de UR frente a Mysterium | UR
 description: Un minero de UR en Bittensor SN25 frente a un nodo de Mysterium: qué ejecutas, las recompensas, pago, código abierto, tráfico que transportas y datos.
 published: 2026-11-18
 ---
 
-# Minero de UR frente a nodo de Mysterium
+# Minero de UR frente a Mysterium
 
 Datos comprobados el 2026-11-18.
 
-Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones ni precios de tokens de ninguna de las dos redes. Los datos de Mysterium proceden de [mysterium.network](https://mysterium.network/), [MystNodes](https://mystnodes.com/), los [términos de MystNodes](https://mystnodes.com/legal/terms-and-conditions) y el [repositorio del nodo](https://github.com/mysteriumnetwork/node). Los datos de UR proceden de [Cómo ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). Consulta también [todas las redes comparadas](/docs/compare). Para el lado de UR en una sola página, consulta [cómo minar en UR](/miners).
+Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones ni precios de tokens de ninguna de las dos redes. Los datos de Mysterium proceden de [mysterium.network](https://mysterium.network/), [MystNodes](https://mystnodes.com/), los [términos de MystNodes](https://mystnodes.com/legal/terms-and-conditions) y el [repositorio del nodo](https://github.com/mysteriumnetwork/node). Los datos de UR proceden de [Ejecutar un minero](/docs/miner), [Cobra por minar](/docs/miner/rewards) y [Metodología de investigación](/research/methodology). Consulta también [todas las redes comparadas](/docs/compare). Para el lado de UR en una sola página, consulta [cómo minar en UR](/miners).
 
 ## Lado a lado
 
@@ -36,7 +36,7 @@ MystNodes dice que las recompensas dependen de cuánto ancho de banda comparte u
 - **Una licencia declarada:** el repositorio del nodo es GPL-3.0.
 - **Una postura escrita sobre la responsabilidad:** sus términos tratan directamente la responsabilidad de los nodos de salida.
 
-## A qué renuncias con UR
+## A qué renuncias
 
 - Una configuración en la línea de comandos, puertos abiertos y una declaración firmada con una wallet de Bittensor.
 - Reclamaciones después de que se cierra cada época, enviadas con una clave de relayer que guarda un poco de TAO para el gas.

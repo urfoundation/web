@@ -34,9 +34,9 @@ export function isApproximate(event, when = parseWhen(event?.date)) {
 }
 
 export const SETTLEMENT_LABEL = Object.freeze({ ...EN.labels.settlement });
-export const SOURCE_KINDS = Object.freeze(['evm_tx', 'substrate_extrinsic', 'evm_address', 'evm_block', 'substrate_block', 'doc']);
+export const SOURCE_KINDS = Object.freeze(['evm_tx', 'substrate_extrinsic', 'solana_tx', 'evm_address', 'evm_block', 'substrate_block', 'doc']);
 // the kinds that are transactions: the page folds more than a few of them away
-export const TRANSACTION_KINDS = Object.freeze(['evm_tx', 'substrate_extrinsic']);
+export const TRANSACTION_KINDS = Object.freeze(['evm_tx', 'substrate_extrinsic', 'solana_tx']);
 
 // What a source's ref must look like before the page links it. A source whose
 // ref is empty (not known yet) or malformed is not shown at all.
@@ -44,6 +44,8 @@ export const REF_FORMATS = Object.freeze({
     evm_tx: /^0x[0-9a-fA-F]{64}$/,
     // block-index: 9276925-0010 (the page pads the index to 4 digits)
     substrate_extrinsic: /^\d+-\d+$/,
+    // a Solana transaction's signature: 64 bytes in base58 (the swaps that bought the operator's alpha with USDC)
+    solana_tx: /^[1-9A-HJ-NP-Za-km-z]{86,88}$/,
     evm_address: /^0x[0-9a-fA-F]{40}$/,
     // a block number
     evm_block: /^\d+$/,
@@ -57,6 +59,7 @@ export const REF_FORMATS = Object.freeze({
 export const EXPLORER_PLACEHOLDERS = Object.freeze({
     evm_tx: ['{hash}'],
     substrate_extrinsic: ['{block}', '{index}'],
+    solana_tx: ['{signature}'],
     evm_address: ['{address}'],
     evm_block: ['{number}'],
     substrate_block: ['{number}'],
@@ -64,6 +67,7 @@ export const EXPLORER_PLACEHOLDERS = Object.freeze({
 const VIEW = Object.freeze({
     evm_tx: 'transaction',
     substrate_extrinsic: 'transaction',
+    solana_tx: 'transaction',
     evm_address: 'contract',
     evm_block: 'block',
     substrate_block: 'block',
@@ -243,6 +247,24 @@ export const INTL_FIGURES = Object.freeze(['es', 'de', 'ru']);
 
 /** A whole number as the page writes it: 9,247,228, or Intl's 9.247.228 in a language of INTL_FIGURES. */
 export const figure = (n, lang = 'en') => (INTL_FIGURES.includes(lang) ? formatNumber(Math.round(n), lang) : thousands(n));
+
+// an amount as the data writes it, in English: 3,000, 1,292.29, 0.1
+const AMOUNT = /^(?:\d{1,3}(?:,\d{3})*|0)(?:\.\d+)?$/;
+
+/**
+ * An amount from the data (a notice's table: "3,000", "1,292.29") as the page
+ * writes it: as given, or, in a language of INTL_FIGURES, as Intl writes it
+ * with the same decimals (German 3.000 and 1.292,29; Spanish 3000 and
+ * 1292,29; Russian 3 000 and 1 292,29). Anything that is not such an amount
+ * is null, so the page shows no figure it cannot read.
+ */
+export function amountText(text, lang = 'en') {
+    const value = String(text ?? '');
+    if (!AMOUNT.test(value)) return null;
+    if (!INTL_FIGURES.includes(lang)) return value;
+    const decimals = (value.split('.')[1] || '').length;
+    return formatNumber(Number(value.replace(/,/g, '')), lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
 
 /** An epoch's start and end, as a milestone date (date-times). */
 export const epochWhen = (epoch) => parseWhen(`${epoch.start.time}/${epoch.end.time}`);

@@ -162,7 +162,7 @@
         0 0 28px rgba(240, 195, 80, 0.14),
         inset 0 1px 0 rgba(255, 230, 160, 0.18);
     color: #F5D06C;
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-weight: bold;
     font-size: var(--clock-digit);
     line-height: 1;
@@ -203,7 +203,7 @@
     border: 1px solid transparent;
     transform: translateY(-0.06em);
     color: rgba(240, 195, 80, 0.6);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-weight: bold;
     font-size: var(--clock-digit);
     line-height: 1;
@@ -305,18 +305,26 @@
     height: 0.32em;
     border-radius: 50%;
     background: #F0C350;
-    box-shadow: 0 0 0 0 rgba(240, 195, 80, 0.6);
+    position: relative;
+}
+
+/* a ring that grows 0.35em past the dot's 0.32em; transform and opacity only */
+.research-competition-pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(240, 195, 80, 0.6);
     animation: research-competition-pulse 1.8s ease-out infinite;
 }
 
 @keyframes research-competition-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(240, 195, 80, 0.6); }
-    70% { box-shadow: 0 0 0 0.35em rgba(240, 195, 80, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(240, 195, 80, 0); }
+    0% { transform: scale(1); opacity: 1; }
+    70%, 100% { transform: scale(3.19); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .research-competition-pulse,
+    .research-competition-pulse::after,
     .research-competition-clock::before,
     .research-competition-digit > span,
     .research-competition-sep,
@@ -712,7 +720,7 @@
 
 .research-area-subtitle {
     margin: 22px 0 8px;
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -780,7 +788,7 @@
 }
 
 .research-subsection-title {
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--brand-white);
@@ -896,7 +904,7 @@
 }
 
 .research-report-card-tag {
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.95rem;
     letter-spacing: 0.05em;
     color: var(--brand-ur);
@@ -904,7 +912,7 @@
 
 .research-report-card-title {
     margin: 10px 0 10px;
-    font-family: 'PPNeueMontreal', sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', sans-serif;
     font-size: clamp(1.3rem, 2.4vw, 1.7rem);
     font-weight: 400;
     line-height: 1.2;

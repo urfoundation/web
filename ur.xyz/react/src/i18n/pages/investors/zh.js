@@ -56,7 +56,7 @@ export default {
             metaDescription: '推出 Network Capacity Reserve：保留超额发行，为 UR 运营商所需的容量提供资金。',
         },
         'apex-competition': {
-            title: 'UR x Apex 路由竞赛',
+            title: 'Apex 路由竞赛',
             headline: 'UR (SN25) 在 Apex (SN1) 上发起公开竞赛',
             summary: '在 Apex (SN1) 上举办、由 Macrocosmos 运营的公开竞赛，旨在改进 UR 网络背后的路由与提供者匹配算法。',
             description: 'UR (SN25) 通过在 Apex (SN1) 上举办、由 Macrocosmos 运营的公开竞赛，向 Bittensor 研究社区开放其路由与提供者匹配问题。',

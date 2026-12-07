@@ -3,7 +3,7 @@
 export default {
     types: {
         kicker: '02 / 项目类型',
-        title: '储备为哪些服务付费。',
+        title: '付费用途。',
         sub: '项目向提供者购买的是服务，而不是设备。',
         verifiedBy: '验证方式',
         paidAs: '支付方式',

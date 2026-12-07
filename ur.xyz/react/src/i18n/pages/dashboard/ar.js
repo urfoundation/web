@@ -2,7 +2,7 @@
 // Arrows that point along the line are turned for right-to-left reading (→ ←, ← →, ↗ ↖).
 export default {
     meta: {
-        title: "UR (SN25): إحصاءات الشبكة والمدفوعات مباشرةً | UR",
+        title: "إحصاءات الشبكة مباشرةً | UR",
         description: "إحصاءات URnetwork وSN25 المباشرة: المستخدمون والمزوّدون المتصلون والبيانات المنقولة والحقب والدفعات وNetwork Capacity Reserve، مقروءة من Grafana والشبكة الرئيسية لـ Bittensor.",
     },
 
@@ -102,6 +102,9 @@ export default {
         decaying: "متناقص",
         reserveBalance: "رصيد الاحتياطي",
         reserveShort: "الاحتياطي",
+        deposits: "إيداعات المشغّلين",
+        depositsByEpoch: "حسب الحقبة",
+        depositsTotal: "إجمالي الإيداعات",
         walletAndHotkeys: "المحفظة ومفاتيح hotkeys",
         throughput: "معدل النقل",
         connectedDevices: "الأجهزة المتصلة",
@@ -157,6 +160,7 @@ export default {
 
     subnet: {
         payoutsLede: "تدفع SN25 للمزوّدين كل 7 أيام.",
+        depositsLede: "يدفع مشغّلو الشبكة بعملة alpha مقابل حركة المرور التي يستخدمونها.",
         convictionLede: "alpha المقفل لدعم SN25 بموجب آلية conviction في Bittensor.",
         reserveLede: "يموّل الاحتياطي سعة الشبكة. {link}",
         reserveLink: "التفاصيل ↖",

@@ -48,7 +48,7 @@ Mit `--all-operators` betreut ein Prozess für jeden gelisteten Betreiber einen 
 
 Um es als [eigenen Dienst](/docs/miner/run#a-service-of-your-own) zu betreiben, verwende `ExecStart=%h/.local/bin/provider provide --all-operators --auto-register --hotkey_seed_file=/absolute/private/hotkey.seed`. Im Automatikmodus behält der Dienst `--auto-register`, sodass jeder neu gelistete Betreiber sein erstes Gerät registriert; das ersetzt nie eine Identität, die der Miner schon hat. Wenn du dich selbst bei Betreibern anmeldest, lass `--auto-register` weg, behalte `--hotkey_seed_file`, wenn du die Hotkey-Auszahlung unten verwendest, und füge `--allow-client-registration` nur für den ersten Start nach der Anmeldung bei einem neuen Betreiber hinzu.
 
-### Einmal für jeden gelisteten Betreiber signieren
+### Für alle Betreiber signieren
 
 Mit `--all-operators` legt eine einzige Coldkey-Signatur die Auszahlungs-Wallet bei jedem Betreiber fest. Coldkey und Hotkey signieren beide eine globale Erklärung, die den Hotkey dem Coldkey zuordnet, aufbewahrt als Kette in `~/.urnetwork/hotkey-wallet/`. Jeder angemeldete Betreiber speichert dann die Kette, und der Hotkey allein signiert dort eine Delegation deines Netzwerks an den neuesten Eintrag der Kette. Der Coldkey signiert nie pro Betreiber.
 
@@ -86,7 +86,7 @@ provider claim --epoch='<settlement_epoch>' --rpc='https://<evm-json-rpc>' \
   --api_url='<operator api_url>'
 ```
 
-## Mehrere Exits auf einem Host
+## Mehrere Exits pro Host
 
 Der Miner unterstützt SOCKS5-Exits, mit einem eigenen Gerät für jede Proxy-Adresse:
 
@@ -102,7 +102,7 @@ Verwende das Registrierungs-Flag nur, wenn du wirklich neue Exits hinzufügst; n
 
 ## Automatisch beanspruchen
 
-### Claims von einem anderen Computer einreichen
+### Claims anderswo einreichen
 
 Um den Relayer-Schlüssel vom Miner fernzuhalten, prüfe den Claim auf dem Miner mit `provider claim` und reiche dann seine exakten Claim-Daten und die Tresoradresse von einem anderen Computer mit `snclaim` ein. Baue es aus demselben Quellcode:
 
@@ -158,7 +158,7 @@ Betreibe einen Daemon pro Warteschlange und Relayer-Schlüssel, und reiche gleic
 
 Für Konten unter Settlement v2 beansprucht `provider claim-daemon-v2` ein Konto, sobald sein beanspruchbares Guthaben `--threshold-rao` erreicht (Standard 1,9 α), und `--claim-now` beansprucht beim Start einmal alles Beanspruchbare. `--v1-config` betreibt den v1-Daemon von oben im selben Prozess, mit einem gemeinsamen Relayer-Schlüssel. Seine Optionen siehe `provider claim-daemon-v2 --help`.
 
-## Eine eigene Miner-UID beanspruchen (Spitzenstufe)
+## Eine Miner-UID beanspruchen
 
 Standardmäßig verdient jeder Miner im **Pool** seines Betreibers: Die Pool-UID des Betreibers wird bezahlt, und der Pool wird auf seine Geräte aufgeteilt. Eine große Flotte kann stattdessen **ihre eigene Miner-UID** im Subnet beanspruchen. Validatoren gewichten diese UID dann direkt, und die Chain bezahlt sie nativ, als α, das auf dem eigenen Hotkey der Flotte unter ihrem eigenen Coldkey gestakt wird, in jedem Tempo. Es gibt keinen Pool, keinen Betreiber und keinen Claim im Auszahlungsweg.
 
@@ -174,7 +174,7 @@ Ein einzelner Heimanschluss zählt als etwa ein Präfix. Eine eigene UID der Spi
 
 Um zu sehen, wo du stehst, zeigt die Seite **Top 200** auf ur.io die geschätzte Punktzahl und den Rang deines Kontos gegenüber der Grenze und ob deine Geräte bereits an einen Hotkey gebunden sind.
 
-### Was es kostet, und die Risiken
+### Kosten und Risiken
 
 - **Die Registrierung verbrennt TAO, und das wird nicht erstattet.** Der Coldkey der Flotte zahlt die aktuelle Registrierungs-Burn-Gebühr des Subnets, an ihrem Minimum 0,0005 TAO. Jede neue Registrierung erhöht sie um etwa ein Viertel, und sie halbiert sich etwa alle 72 Minuten. `provider fleet register` zeigt die aktuelle Burn-Gebühr, bevor es etwas signiert.
 - **Die Bindung kostet Gas.** Etwa 263.640 Gas pro Gerät, also 0,0013 TAO bei 5 gwei.
@@ -198,4 +198,4 @@ Du brauchst einen Bittensor-Coldkey mit genug TAO für die Burn-Gebühr, einen H
    - führe für jedes Gerät `provider fleet bind` aus; der Befehl reicht die Bindung selbst mit einem EVM-Relayer-Schlüssel und `--rpc`-Endpunkten ein.
 5. **Prüfe und pflege sie.** `provider fleet status` zeigt die Bindung eines Geräts und die UID. `provider fleet revoke` entfernt ein Gerät ab einer künftigen Epoche. Binde neue Geräte auf dieselbe Weise, und binde erneut vor der letzten Epoche einer Bindung.
 
-Im Mainnet brauchen `register`, `publish`, `bind`, `status` und `revoke` außerdem das geprüfte Dokument zur Laufzeitautorität der Flotte des Netzwerks (`--mainnet-runtime-authority` und sein `--mainnet-runtime-authority-sha256`), und die Schreibvorgänge brauchen eine Deklaration des dauerhaften Volumes (`--durable-volumes` und `--durable-volumes-sha256`), die `provider fleet storage` auf dem Rechner vorbereitet, der sie ausführt ([Speicher für Schreibvorgänge im Mainnet vorbereiten](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md#preparing-storage-for-mainnet-writes)). Das aktuelle [Autoritätsdokument](https://raw.githubusercontent.com/urfoundation/sn/main/mainnet/fleet-runtime-authority/runtime-497.json) hat den SHA-256 `12ed60d088a9402ea5edfeeb023ffa8f916c4f9f0dd12d98366fa27fe5b2b9f1`. Alle Befehle der Reihe nach stehen in [Einen Top-200-Platz über die Kommandozeile sichern](https://ur.io/docs/top200-claim-btcli). Siehe den [Vertrag zu Flottenautorität und Wiederherstellung](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md) und `provider fleet --help` für jede Option. Wie Spitzenstufe und Pool-Stufe bewertet werden, steht im [Whitepaper](https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md), Abschnitte 8.4 und 11.4.
+Im Mainnet brauchen `register`, `publish`, `bind`, `status` und `revoke` außerdem das geprüfte Dokument zur Laufzeitautorität der Flotte des Netzwerks (`--mainnet-runtime-authority` und sein `--mainnet-runtime-authority-sha256`), und die Schreibvorgänge brauchen eine Deklaration des dauerhaften Volumes (`--durable-volumes` und `--durable-volumes-sha256`), die `provider fleet storage` auf dem Rechner vorbereitet, der sie ausführt ([Speicher für Schreibvorgänge im Mainnet vorbereiten](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md#preparing-storage-for-mainnet-writes)). Das aktuelle [Autoritätsdokument](https://raw.githubusercontent.com/urfoundation/sn/main/mainnet/fleet-runtime-authority/runtime-498.json) hat den SHA-256 `2e7608700cad1080f38031802fd1ecbb0ebe8b9297c6b598155d1296aebd64ba`. Alle Befehle der Reihe nach stehen in [Einen Top-200-Platz über die Kommandozeile sichern](https://ur.io/docs/top200-claim-btcli). Siehe den [Vertrag zu Flottenautorität und Wiederherstellung](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md) und `provider fleet --help` für jede Option. Wie Spitzenstufe und Pool-Stufe bewertet werden, steht im [Whitepaper](https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md), Abschnitte 8.4 und 11.4.

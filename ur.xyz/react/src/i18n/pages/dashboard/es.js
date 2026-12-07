@@ -1,7 +1,7 @@
 // /dashboard in Spanish: the translation of en.js beside it (same keys).
 export default {
     meta: {
-        title: "UR (SN25): estadísticas de red y pagos en vivo | UR",
+        title: "Estadísticas de red en vivo | UR",
         description: "Estadísticas en vivo de URnetwork y SN25: usuarios, proveedores en línea, datos transportados, épocas, pagos y Network Capacity Reserve, de Grafana y la mainnet de Bittensor.",
     },
     heading: "Estadísticas de UR",
@@ -89,6 +89,9 @@ export default {
         decaying: "Decreciente",
         reserveBalance: "Saldo de la reserva",
         reserveShort: "Reserva",
+        deposits: "Depósitos de los operadores",
+        depositsByEpoch: "Por época",
+        depositsTotal: "Total depositado",
         walletAndHotkeys: "Billetera y hotkeys",
         throughput: "Caudal",
         connectedDevices: "Dispositivos conectados",
@@ -137,6 +140,7 @@ export default {
     },
     subnet: {
         payoutsLede: "SN25 paga a los proveedores cada 7 días.",
+        depositsLede: "Los operadores de red pagan en alpha por el tráfico que usan.",
         convictionLede: "Alpha bloqueado en SN25 con el mecanismo de conviction de Bittensor.",
         reserveLede: "La reserva financia capacidad de red. {link}",
         reserveLink: "Detalles ↗",

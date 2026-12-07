@@ -3,7 +3,7 @@
     color: var(--brand-ui);
     background: var(--brand-bg);
     border-top: 1px solid rgba(214, 230, 244, 0.12);
-    font-family: 'PPNeueMontreal', system-ui, sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', system-ui, sans-serif;
 }
 .footer-directory {
     display: grid;

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Simulation.css';
+import { isTouch, watchOnScreen } from './lib/onScreen.js';
 import { useLanguage, intlLocale } from './i18n';
 import { displayEpoch, epochProgress, fillDate, formatEpochEnd } from './lib/epoch.js';
 
@@ -61,7 +62,8 @@ function EpochToast({ network }) {
             <div className="epoch-toast-progress" aria-hidden="true">
                 <span
                     className="epoch-toast-progress-fill"
-                    style={{ width: `${pct.toFixed(3)}%` }}
+                    // 0.01% is a fraction of a pixel; a finer step only restarts the width transition
+                    style={{ width: `${pct.toFixed(2)}%` }}
                 />
             </div>
             <div className="epoch-toast-head">
@@ -105,9 +107,13 @@ export default function URSimulation({ network }) {
         const canvas = canvasRef.current;
         const wrapper = wrapperRef.current;
         const ctx = canvas.getContext('2d');
-        let animationFrameId;
+        // 0 while the hero is off screen: the loop sleeps
+        let animationFrameId = 0;
+        let lastDraw = 0;
+        // a touch device draws about 20 frames a second; each moves the scene on by the frames it skipped
+        const minFrameMs = isTouch() ? 45 : 0;
 
-        let width, height, globeRadius, rotation = 0, distTimer = 0;
+        let width, height, ratio, globeRadius, rotation = 0, distTimer = 0;
         let providers = [], users = [], particles = [], bolts = [];
         let currentRadius = 4;
         let globeCenterX, globeCenterY;
@@ -122,9 +128,15 @@ export default function URSimulation({ network }) {
             // for sharper rendering on retina screens.
             const rect = wrapper.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = Math.max(1, Math.floor(rect.width));
-            height = Math.max(1, Math.floor(rect.height));
+            const w = Math.max(1, Math.floor(rect.width));
+            const h = Math.max(1, Math.floor(rect.height));
+            // the ResizeObserver's first call finds nothing to resize
+            if (w === width && h === height && dpr === ratio) return;
+            width = w;
+            height = h;
+            ratio = dpr;
 
+            lastDraw = 0; // resizing clears the canvas: draw on the next frame
             canvas.width = width * dpr;
             canvas.height = height * dpr;
             canvas.style.width = `${width}px`;
@@ -181,18 +193,22 @@ export default function URSimulation({ network }) {
             });
         }
 
-        function animate() {
+        function animate(ts) {
+            animationFrameId = requestAnimationFrame(animate);
+            if (minFrameMs && ts - lastDraw < minFrameMs) return;
+            const k = minFrameMs && lastDraw ? Math.max(1, Math.min(4, (ts - lastDraw) / 16.7)) : 1;
+            lastDraw = ts;
             // Clear to transparent, not to an opaque bg fill. The hero paints
             // the same colour behind the canvas, so this looks identical — but
             // it leaves the empty areas at alpha 0, which lets Hero.css fade the
             // canvas out with a mask without the compositor having to blend
             // #101010 over #101010 across a whole rectangle. See Hero.css.
             ctx.clearRect(0, 0, width, height);
-            rotation += 0.002;
+            rotation += 0.002 * k;
 
             // Demand: users buying data via OPS. A fixed cadence — the
             // flows are texture, not statistics.
-            if (Math.random() < 0.25) {
+            if (Math.random() < 0.25 * k) {
                 const randomUser = users[Math.floor(Math.random() * users.length)];
                 spawn(randomUser, 'ops', null, COLORS.usd, 'usd', 0.015, 0);
                 randomUser.balance += 0.5;
@@ -201,10 +217,10 @@ export default function URSimulation({ network }) {
             }
 
             // Ops -> Protocol: demand deposits headed for the contract.
-            if (Math.random() < 0.1) spawn(hubs.ops, 'protocol', null, COLORS.ur, 'ur', 0.012, 0);
+            if (Math.random() < 0.1 * k) spawn(hubs.ops, 'protocol', null, COLORS.ur, 'ur', 0.012, 0);
 
             // Direct User -> Protocol deposits; frequent buyers glow.
-            if (Math.random() < 0.08) {
+            if (Math.random() < 0.08 * k) {
                 const randomUser = users[Math.floor(Math.random() * users.length)];
                 const discountFactor = Math.min(0.9, randomUser.balance * 0.05);
                 spawn(randomUser, 'protocol', null, COLORS.ur, 'ur_direct', 0.015, 0);
@@ -220,12 +236,12 @@ export default function URSimulation({ network }) {
             const maxRadius = Math.min(globeRadius * 0.6, 80);
             const stakedNorm = Math.min(1, Math.log10(1 + stakedAlpha) / 7);
             const targetRadius = 4 + (maxRadius - 4) * stakedNorm;
-            currentRadius += (targetRadius - currentRadius) * 0.08;
+            currentRadius += (targetRadius - currentRadius) * (1 - Math.pow(0.92, k));
 
             // Emission pulse: a periodic wave from the contract out to the
             // providers. The small fixed value lets the dots breathe
             // without inventing a statistic.
-            distTimer++;
+            distTimer += k;
             if (distTimer > 400) {
                 providers.forEach((p, i) => {
                     if (Math.random() > 0.8) spawn(hubs.protocol, 'provider', i, COLORS.ur, 'dist', 0.005, 6);
@@ -241,6 +257,8 @@ export default function URSimulation({ network }) {
             ctx.stroke(); ctx.shadowBlur = 0;
 
             // Drawing Globe Providers & Users
+            const exciteDecay = Math.pow(0.92, k), balanceDecay = Math.pow(0.999, k), glowDecay = Math.pow(0.93, k);
+            const trailLength = Math.max(3, Math.round(10 / k));
             providers.forEach(p => {
                 const pos = project(p.phi, p.theta, rotation);
                 if (pos.visible) {
@@ -250,7 +268,7 @@ export default function URSimulation({ network }) {
                     ctx.beginPath(); ctx.arc(pos.x, pos.y, totalSize, 0, Math.PI * 2); ctx.fill();
                     ctx.globalAlpha = 1;
                 }
-                p.excite *= 0.92; p.balance *= 0.999;
+                p.excite *= exciteDecay; p.balance *= balanceDecay;
             });
 
             users.forEach(u => {
@@ -267,8 +285,8 @@ export default function URSimulation({ network }) {
                         ctx.globalAlpha = 1;
                     }
                 }
-                u.balance *= 0.999;
-                if (u.glow !== undefined) u.glow *= 0.93;
+                u.balance *= balanceDecay;
+                if (u.glow !== undefined) u.glow *= glowDecay;
             });
 
             // Drawing Bolts
@@ -282,12 +300,12 @@ export default function URSimulation({ network }) {
                     ctx.lineTo(p2.x, p2.y);
                     ctx.stroke(); ctx.globalAlpha = 1;
                 }
-                b.life -= b.decay; return b.life > 0;
+                b.life -= b.decay * k; return b.life > 0;
             });
 
             // Drawing Particles
             particles = particles.filter(pt => {
-                pt.p += pt.spd;
+                pt.p += pt.spd * k;
 
                 if (pt.type === 'stake') {
                     // A deposit locking into the contract: a shimmer that
@@ -305,7 +323,7 @@ export default function URSimulation({ network }) {
                 const cx = startPos.x + (endPos.x - startPos.x) * pt.p;
                 const cy = startPos.y + (endPos.y - startPos.y) * pt.p;
                 pt.trail.push({ x: cx, y: cy });
-                if (pt.trail.length > 10) pt.trail.shift();
+                if (pt.trail.length > trailLength) pt.trail.shift();
 
                 ctx.beginPath(); ctx.strokeStyle = pt.color;
                 pt.trail.forEach((pos, i) => {
@@ -339,17 +357,35 @@ export default function URSimulation({ network }) {
             ctx.fillStyle = COLORS.ur;
             ctx.fillText(hubLabels.protocol, hubs.protocol.x, hubs.protocol.y - (currentRadius + 10));
 
-            animationFrameId = requestAnimationFrame(animate);
         }
 
-        // Boot
+        // Boot in a task of its own after a paint, not inside the hydration task
         const ro = new ResizeObserver(init);
-        ro.observe(wrapper);
-        init();
-        animate();
+        let unwatch = () => {};
+        let bootTimer = 0;
+        const onVisible = (on) => {
+            if (!on) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = 0;
+            } else if (!animationFrameId) {
+                lastDraw = 0;
+                animationFrameId = requestAnimationFrame(animate);
+            }
+        };
+        const bootFrame = requestAnimationFrame(() => {
+            bootTimer = setTimeout(() => {
+                init();
+                ro.observe(wrapper);
+                animationFrameId = requestAnimationFrame(animate);
+                unwatch = watchOnScreen(wrapper, onVisible);
+            }, 0);
+        });
 
         return () => {
+            cancelAnimationFrame(bootFrame);
+            clearTimeout(bootTimer);
             ro.disconnect();
+            unwatch();
             cancelAnimationFrame(animationFrameId);
         };
     }, []);

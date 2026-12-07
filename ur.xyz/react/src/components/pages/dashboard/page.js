@@ -47,7 +47,7 @@ function show(p,user){if(!Object.hasOwn(PAGES,p))p='overview';{const nv=$('.nav'
   set('#h1',PAGES[p][0]);set('#lede',PAGES[p][1]);$('#lede').hidden=!PAGES[p][1];
   $('#livewrap').hidden=true;$('#nowroute').hidden=p!=='network';liveShown();$('#pbar').hidden=p==='method'||p==='subnet';$('#orgbar').hidden=true;
   if(location.hash!=='#'+p)history[user?'pushState':'replaceState'](null,'','#'+p);UR.hideTip();if(user)$('#h1').focus({preventScroll:true});
-  const sec=$(`section[data-tab="${p}"]`);requestAnimationFrame(()=>{sec.querySelectorAll('*').forEach(e=>{if(e._draw)UR.run(e._draw)});liveFade()})}
+  const sec=$(`section[data-tab="${p}"]`);sec.querySelectorAll('*').forEach(e=>{if(e._draw)UR.soon(e._draw)});requestAnimationFrame(liveFade)}
 UR.part(liveShown);
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.t,true);scrollTo({top:0})}));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go,true);scrollTo({top:0})}));
@@ -56,10 +56,10 @@ $$('#period button').forEach(b=>b.addEventListener('click',()=>{UR.picked=true;U
 new IntersectionObserver(([e])=>$('#pbar').classList.toggle('stuck',!e.isIntersecting)).observe($('#pb-sent'));
 const liveFade=()=>{const b=$('#livebar');$('#livewrap').classList.toggle('fade',b.scrollWidth-b.clientWidth-b.scrollLeft>4)};
 $('#livebar').addEventListener('scroll',liveFade);addEventListener('resize',liveFade);
-UR.onChange(()=>{
+{const chrome=()=>{
   $$('#period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===UR.P));
   $$('.plab').forEach(e=>e.textContent=plab());
-  html('#win',`<b>${esc(UR.P<=3?UR.f(TX.lastPeriod,{period:plab()}):UR.f(TX.time.days,{from:fmtD(UR.END-(UR.P-1)*UR.DAY),to:fmtD(UR.END)}))}</b>`)});
+  html('#win',`<b>${esc(UR.P<=3?UR.f(TX.lastPeriod,{period:plab()}):UR.f(TX.time.days,{from:fmtD(UR.END-(UR.P-1)*UR.DAY),to:fmtD(UR.END)}))}</b>`)};UR.onChange(chrome);UR.first.push(chrome)}
 
 /* ---------- right now ---------- */
 UR.part(()=>{set('#lv-prov',nf(L.providers));set('#lv-users',nf(L.users24));
@@ -159,12 +159,15 @@ UR.chart($('#o-cum-c'),()=>cumCfg(236));
   let cm=null,opener=null;const box=$('#cmodal');
   const named=()=>typeof cm==='string';
   UR.chart($('#cm-chart'),()=>!cm?{t:[0],series:[],T}:named()?CM[cm][2]():(g=>({...g,height:380,noX:false,...(g.ml===0?{ml:56,yFmt:undefined}:{})}))(cm._get()));
+  const press=()=>$$('#cm-period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===UR.P));UR.first.push(press);
+  // the legend is copied from the panel's: queued, so after the panels' own redraw
+  const leg=()=>{if(cm)html('#cm-leg',named()?(cm==='data'?$('#o-big-leg').innerHTML:''):((cm.closest('.pn').querySelector('.legend')||{}).innerHTML||''))};
   const head=()=>{if(!cm)return;const pn=named()?null:cm.closest('.pn'),chip=pn&&pn.querySelector('.ph .chip:not(.plab)');
     // a chart whose chip names its own span (the running total's "Since …") keeps it, without the period buttons
     const fixed=named()?cm==='cum':!pn.querySelector('.ph .plab')&&!!chip&&chip.matches('#n-cum-s');
     set('#cm-title',named()?CM[cm][0]:pn.querySelector('.pt').textContent);$('#cm-period').hidden=fixed;$('#cm-chip').hidden=!fixed;set('#cm-chip',named()?TX.chart.allRecorded:chip?chip.textContent:'');
-    $$('#cm-period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===UR.P));queueMicrotask(()=>{if(cm)html('#cm-leg',named()?(cm==='data'?$('#o-big-leg').innerHTML:''):((pn.querySelector('.legend')||{}).innerHTML||''))})};
-  const open=(k,src)=>{if(document.body.classList.contains('is-error')||document.body.classList.contains('is-loading'))return;cm=k;opener=src;box.hidden=false;head();$('#cm-chart')._draw();$('#cm-x').focus()};UR.openChart=open;
+    press();UR.soon(leg)};
+  const open=(k,src)=>{if(document.body.classList.contains('is-error')||document.body.classList.contains('is-loading'))return;cm=k;opener=src;box.hidden=false;head();leg();$('#cm-chart')._draw();$('#cm-x').focus()};UR.openChart=open;
   const close=quiet=>{if(box.hidden)return;box.hidden=true;cm=null;UR.hideTip();if(opener&&!quiet)opener.focus()};UR.closeChart=close;
   $$('[data-cm]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.cm,b.closest('.pn').querySelector('.xp'))));
   $$('#cm-period button').forEach(b=>b.addEventListener('click',()=>{UR.picked=true;UR.setP(+b.dataset.p)}));
@@ -215,7 +218,7 @@ UR.onChange(()=>{const s=SER('traffic'),P=UR.P,tf=UR.tipFmt();
 UR.chart($('#n-tp'),()=>{const s=SER('throughput');return{t:s.t,series:[{v:s.v,kind:'area',color:BAR_HI,name:TX.chart.average,fmt:gbs}],T,height:220,endLabel:true,trim:true,unit:'Gb/s',ml:66,label:PG.titles.throughput}});
 // Option B: the same 24 hours as a clock face, midnight at the top
 {const el=$('#n-clock'),hl=h=>String(h).padStart(2,'0')+':00';
-  const draw=()=>{const w=el.clientWidth,h=280;if(!w)return;const v=UR.hod(),mx=Math.max(...v.filter(x=>x!=null)),cx=w/2,cy=h/2,r0=46,R=Math.min(w,h)/2-26,hi=v.indexOf(mx);
+  const draw=()=>{if(UR.hid(el))return;const w=el.clientWidth,h=280;if(!w)return;const v=UR.hod(),mx=Math.max(...v.filter(x=>x!=null)),cx=w/2,cy=h/2,r0=46,R=Math.min(w,h)/2-26,hi=v.indexOf(mx);
     const pt=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],ang=i=>i/24*2*Math.PI-Math.PI/2,half=Math.PI/24*0.82;let g='';
     [.5,1].forEach(f=>{g+=`<circle cx="${cx}" cy="${cy}" r="${r0+(R-r0)*f}" fill="none" stroke="${T.grid}"/>`});
     v.forEach((x,i)=>{if(x==null)return;const r1=r0+(R-r0)*x/mx,a=ang(i)+Math.PI/24,[x1,y1]=pt(a-half,r0),[x2,y2]=pt(a-half,r1),[x3,y3]=pt(a+half,r1),[x4,y4]=pt(a+half,r0);
@@ -224,7 +227,7 @@ UR.chart($('#n-tp'),()=>{const s=SER('throughput');return{t:s.t,series:[{v:s.v,k
     g+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" fill="${T.text}" font-size="10" font-family="${T.font}">${esc(TX.chart.busiest)}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" fill="${T.strong}" font-size="15" font-weight="600" font-family="${T.font}">${hl(hi)}</text>`;
     el.innerHTML=`<svg width="${w}" height="${h}" role="img" aria-label="${esc(TX.chart.clockAria)}">${g}</svg>`;
     el.querySelectorAll('path[data-h]').forEach(p=>{const sh=e=>{const i=+p.dataset.h;UR.showTip(`<span class="k">${esc(UR.f(TX.time.hours,{from:hl(i),to:hl((i+1)%24)}))}</span>${UR.tipRow(esc(TX.chart.approx),esc(UR.f(TX.chart.perHour,{value:UR.un(Math.round(v[i]),0,'GB')})))}`,e.clientX,e.clientY)};p.addEventListener('pointermove',sh);p.addEventListener('pointerdown',sh);p.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')UR.hideTip()})})};
-  el._draw=draw;new ResizeObserver(()=>UR.run(draw)).observe(el);UR.onChange(draw)}
+  el._draw=draw;new ResizeObserver(()=>UR.soon(draw)).observe(el);UR.onChange(draw)}
 // Users (proposed): four figures across, the daily chart underneath
 UR.onChange(()=>{const E=S.EPOCH;if(!need($('#n-u2'),L.users24!=null||E||any(SER('users24').v)))return;
   const wkLab=E&&UR.f(TX.network.epochDates,{n:EP.n-1,from:fmtD(EP.start-7*UR.DAY),to:fmtD(EP.start)});
@@ -313,6 +316,12 @@ UR.part(()=>{const E=S.EPOCH,f=(k,v,d)=>`<div><span class="k">${k}</span><span c
   html('#oe-figs',f(esc(TX.epoch.usersThisEpoch),nf(E.users),esc(UR.f(TX.epoch.inEpoch,{value:nf(E.prevUsers),n:EP.n-1})))+f(esc(TX.epoch.dataThisEpoch),tbF(epTB(E.dataGiB)),esc(UR.f(TX.epoch.inEpoch,{value:tbF(epTB(E.prevDataGiB)),n:EP.n-1})))+f(esc(TX.epoch.timeLeft),esc(EP.leftTxt),esc(UR.f(TX.epoch.ends,{when:when(EP.end)}))))});
 UR.part(()=>{if(EP.n==null)return;const W=7*UR.DAY,eps=[];for(let n=Math.max(0,EP.n-1);n<=EP.n+2;n++){const st=n===0?EP.start-(EP.n-1)*W-UR.DAY:EP.start+(n-EP.n)*W;eps.push({n,start:st,state:n<EP.n?'done':n===EP.n?'now':'sch'})}
   html('#e-tl',eps.map(e=>`<div class="${e.state}"${e.state==='now'?` style="--p:${(EP.p*100).toFixed(1)}%"`:''}><span>${esc(UR.f(e.state==='now'?TX.epoch.shortNow:e.state==='sch'?TX.epoch.shortOn:TX.epoch.short,{n:e.n,date:e.state==='sch'?fmtD(e.start):''}))}</span></div>`).join(''));$('#e-tl').style.gridTemplateColumns=eps.map((e,i)=>e.n===0?'minmax(max-content,1.5fr)':e.state==='sch'?'minmax(max-content,4fr)':'7fr').join(' ')});
+// operator deposits by epoch, in α: set by hand where the stats feed and the history can't show them (epochs
+// paid late), otherwise the feed's figure for this epoch and the last, then the history's
+// (missing lists the epochs none of them has, so a total over them would be partial)
+const depositsBy=()=>{const X=S.EXTRA,D=X.deposits||{},DE=D.epochs||{},EV=X.epochs||{},out={},missing=[];if(EP.n==null||D.from==null)return{out,missing};
+  for(let n=D.from;n<=EP.n;n++){const a=DE[n]??(n===EP.n?X.depositAlpha:n===EP.n-1?X.prevDepositAlpha??(EV[n]||{}).deposits:(EV[n]||{}).deposits);if(a!=null)out[n]=a;else missing.push(n)}
+  return{out,missing}};
 // what providers earned in epoch n: everything paid to miner UIDs but the reserve's (total, from the chain, once the
 // daily history has it), and the part paid through the operator pool (pool, the vault's capture, from the stats feed)
 const earnedIn=n=>{const X=S.EXTRA,p=((X.payouts&&X.payouts.epochs)||{})[n]||{},e=(X.epochs||{})[n]||{};if(p.testing)return null;
@@ -342,12 +351,10 @@ UR.part(()=>{if(EP.n==null)return;const H=36e5,DAY=UR.DAY,hr=(a,b)=>UR.hourT.red
     prevRows=[[EP.n-1,{tb:prevTB,users:S.EPOCH.prevUsers,dep:X.prevDepositAlpha}],[EP.n-2,{tb:null,users:null,dep:null}]].forEach(([n,f])=>{
       if(n<0||rows.some(r=>r.n===n))return;const at=rows.findIndex(r=>r.n<n);
       rows.splice(at<0?rows.length:at,0,{n,a:EP.start-(EP.n-n)*7*DAY,b:EP.start-(EP.n-n-1)*7*DAY,...f})}),
-    // operator deposits get their own column once any epoch has them (demand deposits start with epoch 7)
-    depCol=rows.some(r=>r.dep>0),
     dash='<span class="muted">—</span>',
-    row=r=>`<tr class="${r.n<EP.n-2?'ep-old':''}${(PE[r.n]||{}).testing?' ep-test':''}"${(PE[r.n]||{}).testing?` title="${esc(TX.epoch.testing)}"`:''}><td class="l">${r.n}</td><td class="l">${esc(UR.f(TX.time.days,{from:fmtD(r.a),to:r.cur?TX.epoch.now:fmtD(r.b)}))}</td><td>${r.tb!=null?tbF(r.tb):dash}</td><td>${r.users!=null?nf(r.users):dash}</td>${depCol?`<td>${r.dep!=null?`${nf(Math.round(r.dep))} α`:dash}</td>`:''}<td>${r.cur?`<span class="muted">${esc(TX.epoch.atSettlement)}</span>`:earn(r)}</td></tr>`,
+    row=r=>`<tr class="${r.n<EP.n-2?'ep-old':''}${(PE[r.n]||{}).testing?' ep-test':''}${r.cur?' cur':''}"${(PE[r.n]||{}).testing?` title="${esc(TX.epoch.testing)}"`:''}><td class="l">${r.n}</td><td class="l">${esc(UR.f(TX.time.days,{from:fmtD(r.a),to:r.cur?TX.epoch.now:fmtD(r.b)}))}</td><td>${r.tb!=null?tbF(r.tb):dash}</td><td>${r.users!=null?nf(r.users):dash}</td><td>${r.cur?`<span class="muted">${esc(TX.epoch.atSettlement)}</span>`:earn(r)}</td></tr>`,
     old=rows.filter(r=>r.n<EP.n-2);
-  html('#e-tbl',`<thead><tr><th class="l">${esc(TX.epoch.tableEpoch)}</th><th class="l">${esc(TX.epoch.tableDates)}</th><th>${esc(PG.titles.dataCarried)}</th><th>${esc(PG.titles.users)}</th>${depCol?`<th>${esc(TX.epoch.deposits)}</th>`:''}<th>${esc(PG.titles.earned)}</th></tr></thead><tbody>${rows.map(row).join('')}</tbody>`);
+  html('#e-tbl',`<thead><tr><th class="l">${esc(TX.epoch.tableEpoch)}</th><th class="l">${esc(TX.epoch.tableDates)}</th><th>${esc(PG.titles.dataCarried)}</th><th>${esc(PG.titles.users)}</th><th>${esc(PG.titles.earned)}</th></tr></thead><tbody>${rows.map(row).join('')}</tbody>`);
   if(old.length){const lo=Math.min(...old.map(r=>r.n)),hi=Math.max(...old.map(r=>r.n)),lab=on=>lo===hi?UR.f(on?TX.epoch.hide:TX.epoch.show,{n:lo}):UR.f(on?TX.epoch.hideRange:TX.epoch.showRange,{from:lo,to:hi});
     if(!$('#e-more')){$('#e-tbl').closest('.tw').insertAdjacentHTML('afterend',`<button class="more" id="e-more" aria-expanded="false" aria-controls="e-tbl"></button>`);
       $('#e-more').addEventListener('click',e=>{const on=$('#e-tbl').classList.toggle('show-old');e.currentTarget.setAttribute('aria-expanded',on);e.currentTarget.textContent=e.currentTarget._lab(on)})}
@@ -359,7 +366,25 @@ UR.part(()=>{if(!need($('#p-tot'),EP.n!=null))return;const X=S.EXTRA,PE=(X.payou
     got=ns.map(earnedIn).filter(Boolean),sum=f=>got.reduce((s,a)=>s+(f(a)||0),0),
     tot=sum(a=>a.total??a.pool),paid=sum(a=>a.paid),pend=sum(a=>(a.pool||0)-a.paid),own=sum(a=>a.own),b=x=>`<b>${nf(Math.round(x))} α</b>`;
   set('#p-tot',nf(Math.round(tot)));
-  html('#p-pend',[[paid>=.5?UR.h(TX.epoch.poolPaidValue,{value:b(paid)}):'',pend>=.5?UR.h(TX.epoch.poolPendingValue,{value:b(pend)}):'',`<a href="/mainnet">${esc(TX.epoch.schedule)}</a>`].filter(Boolean).join(' · '),own>=.5?UR.h(TX.epoch.ownValue,{value:b(own)}):''].filter(Boolean).join('<br>'))});
+  html('#p-pend',[paid>=.5?UR.h(TX.epoch.poolPaidValue,{value:b(paid)}):'',pend>=.5?UR.h(TX.epoch.poolPendingValue,{value:b(pend)}):'',own>=.5?UR.h(TX.epoch.ownValue,{value:b(own)}):'',`<a href="/mainnet">${esc(TX.epoch.schedule)}</a>`].filter(Boolean).map(x=>`<span>${x}</span>`).join(''))});
+// operator deposits: each epoch's deposit since they started, newest first, with its transaction, and the all-time total
+UR.part(()=>{const ok=EP.n!=null;need($('#d-tot'),ok);if(!need($('#d-tbl'),ok))return;const X=S.EXTRA,D=X.deposits||{},{out:by,missing}=depositsBy(),ns=Object.keys(by).map(Number).sort((p,q)=>q-p),
+    // an epoch's dates: the history's (the chain's bounds), else its neighbours' edges, else counted from this epoch's start
+    EV=X.epochs||{},v=x=>`${nf(Math.round(x))} α`,
+    start=n=>(EV[n]||{}).start??(EV[n-1]||{}).end??(n===EP.n?EP.start:EP.start-(EP.n-n)*7*UR.DAY),
+    end=n=>(EV[n]||{}).end??(EV[n+1]||{}).start??(n+1===EP.n?EP.start:start(n)+7*UR.DAY),
+    // each deposit's transaction on Bittensor, shortened like the wallets elsewhere on the page
+    TXS=D.tx||{},short=h=>`${h.slice(0,6)}…${h.slice(-4)}`,
+    link=n=>{const h=TXS[n];if(!h)return'<span class="muted">—</span>';const sh=(D.shared||{})[n];
+      return`<a class="dtx" href="${esc(D.explorer+h)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(UR.f(TX.deposits.txAria,{n}))}"${sh?` title="${esc(UR.f(TX.deposits.txShared,{value:v(sh)}))}"`:''}>${esc(short(h))} ↗</a>`},
+    row=n=>`<tr${n===EP.n?' class="cur"':''}><td class="l">${n}</td><td class="l">${esc(UR.f(TX.time.days,{from:fmtD(start(n)),to:n===EP.n?TX.epoch.now:fmtD(end(n))}))}</td><td>${v(by[n])}</td><td>${link(n)}</td></tr>`;
+  html('#d-tbl',`<thead><tr><th class="l">${esc(TX.epoch.tableEpoch)}</th><th class="l">${esc(TX.epoch.tableDates)}</th><th>${esc(TX.deposits.deposit)}</th><th>${esc(TX.deposits.tx)}</th></tr></thead><tbody>${ns.map(row).join('')}</tbody>`);
+  html('#d-n',D.from!=null?esc(UR.f(TX.deposits.started,{n:D.from})):'');
+  // the all-time total only when every epoch since deposits started has its figure
+  if(!need($('#d-tot'),!missing.length))return;
+  const tot=ns.reduce((s,n)=>s+by[n],0),cur=by[EP.n];
+  set('#d-tot',nf(Math.round(tot)));
+  html('#d-split',cur>=.5?`<span>${UR.h(TX.deposits.thisEpoch,{value:`<b>${v(cur)}</b>`})}</span>`:'')});
 // reserve balance: its own period (7D / 30D / All); the reserve is daily and SN25 has no page-wide period
 {let RP=30;
   const rd=()=>{const r=UR.D.reserve,n=r.length,i0=r.findIndex(x=>x!=null),a=r[n-1],bi=RP?n-1-RP:-1,b=bi>=i0&&i0>=0?r[bi]:null;html('#r-d',a==null||i0<0?'':b!=null?`<b class="up">+${nf(Math.round(a-b))} α</b>${esc(UR.f(UR.pl(TX.reserve.inLastDays,RP),{count:RP}))}`:`<b class="up">+${nf(Math.round(a-r[i0]))} α</b>${esc(UR.f(TX.change.since,{date:fmtD(UR.dayT[i0])}))}`)};

@@ -2,7 +2,7 @@
 description: Instala y ejecuta el validador actual de SN25, aprovisiona sus claves y su configuración de producción, supervisa la validación y retira sus recompensas nativas.
 ---
 
-# Cómo ejecutar un validador
+# Ejecutar un validador
 
 El validador de UR funciona en **Bittensor SN25, netuid 25**. El [`sn/validator`](https://github.com/urfoundation/sn/tree/main/validator) actual mide a los proveedores mediante recorridos `/verify`, conserva evidencias firmadas y envía los pesos de mineros resultantes mediante commit-reveal nativo. Un solo proceso `validator` realiza tanto la medición como el envío de pesos.
 
@@ -10,7 +10,7 @@ Los validadores ganan **dividendos nativos de Bittensor**. Son independientes de
 
 Esta guía trata de un validador de SN25. Un **validador de root en netuid 0** tiene registro, operación y reclamaciones de canasta propios; registrarse en root no inicia la validación de UR. Consulta la [guía del minero](/docs/miner) y la [guía del operador de red](/docs/operator) para los otros roles de UR.
 
-## ¿Qué necesitas antes de empezar?
+## Antes de empezar
 
 Necesitas un host Linux, una coldkey de Bittensor con fondos, una hotkey de SN25 registrada con permiso de validador y una configuración de producción schema-3 preparada para el despliegue al que quieres unirte:
 
@@ -70,7 +70,7 @@ Esto crea `/var/lib/ur-validator/hotkey.seed` y un `no-<id>/client.key` para cad
 
 La forma de `init` con directorio de estado funciona antes de que exista una configuración de producción. Si ya operas la hotkey registrada, aprovisiona su seed existente en lugar de generar una identidad distinta. El archivo de seed de la hotkey acepta 32 bytes en bruto o 64 caracteres hexadecimales, con un prefijo `0x` opcional. Mantén los archivos de seed de cliente de cada operador en su forma generada. No pases material de seed como argumento de la shell ni lo pongas en la configuración YAML.
 
-## 3. Registrarse y hacer stake en SN25
+## 3. Registrarse y hacer stake
 
 En tu **máquina con la wallet coldkey**, instala el CLI de Bittensor actual siguiendo sus [instrucciones oficiales de instalación](https://www.bittensor.com/docs/quickstart). Los ejemplos siguientes usan los comandos actuales de v11; comprueba `btcli --version` y la [guía de migración](https://www.bittensor.com/docs/migration) si tu instalación tiene flags `--wallet.name` antiguos.
 
@@ -128,7 +128,7 @@ Para otro operador, usa su API y su flujo de inicio de sesión reales y luego co
 
 La configuración de cada operador nombra `network_jwt_file`, `client_jwt_file` y `client_key_seed_file`. El JWT de cliente está ligado a la clave de cliente y la identidad originales. Una configuración de producción puede autorizar explícitamente el primer registro con `allow_client_registration: true`; sin ese permiso firmado, proporciona la credencial de cliente existente. Una API de registro no compatible, un inicio de sesión que falta o una identidad que no coincide pueden dejar la medición en espera. Conserva la identidad existente al recuperar la autenticación.
 
-## 5. Aprovisionar la configuración de producción y las evidencias
+## 5. Aprovisionar configuración y evidencias
 
 Usa el `release.yml` aprobado completo, no una versión editada a mano de una configuración firmada. Lo siguiente es la lista de elementos para la [`ReleaseConfig`](https://github.com/urfoundation/sn/blob/main/validator/config.go) actual:
 
@@ -177,7 +177,7 @@ Mantén las rutas estables al aprovisionar. Las rutas relativas se resuelven res
 
 Son rutas de ejemplo, no un sustituto de las rutas de tu paquete aprobado. Los archivos privados necesitan propietario y permisos protegidos; los directorios del protocolo deben usar el almacenamiento duradero preparado. Crear directorios vacíos no prepara por sí solo los registros de intentos ni sustituye su historial conservado. Pon el archivo de progreso fuera de todos los directorios de protocolo, claves, credenciales y evidencias, en un directorio padre existente en el que no puedan escribir el grupo ni otros usuarios.
 
-## 6. Ejecutar y supervisar el validador
+## 6. Ejecutar y supervisar
 
 Define el **SHA-256 aceptado de forma independiente** de la declaración de volumen duradero; no lo sustituyas por un hash recién calculado para saltarte una discrepancia. Inspecciona los directorios preparados antes del arranque:
 
@@ -215,7 +215,15 @@ Vigila stderr y el [registro de progreso](https://github.com/urfoundation/sn/blo
 
 Esperar una época puede ser normal; un heartbeat reciente por sí solo no demuestra una validación correcta. El `validator status --config` actual rechaza schema 3, así que usa el registro de progreso, los registros del servicio y las lecturas nativas de la cadena para esta ruta de producción. Sin `--config`, `validator run` es un modo heredado solo de medición y nunca escribe pesos de la versión.
 
-### Medir todos los operadores de la lista sin pesos
+### Disco, historial y copias de seguridad
+
+El validador conserva todo su historial y lo lee completo en cada arranque, dentro de un presupuesto de 32 GiB (`max_history_bytes` en los límites `evidence_v2` de la configuración). No se elimina nada: un arranque cuyo historial supera el presupuesto se rechaza. El historial crece unos 30 KB al día por cada proveedor que mide el validador: con los 1.947 de UR son unos 60 MB al día y el presupuesto en unos 19 meses; con el máximo de 4.096, unos 120 MB al día y el presupuesto en unos 9 meses. Dimensiona el almacenamiento para el presupuesto, el mínimo de espacio libre de la declaración (100 GiB por defecto), los 18 GiB del registro de intentos y el espacio temporal de reproducción: 250 GiB o más.
+
+El registro de intentos de cada operador conserva cada recorrido, y sus límites valen para toda su vida: por defecto 1.310.720 recorridos, 10.485.760 registros, 32 GiB de bytes de registros y 18 GiB en disco en un máximo de 10.000 archivos. Al llegar a un límite, el registro rechaza nuevos recorridos o registros, y la medición se detiene. Con el valor por defecto de 4 recorridos a la vez, un registro nuevo alcanza el límite de recorridos tras unos 7 meses, antes de que termine una ventana de aprobación de un año. `validator history --config=/etc/ur-validator/release.yml` muestra el historial y cada registro frente a sus límites, con el día en que se alcanzaría cada uno al ritmo de la última semana; solo lee, así que es seguro mientras el validador se ejecuta. Cuando se acerque un límite, escríbenos a support@ur.io.
+
+Haz una copia de seguridad de la hotkey sin conexión, y del almacenamiento del validador como imagen a nivel de bloque de su sistema de archivos, tomada con el servicio detenido. El validador vincula su estado al UUID y a los números de inodo del sistema de archivos, así que rechaza una copia hecha archivo por archivo. Nunca ejecutes una hotkey en dos hosts. La [guía para validadores independientes](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups) trata en detalle el dimensionamiento, el sellado, la restauración y estos límites.
+
+### Medir sin pesos
 
 `validator run --all-operators` mide todos los operadores de la lista de operadores publicada y nunca escribe pesos. Cada operador tiene su propio estado en `<state_dir>/operators/<domain>/`: el token `jwt`, la clave de medición `.validator.key` y el JWT de cliente `.validator.jwt`. No se usan el `<state_dir>/.validator.key` ni el `~/.urnetwork/jwt` de un solo operador.
 

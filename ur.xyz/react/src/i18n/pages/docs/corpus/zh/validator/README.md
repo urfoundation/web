@@ -2,7 +2,7 @@
 description: 安装并运行当前的 SN25 验证者，配置其密钥和生产配置，监控验证，并提取原生验证者奖励。
 ---
 
-# 如何运行验证者
+# 运行验证者
 
 UR 验证者运行在 **Bittensor SN25，netuid 25** 上。当前的 [`sn/validator`](https://github.com/urfoundation/sn/tree/main/validator) 通过 `/verify` 遍历路径测量提供者，保留已签名的证据，并通过原生 commit-reveal 提交由此得出的矿工权重。一个 `validator` 进程同时执行测量和权重提交。
 
@@ -10,7 +10,7 @@ UR 验证者运行在 **Bittensor SN25，netuid 25** 上。当前的 [`sn/valida
 
 本指南介绍的是 SN25 验证者。**netuid 0 上的根验证者**有单独的注册、运行和篮子领取流程；在根网络上注册并不会启动 UR 验证。UR 的其他角色请参阅[矿工指南](/docs/miner)和[网络运营商指南](/docs/operator)。
 
-## 开始之前需要准备什么？
+## 开始之前
 
 你需要一台 Linux 主机、一个有资金的 Bittensor coldkey、一个已注册并持有验证者许可的 SN25 hotkey，以及为你打算加入的部署准备好的 schema-3 生产配置：
 
@@ -70,7 +70,7 @@ validator init --state_dir=/var/lib/ur-validator --no_id=1 --no_id=2
 
 使用状态目录形式的 `init` 可以在生产配置存在之前运行。如果你已经在运营已注册的 hotkey，请提供它已有的 seed，而不要生成另一个身份。hotkey 的 seed 文件接受 32 个原始字节或 64 个十六进制字符，可带可选的 `0x` 前缀。请保持每个运营商的客户端 seed 文件为生成时的形式。不要把 seed 材料作为 shell 参数传递，也不要把它放进 YAML 配置中。
 
-## 3. 在 SN25 上注册和质押
+## 3. 注册和质押
 
 在你的 **coldkey 钱包机器**上，按照[官方安装说明](https://www.bittensor.com/docs/quickstart)安装当前的 Bittensor CLI。以下示例使用当前的 v11 命令；如果你的安装使用较旧的 `--wallet.name` 标志，请检查 `btcli --version` 和[迁移指南](https://www.bittensor.com/docs/migration)。
 
@@ -128,7 +128,7 @@ install -m 600 "$HOME/.urnetwork/jwt" /var/lib/ur-validator/no-1/network.jwt
 
 每个运营商的配置都会指定 `network_jwt_file`、`client_jwt_file` 和 `client_key_seed_file`。客户端 JWT 与原始客户端密钥和身份绑定。生产配置可以通过 `allow_client_registration: true` 显式授权首次注册；如果没有这一签名许可，请提供现有的客户端凭据。不受支持的注册 API、缺少登录或身份不匹配都可能让测量一直处于等待状态。恢复身份验证时，请保留现有身份。
 
-## 5. 准备生产配置和证据
+## 5. 准备配置和证据
 
 请使用完整的、已批准的 `release.yml`，而不是手动编辑过的已签名配置。以下是当前 [`ReleaseConfig`](https://github.com/urfoundation/sn/blob/main/validator/config.go) 的输入清单：
 
@@ -177,7 +177,7 @@ install -m 600 "$HOME/.urnetwork/jwt" /var/lib/ur-validator/no-1/network.jwt
 
 这些只是示例路径，不能替代你已批准的包中的路径。私密文件需要受保护的属主和权限；协议目录必须使用已准备好的持久存储。仅创建空目录并不能准备好尝试账本，也不能替代其保留的历史。请把进度文件放在所有协议、密钥、凭据和证据目录之外，放在一个已存在、且组和其他用户都不可写的父目录中。
 
-## 6. 运行和监控验证者
+## 6. 运行和监控
 
 请设置持久卷声明的**经独立认可的 SHA-256**；不要用新计算出的哈希来绕过不匹配。启动之前，请检查已准备好的目录：
 
@@ -215,7 +215,15 @@ validator run --config=/etc/ur-validator/release.yml \
 
 等待一个周期可能是正常的；仅有新的心跳并不能证明验证成功。当前的 `validator status --config` 会拒绝 schema 3，因此对于这条生产路径，请使用进度记录、服务日志和原生链读取。不带 `--config` 时，`validator run` 是旧版的仅测量模式，永远不会写入版本权重。
 
-### 测量每个列出的运营商而不写入权重
+### 磁盘、历史与备份
+
+验证者保留其全部历史，并在每次启动时完整读取，限于 32 GiB 的预算之内（配置中 `evidence_v2` 界限里的 `max_history_bytes`）。不会删除任何内容：历史超出预算的启动会被拒绝。验证者每测量一个提供者，历史每天约增长 30 KB：按 UR 的 1,947 个提供者计算，约为每天 60 MB，约 19 个月达到预算；在 4,096 的上限下，约为每天 120 MB，约 9 个月达到预算。请按预算、声明中的可用空间下限（默认 100 GiB）、尝试账本的 18 GiB 以及重放临时空间来规划存储：250 GiB 或更多。
+
+每个运营商的尝试账本保留每一条遍历路径，其上限覆盖账本的整个生命周期：默认 1,310,720 条遍历路径、10,485,760 条记录、32 GiB 记录字节，以及磁盘上最多 10,000 个文件中的 18 GiB。达到上限时，账本会拒绝新的遍历路径或记录，测量随之停止。按默认同时运行 4 条遍历路径计算，新账本约 7 个月达到遍历路径上限，早于一年期的批准窗口结束。`validator history --config=/etc/ur-validator/release.yml` 会显示历史和每个账本相对其上限的使用情况，以及按最近一周的速度各自达到上限的日期；它只读取，因此在验证者运行时使用也是安全的。上限临近时，请通过 support@ur.io 联系我们。
+
+请离线备份 hotkey，并把验证者的存储备份为其文件系统的块级镜像，在服务停止时制作。验证者把其状态绑定到文件系统的 UUID 和 inode 编号上，因此会拒绝逐个文件复制出来的副本。切勿在两台主机上运行同一个 hotkey。[独立验证者指南](https://github.com/urfoundation/sn/blob/main/validator/README.md#disk-history-and-backups)完整介绍了容量规划、封存、恢复以及这些上限。
+
+### 不写入权重的测量
 
 `validator run --all-operators` 会测量公布的运营商列表中的每个运营商，并且永远不会写入权重。每个运营商在 `<state_dir>/operators/<domain>/` 下都有自己的状态：令牌 `jwt`、测量密钥 `.validator.key` 和客户端 JWT `.validator.jwt`。单运营商的 `<state_dir>/.validator.key` 和 `~/.urnetwork/jwt` 不会被使用。
 

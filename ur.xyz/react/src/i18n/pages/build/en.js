@@ -11,7 +11,7 @@
 export default {
     meta: {
         // the page's <title>: at most 60 characters
-        title: 'Build on UR: Network Operator opportunities | UR',
+        title: 'Build on UR | UR',
         // the meta description: at most 175 characters
         description: 'Build products on UR as a Network Operator using shared residential capacity, measured service quality, and the SN25 incentive layer.',
         // the page's name in the breadcrumb trail
@@ -68,7 +68,7 @@ export default {
     // the model section's heading: a small numbered label, the h2, a paragraph and the model's caption
     // (`meta`, shown in capitals at the top of the model)
     section: {
-        v12: { number: 'Network Operator model', title: 'See the network beneath the product.', copy: 'Select one of six example products, then reveal the provider network and subnet foundation beneath its interface. Each shows one way builders could use the same shared infrastructure.', meta: 'UR / ONE PRODUCT · TWO SHARED PLANES' },
+        v12: { number: 'Network Operator model', title: 'See the network beneath.', copy: 'Select one of six example products, then reveal the provider network and subnet foundation beneath its interface. Each shows one way builders could use the same shared infrastructure.', meta: 'UR / ONE PRODUCT · TWO SHARED PLANES' },
         v11: { number: 'Six starting points', title: 'What could run on UR?', copy: 'Choose an example to see an illustrative product surface above the same provider network and SN25 foundation. The six are prompts for builders, not a limit on what the infrastructure can support.', meta: 'UR / BUILD ON SHARED INFRASTRUCTURE' },
         // version 10, by model
         models: {
@@ -227,7 +227,7 @@ export default {
         storyOpportunity: '01 / OPPORTUNITY',
         storyWhyUr: '02 / WHY UR',
         storyOwns: '03 / THE OPERATOR OWNS',
-        storyOwnsTitle: 'What remains with the operator',
+        storyOwnsTitle: 'What the operator keeps',
         // the earlier editions' story sections (the second is "02 / " and the opportunity's own label)
         storyTheOpportunity: '01 / THE OPPORTUNITY',
         storyWhySn25: '03 / WHY SN25',
@@ -245,26 +245,26 @@ export default {
         nextExample: 'NEXT EXAMPLE →',
         // the structured brief's chapters and blocks
         chapterOpportunity: '01 / OPPORTUNITY',
-        chapterOpportunityTitle: 'What the product could become',
+        chapterOpportunityTitle: 'The product opportunity',
         potentialCustomer: 'Potential customer',
         problem: 'The problem',
         proposition: 'Product proposition',
         chapterInUse: '02 / IN USE',
-        chapterInUseTitle: 'How demand reaches the network',
+        chapterInUseTitle: 'Demand meets network',
         scenario: 'Concrete usage scenario',
-        path: 'How demand moves through the network',
+        path: 'The path of demand',
         chapterBoundary: '03 / BOUNDARY',
-        chapterBoundaryTitle: 'What you build. What SN25 provides.',
+        chapterBoundaryTitle: 'Operator and SN25 roles',
         operatorOwns: 'What the operator owns',
         urSupplies: 'What UR / SN25 supplies',
-        valueExchange: 'Where the value exchange happens',
-        constraints: 'Important constraints and open questions',
+        valueExchange: 'The value exchange',
+        constraints: 'Constraints and open questions',
     },
 
     // the first Network Operator, live today (version 12)
     proof: {
         eyebrow: 'LIVE TODAY / BRINGYOUR',
-        title: 'BringYour is the first Network Operator.',
+        title: 'The first Network Operator',
         body: [
             'Its first product, URnetwork, is a consumer VPN available across mobile, desktop and browser. BringYour owns the product experience and customer relationship; UR provides the network that powers it.',
             'URnetwork has more than 350K monthly active users. This shows the model working at consumer scale: operator demand routed across shared provider capacity.',
@@ -282,12 +282,12 @@ export default {
     // the three paths the shared foundation takes (version 10 layout)
     flows: {
         eyebrow: 'The shared foundation in three paths',
-        title: 'One demand signal. Three network responses.',
+        title: 'One signal, three responses',
         // each: a label in capitals, a title, a paragraph and the path in short
         cards: [
-            { label: '01 / TRAFFIC', title: 'Customer demand becomes routed service', body: 'The operator authenticates and applies product policy. SN25 coordinates a measured path through miner capacity and residential ingress or egress.', path: 'Product → operator → miner path → provider exit' },
-            { label: '02 / QUALITY', title: 'Validators test the path independently', body: 'Validators walk operator-assigned chains and measure uptime, transfer and proof-of-transit. That quality signal informs consensus.', path: 'Validator probes → measured quality → UID scoring' },
-            { label: '03 / ECONOMICS', title: 'Demand and rewards remain separate flows', body: 'Operator deposits enter the subnet reserve. Bittensor emission rewards miners and validators for measured useful service; deposits are not passed through as miner payouts.', path: 'Operator deposit → reserve · emission → measured supply' },
+            { label: '01 / TRAFFIC', title: 'Demand becomes routed service', body: 'The operator authenticates and applies product policy. SN25 coordinates a measured path through miner capacity and residential ingress or egress.', path: 'Product → operator → miner path → provider exit' },
+            { label: '02 / QUALITY', title: 'Validators test the path', body: 'Validators walk operator-assigned chains and measure uptime, transfer and proof-of-transit. That quality signal informs consensus.', path: 'Validator probes → measured quality → UID scoring' },
+            { label: '03 / ECONOMICS', title: 'Demand and rewards separate', body: 'Operator deposits enter the subnet reserve. Bittensor emission rewards miners and validators for measured useful service; deposits are not passed through as miner payouts.', path: 'Operator deposit → reserve · emission → measured supply' },
         ],
     },
 
@@ -295,11 +295,11 @@ export default {
     responsibility: {
         eyebrow: 'Shared infrastructure / independent products',
         eyebrowV11: 'A shared foundation, not a finished business',
-        title: 'You build the reason to use the network.',
+        title: 'You build the reason.',
         body: 'SN25 is UR’s Bittensor subnet: the coordination and incentive layer beneath the provider network. It gives builders infrastructure to draw on without deciding what the customer product should be.',
         operator: {
             label: 'THE NETWORK OPERATOR BRINGS',
-            title: 'The product and customer relationship',
+            title: 'Product and customers',
             body: 'Product experience, brand, users, identity, billing, policy, support, compliance and the commercial reason for network demand.',
             bodyV11: 'Product experience, brand, users, identity, billing, policy, support and the commercial reason for network demand.',
         },

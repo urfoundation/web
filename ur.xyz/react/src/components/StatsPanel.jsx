@@ -78,6 +78,7 @@ function useCountUp(target, scale = 1) {
         }
 
         const start = performance.now();
+        let last = 0;
         const tick = (now) => {
             const t = Math.min(1, (now - start) / COUNT_MS);
             if (t >= 1) {
@@ -86,6 +87,12 @@ function useCountUp(target, scale = 1) {
                 setDisplay(target);
                 return;
             }
+            // text changes about 20 times a second, not on every frame
+            if (now - last < 45) {
+                s.raf = requestAnimationFrame(tick);
+                return;
+            }
+            last = now;
             const v = Math.round((from + (target - from) * easeInOutCubic(t)) * scale) / scale;
             s.shown = v;
             setDisplay(v);

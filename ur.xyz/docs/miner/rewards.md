@@ -17,7 +17,7 @@ The easiest way is the payout step of [`provider setup`](/docs/miner#2-run-setup
 
 Set the wallet **after** the device's first start (`provider setup`, or the first `provider start`), because the statement names the device that start registers. Before that, `wallet challenge` and `wallet set` fail with `claim/wallet credential not ready at …/.provider.jwt`.
 
-### Sign in your wallet app (recommended)
+### Wallet app signing (recommended)
 
 This keeps your coldkey's secret off the miner. First, ask for the statement:
 
@@ -41,7 +41,7 @@ What the signature has to be:
 
 The printed command keeps the operator and device you're using, so copy it rather than typing your own.
 
-### Sign with a seed file on the miner
+### Seed file signing
 
 If you deliberately keep the coldkey's seed on the miner's computer, the miner can fetch and sign the statement itself:
 
@@ -54,13 +54,13 @@ The file must already exist, belong to you, be private (for example mode `0600`)
 
 You can also set the wallet as the miner starts: `provider provide --wallet='<coldkey_ss58>' --coldkey_seed_file=/absolute/private/coldkey.seed`. If that fails, the miner logs the failure and keeps running, so check the log before you rely on it.
 
-### When the wallet starts earning
+### When earning starts
 
 Rewards are counted in **epochs**. A new wallet setting starts at the **next** epoch and lasts for 65,536 epochs, so set it before the epoch you want to earn in, and renew it before it runs out. It never changes where earlier rewards go. To choose an exact range instead, pass both `--wallet-from-epoch=<epoch>` and `--wallet-through-epoch=<epoch>` to `wallet challenge` and `wallet set`; the operator still decides the earliest epoch it accepts.
 
 The miner keeps every signed statement in `.provider.jwt.wallet-consent/history.json` in `~/.urnetwork`. Keep it with your [backup](/docs/miner/run#back-up-your-miner). If sending a statement is interrupted, running the same command again sends the same signed statement, even if the seed is no longer on the computer.
 
-Every device that should earn needs its own signed wallet; several devices can use the same coldkey. For extra exits on one host, select each with `--provider-jwt`: see [Several exits on one host](/docs/miner/advanced#several-exits-on-one-host). To sign once for every listed operator, see [Sign once for every listed operator](/docs/miner/advanced#sign-once-for-every-listed-operator).
+Every device that should earn needs its own signed wallet; several devices can use the same coldkey. For extra exits on one host, select each with `--provider-jwt`: see [Multiple exits per host](/docs/miner/advanced#several-exits-on-one-host). To sign once for every listed operator, see [Sign for all operators](/docs/miner/advanced#sign-once-for-every-listed-operator).
 
 ## How rewards are counted
 

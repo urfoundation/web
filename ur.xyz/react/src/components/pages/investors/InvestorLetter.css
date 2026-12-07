@@ -73,7 +73,7 @@
 .letter-kicker {
     margin-bottom: 22px;
     color: var(--brand-ur);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.94rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -235,7 +235,7 @@
 .coverage-panel__eyebrow {
     margin-bottom: 12px !important;
     color: var(--brand-ur) !important;
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.82rem !important;
     letter-spacing: 0.09em;
     line-height: 1 !important;
@@ -353,7 +353,7 @@
     padding: 0 0 13px;
     border-top: 2px solid var(--letter-line-strong);
     color: var(--letter-muted);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.92rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -471,7 +471,7 @@
 
 .letter-stack__subnet-label {
     color: var(--brand-ur);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: 0.92rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -598,7 +598,7 @@
         border-bottom: 1px solid var(--letter-line-strong);
         background: rgba(16, 16, 16, 0.96);
         color: var(--letter-soft);
-        font-family: 'PPNeueBit', monospace;
+        font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
         font-size: 0.84rem;
         letter-spacing: 0.09em;
         text-transform: uppercase;

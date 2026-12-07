@@ -35,8 +35,15 @@ const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// a snapshot before the start, whatever is committed now: the committed one if it is, else the pre-launch state
-const PRELAUNCH = SNAPSHOT.prelaunch ? SNAPSHOT : { ...SNAPSHOT, prelaunch: { start_block: 9_600_028, starts_at: '2026-11-27T18:25:24Z' }, last_epoch: null, pending_draw: null };
+// a snapshot before the start, whatever is committed now: the committed one if its start is announced, else that state
+const PRELAUNCH = SNAPSHOT.prelaunch?.starts_at ? SNAPSHOT : {
+    ...SNAPSHOT,
+    first_epoch: 8,
+    prelaunch: { start_block: 9_600_028, starts_at: '2026-11-27T18:25:24Z' },
+    current_epoch: { epoch: 8, start_block: 9_600_028, end_block: 9_650_427, draw_at: '2026-12-04T18:25:24Z' },
+    last_epoch: null,
+    pending_draw: null,
+};
 const START = Date.parse(PRELAUNCH.prelaunch.starts_at);
 const graphemes = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
 
@@ -63,6 +70,12 @@ test('the note is there only before the start, with the snapshot\'s block and ti
     }
     // the English as the owner asked for it: the epoch, the block, and the day and time, about
     assert.equal(startNote(buildModel(PRELAUNCH)).note, `Capture the flag starts with epoch 8, at block 9,600,028, about November 27, 18:25 UTC.`);
+    // a snapshot whose first epoch is not announced has no countdown note, and one from after the start neither
+    for (const lang of LANGS) {
+        const m = localModel(buildModel({ ...PRELAUNCH, first_epoch: null, prelaunch: {}, current_epoch: null }), lang);
+        assert.equal(m.phase, 'unannounced');
+        assert.equal(startNote(m), null, lang);
+    }
     // a snapshot from after the start leaves the note out
     for (const answer of [firstAnswer(), firstAnswer({ pending: true }), drawnAnswer(), drawnAnswer({ drawn: false })]) {
         const m = buildModel(normalize(answer, null));

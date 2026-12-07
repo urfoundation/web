@@ -179,7 +179,7 @@ test('adding an epoch is one entry: the progress, the chained changes and the TT
 test('the card says, in English, 2 of 6 epochs complete and the net figures with what they are not', async () => {
     const r = competitionResultsText((await dictionary('en')).research.competition.results, 'en');
     assert.deepEqual([r.done, r.total, r.progressLabel, r.progress], [2, 6, 'Competition progress', '2 of 6 epochs complete']);
-    assert.equal(r.net.title, 'Net improvement since the start');
+    assert.equal(r.net.title, 'Net improvement');
     assert.equal(r.net.comparison, 'Epochs 1 to 2, every winner chained from the starting baseline');
     assert.deepEqual([r.net.asOf, r.net.asOfIso], ['As of November 20, 2026', '2026-11-20']);
     assert.deepEqual(r.net.metrics.map((m) => [m.change, m.name, m.range, m.through]), [

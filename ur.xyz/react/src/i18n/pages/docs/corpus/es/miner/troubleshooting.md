@@ -9,29 +9,29 @@ Busca abajo el mensaje que ves, o el síntoma más parecido. Si usaste un instal
 
 ## Instalación
 
-### `urnetwork: command not found` después de instalar
+### `urnetwork: command not found`
 
 El instalador añade su carpeta a tu `PATH` en el archivo de inicio de tu shell (`~/.bashrc`, y `~/.zshrc` si lo tienes, en Linux; `~/.zshrc`, y `~/.bash_profile` para bash, en macOS), que solo leen las terminales nuevas. Abre una terminal nueva o ejecuta la línea `export PATH=…` que imprimió el instalador. En Windows, abre una ventana nueva de PowerShell. Si instalaste con `-B`, añade la carpeta tú mismo: consulta [los instaladores](/docs/miner/install#the-installers).
 
-### `urnet-tools` en Windows dice que la ejecución de scripts está deshabilitada
+### Windows bloquea scripts de `urnet-tools`
 
 Es la política de scripts predeterminada de Windows. Escribe `urnet-tools.cmd` en lugar de `urnet-tools`, por ejemplo `urnet-tools.cmd status`.
 
-### `no systemd user session` (Linux)
+### `no systemd user session`
 
 El instalador no pudo comunicarse con el systemd de tu usuario, lo que ocurre en una shell `sudo su`, en muchos contenedores y en WSL sin systemd. Instala el minero de todos modos, pero no puede ejecutarlo en segundo plano. Inicia sesión directamente con el usuario que ejecutará el minero (por SSH o en la consola) y vuelve a ejecutar el instalador, o ejecuta el minero en primer plano: la primera vez con `urnetwork provide --allow-client-registration` y después con `urnetwork provide`. Sin una sesión de usuario no hay actualizaciones automáticas, así que ejecuta `urnet-tools update` tú mismo de vez en cuando, o usa en su lugar un servicio del sistema: `sudo urnetwork service install --system`. Si se ejecuta como root en una shell así, el instalador instala un servicio del sistema por sí solo.
 
-### El instalador dice que tu procesador no es compatible
+### Procesador no compatible
 
 Las versiones cubren Intel y AMD de 64 y 32 bits, ARM de 64 bits y ARMv7 de 32 bits (una Raspberry Pi 2 o posterior) en Linux, y los Mac con Apple silicon e Intel. Una Pi Zero o una Pi 1 no son compatibles. En cualquier otra cosa, [compila desde el código fuente](/docs/miner/install#build-from-source).
 
-### macOS dice que no se puede abrir el programa
+### macOS no lo abre
 
 Un archivo descargado con un navegador web queda en cuarentena. Ejecuta `xattr -d com.apple.quarantine "$HOME/.local/bin/provider"` una vez. (Un archivo descargado con `curl` no lo está, y entonces el comando dice `No such xattr`, lo cual es inofensivo.)
 
 ## Inicio de sesión
 
-### No aparece nada al pegar el código de autorización
+### El código pegado no aparece
 
 Es intencionado: la solicitud oculta el código. Pégalo y presiona Enter.
 
@@ -79,7 +79,7 @@ chmod 700 ~/.urnetwork
 
 En Windows, ejecuta el comando `icacls` que imprime el mensaje.
 
-### El registro repite `refused` una y otra vez
+### El registro repite `refused`
 
 El minero se inició, pero el operador no acepta su conexión, y sigue reintentando cada pocos segundos. La página de estado sigue diciendo `"status":"ok"`, porque el proceso en sí está bien.
 
@@ -87,7 +87,7 @@ El minero se inició, pero el operador no acepta su conexión, y sigue reintenta
 - Comprueba que iniciaste sesión con el operador que usa el minero (`provider network`).
 - Si continúa, pregunta a tu operador o [en nuestro Discord](https://discord.gg/urnetwork), con las líneas que rodean a `refused`.
 
-### El minero se detiene cuando cierro sesión
+### El minero para al salir
 
 En Linux, los servicios de tu usuario se detienen al cerrar sesión a menos que lingering esté activado. El instalador y `provider service install` intentan activarlo; si imprimieron un aviso sobre lingering, actívalo una vez con `sudo loginctl enable-linger "$USER"`.
 
@@ -101,7 +101,7 @@ Con `--all-operators`, ese operador aún no tiene sesión iniciada. Ejecuta `pro
 
 `provider status` tiene una línea Extender, y `provider doctor` una línea Inbound 443. En el registro, el `reason` de la entrada `extender` dice qué falla y su `guidance` cómo arreglarlo. El minero sigue minando mientras su extensor está desactivado. Consulta [Ejecutar un extensor](/docs/miner/extender).
 
-### El extensor no puede tomar el puerto TCP 443
+### El extensor no toma 443
 
 El minero no pudo escuchar en el puerto TCP 443, así que su extensor está desactivado. Vuelve a intentarlo cada 3 minutos.
 
@@ -109,7 +109,7 @@ El minero no pudo escuchar en el puerto TCP 443, así que su extensor está desa
 - `tcp_443_in_use`: otro programa tiene el puerto, como un servidor web u otro proceso del minero en la misma computadora. Solo un programa por computadora puede tenerlo; el minero lo toma en los 3 minutos siguientes a que quede libre.
 - `tcp_443_bind_failed`: falló por otro motivo. Lee las líneas del registro que hay alrededor.
 
-### El extensor no es accesible por TCP 443
+### Extensor inaccesible en 443
 
 `unreachable_on_tcp_443`: el minero escucha en el puerto 443, pero la prueba del operador no pudo alcanzarlo desde internet, así que el extensor no se incluye en la lista. Un cortafuegos, un grupo de seguridad en la nube o un router doméstico bloquea las conexiones entrantes, o la conexión está detrás de un NAT de operador. Abre TCP 443 (y UDP 443 y 4053): consulta [Abrir los puertos](/docs/miner/extender#open-the-ports).
 
@@ -117,19 +117,19 @@ El minero vuelve a intentarlo una vez al día. Después de abrir los puertos, re
 
 ## Cobrar
 
-### `wallet challenge` o `wallet set` dice `credential not ready`
+### Wallet: `credential not ready`
 
 El dispositivo aún no está registrado. Ejecuta `provider setup`, o inícialo una vez con `provider start` y deja que se registre, y luego configura la wallet. Consulta [Configurar tu wallet de pago](/docs/miner/rewards#set-your-payout-wallet).
 
-### Una wallet nueva no aparece enseguida
+### La wallet nueva no aparece
 
-Es lo esperado. Una configuración de wallet empieza en la época siguiente y nunca cambia adónde van las recompensas anteriores. Consulta [Cuándo empieza a ganar la wallet](/docs/miner/rewards#when-the-wallet-starts-earning).
+Es lo esperado. Una configuración de wallet empieza en la época siguiente y nunca cambia adónde van las recompensas anteriores. Consulta [Cuándo empieza a ganar](/docs/miner/rewards#when-the-wallet-starts-earning).
 
 ### No hay pago de una época
 
 Para cobrar, un dispositivo necesita tráfico completado, suficientes comprobaciones de verificación, al menos una confirmación y una wallet firmada para esa época. Un dispositivo del nivel superior gana allí en lugar de en el pool. Consulta [Cómo se cuentan las recompensas](/docs/miner/rewards#how-rewards-are-counted).
 
-### La prueba de la reclamación no está lista
+### Prueba de reclamación no lista
 
 Comprueba que el operador ha publicado el trabajo de este dispositivo en esa época y ha finalizado la raíz de la época. La reclamación usa el `.provider.jwt` del dispositivo; el inicio de sesión de tu cuenta (`jwt`) no puede sustituirlo.
 
@@ -137,10 +137,10 @@ Comprueba que el operador ha publicado el trabajo de este dispositivo en esa ép
 
 Guarda la salida y compara el despliegue, la época y los archivos de pago con tu operador. Esperar o cambiar de wallet no arreglará pruebas que no coinciden.
 
-### Reclamado, pero mi saldo no ha cambiado
+### Reclamado, saldo sin cambios
 
 Busca `ClaimPaid` o `ClaimPaymentDeferred` en el recibo, y comprueba el stake de α en tu coldkey, no el saldo del relayer. Consulta [Leer el resultado](/docs/miner/rewards#3-read-the-result).
 
-### La conexión se cortó durante una reclamación
+### Conexión cortada al reclamar
 
 Comprueba qué pasó con la transacción que enviaste, o con la cola del daemon de reclamaciones, antes de volver a usar la clave del relayer. Conserva el historial de transacciones firmadas.

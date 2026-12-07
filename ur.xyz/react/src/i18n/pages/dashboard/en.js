@@ -11,7 +11,7 @@
 export default {
     meta: {
         // the page's <title>, also its og:title, twitter:title and og:image:alt: at most 60 characters
-        title: 'UR (SN25) Live Network Stats and Payouts | UR',
+        title: 'Live Network Stats | UR',
         // the meta description (also og:description and twitter:description): at most 175 characters
         description: 'Live URnetwork and SN25 stats: users, providers online, data carried, epochs, payouts and the Network Capacity Reserve, read from Grafana and Bittensor mainnet.',
     },
@@ -138,6 +138,9 @@ export default {
         decaying: 'Decaying',
         reserveBalance: 'Reserve balance',
         reserveShort: 'Reserve',
+        deposits: 'Operator deposits',
+        depositsByEpoch: 'By epoch',
+        depositsTotal: 'Total deposited',
         walletAndHotkeys: 'Wallet and hotkeys',
         throughput: 'Throughput',
         connectedDevices: 'Connected devices',
@@ -205,6 +208,7 @@ export default {
 
     subnet: {
         payoutsLede: 'SN25 pays providers every 7 days.',
+        depositsLede: 'Network operators pay in alpha for the traffic they use.',
         convictionLede: "Alpha locked behind SN25 under Bittensor's conviction mechanism.",
         // {link} is the link `reserveLink` (to ur.xyz/reserve), after the sentence in English
         reserveLede: 'The reserve funds network capacity. {link}',

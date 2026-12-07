@@ -189,7 +189,6 @@ export default {
         rowPoolPending: '{value} через пул оператора BringYour, в ожидании выплаты',
         rowPoolPaid: '{value} через пул оператора BringYour, выплачено',
         rowOwn: '{value} майнерам верхнего уровня',
-        deposits: 'Депозиты операторов',
         testing: 'Тестовая эпоха: провайдерам ещё платили в USDC',
         show: 'Показать эпоху {n}',
         showRange: 'Показать эпохи {from}–{to}',
@@ -199,6 +198,15 @@ export default {
         poolPaidValue: '{value} через пул оператора BringYour, выплачено',
         ownValue: '{value} майнерам верхнего уровня, выплачивается по мере заработка',
         schedule: 'График выплат →',
+    },
+
+    deposits: {
+        deposit: 'Депозит',
+        tx: 'Транзакция',
+        txAria: 'Транзакция депозита эпохи {n} в Bittensor',
+        txShared: 'Эпохи 7 и 8 оплачены одним переводом на {value}',
+        started: 'Депозиты начались с эпохи {n}.',
+        thisEpoch: '{value} в этой эпохе',
     },
 
     conviction: {

@@ -23,7 +23,7 @@
 .sim-caption {
     margin: 0;
     padding: 16px 16px 0;
-    font-family: 'PPNeueMontreal', system-ui, sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
     color: var(--brand-ui, #D6E6F4);

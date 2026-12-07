@@ -3,7 +3,7 @@ published: 2026-10-21
 description: Run the UR miner day to day. Start and stop it, choose an operator, keep it running in the background, read its logs and status page, and back it up.
 ---
 
-# Run and monitor the miner
+# Run and monitor
 
 This page assumes you've [installed](/docs/miner/install) the miner and [set it up](/docs/miner#2-run-setup). If you used an installer, type `urnetwork` wherever this page says `provider`.
 
@@ -87,7 +87,7 @@ On a server, or to mine for every user of the computer on Linux or macOS, use a 
 
 On Linux and Windows, `provider service install` won't add a second miner beside an installer's. On macOS it can't see the installer's agent, so if you used the macOS installer, keep using `urnet-tools` and don't install a second service.
 
-### A service of your own
+### Your own service
 
 To run the miner with options of your own, or without systemd or launchd, run `provider provide` under your own service manager, `tmux` or `screen`. On Linux, for example, create `~/.config/systemd/user/ur-miner.service`:
 

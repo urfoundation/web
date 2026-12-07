@@ -23,9 +23,9 @@ export default {
     },
 
     meta: {
-        hubTitle: 'Gana cripto compartiendo tu internet en 249 países | UR',
+        hubTitle: 'Gana compartiendo internet | UR',
         countryTitle: {
-            full: 'Gana cripto {in}: slots abiertos y fondos | UR',
+            full: 'Gana cripto {in} | UR',
             plain: 'Gana cripto {in} | UR',
             short: 'Gana cripto {inShort} | UR',
         },
@@ -53,6 +53,7 @@ export default {
         startPrelaunch: '{In} hay cinco slots de proveedor y cinco de extensor cada época desde la época {first}, el {day}.',
         startFirst: '{In} hay cinco slots de proveedor y cinco de extensor en la época {epoch}, la primera, asignados al azar hacia el {day}.',
         startDrawing: '{In} hay cinco slots de proveedor y cinco de extensor cada época; los de la época {first}, la primera, se están asignando al azar.',
+        startUnannounced: '{In} habrá cinco slots de proveedor y cinco de extensor en cada época, cuando Captura la bandera empiece.',
         startPrelaunchMany: {
             one: '{In} hay {count} slot de proveedor y {count} de extensor cada época desde la época {first}, el {day}.',
             many: '{In} hay {count} de slots de proveedor y {count} de extensor cada época desde la época {first}, el {day}.',
@@ -67,6 +68,11 @@ export default {
             one: '{In} hay {count} slot de proveedor y {count} de extensor cada época; los de la época {first}, la primera, se están asignando al azar.',
             many: '{In} hay {count} de slots de proveedor y {count} de extensor cada época; los de la época {first}, la primera, se están asignando al azar.',
             other: '{In} hay {count} slots de proveedor y {count} de extensor cada época; los de la época {first}, la primera, se están asignando al azar.',
+        },
+        startUnannouncedMany: {
+            one: '{In} habrá {count} slot de proveedor y {count} de extensor en cada época, cuando Captura la bandera empiece.',
+            many: '{In} habrá {count} de slots de proveedor y {count} de extensor en cada época, cuando Captura la bandera empiece.',
+            other: '{In} habrá {count} slots de proveedor y {count} de extensor en cada época, cuando Captura la bandera empiece.',
         },
         seen: {
             one: 'El {day} había {count} proveedor en línea allí.',
@@ -99,6 +105,7 @@ export default {
         blocks: 'Bloques restantes',
         go: 'En marcha',
         about: 'Empieza en aproximadamente {time}.',
+        unannounced: 'Captura la bandera aún no ha empezado. Su primera época se anunciará cuando su pool esté registrado en la cadena.',
     },
 
     rule: {
@@ -126,6 +133,7 @@ export default {
         whatQ: '¿Qué es Captura la bandera?',
         whatA: 'Una recompensa semanal que forma parte del protocolo de la subred 25 de Bittensor (UR): cada operador de red tiene un pool de Captura la bandera junto a su pool de proveedores, con cinco slots para proveedores y cinco para extensores en cada país por época (una semana), y a los ganadores se les paga en alpha, el token de la subred. Un slot que nadie gana suma su importe al fondo de ese país, así que alguien que llegue a un país vacío se lleva una quinta parte del fondo cada época que se quede.{starts}',
         whatStarts: ' Empieza con la época {first}, hacia las {clock} del {day}.',
+        whatUnannounced: ' Aún no ha empezado: su primera época se anunciará cuando su pool esté registrado en la cadena.',
         winQ: '¿Cómo gano un slot?',
         winDrawn: 'Ejecuta el programa minero o la app gratuita de URnetwork como proveedor o extensor, mantenlo en línea en tu país durante al menos la mitad de la época y mantente en línea cuando termine. Donde un slot de tu operador quedó sin reclamar la época pasada, un recién llegado gana sin selección aleatoria. Donde se ganaron los cinco, la selección aleatoria pública de tu operador elige a cinco ganadores.',
         winOpen: 'Ejecuta el programa minero o la app gratuita de URnetwork como proveedor o extensor, mantenlo en línea en tu país durante al menos la mitad de la época y mantente en línea cuando termine. Después, la selección aleatoria pública de cada operador elige hasta cinco ganadores por país para cada rol, y con cinco participantes o menos, ganan todos.',
@@ -143,12 +151,14 @@ export default {
         agentsA: 'Sí. {lead} el JSON público que cada operador de red ofrece en <api>/sn/ctf</api>, documentado en <spec><code>sn/api/operator.yml</code></spec>, con las horas en UTC y los importes en α; la <list>lista de operadores</list> indica la API de cada operador. Cambian una vez por época.',
         agentsLive: 'Las cifras de esta página resultan de sumar',
         agentsSoon: 'Desde la época {first}, las cifras de esta página resultan de sumar',
+        agentsUnannounced: 'Cuando Captura la bandera empiece, las cifras de esta página resultarán de sumar',
     },
 
     fine: {
         estimate: 'Lo que hay por ganar es una estimación: los fondos acumulados más los diez slots de esta época al importe de slot de la época pasada, {slot} α. Cada selección aleatoria puede comprobarse con su censo on-chain y su ronda de drand, publicados en el <api>/sn/ctf</api> de su operador.',
         estimateMany: 'Lo que hay por ganar es una estimación: los fondos acumulados en cada operador más los diez slots de esta época en cada uno a su último importe de slot (de {min} a {max} α). Cada selección aleatoria puede comprobarse con su censo on-chain y su ronda de drand, publicados en el <api>/sn/ctf</api> de su operador.',
         published: 'Cada selección aleatoria puede comprobarse con su censo on-chain y su ronda de drand, publicados en el <api>/sn/ctf</api> de su operador desde la época {first}.',
+        publishedUnannounced: 'Cuando Captura la bandera empiece, cada selección aleatoria podrá comprobarse con su censo on-chain y su ronda de drand, publicados en el <api>/sn/ctf</api> de su operador.',
         chance: 'La probabilidad de ganar aparece donde se ganaron los cinco slots de un rol en un operador la época pasada. Cuenta como participantes a los elegibles de ese rol en ese operador en la época pasada más tú, y equivale a 5 ÷ participantes, la probabilidad exacta de la selección aleatoria de cinco ganadores de ese operador; con cinco participantes o menos, ganan todos.{drawn}',
         chanceDrawn: ' Donde un slot de un operador quedó sin reclamar, un minero nuevo de ese operador gana sin selección aleatoria.',
         disclosure: 'Las recompensas se pagan en alpha, el token de la subred 25 de Bittensor, cuyo valor cambia y puede bajar. Dependen del tiempo en línea, de cuántas otras personas participan en cada país y de la emisión de la red. No son un salario, un sueldo, un ingreso garantizado ni una inversión, y tú pagas tus propios costos, como la electricidad y los datos. Se aplica la ley local.',
@@ -168,6 +178,7 @@ export default {
         aria: 'Esta época',
         tag: 'Época {epoch}',
         tagFirst: 'Época {epoch} · la primera',
+        tagUnannounced: 'Aún no ha empezado',
         starts: 'Empieza',
         startsIn: 'Empieza en',
         draw: 'Selección aleatoria',
@@ -217,6 +228,7 @@ export default {
         yourCountry: 'Tu país',
         none: 'Cada operador de red tiene cinco slots para proveedores y cinco para extensores en cada país por época. Elige tu país para ver lo que hay por ganar allí.',
         nonePrelaunch: 'Cada operador de red tiene cinco slots para proveedores y cinco para extensores en cada país por época, desde la época {first}. Elige tu país para ver lo que hay por ganar allí.',
+        noneUnannounced: 'Cuando Captura la bandera empiece, cada operador de red tendrá cinco slots para proveedores y cinco para extensores en cada país por época. Elige tu país para ver cuántos proveedores hay en línea allí.',
         earning: 'Ganar dinero {in}: preguntas y cómo empezar',
         upForGrabs: 'por ganar esta época',
         online: '{noun} en línea al final del {day}',
@@ -237,6 +249,11 @@ export default {
             one: '{count} slot por época desde la época {first}',
             many: '{count} de slots por época desde la época {first}',
             other: '{count} slots por época desde la época {first}',
+        },
+        unannounced: {
+            one: '{count} slot por época, cuando Captura la bandera empiece',
+            many: '{count} de slots por época, cuando Captura la bandera empiece',
+            other: '{count} slots por época, cuando Captura la bandera empiece',
         },
         first: {
             one: '{count} slot en esta época · selección aleatoria hacia el {draw}',
@@ -271,6 +288,7 @@ export default {
 
     message: {
         prelaunch: 'Captura la bandera empieza con la época {first}, hacia el {start}: cada operador de red tiene {in} cinco slots para proveedores y cinco para extensores cada época, y la primera selección aleatoria de cada operador llega al terminar la época, hacia el {draw}.',
+        unannounced: 'Captura la bandera aún no ha empezado: su primera época se anunciará cuando su pool esté registrado en la cadena. Después, cada operador de red tendrá {in} cinco slots para proveedores y cinco para extensores en cada época.',
         first: 'La época {epoch} es la primera de Captura la bandera: cada operador de red tiene {in} cinco slots para proveedores y cinco para extensores, cuyos ganadores se seleccionan al azar al terminar la época, hacia el {draw}.',
         drawing: 'La época {first}, la primera de Captura la bandera, ha terminado y su selección aleatoria está en curso: los ganadores y los fondos {in} aparecerán aquí en cuanto los operadores registren sus raíces. Cada operador de red tiene {in} cinco slots para proveedores y cinco para extensores en cada época.',
         undrawn: 'La época {epoch} no tuvo selección aleatoria, así que todos los slots {in} pasaron a sus fondos: {p} α para proveedores y {x} α para extensores.',
@@ -440,6 +458,7 @@ export default {
         noDraw: 'sin selección aleatoria la época pasada',
         seen: '{seen}/{days} días con proveedores',
         fromEpoch: 'desde la época {first}',
+        unannounced: 'aún no ha empezado',
         near: {
             one: 'Por poco: {count} minero de aquí se fue antes de tiempo la época pasada.',
             many: 'Por poco: {count} mineros de aquí se fueron antes de tiempo la época pasada.',
@@ -522,7 +541,7 @@ export default {
 
     country: {
         crumbs: 'Ruta de navegación',
-        h1: 'Gana cripto {in} con tu conexión a internet',
+        h1: 'Gana cripto {in}',
         mission: 'Cinco slots de proveedor y cinco de extensor {in} cada época (una semana)',
         missionMany: {
             one: '{count} slot de proveedor y {count} de extensor {in} cada época (una semana)',
@@ -542,7 +561,7 @@ export default {
     },
 
     network: {
-        title: '{name} en la red',
+        title: 'Estado de la red',
         rank: 'Al final del {day}, el panel de la red contó {providers} en línea {in}: <b>el n.º {rank} de {of}</b> entre los países donde contó alguno, que en total tenían {total}.',
         change: 'Una semana antes contó {week} allí, y cuatro semanas antes, {month}.',
         changeWeek: 'Una semana antes contó {week} allí.',
@@ -558,13 +577,14 @@ export default {
     },
 
     countryFaq: {
-        title: 'Preguntas sobre cómo ganar dinero {in}',
+        title: 'Preguntas',
         earnQ: '¿Se puede ganar dinero {in} compartiendo tu internet?',
         earnDrawn: 'Sí, en pequeñas cantidades. {worth}, y los fondos acumulados {in} son de <b>{p} α</b> para proveedores y <b>{x} α</b> para extensores. Cada ganador se lleva su slot y una quinta parte del fondo de su rol. La época pasada: {pe}; {xe}{took}. Las recompensas se pagan en alpha, cuyo valor cambia, y nada está garantizado.',
         took: '; sus ganadores se llevaron {amount} α',
         earnUndrawn: 'Sí, en pequeñas cantidades. La época {epoch} no tuvo selección aleatoria, así que cada slot pasó a su fondo: los fondos {in} son ahora de <b>{p} α</b> para proveedores y <b>{x} α</b> para extensores. {worth}, y cada ganador se lleva su slot y una quinta parte del fondo de su rol. Las recompensas se pagan en alpha, cuyo valor cambia, y nada está garantizado.',
         earnSoon: 'Sí, en pequeñas cantidades, {when}. Cada operador de red tiene {in} cinco slots para proveedores y cinco para extensores en cada época. {worth}. Un slot que nadie gana pasa al fondo del país en su operador, y cada ganador se lleva su slot y una quinta parte del fondo de su rol. Las recompensas se pagan en alpha, cuyo valor cambia, y nada está garantizado.',
         whenPrelaunch: 'cuando Captura la bandera empiece con la época {first}, hacia las {clock} del {day}',
+        whenUnannounced: 'cuando Captura la bandera empiece',
         whenFirst: 'desde la época {epoch}, la primera de Captura la bandera, cuyos ganadores se seleccionarán al azar hacia el {draw}',
         whenDrawing: 'desde la época {first}, la primera de Captura la bandera, cuya selección aleatoria está en curso',
         pNone: 'ningún participante como proveedor',
@@ -596,8 +616,9 @@ export default {
     },
 
     og: {
-        title: 'Gana cripto compartiendo tu internet en 249 países',
+        title: 'Gana compartiendo internet',
         prelaunch: 'Desde la época {first} · {day}',
+        unannounced: 'Aún no ha empezado',
         first: 'Época {epoch} · primera selección aleatoria ≈ {draw}',
         drawing: 'Selección aleatoria de la época {first} en curso',
         drawn: {

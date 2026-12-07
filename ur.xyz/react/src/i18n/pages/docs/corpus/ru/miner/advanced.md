@@ -48,7 +48,7 @@ provider provide --all-operators --allow-client-registration
 
 Чтобы запускать это как [собственную службу](/docs/miner/run#a-service-of-your-own), используйте `ExecStart=%h/.local/bin/provider provide --all-operators --auto-register --hotkey_seed_file=/absolute/private/hotkey.seed`. В автоматическом режиме служба сохраняет `--auto-register`, так что каждый новый оператор в списке регистрирует первое устройство; идентичность, уже имеющуюся у майнера, это никогда не заменяет. Если вы входите к операторам сами, уберите `--auto-register`, оставьте `--hotkey_seed_file`, если используете описанную ниже выплату через hotkey, и добавляйте `--allow-client-registration` только для первого запуска после входа к новому оператору.
 
-### Одна подпись для всех операторов из списка
+### Подпись для всех операторов
 
 С `--all-operators` одна подпись coldkey задаёт кошелёк для выплат у всех операторов. И coldkey, и hotkey подписывают одно глобальное заявление, которое связывает hotkey с coldkey; оно хранится в виде цепочки в `~/.urnetwork/hotkey-wallet/`. Каждый оператор, к которому выполнен вход, затем хранит эту цепочку, и один только hotkey подписывает там делегирование вашей сети последней записи цепочки. Coldkey никогда не подписывает для каждого оператора отдельно.
 
@@ -86,7 +86,7 @@ provider claim --epoch='<settlement_epoch>' --rpc='https://<evm-json-rpc>' \
   --api_url='<operator api_url>'
 ```
 
-## Несколько выходных узлов на одном хосте
+## Несколько выходных узлов
 
 Майнер поддерживает выходные узлы SOCKS5, с отдельным устройством для каждого адреса прокси:
 
@@ -102,7 +102,7 @@ provider provide --allow-client-registration
 
 ## Автоматическое получение вознаграждений
 
-### Отправка заявок с другого компьютера
+### Заявки с другого компьютера
 
 Чтобы ключ relayer не хранился на майнере, проверьте заявку на майнере через `provider claim`, затем отправьте её точные данные заявки и адрес хранилища с другого компьютера через `snclaim`. Соберите его из того же исходного кода:
 
@@ -158,7 +158,7 @@ provider claim-daemon --config=/absolute/path/claim.yml \
 
 Для счетов расчётов v2 `provider claim-daemon-v2` забирает средства со счёта, как только доступный для получения баланс достигает `--threshold-rao` (по умолчанию 1,9 α), а `--claim-now` один раз при запуске забирает всё, что доступно. `--v1-config` запускает описанный выше демон v1 в том же процессе с одним общим ключом relayer. Параметры см. в `provider claim-daemon-v2 --help`.
 
-## Собственный UID майнера (верхний уровень)
+## Получение UID майнера
 
 По умолчанию каждый майнер зарабатывает в **пуле** своего оператора: выплата идёт на UID пула оператора, и пул делится между его устройствами. Большой флот может вместо этого получить **собственный UID майнера** в подсети. Тогда валидаторы взвешивают этот UID напрямую, а цепочка платит ему нативно — как α, застейканные на собственном hotkey флота под его собственным coldkey, — каждый tempo. В цепочке выплат нет ни пула, ни оператора, ни заявок.
 
@@ -174,7 +174,7 @@ provider claim-daemon --config=/absolute/path/claim.yml \
 
 Чтобы узнать своё положение, откройте на ur.io страницу **Top 200**: она показывает ориентировочную оценку и место вашего аккаунта относительно порога, а также привязаны ли уже ваши устройства к hotkey.
 
-### Сколько это стоит и какие есть риски
+### Затраты и риски
 
 - **Регистрация сжигает TAO, и эта плата не возвращается.** Coldkey флота платит текущую плату за регистрацию в подсети (эта плата сжигается), на минимуме 0,0005 TAO. Каждая новая регистрация повышает её примерно на четверть, а примерно каждые 72 минуты она уменьшается вдвое. `provider fleet register` показывает текущую сумму сжигания, прежде чем что-либо подписать.
 - **Привязка стоит газа.** Около 263 640 газа на устройство, то есть 0,0013 TAO при 5 gwei.
@@ -198,4 +198,4 @@ provider claim-daemon --config=/absolute/path/claim.yml \
    - выполните `provider fleet bind` для каждого устройства — команда сама отправляет привязку с ключом relayer для EVM и конечными точками `--rpc`.
 5. **Проверяйте и поддерживайте.** `provider fleet status` показывает привязку устройства и UID. `provider fleet revoke` удаляет устройство начиная с будущей эпохи. Новые устройства привязывайте так же, а привязку обновляйте до её последней эпохи.
 
-В mainnet для `register`, `publish`, `bind`, `status` и `revoke` также нужен проверенный документ полномочий среды выполнения флота сети (`--mainnet-runtime-authority` и его `--mainnet-runtime-authority-sha256`), а для операций записи — объявление долговечного тома (`--durable-volumes` и `--durable-volumes-sha256`), которое `provider fleet storage` готовит на машине, где они выполняются ([Подготовка хранилища для записи в mainnet](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md#preparing-storage-for-mainnet-writes)). У текущего [документа полномочий](https://raw.githubusercontent.com/urfoundation/sn/main/mainnet/fleet-runtime-authority/runtime-497.json) SHA-256 `12ed60d088a9402ea5edfeeb023ffa8f916c4f9f0dd12d98366fa27fe5b2b9f1`. Все команды по порядку описаны в руководстве [Как занять место в Топ-200 из командной строки](https://ur.io/docs/top200-claim-btcli). Все параметры описаны в [контракте полномочий и восстановления флота](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md) и в `provider fleet --help`. Как оцениваются верхний уровень и уровень пулов, описано в [whitepaper](https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md), разделы 8.4 и 11.4.
+В mainnet для `register`, `publish`, `bind`, `status` и `revoke` также нужен проверенный документ полномочий среды выполнения флота сети (`--mainnet-runtime-authority` и его `--mainnet-runtime-authority-sha256`), а для операций записи — объявление долговечного тома (`--durable-volumes` и `--durable-volumes-sha256`), которое `provider fleet storage` готовит на машине, где они выполняются ([Подготовка хранилища для записи в mainnet](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md#preparing-storage-for-mainnet-writes)). У текущего [документа полномочий](https://raw.githubusercontent.com/urfoundation/sn/main/mainnet/fleet-runtime-authority/runtime-498.json) SHA-256 `2e7608700cad1080f38031802fd1ecbb0ebe8b9297c6b598155d1296aebd64ba`. Все команды по порядку описаны в руководстве [Как занять место в Топ-200 из командной строки](https://ur.io/docs/top200-claim-btcli). Все параметры описаны в [контракте полномочий и восстановления флота](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md) и в `provider fleet --help`. Как оцениваются верхний уровень и уровень пулов, описано в [whitepaper](https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md), разделы 8.4 и 11.4.

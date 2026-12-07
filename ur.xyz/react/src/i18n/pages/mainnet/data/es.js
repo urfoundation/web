@@ -3,6 +3,26 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-epochs-7-9-payouts': {
+            title: 'La raíz de la época 8 paga las épocas 7 y 8, con la compensación. Las reclamaciones se abren hacia el 6 de diciembre, y el depósito de demanda de la época 9 ya está hecho.',
+            paragraphs: [
+                'La época 8 terminó en el bloque 9.650.428 el 4 de diciembre a las 18:35 UTC, y su financiación, 750,65 α, ya estaba en la bóveda de la liquidación v2 a las 18:41 UTC. El pool de la época 8 también contiene los 15.406,57 α que le asignó el cambio ejecutado el 3 de diciembre ({assigned}): los depósitos de demanda de las épocas 7 y 8, 3000 α cada uno, que el operador de red hizo con fondos propios el 30 de noviembre; la parte perdida del pool en la época 7, 1292,29 α; los 4132,72 α recuperados de la época 3; los 3482,26 α arrastrados de la época 1; y el resto del excedente de la bóveda, 499,31 α. Cada cifra está redondeada a la centésima de alfa.',
+                'El operador de red compró el alfa de los depósitos con USDC en Solana y lo puso en stake en Bittensor: para el depósito de la época 7, en {swap7} y {stake7}, bloque 9.621.670, y para el de la época 8, en {swap8} y {stake8}, bloque 9.622.349. Los dos depósitos, 6000 α, pasaron a la bóveda en {transfer}, bloque 9.622.438, y al escrow de la bóveda en {escrow}, bloque 9.622.458. La parte perdida de la época 7 siguió el 2 de diciembre: {swapShare} y {stakeShare}, bloque 9.630.745; luego {transferShare}, bloque 9.630.755, y {escrowShare}, bloque 9.630.768.',
+                'La raíz de la época 8 se registró dentro de su ventana el 4 de diciembre a las 18:39 UTC, en el bloque 9.650.447 ({root}). Paga juntas las épocas 7 y 8, 16.332,88 α en total, porque la raíz propia de la época 7 no se registró dentro de su ventana: la financiación propia de la época 7, 175,65 α, se reparte según el uso de la época 7, y la financiación recuperada de la época 3 según el de la época 3; el resto, según el uso medido de cada proveedor en la época 8. Las reclamaciones de las épocas 7 y 8 se abren cuando la raíz se finaliza tras su período de impugnación de 14.400 bloques, desde el bloque 9.664.847, hacia el 6 de diciembre a las 18:39 UTC. Los saldos de la liquidación v2 nunca caducan.',
+                'Las reclamaciones están abiertas para las épocas hasta la 6: 4290,79 α finalizados, de los que se han reclamado 4253,20 α y aún pueden reclamarse 37,58 α.',
+                'La época 9 comenzó en el bloque 9.650.428 el 4 de diciembre a las 18:35 UTC, al precio publicado para la época 9, y termina en el bloque 9.700.828, hacia el 11 de diciembre a las 18:35 UTC. El depósito de demanda del operador de red para la época 9 llegó a las 18:43 UTC, en el bloque 9.650.468 ({deposit9}): 3000 α, el tope, porque el uso de la época 8 lo valoró en 7526,55 α. El operador lo compró con 1767,35 USDC, por 3018,97 α.',
+            ],
+            table: {
+                caption: 'El depósito de demanda, la financiación y el estado de cada época, con las transacciones que los acreditan, a 5 de diciembre de 2026.',
+                columns: { epoch: 'Época', deposit: 'Depósito de demanda', funding: 'Financiación', status: 'Estado' },
+                rows: [
+                    { deposit: 'Con fondos propios del operador, en el pool de la época 8', funding: 'Captada en su cierre', status: 'Se paga con la raíz de la época 8, registrada el 4 de diciembre. Las reclamaciones se abren hacia el 6 de diciembre, 18:39 UTC' },
+                    { deposit: 'Con fondos propios del operador, en el pool de la época 8', funding: 'Captada en su cierre, junto a los 15.406,57 α asignados el 3 de diciembre', status: 'Raíz registrada el 4 de diciembre. Las reclamaciones se abren hacia el 6 de diciembre, 18:39 UTC' },
+                    { deposit: 'El tope: el uso de la época 8 lo valoró en 7526,55 α', funding: 'Se captará en su cierre', status: 'En curso. Termina hacia el 11 de diciembre, 18:35 UTC' },
+                ],
+            },
+            link: 'Leer el aviso completo',
+        },
         'notice-epoch-7-root-epoch-8-zero-price': {
             title: 'La raíz de la época 7 no se registró dentro de su ventana. La época 7 se paga con la raíz de la época 8, y la época 8 tiene precio cero como puente.',
             paragraphs: [
@@ -16,6 +36,7 @@ export default {
                 'Corrección: el pool de extensores (WHITEPAPER.md §8.6) empieza con la época 9, no con la época 8 como decían avisos anteriores. Captura la bandera no empieza con la época 8 ni con la 9: su primera época se anunciará cuando su pool esté registrado en la cadena.',
                 'No se pierde ninguna financiación captada: los saldos de la liquidación v2 nunca caducan, y una época perdida se paga en una raíz posterior.',
                 'Actualización, 2 de diciembre: el operador de red ha transferido 7292,39 α propios a la bóveda v2: los dos depósitos de demanda que faltaron, 3000 α cada uno, la parte de la época 7, 1292,29 α, y 0,1 α para el redondeo. Un cambio a través del timelock público de 72 horas, ejecutable desde el 3 de diciembre a las 21:13 UTC, añade los depósitos y la parte de la época 7 a la financiación de la época 8, y después la raíz de la época 8 los paga según el uso medido de cada proveedor en la época 8. La parte de la época 8 aún no está fijada.',
+                'Actualización, 3 de diciembre: el cambio se ejecutó a las 22:07 UTC (transacción 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). Los dos depósitos que faltaron, 3000 α cada uno, y la parte de la época 7, 1292,29 α, forman ahora parte de la financiación de la época 8. La raíz de la época 8 los paga según el uso medido de cada proveedor en la época 8. La parte de la época 8 aún no está fijada.',
             ],
             link: 'Leer el aviso completo',
         },
@@ -71,8 +92,9 @@ export default {
             link: 'Leer el aviso completo',
         },
         'notice-extender-pool': {
-            title: 'El pool de extensores empieza con la época 8. Los bytes servidos dentro de una misma red cuentan para los extensores, no para los proveedores.',
+            title: 'El pool de extensores empieza con la época 9. Los bytes servidos dentro de una misma red cuentan para los extensores, no para los proveedores.',
             paragraphs: [
+                'Actualización, 3 de diciembre: el pool de extensores empieza con la época 9, en el bloque 9.650.428, previsto para el 4 de diciembre a las 18:33 UTC, y no con la época 8. Donde este aviso da la época 8 como inicio, léase época 9.',
                 'Desde la época 8, que comienza en el bloque 9.600.028 hacia las 18:25 UTC del 27 de noviembre, la parte del uso de cada contrato que no gana ningún proveedor cuenta en su lugar para los extensores, según aprobó el propietario de la subred el 10 de noviembre. A un proveedor, intermediario o extensor que está en la red del dispositivo que abrió un contrato ya no se le acredita su parte de ese contrato, en el plan gratuito o en uno de pago: esa parte va al pool de extensores, y los demás saltos del contrato conservan las suyas. La parte que tiene un punto final de la plataforma registrado por el operador de red, como los nodos de borde de sidecar, también va allí; sidecar aún no se ha lanzado, así que, hasta que se lance, los bytes del pool provienen solo del tráfico dentro de una misma red. Se conserva el crédito por tráfico dentro de una misma red ganado antes de la época 8.',
                 'Solo cuentan los contratos que financió un saldo de datos, en el plan gratuito o en uno de pago, y nunca el propio tráfico de medición y de prueba del operador de red, que sigue pagando a los proveedores que lo transportan. En cada época, la mitad de los bytes del pool se reparte a partes iguales entre todos los bloques de direcciones /29 IPv4 o /48 IPv6 que contienen un extensor elegible, y luego a partes iguales entre los extensores de cada bloque. La otra mitad se reparte entre los extensores elegibles en proporción a los bytes que retransmitió cada uno en la época, según decidió el propietario de la subred el 16 de noviembre; si ninguno retransmitió tráfico, todo se reparte por bloque. Los bytes se ponderan junto a las filas de los proveedores hasta el uso elegible de los proveedores en la época, así que los extensores se llevan como mucho la mitad de un pool. Si no hay ningún extensor elegible, los bytes se descartan. Un extensor que transporta un contrato conserva su propia parte de él, como uno de los n saltos del contrato, salvo que esté en la red del dispositivo que abrió el contrato.',
                 'Un extensor cuenta cuando, al final de la época, está en el pool activo, con al menos una dirección que supera el desafío de cinco minutos del operador de red; tiene una wallet de pago y no está vinculado a la flota de un minero de nivel superior; y no está en una de las propias redes del operador de red. Los registros que comparten un cliente de proveedor, una dirección IPv4 o un /64 IPv6 cuentan una sola vez.',
@@ -93,8 +115,9 @@ export default {
             link: 'Leer el aviso completo',
         },
         'notice-capture-the-flag': {
-            title: 'Captura la bandera empieza con la época 8: diez slots en cada país, junto al pool de proveedores.',
+            title: 'Captura la bandera: diez slots en cada país, junto al pool de proveedores. Su inicio se ha aplazado.',
             paragraphs: [
+                'Actualización, 3 de diciembre: al contrario de lo que decían avisos anteriores, Captura la bandera no empieza con la época 8, ni tampoco con la 9. Su primera época se anunciará cuando su pool esté registrado en la cadena. Las fechas que se indican más abajo ya no son válidas.',
                 'Desde la época 8, que comienza en el bloque 9.600.028 hacia las 18:25 UTC del 27 de noviembre, cada operador de red obtiene un segundo pool de SN25 junto a su pool de proveedores: Captura la bandera. El pool de proveedores paga por el uso, y Captura la bandera paga por estar presente en un país. Cada uno de los 249 países de la ISO 3166-1 tiene diez slots en cada época (una semana), cinco para proveedores y cinco para extensores, y todos los slots valen lo mismo: la nueva financiación del pool para la época dividida entre 2490.',
                 'Un proveedor o extensor entra en la selección aleatoria de su país cuando estuvo en línea, superando las comprobaciones de su operador de red y en ese país, durante al menos la mitad de la época, y está activo al final de ella. Cada operador registra en la cadena su lista de participantes, y una ronda de drand publicada después selecciona al azar hasta cinco ganadores por país y rol. Los mineros de un mismo bloque de direcciones /29 IPv4 o /48 IPv6 cuentan como un solo participante. Con cinco participantes o menos, cada uno gana un slot; con más, la probabilidad de cada participante es 5 entre el número de participantes.',
                 'Un slot sin ganador se traslada al fondo acumulado de su país para ese rol. Cada ganador se lleva su propio slot y una quinta parte de ese fondo, así que un minero que está solo en un país se lleva una quinta parte de lo que queda por cada época que permanece.',
@@ -122,6 +145,7 @@ export default {
                 'Al final de la época 4 (hacia las 18:25 UTC del 6 de noviembre), una raíz de recuperación mueve estos fondos a la bóveda v2. Se pagan con la época 5, y los fondos de la época 3 van a los proveedores que hicieron el trabajo de la época 3. Se esperan reclamaciones desde aproximadamente el 15 de noviembre. La época 4 no se ve afectada, y no tienes que hacer nada.',
                 'Actualización, 6 de noviembre: la raíz de recuperación se registró en el bloque 9.449.041, y los fondos llegan a la bóveda v2 tras su período de impugnación de 48 horas, hacia el 8 de noviembre. Los cambios en el contrato de liquidación v2 esperan ahora 72 horas en un timelock público, así que la incorporación de los fondos a la época 5 se programa a más tardar el 10 de noviembre. El calendario de arriba no cambia.',
                 'Actualización, 11 de noviembre: los fondos recuperados llegaron a la bóveda v2 el 8 de noviembre a las 18:30 UTC. Su incorporación al pago de la época 5 no se programó antes de las 18:25 UTC del 10 de noviembre, y los cambios en el contrato de liquidación v2 esperan 72 horas, así que no se pagan con la época 5. Permanecen en la bóveda v2 hasta que se añadan al pago de una época posterior, y este aviso se actualizará cuando eso se programe. El pago ordinario de la época 5 no se ve afectado.',
+                'Actualización, 3 de diciembre: los fondos recuperados se añadieron a la financiación de la época 8 (transacción 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). Los 4132,72 α de la época 3 van a los proveedores que hicieron el trabajo de la época 3, según el propio uso de la época 3, y los 3482,26 α de la época 1 se pagan con el pago de la época 8, según el uso de la época 8.',
             ],
             link: 'Leer el aviso completo',
         },
@@ -129,7 +153,7 @@ export default {
 
     actions: {
         headline: '¡La red principal está activa!',
-        title: 'Qué tienen que hacer los mineros',
+        title: 'Qué deben hacer los mineros',
         steps: [
             {
                 title: 'Instala el nuevo minero.',
@@ -161,7 +185,7 @@ export default {
         5: 'El primer cierre y las primeras reclamaciones de la liquidación v2',
         6: 'Su uso fija el precio del primer depósito de demanda',
         7: 'La primera época con depósitos de demanda con precio',
-        8: 'La primera época de Captura la bandera: diez slots en cada país',
+        8: 'Precio cero como puente; su raíz también paga la época 7',
     },
 
     before: {

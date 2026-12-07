@@ -48,7 +48,7 @@ provider provide --all-operators --allow-client-registration
 
 若要将其作为[你自己的服务](/docs/miner/run#a-service-of-your-own)运行，请使用 `ExecStart=%h/.local/bin/provider provide --all-operators --auto-register --hotkey_seed_file=/absolute/private/hotkey.seed`。在自动模式下，服务会保留 `--auto-register`，因此每个新列出的运营商都会注册其第一台设备；这永远不会替换矿工已有的身份。如果你自己在各运营商处登录，请去掉 `--auto-register`；如果你使用下面介绍的 hotkey 收款方式，请保留 `--hotkey_seed_file`；并且只在登录新运营商后的第一次启动时才加上 `--allow-client-registration`。
 
-### 为所有列出的运营商只签名一次
+### 为所有运营商签名
 
 使用 `--all-operators` 时，一次 coldkey 签名即可在每个运营商处设置收款钱包。coldkey 和 hotkey 共同签署一份把 hotkey 映射到 coldkey 的全局声明，以链的形式保存在 `~/.urnetwork/hotkey-wallet/` 中。随后，每个已登录的运营商都会保存这条链，并由 hotkey 单独在那里签署一份委托，把你的网络委托给这条链的最新条目。coldkey 永远不需要为每个运营商单独签名。
 
@@ -86,7 +86,7 @@ provider claim --epoch='<settlement_epoch>' --rpc='https://<evm-json-rpc>' \
   --api_url='<operator api_url>'
 ```
 
-## 在一台主机上运行多个出口
+## 单主机多个出口
 
 矿工支持 SOCKS5 出口，每个代理地址对应一台单独的设备：
 
@@ -102,7 +102,7 @@ provider provide --allow-client-registration
 
 ## 自动领取
 
-### 从另一台电脑提交领取
+### 从另一台电脑领取
 
 为了让 relayer 密钥远离矿工，请先在矿工上用 `provider claim` 检查领取，然后在另一台电脑上用 `snclaim` 提交完全相同的领取数据和金库地址。请从同一份源代码构建它：
 
@@ -158,7 +158,7 @@ provider claim-daemon --config=/absolute/path/claim.yml \
 
 对于结算 v2 账户，`provider claim-daemon-v2` 会在账户的可领取余额达到 `--threshold-rao`（默认 1.9 α）时进行领取，`--claim-now` 则会在启动时一次性领取所有可领取的金额。`--v1-config` 会在同一进程中运行上面的 v1 守护进程，共用一个 relayer 密钥。其选项请参阅 `provider claim-daemon-v2 --help`。
 
-## 领取你自己的矿工 UID（头部层级）
+## 领取矿工 UID
 
 默认情况下，每个矿工都在其运营商的**池**中获得收益：运营商的池 UID 获得报酬，再由池分配给其设备。大型集群可以改为在子网上领取**自己的矿工 UID**。这样，验证者会直接为该 UID 赋予权重，链会在每个 tempo 原生地向它付款，形式是质押在该集群自己的 hotkey 上、归属于其自己 coldkey 的 α。支付路径中没有池、没有运营商，也没有领取环节。
 
@@ -198,4 +198,4 @@ provider claim-daemon --config=/absolute/path/claim.yml \
    - 为每台设备运行 `provider fleet bind`，它会使用 EVM relayer 密钥和 `--rpc` 端点自行提交绑定。
 5. **检查并维护。** `provider fleet status` 显示设备的绑定和 UID。`provider fleet revoke` 会从某个未来周期起移除一台设备。新设备用同样的方法绑定，并在绑定的最后一个周期之前重新绑定。
 
-在主网上，`register`、`publish`、`bind`、`status` 和 `revoke` 还需要网络经过审核的集群运行时授权文件（`--mainnet-runtime-authority` 及其 `--mainnet-runtime-authority-sha256`），写入操作还需要一份持久卷声明（`--durable-volumes` 和 `--durable-volumes-sha256`），由 `provider fleet storage` 在执行写入的机器上准备（[为主网写入准备存储](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md#preparing-storage-for-mainnet-writes)）。当前的[授权文件](https://raw.githubusercontent.com/urfoundation/sn/main/mainnet/fleet-runtime-authority/runtime-497.json)的 SHA-256 为 `12ed60d088a9402ea5edfeeb023ffa8f916c4f9f0dd12d98366fa27fe5b2b9f1`。按顺序列出的全部命令，请参阅[通过命令行获取前 200 名席位](https://ur.io/docs/top200-claim-btcli)。所有选项请参阅[集群授权与恢复合约](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md)和 `provider fleet --help`。头部层级和池层级如何评分，请参阅[白皮书](https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md)的第 8.4 节和第 11.4 节。
+在主网上，`register`、`publish`、`bind`、`status` 和 `revoke` 还需要网络经过审核的集群运行时授权文件（`--mainnet-runtime-authority` 及其 `--mainnet-runtime-authority-sha256`），写入操作还需要一份持久卷声明（`--durable-volumes` 和 `--durable-volumes-sha256`），由 `provider fleet storage` 在执行写入的机器上准备（[为主网写入准备存储](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md#preparing-storage-for-mainnet-writes)）。当前的[授权文件](https://raw.githubusercontent.com/urfoundation/sn/main/mainnet/fleet-runtime-authority/runtime-498.json)的 SHA-256 为 `2e7608700cad1080f38031802fd1ecbb0ebe8b9297c6b598155d1296aebd64ba`。按顺序列出的全部命令，请参阅[通过命令行获取前 200 名席位](https://ur.io/docs/top200-claim-btcli)。所有选项请参阅[集群授权与恢复合约](https://github.com/urfoundation/sn/blob/main/miner/FLEET-MAINNET-RUNTIME.md)和 `provider fleet --help`。头部层级和池层级如何评分，请参阅[白皮书](https://github.com/urfoundation/sn/blob/main/WHITEPAPER.md)的第 8.4 节和第 11.4 节。

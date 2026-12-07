@@ -23,9 +23,9 @@ export default {
     },
 
     meta: {
-        hubTitle: '在 249 个国家和地区共享网络，赚取加密货币 | UR',
+        hubTitle: '共享网络赚取收益 | UR',
         countryTitle: {
-            full: '{in}赚取加密货币：开放槽位与累积池 | UR',
+            full: '{in}赚取加密货币 | UR',
             plain: '{in}赚取加密货币 | UR',
             short: '{inShort}赚取加密货币 | UR',
         },
@@ -45,9 +45,13 @@ export default {
         startPrelaunch: '{name}自周期 {first}（{day}）起，每个周期都有五个提供者奖励槽位和五个扩展器奖励槽位。',
         startFirst: '{name}在第一个周期（周期 {epoch}）有五个提供者奖励槽位和五个扩展器奖励槽位，获胜者约于 {day}随机选出。',
         startDrawing: '{name}每个周期都有五个提供者奖励槽位和五个扩展器奖励槽位；第一个周期（周期 {first}）的随机选取正在进行。',
+        startUnannounced: '夺旗开始后，{name}每个周期将有五个提供者奖励槽位和五个扩展器奖励槽位。',
         startPrelaunchMany: { other: '{name}自周期 {first}（{day}）起，每个周期都有 {count} 个提供者奖励槽位和 {count} 个扩展器奖励槽位。' },
         startFirstMany: { other: '{name}在第一个周期（周期 {epoch}）有 {count} 个提供者奖励槽位和 {count} 个扩展器奖励槽位，获胜者约于 {day}随机选出。' },
         startDrawingMany: { other: '{name}每个周期都有 {count} 个提供者奖励槽位和 {count} 个扩展器奖励槽位；第一个周期（周期 {first}）的随机选取正在进行。' },
+        startUnannouncedMany: {
+            other: '夺旗开始后，{name}每个周期将有 {count} 个提供者奖励槽位和 {count} 个扩展器奖励槽位。',
+        },
         seen: { other: '{day}，那里有 {count} 个提供者在线。' },
         seenNone: '{day}，那里没有提供者在线。',
         seenRank: { other: '{day}，那里有 {count} 个提供者在线，在 {of} 个国家和地区中排第 {rank} 位。' },
@@ -71,6 +75,7 @@ export default {
         blocks: '剩余区块',
         go: '已开始',
         about: '距开始约 {time}。',
+        unannounced: '夺旗尚未开始。其首个周期将在其池于链上注册后公布。',
     },
 
     rule: {
@@ -98,6 +103,7 @@ export default {
         whatQ: '什么是夺旗？',
         whatA: '这是 Bittensor 子网 25（UR）协议中的每周奖励：每个网络运营商都在自己的提供者池旁运行一个夺旗池，每个周期（一周）在每个国家各有五个提供者槽位和五个扩展器槽位，获胜者以子网代币 alpha 获得报酬。无人赢得的槽位会把其金额计入该国的累积池，因此在一个还没有矿工的国家，新人每留下一个周期就能拿到累积池的五分之一。{starts}',
         whatStarts: '它将于 {day} {clock} 左右随周期 {first} 开始。',
+        whatUnannounced: '它尚未开始：其首个周期将在其池于链上注册后公布。',
         winQ: '如何赢得槽位？',
         winDrawn: '以提供者或扩展器的身份运行矿工程序或免费的 URnetwork 应用，在你所在的国家保持在线至少半个周期，并在周期结束时保持在线。凡是上个周期你的运营商有槽位无人赢得的地方，新人无需随机选取即可获胜。五个槽位都已被赢得的地方，五名获胜者由该运营商的公开随机选取产生。',
         winOpen: '以提供者或扩展器的身份运行矿工程序或免费的 URnetwork 应用，在你所在的国家保持在线至少半个周期，并在周期结束时保持在线。随后，每个运营商都会公开随机选取，为每个国家的每个角色选出最多五名获胜者；参与者不超过五个时，人人获胜。',
@@ -115,12 +121,14 @@ export default {
         agentsA: '可以。{lead}每个网络运营商在 <api>/sn/ctf</api> 提供的公开 JSON，文档见 <spec><code>sn/api/operator.yml</code></spec>，时间采用 UTC，金额以 α 计；<list>运营商列表</list>列出了每个运营商的 API。数据每个周期更新一次。',
         agentsLive: '本页上的数字汇总了',
         agentsSoon: '自周期 {first} 起，本页上的数字汇总了',
+        agentsUnannounced: '夺旗开始后，本页上的数字将汇总',
     },
 
     fine: {
         estimate: '可赢取金额是估算值：结转的累积池，加上本周期十个槽位按上个周期每槽 {slot} α 计算的金额。每次随机选取都可以对照其链上名单和 drand 轮次核验，二者公布在其运营商的 <api>/sn/ctf</api>。',
         estimateMany: '可赢取金额是估算值：各运营商结转的累积池，加上本周期每个运营商的十个槽位按其上个周期每槽金额（{min} 至 {max} α）计算的金额。每次随机选取都可以对照其链上名单和 drand 轮次核验，二者公布在其运营商的 <api>/sn/ctf</api>。',
         published: '每次随机选取都可以对照其链上名单和 drand 轮次核验，自周期 {first} 起公布在其运营商的 <api>/sn/ctf</api>。',
+        publishedUnannounced: '夺旗开始后，每次随机选取都可以对照其链上名单和 drand 轮次核验，公布在其运营商的 <api>/sn/ctf</api>。',
         chance: '获胜概率只在上个周期某运营商某角色的五个槽位都已被赢得的地方显示。其参与者为该运营商该角色上个周期的合格参与者再加上你，概率等于 5 ÷ 参与者数，即该运营商随机选出五名获胜者时的精确概率；参与者不超过五个时，人人获胜。{drawn}',
         chanceDrawn: '凡是运营商有槽位无人赢得的地方，该运营商的新矿工无需随机选取即可获胜。',
         disclosure: '奖励以 Bittensor 子网 25 的代币 alpha 支付，其价值会变化，也可能下跌。奖励取决于在线时长、各国的其他参与人数以及网络的发行量。它不是工资、薪水、有保障的收入或投资，电费和流量等费用需由你自行承担。须遵守当地法律。',
@@ -136,6 +144,7 @@ export default {
         aria: '本周期',
         tag: '周期 {epoch}',
         tagFirst: '周期 {epoch} · 首个周期',
+        tagUnannounced: '尚未开始',
         starts: '开始',
         startsIn: '距开始',
         draw: '随机选取',
@@ -177,6 +186,7 @@ export default {
         yourCountry: '你所在的国家或地区',
         none: '每个网络运营商每个周期在每个国家都有五个提供者槽位和五个扩展器槽位。选择你所在的国家或地区，看看那里有什么可以赢取。',
         nonePrelaunch: '自周期 {first} 起，每个网络运营商每个周期在每个国家都有五个提供者槽位和五个扩展器槽位。选择你所在的国家或地区，看看那里有什么可以赢取。',
+        noneUnannounced: '夺旗开始后，每个网络运营商每个周期在每个国家都将有五个提供者槽位和五个扩展器槽位。选择你所在的国家或地区，查看那里在线的提供者数量。',
         earning: '{in}赚钱：常见问题与入门',
         upForGrabs: '本周期可赢取',
         online: '{noun}在线（{day}结束时）',
@@ -194,6 +204,9 @@ export default {
 
     roleLine: {
         prelaunch: { other: '自周期 {first} 起每周期 {count} 个槽位' },
+        unannounced: {
+            other: '夺旗开始后每周期 {count} 个槽位',
+        },
         first: { other: '本周期 {count} 个槽位 · 约于 {draw} 随机选出获胜者' },
         drawing: { other: '每周期 {count} 个槽位 · 周期 {first} 的随机选取进行中' },
         undrawn: '上个周期未进行随机选取 · 累积池 {pot} α',
@@ -207,6 +220,7 @@ export default {
 
     message: {
         prelaunch: '夺旗将于 {start} 左右随周期 {first} 开始：每个网络运营商每个周期在{name}都有五个提供者槽位和五个扩展器槽位，各运营商的首次随机选取在周期结束后进行，约在 {draw}。',
+        unannounced: '夺旗尚未开始：其首个周期将在其池于链上注册后公布。届时，每个网络运营商每个周期在{name}将有五个提供者槽位和五个扩展器槽位。',
         first: '周期 {epoch} 是夺旗的第一个周期：每个网络运营商在{name}都有五个提供者槽位和五个扩展器槽位，获胜者在周期结束后随机选出，约在 {draw}。',
         drawing: '夺旗的第一个周期（周期 {first}）已经结束，随机选取正在进行：一旦各运营商的根被提交上链，{name}的获胜者和累积池就会显示在这里。每个周期，每个网络运营商在{name}都有五个提供者槽位和五个扩展器槽位。',
         undrawn: '周期 {epoch} 没有进行随机选取，因此{name}的所有槽位都已结转到其累积池中：提供者 {p} α，扩展器 {x} α。',
@@ -332,6 +346,7 @@ export default {
         noDraw: '上个周期未进行随机选取',
         seen: '出现 {seen}/{days} 天',
         fromEpoch: '自周期 {first} 起',
+        unannounced: '尚未开始',
         near: { other: '差一点：上个周期这里有 {count} 名矿工提前离开。' },
         countryPage: '国家或地区页面',
         close: '关闭',
@@ -394,7 +409,7 @@ export default {
 
     country: {
         crumbs: '面包屑导航',
-        h1: '{in}用你的网络连接赚取加密货币',
+        h1: '{in}赚取加密货币',
         mission: '{name}每个周期（一周）有五个提供者槽位和五个扩展器槽位',
         missionMany: { other: '{name}每个周期（一周）有 {count} 个提供者槽位和 {count} 个扩展器槽位' },
         answer: '{in}使用矿工程序或免费的 URnetwork 应用，以提供者或扩展器的身份挖矿，就有机会赢得每周的加密货币奖励。',
@@ -410,7 +425,7 @@ export default {
     },
 
     network: {
-        title: '{name}在网络中',
+        title: '网络状况',
         rank: '网络数据面板显示，{day}结束时{name}有 {providers}在线：在统计到提供者的 {of} 个国家和地区中<b>排第 {rank} 位</b>，这些国家和地区合计 {total}。',
         change: '一周前那里统计到 {week}，四周前为 {month}。',
         changeWeek: '一周前那里统计到 {week}。',
@@ -422,13 +437,14 @@ export default {
     },
 
     countryFaq: {
-        title: '关于{in}赚钱的常见问题',
+        title: '常见问题',
         earnQ: '{in}能通过共享你的互联网赚钱吗？',
         earnDrawn: '可以，但金额不大。{worth}，{name}结转的累积池为提供者 <b>{p} α</b>、扩展器 <b>{x} α</b>。每位获胜者获得自己的槽位和所属角色累积池的五分之一。上个周期，{pe}，{xe}{took}。奖励以 alpha 支付，其价值会变化，一切都没有保证。',
         took: '，获胜者共获得 {amount} α',
         earnUndrawn: '可以，但金额不大。周期 {epoch} 没有进行随机选取，所有槽位均已结转：{name}目前的累积池为提供者 <b>{p} α</b>、扩展器 <b>{x} α</b>。{worth}，每位获胜者获得自己的槽位和所属角色累积池的五分之一。奖励以 alpha 支付，其价值会变化，一切都没有保证。',
         earnSoon: '可以，但金额不大，{when}。每个周期，每个网络运营商在{name}都有五个提供者槽位和五个扩展器槽位。{worth}。无人赢得的槽位会结转到其运营商在该国的累积池中，每位获胜者获得自己的槽位和所属角色累积池的五分之一。奖励以 alpha 支付，其价值会变化，一切都没有保证。',
         whenPrelaunch: '要等夺旗于 {day} {clock} 左右随周期 {first} 开始之后',
+        whenUnannounced: '要等夺旗开始之后',
         whenFirst: '从周期 {epoch}（夺旗的第一个周期，约于 {draw} 随机选出获胜者）起',
         whenDrawing: '从周期 {first}（夺旗的第一个周期，随机选取正在进行）起',
         pNone: '没有提供者参与',
@@ -452,8 +468,9 @@ export default {
     },
 
     og: {
-        title: '在 249 个国家和地区共享网络，赚取加密货币',
+        title: '共享网络赚取收益',
         prelaunch: '自周期 {first} 起 · {day}',
+        unannounced: '尚未开始',
         first: '周期 {epoch} · 首次随机选取 ≈ {draw}',
         drawing: '周期 {first} 的随机选取进行中',
         drawn: { other: '周期 {epoch} · {count} 个国家和地区有开放的提供者槽位' },

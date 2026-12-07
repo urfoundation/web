@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './LaunchVideo.css';
 import { useLanguage } from '../i18n';
+import { DISMISS_KEY, LAUNCH_VIDEO_HASH, POSTER_SRC } from '../lib/launch-video.js';
+import { setPageCovered } from '../lib/onScreen.js';
 
 /**
  * LaunchVideo
@@ -21,11 +23,13 @@ import { useLanguage } from '../i18n';
  * prefer reduced motion or have data saver on — the footer link still works.
  */
 
-export const LAUNCH_VIDEO_HASH = '#launch-video';
+export { LAUNCH_VIDEO_HASH };
 
-const DISMISS_KEY = 'ur.xyz.launchVideoDismissed';
 const VIDEO_SRC = '/launch-video.mp4';
-const POSTER_SRC = '/launch-video-poster.jpg';
+// The auto-open waits this long after mounting, but not past AUTO_OPEN_BY_MS
+// from the start of the page load: on a slow phone the mount is already late.
+const AUTO_OPEN_MS = 700;
+const AUTO_OPEN_BY_MS = 1500;
 const CLOSE_MS = 480; // keep in sync with the .lv-overlay.is-closing animation
 
 function wasDismissed() {
@@ -98,7 +102,7 @@ export default function LaunchVideo() {
             !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
             !(navigator.connection && navigator.connection.saveData)
         ) {
-            autoTimer = setTimeout(open, 700);
+            autoTimer = setTimeout(open, Math.min(AUTO_OPEN_MS, Math.max(0, AUTO_OPEN_BY_MS - performance.now())));
         }
         return () => {
             window.removeEventListener('hashchange', openIfHash);
@@ -171,6 +175,12 @@ export default function LaunchVideo() {
         };
     }, [phase, dismiss]);
 
+    // The page behind rests from the end of the fade-in to the start of the fade-out.
+    useEffect(() => () => setPageCovered(false), [phase]);
+    const onOverlayAnimationEnd = (e) => {
+        if (phase === 'open' && e.target === e.currentTarget) setPageCovered(true);
+    };
+
     if (!phase) return null;
 
     const unmute = () => {
@@ -235,6 +245,7 @@ export default function LaunchVideo() {
             aria-label={t.launchVideo.aria}
             tabIndex={-1}
             onClick={onBackdrop}
+            onAnimationEnd={onOverlayAnimationEnd}
         >
             <div className="lv-frame" data-lv-keep ref={frameRef}>
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption -- the film subtitles are burned in */}

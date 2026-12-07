@@ -18,9 +18,11 @@
  * `settlement` is what pays the epoch: 'v1' (version 1) or 'v2' (settlement
  * v2, from epoch 4: epoch 3 began before the v2 pool was registered, so it
  * stayed on version 1, and its funding is recovered: see its notice below).
- * `captureTheFlag` marks an epoch in which capture the flag pays beside the
- * provider pool, from epoch 8 (the capture the flag notice below); the page
- * flags it in the epoch's row and over its milestones.
+ * `captureTheFlag: true` marks an epoch in which capture the flag pays beside
+ * the provider pool, and the page flags it in the epoch's row and over its
+ * milestones. No epoch carries it yet: capture the flag does not start with
+ * epoch 8 or 9, and its first epoch will be announced once its pool is
+ * registered on chain (the capture the flag notice below).
  *
  * Plain data with no imports: the page, the SPA and the node test
  * (tests/mainnet-timeline.test.mjs) all read it. Its one rule is the order of
@@ -82,23 +84,22 @@ export const mainnetEpochs = [
         settlement: 'v2',
         summary: 'The first epoch with priced demand deposits',
         start: { block: 9549628, time: '2026-11-20T18:25:00Z', projected: true },
-        end: { block: 9600028, time: '2026-11-27T18:25:00Z', projected: true },
+        end: { block: 9600028, time: '2026-11-27T18:33:24Z' },
     },
     {
         number: 8,
         settlement: 'v2',
-        captureTheFlag: true,
-        summary: 'The first capture the flag epoch: ten slots in every country',
-        start: { block: 9600028, time: '2026-11-27T18:25:00Z', projected: true },
-        end: { block: 9650428, time: '2026-12-04T18:25:00Z', projected: true },
+        summary: 'Zero price as a bridge; its root also pays epoch 7',
+        start: { block: 9600028, time: '2026-11-27T18:33:24Z' },
+        end: { block: 9650428, time: '2026-12-04T18:35:24Z' },
     },
 ];
 
 // the milestones before the first epoch listed above, and after the last
 // (the page names that group after the last epoch's number). The epochs run to
-// epoch 8, the first in which capture the flag pays: its draw and its first
-// claims, after epoch 8 ends, are listed after it. The first settlement v2
-// cycle, which once came after the last epoch, is epoch 5's.
+// epoch 8: the extender pool, which starts with epoch 9, is listed after it.
+// The first settlement v2 cycle, which once came after the last epoch, is
+// epoch 5's.
 export const mainnetBeforeEpochs = { title: 'Before launch' };
 export const mainnetAfterEpochs = {};
 
@@ -113,7 +114,7 @@ export const SECONDS_PER_BLOCK = 12;
 // /operators.
 export const mainnetActions = {
     headline: 'Mainnet is live!',
-    title: 'What miners need to do',
+    title: 'What miners do',
     steps: [
         {
             title: 'Install the new miner.',
@@ -142,26 +143,42 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that epoch 7's root missed its window,
+// posted, the later first. So it shows that epoch 8's root pays epochs 7 and 8,
+// with the compensation, that their claims open about December 6, and that
+// epoch 9's demand deposit is in, of December 5, with a table of each epoch's
+// demand deposit, funding and status, then
+// that epoch 7's root missed its window,
 // that it is paid with epoch 8's root, and that epoch 8 is at zero price as a
-// bridge, of December 1, with its update of December 2 on the compensation,
-// then that Top 200 bindings that land by
+// bridge, of December 1, with its updates of December 2 and 3 on the
+// compensation, then that Top 200 bindings that land by
 // November 29 count for epoch 8, of November 27, then that proxy slots count
 // like any other provider again, of November 21, then Top 200 fleet binding
 // open on SN25, of
 // November 17, then the share of extenders reached only over WebRTC, of
 // November 16, then the providers without UDP or IPv6, offered for the traffic
 // they carry as the next releases roll out, of November 13, then the extender
-// pool from epoch 8 and the extenders' share on
-// the contracts they can relay, both of November 12, then capture the flag from
-// epoch 8 and Pro data on each network's own cycle, both of November 11, then
+// pool, which starts with epoch 9, and the extenders' share on the contracts
+// they can relay, both of November 12, then capture the flag, whose start is
+// postponed, and Pro data on each network's own cycle, both of November 11, then
 // epoch 3's delayed payout and its recovery, with the updates that followed,
 // which the milestones and the box point to as "the epoch 3 notice at the
 // top". Their dates are the
 // epochs' and the milestones' (tests/mainnet-timeline.test.mjs holds them
 // together). `id` is the anchor of the notice's box. `link` opens a notice's
 // full text in the sn repo once that is on sn's main branch, and until then the
-// notice's milestone on this page. A withdrawn notice comes off the top: the
+// notice's milestone on this page. A notice may also have a `table`, shown
+// after its paragraphs (components/pages/Mainnet.jsx NoticeTable): its
+// `caption`, its `columns`' headings by key, the first `epoch`, and its `rows`,
+// one per epoch in order, each its `epoch` number and a cell per column, which
+// may hold an amount of alpha as English writes it (`alpha`: '3,000',
+// '750.65'), a day or time (`date`), words (`text`) and the transactions that
+// show it (`sources`, each a milestone source's `kind` and `ref`); a column a
+// row leaves out shows a dash. Its words are translated like the paragraphs;
+// its amounts, days and transactions are the same in every language. A
+// notice's `links` are transactions its paragraphs name by {name}: the page
+// shows each there as its short hash, linked to its explorer, in every
+// language (a translation keeps each {name}). A
+// withdrawn notice comes off the top: the
 // notice of November 19, that a proxy slot shows no head, capture the flag or
 // extender unit, was withdrawn on November 21, and its milestone keeps the
 // record, marked withdrawn.
@@ -176,6 +193,7 @@ const NOTICES = [
             "At the end of epoch 4 (around November 6, 18:25 UTC), a recovery root moves these funds to the v2 vault. They are paid out with epoch 5, with epoch 3's funds going to the providers who did epoch 3's work. Claims are expected from around November 15. Epoch 4 is unaffected, and there is nothing you need to do.",
             "Update, November 6: the recovery root was committed at block 9,449,041, and the funds reach the v2 vault after its 48-hour challenge period, around November 8. Changes to the v2 settlement contract now wait 72 hours behind a public timelock, so adding the funds to epoch 5 is scheduled by November 10. The schedule above is unchanged.",
             "Update, November 11: the recovered funds reached the v2 vault on November 8, at 18:30 UTC. Adding them to epoch 5's payout was not scheduled by November 10, 18:25 UTC, and changes to the v2 settlement contract wait 72 hours, so they are not paid with epoch 5. They stay in the v2 vault until they are added to a later epoch's payout, and this notice will be updated when that is scheduled. Epoch 5's regular payout is unaffected.",
+            "Update, December 3: the recovered funds were added to epoch 8's funding (transaction 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). Epoch 3's 4,132.72 α goes to the providers who did epoch 3's work, by epoch 3's own usage, and epoch 1's 3,482.26 α is paid with epoch 8's payout, by epoch 8's usage.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-10-31-epoch-3-payout-recovery.md' },
     },
@@ -195,8 +213,9 @@ const NOTICES = [
     {
         id: 'notice-capture-the-flag',
         date: 'November 11, 2026',
-        title: 'Capture the flag starts with epoch 8: ten slots in every country, beside the provider pool.',
+        title: 'Capture the flag: ten slots in every country, beside the provider pool. Its start is postponed.',
         paragraphs: [
+            'Update, December 3: capture the flag does not start with epoch 8, as earlier notices said, or with epoch 9. Its first epoch will be announced once its pool is registered on chain. The dates below no longer hold.',
             "From epoch 8, which starts at block 9,600,028 around November 27, 18:25 UTC, each network operator gets a second SN25 pool beside its provider pool: capture the flag. The provider pool pays for usage, and capture the flag pays for being present in a country. Each of the 249 ISO 3166-1 countries has ten slots each epoch (one week), five for providers and five for extenders, and every slot is worth the same: the pool's new funding for the epoch divided by 2,490.",
             "A provider or extender enters its country's draw when it was online, passing its network operator's checks and in that country for at least half of the epoch, and is active at its end. Each operator commits its list of entries on chain, and a drand round published after it draws up to five winners per country and role. Miners in one /29 IPv4 or /48 IPv6 block share one entry. With five entries or fewer, each wins a slot; with more, each entry's chance is 5 in the number of entries.",
             "A slot with no winner carries forward into its country's pot for that role. Each winner takes its own slot and a fifth of that pot, so a miner alone in a country takes a fifth of what is left for each epoch it stays.",
@@ -221,8 +240,9 @@ const NOTICES = [
     {
         id: 'notice-extender-pool',
         date: 'November 12, 2026',
-        title: 'The extender pool starts with epoch 8. Bytes served within one network count for extenders, not providers.',
+        title: 'The extender pool starts with epoch 9. Bytes served within one network count for extenders, not providers.',
         paragraphs: [
+            'Update, December 3: the extender pool starts with epoch 9, at block 9,650,428, due on December 4 at 18:33 UTC, and not with epoch 8. Where this notice gives epoch 8 as the start, read epoch 9.',
             "From epoch 8, which starts at block 9,600,028 around November 27, 18:25 UTC, the part of each contract's usage that no provider earns counts for extenders instead, as the subnet owner approved on November 10. A provider, intermediary or extender on the network of the device that opened a contract is no longer credited its share of that contract, on the free plan or a paid one: the share goes to the extender pool, and the contract's other hops keep theirs. A share held by a platform endpoint the network operator registers, such as sidecar's edges, goes there too; sidecar has not shipped, so until it does, the pool's bytes come from same-network traffic alone. Same-network credit earned before epoch 8 is kept.",
             "Only contracts that a data balance funded count, on the free plan or a paid one, and never the network operator's own measurement and test traffic, which keeps paying the providers that carry it. Each epoch, half of the pool's bytes is spread evenly over each /29 IPv4 or /48 IPv6 block that holds an eligible extender, then evenly over the extenders in it, and the other half goes to the eligible extenders in proportion to the bytes each relayed in the epoch, as the subnet owner decided on November 16; with none that relayed, all of it goes by block. The bytes are weighted beside the provider rows up to the epoch's eligible provider usage, so extenders take at most half of a pool. With no eligible extender, the bytes are dropped. An extender that carries a contract keeps its own share of it, as one of the contract's n hops, unless it is on the network of the device that opened the contract.",
             "An extender counts when, at the end of the epoch, it is in the active pool, with at least one address that passes the network operator's five-minute challenge; it has a payout wallet and is not bound to a top-level miner's fleet; and it is not on one of the network operator's own networks. Records that share a provider client, an IPv4 address or an IPv6 /64 count once.",
@@ -307,8 +327,105 @@ const NOTICES = [
             "Correction: the extender pool (WHITEPAPER.md §8.6) starts with epoch 9, not epoch 8 as earlier notices said. Capture the flag does not start with epoch 8 or 9: its first epoch will be announced once its pool is registered on chain.",
             "No captured funding is forfeited: settlement v2 balances never expire, and a missed epoch is paid in a later root.",
             "Update, December 2: the network operator has moved 7,292.39 α of its own into the settlement v2 vault: the two missed demand deposits, 3,000 α each, epoch 7's share, 1,292.29 α, and 0.1 α for rounding. A change through the 72-hour public timelock, executable from December 3 at 21:13 UTC, adds the deposits and epoch 7's share to epoch 8's funding, and epoch 8's root then pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
+            "Update, December 3: the change was carried out at 22:07 UTC (transaction 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). The two missed deposits, 3,000 α each, and epoch 7's share, 1,292.29 α, are now part of epoch 8's funding. Epoch 8's root pays them by each provider's measured usage in epoch 8. Epoch 8's share is not fixed yet.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-01-epoch-7-root-and-epoch-8-zero-price.md' },
+    },
+    {
+        id: 'notice-epochs-7-9-payouts',
+        date: 'December 5, 2026',
+        title: "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.",
+        paragraphs: [
+            "Epoch 8 ended at block 9,650,428 on December 4 at 18:35 UTC, and its funding, 750.65 α, was in the settlement v2 vault by 18:41 UTC. Epoch 8's pool also holds the 15,406.57 α assigned to it by the change carried out on December 3 ({assigned}): the demand deposits for epochs 7 and 8, 3,000 α each, which the network operator made from its own funds on November 30; epoch 7's lost pool share, 1,292.29 α; epoch 3's recovered 4,132.72 α; epoch 1's carried 3,482.26 α; and the rest of the vault's surplus, 499.31 α. Each figure is rounded to the hundredth of an alpha.",
+            "The network operator bought the alpha for the deposits with USDC on Solana and staked it on Bittensor: for epoch 7's deposit in {swap7} and {stake7}, block 9,621,670, and for epoch 8's in {swap8} and {stake8}, block 9,622,349. Both deposits, 6,000 α, moved into the payout vault in {transfer}, block 9,622,438, and into its escrow in {escrow}, block 9,622,458. Epoch 7's lost share followed on December 2: {swapShare} and {stakeShare}, block 9,630,745, then {transferShare}, block 9,630,755, and {escrowShare}, block 9,630,768.",
+            "Epoch 8's root was committed within its window on December 4 at 18:39 UTC, at block 9,650,447 ({root}). It pays epochs 7 and 8 together, 16,332.88 α in all, since epoch 7's own root missed its window: epoch 7's own funding, 175.65 α, goes by epoch 7's usage, and epoch 3's recovered funding by epoch 3's; the rest goes by each provider's measured usage in epoch 8. Claims for epochs 7 and 8 open when the root finalizes after its 14,400-block challenge period, from block 9,664,847, about December 6 at 18:39 UTC. Settlement v2 balances never expire.",
+            'Claims are open for the epochs through epoch 6: 4,290.79 α finalized, of which 4,253.20 α has been claimed and 37.58 α can still be claimed.',
+            "Epoch 9 began at block 9,650,428 on December 4 at 18:35 UTC, at the published epoch 9 price, and closes at block 9,700,828, about December 11 at 18:35 UTC. The network operator's demand deposit for epoch 9 landed at 18:43 UTC, at block 9,650,468 ({deposit9}): 3,000 α, the cap, since epoch 8's usage priced it at 7,526.55 α. The operator bought it with 1,767.35 USDC, for 3,018.97 α.",
+        ],
+        // the transactions the paragraphs name: the purchases of the deposits' alpha (each a USDC swap on Solana and
+        // a stake on Bittensor), their transfer into the payout vault and its escrow, the same for epoch 7's lost
+        // share, the assignment of December 3, epoch 8's root and epoch 9's deposit
+        links: {
+            assigned: { kind: 'evm_tx', ref: '0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c' },
+            swap7: { kind: 'solana_tx', ref: '4marez2LADu532FQ3b5D74crB5YS7DUPcgW98adrF6GA33tGu8pzzmZqJcxN34DC4FDzZoxGiV7yUWBNHVkZx6Df' },
+            stake7: { kind: 'evm_tx', ref: '0x1a006a16b16c027a80e63b4ffda70ead4fcfaa407ad511fe62619f59c0c4e1ca' },
+            swap8: { kind: 'solana_tx', ref: '2AAukK94AySrWk1VEKmcJAHFWbTkdnq9Z6f6GDbiSSTSAsPSLKvq6vyi4feduJUkgDzn9M2rBoVTovqEVszX2eCo' },
+            stake8: { kind: 'evm_tx', ref: '0xf8127748008e9b3d2f0c648c91760c413a1921c0aad3f37f6b0cb14bc1dbb500' },
+            transfer: { kind: 'evm_tx', ref: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22' },
+            escrow: { kind: 'evm_tx', ref: '0x99b0733970476fa96afc8963a0f427774c5842e6d6740fb2c6f28f82a13029ca' },
+            swapShare: { kind: 'solana_tx', ref: '5bXhkUYDNdgJQ7G8NstPGHSxhGnHaW3TDDGSVb9dFGytvwrefe2mxQCr9YLuxsvn2hVJxWZCqFnzdWMDqnLkMRtr' },
+            stakeShare: { kind: 'evm_tx', ref: '0x18c667f306d79dbce4784c365fe1b2634fcff4689051105cfdea0a8f377dfe41' },
+            transferShare: { kind: 'evm_tx', ref: '0x5089862801e619f8e1ab038da426bb5549197fda1c2618eff70c9e4464d97786' },
+            escrowShare: { kind: 'evm_tx', ref: '0xd27dabf5b33171d70928b014ab6b2d2ddfa9c32e315362de78591f952ddbade2' },
+            root: { kind: 'evm_tx', ref: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380' },
+            deposit9: { kind: 'evm_tx', ref: '0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf' },
+        },
+        table: {
+            caption: 'The demand deposit, the funding and the status of each epoch, with the transactions that show them, as of December 5, 2026.',
+            columns: { epoch: 'Epoch', deposit: 'Demand deposit', funding: 'Funding', status: 'Status' },
+            rows: [
+                {
+                    epoch: 7,
+                    deposit: {
+                        alpha: '3,000',
+                        date: '2026-11-30',
+                        text: "From the operator's own funds, in epoch 8's pool",
+                        sources: [
+                            { kind: 'solana_tx', ref: '4marez2LADu532FQ3b5D74crB5YS7DUPcgW98adrF6GA33tGu8pzzmZqJcxN34DC4FDzZoxGiV7yUWBNHVkZx6Df' },
+                            { kind: 'evm_tx', ref: '0x1a006a16b16c027a80e63b4ffda70ead4fcfaa407ad511fe62619f59c0c4e1ca' },
+                            { kind: 'evm_tx', ref: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22' },
+                            { kind: 'evm_tx', ref: '0x99b0733970476fa96afc8963a0f427774c5842e6d6740fb2c6f28f82a13029ca' },
+                        ],
+                    },
+                    funding: {
+                        alpha: '175.65',
+                        date: '2026-11-27',
+                        text: 'Captured at its close',
+                        sources: [{ kind: 'evm_tx', ref: '0xd05d720c28e16f8425ee951cef825ae9a82846feb38897ff992545c9479e9424' }],
+                    },
+                    status: {
+                        text: "Paid with epoch 8's root, committed on December 4. Claims open about December 6, 18:39 UTC",
+                        sources: [{ kind: 'evm_tx', ref: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380' }],
+                    },
+                },
+                {
+                    epoch: 8,
+                    deposit: {
+                        alpha: '3,000',
+                        date: '2026-11-30',
+                        text: "From the operator's own funds, in epoch 8's pool",
+                        sources: [
+                            { kind: 'solana_tx', ref: '2AAukK94AySrWk1VEKmcJAHFWbTkdnq9Z6f6GDbiSSTSAsPSLKvq6vyi4feduJUkgDzn9M2rBoVTovqEVszX2eCo' },
+                            { kind: 'evm_tx', ref: '0xf8127748008e9b3d2f0c648c91760c413a1921c0aad3f37f6b0cb14bc1dbb500' },
+                            { kind: 'evm_tx', ref: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22' },
+                            { kind: 'evm_tx', ref: '0x99b0733970476fa96afc8963a0f427774c5842e6d6740fb2c6f28f82a13029ca' },
+                        ],
+                    },
+                    funding: {
+                        alpha: '750.65',
+                        date: '2026-12-04',
+                        text: 'Captured at its close, beside the 15,406.57 α assigned on December 3',
+                        sources: [{ kind: 'evm_tx', ref: '0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c' }],
+                    },
+                    status: {
+                        text: 'Root committed on December 4. Claims open about December 6, 18:39 UTC',
+                        sources: [{ kind: 'evm_tx', ref: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380' }],
+                    },
+                },
+                {
+                    epoch: 9,
+                    deposit: {
+                        alpha: '3,000',
+                        date: '2026-12-04',
+                        text: "The cap: epoch 8's usage priced it at 7,526.55 α",
+                        sources: [{ kind: 'evm_tx', ref: '0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf' }],
+                    },
+                    funding: { text: 'Captured when it closes' },
+                    status: { text: 'Under way. Closes about December 11, 18:35 UTC' },
+                },
+            ],
+        },
+        link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md' },
     },
 ];
 

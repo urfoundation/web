@@ -18,7 +18,7 @@
 .notfound-code {
     margin: 0 0 18px;
     color: var(--brand-ur);
-    font-family: 'PPNeueBit', monospace;
+    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     font-size: clamp(4rem, 12vw, 7.5rem);
     line-height: 0.9;
     letter-spacing: 0.02em;

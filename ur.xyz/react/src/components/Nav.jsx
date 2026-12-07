@@ -192,8 +192,6 @@ export default function Nav({ disclaimerVisible, activeRoute, aboutHref }) {
             ? Array.from(drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
                 .filter(element => element.offsetWidth > 0 || element.offsetHeight > 0)
             : [];
-        const closeButton = drawer?.querySelector('.nav-menu-toggle');
-        (closeButton || focusable()[0] || drawer)?.focus();
 
         const onKey = (event) => {
             if (event.key === 'Escape') {
@@ -218,6 +216,9 @@ export default function Nav({ disclaimerVisible, activeRoute, aboutHref }) {
         const previousOverflow = document.body.style.overflow;
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
+        // after the scroll lock, so opening lays the page out once
+        const closeButton = drawer?.querySelector('.nav-menu-toggle');
+        (closeButton || focusable()[0] || drawer)?.focus();
         document.addEventListener('keydown', onKey);
         return () => {
             document.documentElement.style.overflow = previousRootOverflow;

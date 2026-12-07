@@ -3,7 +3,7 @@ published: 2026-10-21
 description: 让 UR 矿工保持最新。安装程序和矿工自己的服务如何更新它，如何更改或关闭更新，如何停留在某个版本，以及如何更新 Docker 容器。
 ---
 
-# 让矿工保持最新
+# 更新矿工
 
 新的矿工版本会修复问题，并让你的矿工与网络保持兼容，因此最好运行最新版本。如果你使用了[安装程序](/docs/miner/install#the-installers)，或者让 `provider setup` 安装了后台服务，那就什么都不用做：矿工会自动更新。
 
@@ -26,7 +26,7 @@ urnet-tools version
 urnet-tools update
 ```
 
-### 更改或关闭自动更新
+### 更改自动更新
 
 自动更新默认开启，我们建议保持开启。若要查看它是否开启以及检查频率：
 
@@ -61,7 +61,7 @@ urnet-tools reinstall -t <version>
 
 ## 自动更新（provider 服务）
 
-> **自 2026.10.22 以来，这些更新没有安装过任何版本。** 2026年11月11日之后的第一个版本发布后，请按照[如何运行矿工](/docs/miner)顶部的通知手动更新一次。从那以后，它们会按此处描述的方式工作。
+> **自 2026.10.22 以来，这些更新没有安装过任何版本。** 2026年11月11日之后的第一个版本发布后，请按照[运行矿工](/docs/miner)顶部的通知手动更新一次。从那以后，它们会按此处描述的方式工作。
 
 由 `provider setup` 或 `provider service install` 设置的[后台服务](/docs/miner/run#with-provider-service)也会让矿工保持最新。它每 6 小时检查一次 [build 版本发布页面](https://github.com/urnetwork/build/releases)：在 Linux 上从电脑启动 15 分钟后开始，外加最多一小时的随机延迟；在 macOS 上从你登录时开始；在 Windows 上从你登录 15 分钟后开始，外加最多一小时的随机延迟。新版本发布后，每个矿工会在 16 小时内随机等待属于自己的一段时间，因此每个矿工都会在一天之内获得新版本，而不会全部同时重启。
 
@@ -75,7 +75,7 @@ provider update --status   # automatic update settings and the last check
 
 程序所在的文件夹必须对服务的用户可写；`provider doctor` 会检查这一点。由安装程序设置的矿工会继续通过 `urnet-tools` 更新，`provider update` 会替你运行它。
 
-### 关闭矿工自身的更新
+### 关闭矿工更新
 
 自动更新默认开启，我们建议保持开启。若要关闭，以及重新开启：
 

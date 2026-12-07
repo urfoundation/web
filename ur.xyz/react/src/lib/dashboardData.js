@@ -82,6 +82,27 @@ export const PAYOUTS = {
 };
 
 /**
+ * Operator demand deposits by epoch, in α (2026-12-06). Demand deposits start with epoch 7 (ur.xyz/mainnet).
+ * Epochs 7 and 8 were paid late, on 30 Nov, so the stats feed and the history don't show them; they are set here from
+ * the sn notice of 5 Dec 2026. Later epochs take the stats feed's demand_deposits_alpha.
+ * tx: each epoch's deposit transaction on Bittensor EVM (from the notice, checked on chain 2026-12-06). Epochs 7 and 8
+ * went in one transfer of 6,000 α to the settlement vault; epoch 9's is the deposit call on the coordinator. The
+ * stats feed has no transaction, so a later epoch's row has no link until one is added here or read from chain.
+ */
+export const DEPOSITS = {
+    from: 7,
+    epochs: { 7: 3000, 8: 3000 },
+    tx: {
+        7: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22',
+        8: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22',
+        9: '0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf',
+    },
+    // epochs whose deposits share one transaction: the link's tooltip says so
+    shared: { 7: 6000, 8: 6000 },
+    explorer: 'https://evm.taostats.io/tx/',
+};
+
+/**
  * What every miner UID but the reserve's earned over `blocks` blocks: the miner allocation (less any
  * share the chain burns) less what the reserve's UIDs gained. Null when the figures can't be right: the
  * reserve gaining more than the allocation, or the providers' figure past half of it (the providers'
@@ -554,11 +575,12 @@ export function assembleLive(answers = {}, { history = null, now = Date.now(), p
             // at today's emission, less the reserve's share of it today) until the daily history has the exact figure
             providersEstimate: reserve?.emission && reserve?.routing ? (EPOCH_BLOCKS * reserve.emission.minerPerDay / (DAY / BLOCK_MS)) * Math.max(0, 1 - (reserve.routing.burned || 0) - reserve.routing.reserve) : null,
             poolLast: st && captured ? st.miner_emissions_alpha ?? null : null, poolBefore: st ? st.prev_miner_emissions_alpha ?? null : null, claimsAlpha: 0,
-            depositAlpha: st ? st.demand_deposits_alpha || 0 : null, prevDepositAlpha: st ? st.prev_demand_deposits_alpha || 0 : null,
+            depositAlpha: st?.demand_deposits_alpha ?? null, prevDepositAlpha: st?.prev_demand_deposits_alpha ?? null,
             recipients: reserve ? (reserve.hotkeys || []).map((x) => ({ hotkey: x.hotkey, uid: x.uid, alpha: alphaBy[x.hotkey] || 0 })) : null,
             prevSettlePx: hist.settlePx?.[ep('epoch_start')] ?? null,
             epochs,
             payouts: PAYOUTS,
+            deposits: DEPOSITS,
             conviction: answers.conviction || null,
         },
         HISTORY: { end: hist.end, updated: hist.updated, rebuilt: !!answers.history && answers.history !== history },

@@ -3,6 +3,26 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept de <key> ...` from react/.
 export default {
     notices: {
+        'notice-epochs-7-9-payouts': {
+            title: 'Der Root von Epoche 8 zahlt die Epochen 7 und 8 aus, mit der Entschädigung. Die Claims öffnen um den 6. Dezember, und die Nachfrage-Einlage für Epoche 9 ist eingegangen.',
+            paragraphs: [
+                'Epoche 8 endete in Block 9.650.428 am 4. Dezember um 18:35 UTC, und ihre Finanzierung, 750,65 α, war um 18:41 UTC bereits im Tresor von Settlement v2. Der Pool von Epoche 8 enthält außerdem die 15.406,57 α, die ihm die am 3. Dezember ausgeführte Änderung zugewiesen hat ({assigned}): die Nachfrage-Einlagen für die Epochen 7 und 8, je 3.000 α, die der Netzbetreiber am 30. November aus eigenen Mitteln geleistet hat; den entgangenen Pool-Anteil von Epoche 7, 1.292,29 α; die zurückgewonnenen 4.132,72 α von Epoche 3; die übertragenen 3.482,26 α von Epoche 1; und den Rest des Überschusses im Tresor, 499,31 α. Jeder Betrag ist auf ein Hundertstel Alpha gerundet.',
+                'Der Netzbetreiber hat das Alpha für die Einlagen mit USDC auf Solana gekauft und auf Bittensor gestakt: für die Einlage von Epoche 7 in {swap7} und {stake7}, Block 9.621.670, und für die von Epoche 8 in {swap8} und {stake8}, Block 9.622.349. Beide Einlagen, 6.000 α, gingen in {transfer}, Block 9.622.438, an den Tresor und in {escrow}, Block 9.622.458, in die Treuhand des Tresors. Der entgangene Anteil von Epoche 7 folgte am 2. Dezember: {swapShare} und {stakeShare}, Block 9.630.745, dann {transferShare}, Block 9.630.755, und {escrowShare}, Block 9.630.768.',
+                'Der Root von Epoche 8 wurde am 4. Dezember um 18:39 UTC innerhalb seines Fensters festgeschrieben, in Block 9.650.447 ({root}). Er zahlt die Epochen 7 und 8 zusammen aus, insgesamt 16.332,88 α, da der eigene Root von Epoche 7 sein Fenster verpasst hat: Die eigene Finanzierung von Epoche 7, 175,65 α, geht nach der Nutzung von Epoche 7, und die zurückgewonnene Finanzierung von Epoche 3 nach der von Epoche 3; der Rest geht nach der gemessenen Nutzung jedes Providers in Epoche 8. Die Claims für die Epochen 7 und 8 öffnen, wenn der Root nach seiner Anfechtungsfrist von 14.400 Blöcken finalisiert ist, ab Block 9.664.847, um den 6. Dezember um 18:39 UTC. Guthaben in Settlement v2 verfallen nie.',
+                'Die Claims sind für die Epochen bis einschließlich Epoche 6 offen: 4.290,79 α finalisiert, davon 4.253,20 α eingelöst und 37,58 α noch einlösbar.',
+                'Epoche 9 begann in Block 9.650.428 am 4. Dezember um 18:35 UTC, zum veröffentlichten Preis für Epoche 9, und endet in Block 9.700.828, voraussichtlich am 11. Dezember um 18:35 UTC. Die Nachfrage-Einlage des Netzbetreibers für Epoche 9 ging um 18:43 UTC ein, in Block 9.650.468 ({deposit9}): 3.000 α, die Obergrenze, da die Nutzung von Epoche 8 sie mit 7.526,55 α bepreist hat. Der Betreiber hat sie mit 1.767,35 USDC gekauft, für 3.018,97 α.',
+            ],
+            table: {
+                caption: 'Die Nachfrage-Einlage, die Finanzierung und der Status jeder Epoche, mit den Transaktionen, die sie belegen, Stand 5. Dezember 2026.',
+                columns: { epoch: 'Epoche', deposit: 'Nachfrage-Einlage', funding: 'Finanzierung', status: 'Status' },
+                rows: [
+                    { deposit: 'Aus eigenen Mitteln des Betreibers, im Pool von Epoche 8', funding: 'Beim Abschluss aufgenommen', status: 'Wird mit dem Root von Epoche 8 ausgezahlt, festgeschrieben am 4. Dezember. Die Claims öffnen um den 6. Dezember, 18:39 UTC' },
+                    { deposit: 'Aus eigenen Mitteln des Betreibers, im Pool von Epoche 8', funding: 'Beim Abschluss aufgenommen, neben den am 3. Dezember zugewiesenen 15.406,57 α', status: 'Root am 4. Dezember festgeschrieben. Die Claims öffnen um den 6. Dezember, 18:39 UTC' },
+                    { deposit: 'Die Obergrenze: Die Nutzung von Epoche 8 hat sie mit 7.526,55 α bepreist', funding: 'Wird beim Abschluss aufgenommen', status: 'Läuft. Endet voraussichtlich am 11. Dezember, 18:35 UTC' },
+                ],
+            },
+            link: 'Die vollständige Mitteilung lesen',
+        },
         'notice-epoch-7-root-epoch-8-zero-price': {
             title: 'Der Root von Epoche 7 hat sein Fenster verpasst. Epoche 7 wird mit dem Root von Epoche 8 ausgezahlt, und für Epoche 8 gilt als Überbrückung ein Preis von null.',
             paragraphs: [
@@ -16,6 +36,7 @@ export default {
                 'Korrektur: Der Extender-Pool (WHITEPAPER.md §8.6) startet mit Epoche 9, nicht mit Epoche 8, wie frühere Mitteilungen sagten. Capture the Flag startet weder mit Epoche 8 noch mit Epoche 9: Seine erste Epoche wird angekündigt, sobald sein Pool on-chain registriert ist.',
                 'Keine aufgenommene Finanzierung verfällt: Guthaben in Settlement v2 verfallen nie, und eine verpasste Epoche wird in einem späteren Root ausgezahlt.',
                 'Update, 2. Dezember: Der Netzbetreiber hat 7.292,39 α aus eigenen Mitteln in den v2-Tresor übertragen: die beiden verpassten Nachfrage-Einlagen, je 3.000 α, den Anteil von Epoche 7, 1.292,29 α, und 0,1 α für Rundungen. Eine Änderung über den öffentlichen 72-Stunden-Timelock, ausführbar ab dem 3. Dezember um 21:13 UTC, fügt die Einlagen und den Anteil von Epoche 7 der Finanzierung von Epoche 8 hinzu, und der Root von Epoche 8 zahlt sie dann nach der gemessenen Nutzung jedes Providers in Epoche 8 aus. Der Anteil von Epoche 8 steht noch nicht fest.',
+                'Update, 3. Dezember: Die Änderung wurde um 22:07 UTC ausgeführt (Transaktion 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). Die beiden verpassten Einlagen, je 3.000 α, und der Anteil von Epoche 7, 1.292,29 α, sind jetzt Teil der Finanzierung von Epoche 8. Der Root von Epoche 8 zahlt sie nach der gemessenen Nutzung jedes Providers in Epoche 8 aus. Der Anteil von Epoche 8 steht noch nicht fest.',
             ],
             link: 'Die vollständige Mitteilung lesen',
         },
@@ -71,8 +92,9 @@ export default {
             link: 'Vollständige Mitteilung lesen',
         },
         'notice-extender-pool': {
-            title: 'Der Extender-Pool startet mit Epoche 8. Bytes, die innerhalb eines Netzwerks bedient werden, zählen für Extender, nicht für Provider.',
+            title: 'Der Extender-Pool startet mit Epoche 9. Bytes, die innerhalb eines Netzwerks bedient werden, zählen für Extender, nicht für Provider.',
             paragraphs: [
+                'Update, 3. Dezember: Der Extender-Pool startet mit Epoche 9, bei Block 9.650.428, erwartet am 4. Dezember um 18:33 UTC, und nicht mit Epoche 8. Wo diese Mitteilung Epoche 8 als Start nennt, gilt Epoche 9.',
                 'Ab Epoche 8, die mit Block 9.600.028 am 27. November gegen 18:25 UTC beginnt, zählt der Teil der Nutzung jedes Vertrags, den kein Provider verdient, stattdessen für Extender, wie es der Subnet-Eigentümer am 10. November freigegeben hat. Einem Provider, Zwischenknoten oder Extender im Netzwerk des Geräts, das einen Vertrag eröffnet hat, wird sein Anteil an diesem Vertrag nicht mehr angerechnet, im kostenlosen wie im bezahlten Tarif: Der Anteil geht an den Extender-Pool, und die anderen Hops des Vertrags behalten ihre Anteile. Der Anteil, den ein vom Netzbetreiber registrierter Plattform-Endpunkt hält, etwa einer der Edge-Knoten von sidecar, geht ebenfalls dorthin; sidecar ist noch nicht erschienen, deshalb stammen die Bytes des Pools bis dahin allein aus Verkehr innerhalb desselben Netzwerks. Gutschriften für Verkehr innerhalb desselben Netzwerks, die vor Epoche 8 erworben wurden, bleiben erhalten.',
                 'Es zählen nur Verträge, die ein Datenguthaben finanziert hat, im kostenlosen wie im bezahlten Tarif, und nie der eigene Mess- und Testverkehr des Netzbetreibers, der weiterhin die Provider bezahlt, die ihn transportieren. In jeder Epoche wird die Hälfte der Bytes des Pools gleichmäßig auf jeden /29-Adressblock (IPv4) oder /48-Adressblock (IPv6) verteilt, der einen berechtigten Extender enthält, dann gleichmäßig auf die Extender darin. Die andere Hälfte geht an die berechtigten Extender im Verhältnis zu den Bytes, die jeder in der Epoche weitergeleitet hat, wie der Subnet-Eigentümer am 16. November entschieden hat; hat keiner Verkehr weitergeleitet, wird alles nach Blöcken verteilt. Die Bytes werden neben den Provider-Zeilen bis zur berechtigten Provider-Nutzung der Epoche gewichtet, sodass Extender höchstens die Hälfte eines Pools erhalten. Ohne berechtigten Extender werden die Bytes verworfen. Ein Extender, über den ein Vertrag läuft, behält seinen eigenen Anteil daran als einer der n Hops des Vertrags, es sei denn, er befindet sich im Netzwerk des Geräts, das den Vertrag eröffnet hat.',
                 'Ein Extender zählt, wenn er am Ende der Epoche im aktiven Pool ist, mit mindestens einer Adresse, die die Fünf-Minuten-Prüfung des Netzbetreibers besteht; wenn er eine Auszahlungs-Wallet hat und nicht an die Flotte eines Top-Level-Miners gebunden ist; und wenn er sich nicht in einem der eigenen Netzwerke des Netzbetreibers befindet. Einträge, die einen Provider-Client, eine IPv4-Adresse oder ein IPv6-/64 teilen, zählen nur einmal.',
@@ -93,8 +115,9 @@ export default {
             link: 'Vollständige Mitteilung lesen',
         },
         'notice-capture-the-flag': {
-            title: 'Capture the Flag startet mit Epoche 8: zehn Slots in jedem Land, neben dem Provider-Pool.',
+            title: 'Capture the Flag: zehn Slots in jedem Land, neben dem Provider-Pool. Sein Start ist verschoben.',
             paragraphs: [
+                'Update, 3. Dezember: Anders als in früheren Mitteilungen angegeben, startet Capture the Flag nicht mit Epoche 8, und auch nicht mit Epoche 9. Seine erste Epoche wird angekündigt, sobald sein Pool on-chain registriert ist. Die unten genannten Termine gelten nicht mehr.',
                 'Ab Epoche 8, die mit Block 9.600.028 am 27. November gegen 18:25 UTC beginnt, erhält jeder Netzbetreiber neben seinem Provider-Pool einen zweiten SN25-Pool: Capture the Flag. Der Provider-Pool zahlt für Nutzung, Capture the Flag für die Präsenz in einem Land. Jedes der 249 Länder nach ISO 3166-1 hat pro Epoche (eine Woche) zehn Slots, fünf für Provider und fünf für Extender, und jeder Slot ist gleich viel wert: die neue Finanzierung des Pools für die Epoche, geteilt durch 2.490.',
                 'Ein Provider oder Extender nimmt an der Zufallsauswahl seines Landes teil, wenn er mindestens die Hälfte der Epoche lang online war, dabei die Prüfungen seines Netzbetreibers bestand und sich in diesem Land befand, und an ihrem Ende aktiv ist. Jeder Betreiber schreibt seine Teilnehmerliste on-chain fest, und eine danach veröffentlichte drand-Runde wählt bis zu fünf Gewinner pro Land und Rolle zufällig aus. Miner in demselben /29-Adressblock (IPv4) oder /48-Adressblock (IPv6) zählen zusammen als ein Teilnehmer. Bei fünf Teilnehmern oder weniger gewinnt jeder einen Slot; bei mehr beträgt die Chance jedes Teilnehmers 5 geteilt durch die Zahl der Teilnehmer.',
                 'Ein Slot ohne Gewinner wird in den Topf seines Landes für diese Rolle übertragen. Jeder Gewinner erhält seinen eigenen Slot und ein Fünftel dieses Topfes, sodass ein Miner, der allein in einem Land ist, für jede Epoche, die er bleibt, ein Fünftel des Verbliebenen erhält.',
@@ -122,6 +145,7 @@ export default {
                 'Am Ende von Epoche 4 (um den 6. November, 18:25 UTC) bringt ein Recovery-Root diese Mittel in den v2-Tresor. Sie werden mit Epoche 5 ausgezahlt, wobei die Mittel von Epoche 3 an die Provider gehen, die die Arbeit von Epoche 3 geleistet haben. Claims werden ab etwa dem 15. November erwartet. Epoche 4 ist nicht betroffen, und du musst nichts tun.',
                 'Update, 6. November: Der Recovery-Root wurde in Block 9.449.041 festgeschrieben, und die Mittel erreichen den v2-Tresor nach seiner 48-stündigen Anfechtungsfrist, um den 8. November. Änderungen am v2-Abrechnungsvertrag unterliegen jetzt einer Wartezeit von 72 Stunden in einem öffentlichen Timelock, daher wird die Aufnahme der Mittel in Epoche 5 bis zum 10. November eingeplant. Der Zeitplan oben bleibt unverändert.',
                 'Update, 11. November: Die zurückgewonnenen Mittel erreichten den v2-Tresor am 8. November um 18:30 UTC. Ihre Aufnahme in die Auszahlung von Epoche 5 wurde nicht bis zum 10. November, 18:25 UTC, eingeplant, und Änderungen am v2-Abrechnungsvertrag warten 72 Stunden, daher werden sie nicht mit Epoche 5 ausgezahlt. Sie bleiben im v2-Tresor, bis sie der Auszahlung einer späteren Epoche hinzugefügt werden, und diese Mitteilung wird aktualisiert, sobald das eingeplant ist. Die reguläre Auszahlung von Epoche 5 ist nicht betroffen.',
+                'Update, 3. Dezember: Die zurückgewonnenen Mittel wurden der Finanzierung von Epoche 8 hinzugefügt (Transaktion 0xc11a55285a3c05dca683a06d34353f1bbc573dfb216d043e9a36234433f0c88c). Die 4.132,72 α von Epoche 3 gehen an die Provider, die die Arbeit von Epoche 3 geleistet haben, nach der eigenen Nutzung von Epoche 3, und die 3.482,26 α von Epoche 1 werden mit der Auszahlung von Epoche 8 gezahlt, nach der Nutzung von Epoche 8.',
             ],
             link: 'Vollständige Mitteilung lesen',
         },
@@ -161,7 +185,7 @@ export default {
         5: 'Der erste Abschluss und die ersten Claims mit Settlement v2',
         6: 'Ihre Nutzung bepreist die erste Nachfrage-Einlage',
         7: 'Die erste Epoche mit bepreisten Nachfrage-Einlagen',
-        8: 'Die erste Epoche mit Capture the Flag: zehn Slots in jedem Land',
+        8: 'Preis null als Überbrückung; ihr Root zahlt auch Epoche 7 aus',
     },
 
     before: {

@@ -2,7 +2,7 @@
 description: 只需几步即可在 UR 上开始挖矿。矿工做什么、你需要什么、快速开始，以及矿工指南各部分所在的位置。
 ---
 
-# 如何运行矿工
+# 运行矿工
 
 > **如果你的矿工后台服务是由 `provider setup` 或 `provider service install` 设置的，请手动更新一次。** 自 2026.10.22 版本以来，这些矿工在 Linux、macOS 和 Windows 上都没有自行更新。矿工的更新程序接受的版本写法类似 `2026.10.27-1083160450`，但发布版本的标记是 `2026.10.27+1083160450`，因此每个发布版本都把自己当成了开发版本：
 >
@@ -39,7 +39,7 @@ UR 矿工把你的互联网连接作为出口提供给网络运营商。验证�
 
 其他角色请参阅[运行验证者](/docs/validator)和[运行网络运营商](/docs/operator)。
 
-## UR 矿工如何获得报酬？
+## 矿工如何获得报酬
 
 大多数矿工会加入某个运营商的**池**。你不需要自己的 Bittensor 注册：你在运营商处登录，你的矿工将自己注册为设备，池的奖励会支付到你选择的 Bittensor 钱包。大型集群也可以改为领取自己的矿工 UID；请参阅[头部层级](/docs/miner/advanced#claim-your-own-miner-uid-head-tier)。
 
@@ -56,7 +56,7 @@ your Bittensor coldkey (α, $UR)
 ## 你需要什么
 
 - **一台保持在线的 Linux、macOS 或 Windows 电脑。** 家用电脑、服务器或 Raspberry Pi 2 及更新的型号都可以。在 Windows 上，矿工在你登录期间运行。
-- **每个矿工一个稳定的公网地址。** 若要在一台主机上运行多个出口，请参阅[在一台主机上运行多个出口](/docs/miner/advanced#several-exits-on-one-host)。
+- **每个矿工一个稳定的公网地址。** 若要在一台主机上运行多个出口，请参阅[单主机多个出口](/docs/miner/advanced#several-exits-on-one-host)。
 - **为扩展器开放的端口。** 矿工还会运行一个扩展器，它从其承载的每份合约中赚取一部分份额。它需要入站 TCP 443 端口；建议开放 UDP 443 和 4053 端口，UDP 53 端口为可选。在 Linux 上，它还需要监听 443 端口的权限。请参阅[运行扩展器](/docs/miner/extender)。
 - **一个网络运营商的账户。** 矿工默认使用运营商 `bringyour.com`，除非你[选择其他运营商](/docs/miner/run#choose-an-operator)。你将从账户中获得一个**授权码**（auth code），用来让矿工登录。
 - **一个用于接收奖励的 Bittensor 钱包地址（coldkey）。** 这是一个以 `5` 开头的 ss58 地址。你可以在另一台设备上为它签名；它的密钥永远不需要放在矿工上。
@@ -124,7 +124,7 @@ provider status
 
 就是这样。奖励按结算周期计算，在主网上大约为一周，并在周期结束后领取：请参阅[获得报酬](/docs/miner/rewards)。如果有什么不正常，请参阅[故障排除](/docs/miner/troubleshooting)。
 
-### 不用 setup，逐步操作
+### 逐步操作
 
 `provider setup` 会替你运行这些命令。若要手动完成：
 

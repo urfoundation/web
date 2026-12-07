@@ -37,7 +37,7 @@
     /* --rv-panel over the page background, as one opaque colour: the ring
        around chart markers and the sticky table head sit on the panel */
     --rv-surface: #181919;
-    --rv-mono: 'PPNeueBit', monospace;
+    --rv-mono: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
     --rv-reserve: var(--brand-ur);
     --rv-live: var(--brand-ui);
     --rv-providers: var(--brand-usd);
@@ -49,7 +49,7 @@
        the Investor Centre does). */
     padding-top: var(--nav-height);
     color: var(--brand-ui);
-    font-family: 'PPNeueMontreal', system-ui, sans-serif;
+    font-family: 'PPNeueMontreal', 'PPNeueMontreal Fallback', system-ui, sans-serif;
     font-size: 16px;
     line-height: 1.5;
 }

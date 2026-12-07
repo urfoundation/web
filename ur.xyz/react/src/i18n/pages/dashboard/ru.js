@@ -5,7 +5,7 @@
 // The period buttons follow /reserve («7Д», «30Д», «Всё»).
 export default {
     meta: {
-        title: 'UR (SN25): статистика сети и выплаты онлайн | UR',
+        title: 'Статистика сети онлайн | UR',
         description: 'Текущая статистика URnetwork и SN25: пользователи, провайдеры онлайн, переданные данные, эпохи, выплаты и Network Capacity Reserve — из Grafana и основной сети Bittensor.',
     },
 
@@ -106,6 +106,9 @@ export default {
         decaying: 'С убыванием',
         reserveBalance: 'Баланс резерва',
         reserveShort: 'Резерв',
+        deposits: 'Депозиты операторов',
+        depositsByEpoch: 'По эпохам',
+        depositsTotal: 'Всего внесено',
         walletAndHotkeys: 'Кошелёк и хоткеи',
         throughput: 'Скорость передачи',
         connectedDevices: 'Подключённые устройства',
@@ -161,6 +164,7 @@ export default {
 
     subnet: {
         payoutsLede: 'SN25 платит провайдерам каждые 7 дней.',
+        depositsLede: 'Сетевые операторы платят в alpha за используемый ими трафик.',
         convictionLede: 'Alpha, заблокированная в поддержку SN25 по механизму conviction в Bittensor.',
         reserveLede: 'Резерв финансирует ёмкость сети. {link}',
         reserveLink: 'Подробнее ↗',

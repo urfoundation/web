@@ -2,7 +2,7 @@
 # web serves only the sites in this repo: ur.xyz. The mmm sites (ur.io,
 # bringyour.com, ur.network, vpn.dev and lag.dev) are built and served by the
 # mmm service, mmm/mmm (mmm/mmm/PLAN.md).
-NODE_VERSION := v22.23.2
+NODE_VERSION := v22.23.5
 WEB_BUILD_CHECKS ?= 1
 # The sites whose content-hashed bundles each image carries across a staged
 # rollout (carry-hashed-assets.sh), and the platforms of the images.

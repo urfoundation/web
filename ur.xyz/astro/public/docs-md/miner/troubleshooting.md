@@ -5,29 +5,29 @@ Find the message you're seeing, or the closest symptom, below. If you used an in
 
 ## Installing
 
-### `urnetwork: command not found` after installing
+### `urnetwork: command not found`
 
 The installer adds its folder to your `PATH` in your shell's startup file (`~/.bashrc`, and `~/.zshrc` if you have one, on Linux; `~/.zshrc`, and `~/.bash_profile` for bash, on macOS), which only new terminals read. Open a new terminal, or run the `export PATH=…` line the installer printed. On Windows, open a new PowerShell window. If you installed with `-B`, add the folder yourself: see [the installers](https://ur.xyz/docs/miner/install#the-installers).
 
-### `urnet-tools` on Windows says running scripts is disabled
+### Windows blocks `urnet-tools` scripts
 
 That's Windows' default script policy. Type `urnet-tools.cmd` instead of `urnet-tools`, for example `urnet-tools.cmd status`.
 
-### `no systemd user session` (Linux)
+### `no systemd user session`
 
 The installer couldn't reach your user's systemd, which happens in a `sudo su` shell, in many containers and in WSL without systemd. It installs the miner anyway, but can't run it in the background. Log in directly as the user who will run the miner (over SSH or at the console) and run the installer again, or run it in the foreground: the first time with `urnetwork provide --allow-client-registration`, then with `urnetwork provide`. Without a user session there are no automatic updates, so run `urnet-tools update` yourself from time to time, or use a system service instead: `sudo urnetwork service install --system`. Run as root in such a shell, the installer installs a system service by itself.
 
-### The installer says your processor isn't supported
+### Processor isn't supported
 
 The releases cover 64-bit and 32-bit Intel and AMD, 64-bit ARM, and 32-bit ARMv7 (a Raspberry Pi 2 or newer) on Linux, and Apple silicon and Intel Macs. A Pi Zero or Pi 1 isn't supported. On anything else, [build from source](https://ur.xyz/docs/miner/install#build-from-source).
 
-### macOS says the program can't be opened
+### macOS won't open it
 
 A file downloaded with a web browser is quarantined. Run `xattr -d com.apple.quarantine "$HOME/.local/bin/provider"` once. (A file downloaded with `curl` isn't, and the command then says `No such xattr`, which is harmless.)
 
 ## Signing in
 
-### Nothing appears when I paste the auth code
+### Pasted code stays invisible
 
 That's on purpose: the prompt hides the code. Paste it and press Enter.
 
@@ -53,7 +53,7 @@ On a network that inspects encrypted traffic with its own certificate authority,
 
 `provider status` says what's missing and the command to run next, and `provider doctor` checks the state folder, DNS, the connection, TLS and the clock, and names the fix for each problem. Start there; the entries below explain the messages in more detail.
 
-### The miner stops straight away
+### Miner stops straight away
 
 `provider start` says why in plain words, and exits with code 3:
 
@@ -75,7 +75,7 @@ chmod 700 ~/.urnetwork
 
 On Windows, run the `icacls` command the message prints.
 
-### The log keeps saying `refused`
+### Log keeps saying `refused`
 
 The miner started, but the operator isn't accepting its connection, and it keeps retrying every few seconds. The status page still says `"status":"ok"`, because the process itself is fine.
 
@@ -83,7 +83,7 @@ The miner started, but the operator isn't accepting its connection, and it keeps
 - Check that you signed in to the operator the miner is using (`provider network`).
 - If it continues, ask your operator or [on our Discord](https://discord.gg/urnetwork), with the lines around `refused`.
 
-### The miner stops when I log out
+### Miner stops at logout
 
 On Linux, your user's services stop at logout unless lingering is on. The installer and `provider service install` try to turn it on; if they printed a lingering warning, turn it on once with `sudo loginctl enable-linger "$USER"`.
 
@@ -97,7 +97,7 @@ With `--all-operators`, that operator has no sign-in yet. Run `provider auth --o
 
 `provider status` has an Extender line, and `provider doctor` an Inbound 443 line. In the log, the `extender` record's `reason` says what's wrong and its `guidance` how to fix it. The miner keeps mining while its extender is off. See [Run an extender](https://ur.xyz/docs/miner/extender).
 
-### The extender can't bind TCP port 443
+### Extender can't bind 443
 
 The miner couldn't listen on TCP port 443, so its extender is off. It tries again every 3 minutes.
 
@@ -105,7 +105,7 @@ The miner couldn't listen on TCP port 443, so its extender is off. It tries agai
 - `tcp_443_in_use`: another program holds the port, such as a web server or another miner process on the same computer. Only one program per computer can have it; the miner takes it within 3 minutes of it coming free.
 - `tcp_443_bind_failed`: it failed for another reason. Read the log lines around it.
 
-### The extender is unreachable on TCP 443
+### Extender unreachable on 443
 
 `unreachable_on_tcp_443`: the miner listens on port 443, but the operator's test couldn't reach it from the internet, so the extender isn't listed. A firewall, a cloud security group or a home router is keeping incoming connections out, or the connection is behind carrier-grade NAT. Open TCP 443 (and UDP 443 and 4053): see [Open the ports](https://ur.xyz/docs/miner/extender#open-the-ports).
 
@@ -113,19 +113,19 @@ The miner tries again once a day. After you open the ports, restart it to try at
 
 ## Getting paid
 
-### `wallet challenge` or `wallet set` says `credential not ready`
+### Wallet: `credential not ready`
 
 The device isn't registered yet. Run `provider setup`, or start it once with `provider start` and let it register, then set the wallet. See [Set your payout wallet](https://ur.xyz/docs/miner/rewards#set-your-payout-wallet).
 
-### A new wallet doesn't show up straight away
+### New wallet isn't shown
 
-That's expected. A wallet setting starts at the next epoch and never changes where earlier rewards go. See [When the wallet starts earning](https://ur.xyz/docs/miner/rewards#when-the-wallet-starts-earning).
+That's expected. A wallet setting starts at the next epoch and never changes where earlier rewards go. See [When earning starts](https://ur.xyz/docs/miner/rewards#when-the-wallet-starts-earning).
 
-### No payout for an epoch
+### No epoch payout
 
 To be paid, a device needs completed traffic, enough verification checks, at least one confirmation and a signed wallet for that epoch. A device in the head tier earns there instead of from the pool. See [How rewards are counted](https://ur.xyz/docs/miner/rewards#how-rewards-are-counted).
 
-### The claim proof isn't ready
+### Claim proof isn't ready
 
 Check that the operator has published this device's work for the epoch and finalized the epoch's root. The claim uses the device's `.provider.jwt`; your account sign-in (`jwt`) can't stand in for it.
 
@@ -133,10 +133,10 @@ Check that the operator has published this device's work for the epoch and final
 
 Keep the output and compare the deployment, epoch and payout files with your operator. Waiting or changing wallets won't fix proofs that disagree.
 
-### Claimed, but my balance hasn't changed
+### Claimed, balance unchanged
 
 Look for `ClaimPaid` or `ClaimPaymentDeferred` in the receipt, and check the α stake on your coldkey, not the relayer's balance. See [Read the result](https://ur.xyz/docs/miner/rewards#3-read-the-result).
 
-### The connection dropped during a claim
+### Connection dropped mid-claim
 
 Check what happened to the transaction you sent, or to the claim daemon's queue, before using the relayer key again. Keep the signed transaction history.

@@ -319,7 +319,7 @@ export const fetchWalletChallenge = async (
 /**
  * Get network user information
  * @param token - JWT authentication token
- * @param signal - Optional: aborts the request (only the app approval page passes one)
+ * @param signal - Optional: aborts the request
  * @returns NetworkUserResponse with user info or error
  */
 export const fetchNetworkUser = async (
@@ -852,7 +852,7 @@ async function readAuthCodeAnswer(
  * @param token - JWT authentication token
  * @param durationMinutes - How long the code is valid (in minutes)
  * @param uses - Number of times the code can be used
- * @param signal - Optional: aborts the request (only the app approval page passes one)
+ * @param signal - Optional: aborts the request
  * @returns CreateAuthCodeResponse with new code or error. The answer holds the
  * code, so one that cannot be read is reported with fixed text only (see
  * readAuthCodeAnswer).

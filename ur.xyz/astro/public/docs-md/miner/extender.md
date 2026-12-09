@@ -56,7 +56,7 @@ For IPv6, run the same rules with `ip6tables`.
 
 On macOS and Windows, if the firewall is on, allow incoming connections for the miner (`provider`, or `urnetwork` from an installer) when it asks.
 
-### Cloud firewalls and security groups
+### Cloud firewalls
 
 A cloud server usually has a firewall in front of it too. Allow inbound TCP 443, UDP 443 and UDP 4053 from `0.0.0.0/0` and `::/0`:
 
@@ -85,7 +85,7 @@ docker run -p 443:443/tcp -p 443:443/udp -p 4053:4053/udp …
 
 The firewalls above still apply to the host.
 
-## Linux: let the miner listen on port 443
+## Linux: allow port 443
 
 Linux lets only privileged programs listen on ports below 1024. The installer and `provider service install` run the miner as your user, so its extender can't listen on TCP port 443 and stays off. The log then says `tcp_443_permission_denied`. A miner that already runs as root, such as one installed with `sudo provider service install --system`, or as root inside a container, can. macOS and Windows let any program listen on port 443, so there is nothing to grant there.
 

@@ -39,8 +39,8 @@ const SECP256K1_N = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0
 const LINE_PREFIX = 'UR settlement amendment v';
 const CLAUSE_SEPARATOR = ', ';
 // The words each version fixes after its operator and first epoch: the owner's
-// decisions, which a line states in full. Version 2 states its CTF pool and carry
-// contract between them.
+// decisions, which a line states in full. Versions 2 and 3, capture the flag, state
+// its CTF pool and carry contract between them, and version 3 ends with its award cap.
 const EXTENDER_CLAUSES = [
     'intra-platform and intra-network extenders',
     'units egress prefix',
@@ -57,6 +57,17 @@ const CTF_CLAUSES = [
     'units egress prefix',
     'draw drand quicknet 60s after census',
 ];
+// Version 3's draw mixes the operator's draw secret, committed in the census, with the
+// drand round (sn CAPTURETHEFLAG-DRAW-MIX.md); its last clause is the award cap, whole
+// alpha from 1 to MAX_AWARD_CAP_ALPHA, or none.
+const CTF_MIXED_CLAUSES = [
+    ...CTF_CLAUSES.slice(0, -1),
+    'draw drand quicknet 60s after census mixed with operator secret committed in census',
+];
+const AWARD_CAP_PREFIX = 'award cap ';
+const AWARD_CAP_SUFFIX = ' alpha';
+const NO_AWARD_CAP = 'no award cap';
+const MAX_AWARD_CAP_ALPHA = 1000000000n;
 
 const WHOLE = /^(0|[1-9][0-9]*)$/;
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
@@ -183,10 +194,10 @@ function readLine(line) {
     const colon = rest.indexOf(': ');
     if (colon === -1) throw new Refusal(`a line starts ${start}`);
     const versionText = rest.slice(0, colon);
-    if (versionText !== '1' && versionText !== '2') throw new Refusal(`version ${versionText} is not a line format readers read`);
+    if (versionText !== '1' && versionText !== '2' && versionText !== '3') throw new Refusal(`version ${versionText} is not a line format readers read`);
     const version = Number(versionText);
     const clauses = rest.slice(colon + 2).split(CLAUSE_SEPARATOR);
-    const count = version === 1 ? 4 + EXTENDER_CLAUSES.length : 7 + CTF_CLAUSES.length;
+    const count = version === 1 ? 4 + EXTENDER_CLAUSES.length : version === 2 ? 7 + CTF_CLAUSES.length : 7 + CTF_MIXED_CLAUSES.length + 1;
     if (clauses.length !== count) throw new Refusal(`a v${version} line has ${count} clauses after its version, separated by "${CLAUSE_SEPARATOR}", and this one has ${clauses.length}`);
     const value = (index, words) => {
         if (!clauses[index].startsWith(words)) throw new Refusal(`clause ${index + 1} of a v${version} line is "${clauses[index]}", and it is "${words}" and its value`);
@@ -203,6 +214,8 @@ function readLine(line) {
     };
     const terms = {
         version,
+        // Versions 2 and 3 are one kind: a later entry of either replaces an earlier one.
+        kind: version === 1 ? 'extender pool' : 'capture the flag',
         chain: whole(0, 'chain ', 1n, MAX_UINT64),
         sn: whole(1, 'sn ', 1n, 2n ** 16n - 1n),
         no: whole(2, 'no ', 1n, CTF_POOL_BASE - 1n),
@@ -215,7 +228,27 @@ function readLine(line) {
         const carry = value(6, 'carry ');
         if (!ADDRESS.test(carry)) throw new Refusal(`clause 7, "${clauses[6]}": the carry contract is 0x and 40 hex digits`);
         if (BigInt(carry) === 0n) throw new Refusal('the carry contract is the zero address');
-        want.push('capture the flag', `ctf pool ${CTF_POOL_BASE + terms.no}`, `carry ${carry}`, ...CTF_CLAUSES);
+        want.push('capture the flag', `ctf pool ${CTF_POOL_BASE + terms.no}`, `carry ${carry}`);
+        if (version === 2) {
+            want.push(...CTF_CLAUSES);
+        } else {
+            const last = count - 1;
+            let cap = NO_AWARD_CAP;
+            if (clauses[last] !== NO_AWARD_CAP) {
+                const text = value(last, AWARD_CAP_PREFIX);
+                if (!text.endsWith(AWARD_CAP_SUFFIX)) {
+                    throw new Refusal(`clause ${last + 1} of a v3 line is "${clauses[last]}", and it is "${AWARD_CAP_PREFIX}N${AWARD_CAP_SUFFIX}", N whole alpha from 1 to ${MAX_AWARD_CAP_ALPHA}, or "${NO_AWARD_CAP}"`);
+                }
+                try {
+                    terms.awardCapAlpha = wholeIn(text.slice(0, -AWARD_CAP_SUFFIX.length), 1n, MAX_AWARD_CAP_ALPHA);
+                } catch (err) {
+                    if (!(err instanceof Refusal)) throw err;
+                    throw new Refusal(`clause ${last + 1}, "${clauses[last]}": ${err.message}`);
+                }
+                cap = `${AWARD_CAP_PREFIX}${terms.awardCapAlpha}${AWARD_CAP_SUFFIX}`;
+            }
+            want.push(...CTF_MIXED_CLAUSES, cap);
+        }
     }
     want.forEach((clause, index) => {
         if (clauses[index] !== clause) throw new Refusal(`clause ${index + 1} of a v${version} line is "${clauses[index]}", and it must be "${clause}"`);
@@ -252,7 +285,7 @@ function checkOrder(entries, problems) {
             problems.push(`line ${at}: ${describe(terms)} takes effect before an entry listed ahead of it, from epoch ${newest}: a file lists its entries in the order they take effect`);
         }
         if (terms.from > newest) newest = terms.from;
-        const series = `${terms.version} ${terms.no}`;
+        const series = `${terms.kind} ${terms.no}`;
         if (latest.has(series) && terms.from <= latest.get(series)) {
             problems.push(`line ${at}: ${describe(terms)} is not after the entry of its kind for its operator from epoch ${latest.get(series)}`);
         }

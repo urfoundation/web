@@ -36,6 +36,9 @@ const v1 = (from = 8, { chain = 964, sn = 25, no = 1 } = {}) =>
     `UR settlement amendment v1: chain ${chain}, sn ${sn}, no ${no}, from epoch ${from}, intra-platform and intra-network extenders, units egress prefix, free and paid, zeta 1, half by unit half by relay bytes`;
 const v2 = (from = 8, { chain = 964, sn = 25, no = 1, pool = 2 ** 32 + no, carry = CARRY } = {}) =>
     `UR settlement amendment v2: chain ${chain}, sn ${sn}, no ${no}, from epoch ${from}, capture the flag, ctf pool ${pool}, carry ${carry}, shares pool 4/10 ctf 1/10 head 5/10, head cedes to pool, slots 5 providers 5 extenders, countries iso 3166-1 249, presence half epoch, units egress prefix, draw drand quicknet 60s after census`;
+// Version 3, capture the flag with a mixed draw and an award cap (sn CAPTURETHEFLAG-DRAW-MIX.md).
+const v3 = (from = 12, { chain = 964, sn = 25, no = 1, pool = 2 ** 32 + no, carry = CARRY, cap = 'award cap 5 alpha' } = {}) =>
+    `UR settlement amendment v3: chain ${chain}, sn ${sn}, no ${no}, from epoch ${from}, capture the flag, ctf pool ${pool}, carry ${carry}, shares pool 4/10 ctf 1/10 head 5/10, head cedes to pool, slots 5 providers 5 extenders, countries iso 3166-1 249, presence half epoch, units egress prefix, draw drand quicknet 60s after census mixed with operator secret committed in census, ${cap}`;
 // A signature in the one form readers take, r ‖ s ‖ v with v 27 and s in the lower
 // half of the curve order. It signs nothing.
 const SIGNATURE = `0x${'11'.repeat(32)}${'22'.repeat(32)}1b`;
@@ -70,6 +73,10 @@ test('a well-made signed file passes', () => {
     // Either kind may follow, for any operator, and a later entry of a kind replaces
     // the one before it from its own epoch.
     assert.deepEqual(checkAmendments(signed(entry(v1()), entry(v2()), entry(v2(8, { no: 2 })), entry(v1(9)), entry(v2(12, { no: 2 })))), []);
+    // Version 3 is capture the flag's kind too: it follows version 2 from a later
+    // epoch, with any whole cap or none.
+    assert.deepEqual(checkAmendments(signed(entry(v1()), entry(v3()))), []);
+    assert.deepEqual(checkAmendments(signed(entry(v1()), entry(v2()), entry(v3(12)), entry(v3(13, { cap: 'no award cap' })), entry(v3(14, { cap: 'award cap 1000000000 alpha' })))), []);
     // The other recovery byte, and the largest s readers take.
     assert.deepEqual(checkAmendments(signed(entry(v1(), { signature: `0x${'11'.repeat(32)}${HALF_ORDER}1c` }))), []);
     // A comment may say anything YAML can read, a no-break space or § included.
@@ -111,7 +118,17 @@ const BROKEN = {
     'an entry with another field': [replaced(SIGNED, `"${SIGNATURE}"\n  - line`, `"${SIGNATURE}"\n    note: reviewed\n  - line`), /unexpected field note in the entry at line 12/],
     'a mapping for a list': [`${LAUNCH}signed_amendments:\n  line: "${v1()}"\n  signature: "${SIGNATURE}"\n`, /unexpected field line in signed_amendments/],
     'a line that is no amendment': [signed(entry('hello')), /a line starts "UR settlement amendment vN: "/],
-    'an unknown version': [signed(entry(v1().replace(' v1:', ' v3:'))), /version 3 is not a line format readers read/],
+    'an unknown version': [signed(entry(v1().replace(' v1:', ' v4:'))), /version 4 is not a line format readers read/],
+    "a v3 line with v2's draw": [signed(entry(v3().replace(' mixed with operator secret committed in census', ''))), /clause 14 of a v3 line is "draw drand quicknet 60s after census", and it must be "draw drand quicknet 60s after census mixed with operator secret committed in census"/],
+    'a v3 line without its cap': [signed(entry(v3().replace(', award cap 5 alpha', ''))), /a v3 line has 15 clauses .* this one has 14/],
+    'a v2 line with a cap': [signed(entry(`${v2()}, award cap 5 alpha`)), /a v2 line has 14 clauses .* this one has 15/],
+    'a cap of 0': [signed(entry(v3(12, { cap: 'award cap 0 alpha' }))), /clause 15, "award cap 0 alpha": 0 is not 1 to 1000000000/],
+    'a cap with a leading zero': [signed(entry(v3(12, { cap: 'award cap 05 alpha' }))), /"05" is not a plain whole number/],
+    'a cap past the bound': [signed(entry(v3(12, { cap: 'award cap 1000000001 alpha' }))), /1000000001 is not 1 to 1000000000/],
+    'a cap in rao': [signed(entry(v3(12, { cap: 'award cap 5000000000 rao' }))), /clause 15 of a v3 line is "award cap 5000000000 rao", and it is "award cap N alpha"/],
+    'a cap in capitals': [signed(entry(v3(12, { cap: 'award cap 5 Alpha' }))), /and it is "award cap N alpha"/],
+    'no cap, misspelt': [signed(entry(v3(12, { cap: 'no cap' }))), /clause 15 of a v3 line is "no cap", and it is "award cap " and its value/],
+    "a v3 entry from a v2 entry's epoch": [signed(entry(v2(12)), entry(v3(12))), /the v3 entry from epoch 12 for no 1 is not after the entry of its kind for its operator from epoch 12/],
     'a version with a leading zero': [signed(entry(v1().replace(' v1:', ' v01:'))), /version 01 is not a line format/],
     'a changed term': [signed(entry(v1().replace('zeta 1', 'zeta 2'))), /clause 8 of a v1 line is "zeta 2", and it must be "zeta 1"/],
     'a changed share': [signed(entry(v2().replace('ctf 1/10', 'ctf 2/10'))), /clause 8 of a v2 line is "shares pool 4\/10 ctf 2\/10 head 5\/10"/],

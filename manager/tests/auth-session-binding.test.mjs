@@ -597,7 +597,7 @@ run(
 			await withProvider({}, async (provider) => {
 				const pending = call(provider.value());
 				await provider.flush();
-				// another tab (Switch on the approval page) moves the browser while the request is out
+				// another tab (Change Network API) moves the browser while the request is out
 				provider.setServer(BETA);
 				provider.asked[key][0].resolve(answer);
 				const result = await pending;
@@ -773,7 +773,7 @@ run(
 				{ kind: "info", message: SIGNED_OUT },
 			]);
 		});
-		// the other tab put the session out before it moved the browser (Switch): nothing left to remove
+		// the other tab signed out before it moved the browser: nothing left to remove
 		await withProvider({ stored: { byToken: "T" } }, async (provider) => {
 			provider.data.delete("byToken");
 			provider.setServer(BETA);
@@ -1074,7 +1074,7 @@ test("the provider reaches storage through the helpers only, and every session i
 	assert.ok(context.includes("setToken: setSession,"));
 });
 
-test("nothing else keeps a session in storage: the approval page reads and takes it out, and the sign-up form hands its session to the context", () => {
+test("nothing else keeps a session in storage: the sign-up form hands its session to the context", () => {
 	const holders = [];
 	const visit = (dir) => {
 		for (const entry of fs.readdirSync(
@@ -1097,7 +1097,6 @@ test("nothing else keeps a session in storage: the approval page reads and takes
 	visit("src");
 	assert.deepEqual(holders.sort(), [
 		"src/components/AuthSection.tsx",
-		"src/pages/LoginApp.tsx",
 		"src/services/sessionBinding.ts",
 	]);
 	// the sign-up form writes its session and hands it to the context's setToken, which records
@@ -1111,7 +1110,4 @@ test("nothing else keeps a session in storage: the approval page reads and takes
 		flat(section),
 		/localStorage\.setItem\("byToken", jwt\); setToken\(jwt\);/,
 	);
-	// the page removes the session and never writes one
-	const page = code("src/pages/LoginApp.tsx");
-	assert.doesNotMatch(page, /setItem\("byToken"/);
 });

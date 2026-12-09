@@ -1,10 +1,10 @@
-// The api layer change /login-app needs: createAuthCode and fetchNetworkUser
-// now say which HTTP status failed (so a 401 can mean "signed out") and take an
-// optional abort signal (so a hung api can be given up), and nothing else about
-// them or about any other call changes. The answer to createAuthCode is the
-// credential itself, so it is read by a parser of its own whose failures say
-// nothing about the body. src/services/api.ts is Vite code (import.meta.env),
-// so it is compiled here and run against a fake fetch and a fake localStorage.
+// createAuthCode and fetchNetworkUser say which HTTP status failed (so a 401 can
+// mean "signed out") and take an optional abort signal (so a hung api can be
+// given up), and nothing else about them or about any other call changes. The
+// answer to createAuthCode is the credential itself, so it is read by a parser
+// of its own whose failures say nothing about the body. src/services/api.ts is
+// Vite code (import.meta.env), so it is compiled here and run against a fake
+// fetch and a fake localStorage.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";

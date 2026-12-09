@@ -1,14 +1,14 @@
-// A minimal hooks runtime, so a React function component (a page, Layout) can be
-// run by node --test without a renderer or a DOM: useState, useEffect,
-// useCallback and useRef, a render that runs the component and then the effects
-// whose dependencies changed, and a flush that renders again while state changed
-// (and first waits for the promises it was told about with track).
+// A minimal hooks runtime, so a React function component (the auth context's
+// provider) can be run by node --test without a renderer or a DOM: useState,
+// useEffect, useCallback and useRef, a render that runs the component and then
+// the effects whose dependencies changed, and a flush that renders again while
+// state changed (and first waits for the promises it was told about with track).
 //
 // `strict` makes it do what React's StrictMode does in a development build, and
 // a production build does not: when the component mounts, every effect is set up,
 // torn down and set up again (state and refs are kept), and a state initializer is
 // called twice. A component that is only right when each effect runs once is not
-// right in development; the page test and the Layout test run both ways.
+// right in development; the auth context test runs both ways.
 //
 // Nothing here knows about the component under test; the test hands it the
 // `react` object as the module "react" and mounts the component's function.

@@ -1,7 +1,7 @@
 // A sign-in belongs to the API server that issued it.
 //
-// The manager can be pointed at another server while a tab is open: from the
-// sign-in page ("Change Network API"), or by Switch on /login-app. Every request
+// The manager can be pointed at another server while a tab is open, from the
+// sign-in page ("Change Network API") in any tab. Every request
 // reads the server from storage when it is made, so a session that outlives a
 // change of server would be sent to a server that never issued it. This is the
 // pure part of keeping the two together: the name a server goes by, the record
@@ -10,7 +10,7 @@
 // tab and in every other one.
 //
 // Pure apart from the Storage-like object passed in, so node --test drives it
-// with fakes (tests/session-binding.test.mjs). Storage can throw (blocked, full,
+// with fakes (tests/auth-session-binding.test.mjs). Storage can throw (blocked, full,
 // private mode), so none of these functions does: a read that fails finds no
 // session, a write that fails says so.
 

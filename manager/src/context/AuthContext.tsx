@@ -34,7 +34,7 @@ interface AuthContextType {
 	isTransitioning: boolean;
 	isLoggingOut: boolean;
 	setIsAutoLoginAttempted: (value: boolean) => void;
-	/** null signs out without the logout animation (the approval page uses it when the api rejects the session); a jwt signs in at once, as issued by the server the browser is set to now */
+	/** null signs out without the logout animation; a jwt signs in at once, as issued by the server the browser is set to now */
 	setToken: (token: string | null) => void;
 	login: (code: string) => Promise<AuthResponse | null>;
 	/** POST /auth/code-login without signing in: the caller decides */

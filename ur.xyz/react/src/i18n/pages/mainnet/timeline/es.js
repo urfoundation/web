@@ -441,5 +441,10 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
+        'modern-provider-gate': {
+            title: 'Filtro de proveedores modernos',
+            detail: 'Desde la versión del servidor del operador de red del 9 de diciembre, a los clientes solo se les ofrecen proveedores modernos: proveedores con una compilación actual que admite cifrado poscuántico, según confirma la comprobación de red. Los proveedores con compilaciones antiguas no reciben tráfico nuevo hasta que se actualicen y superen la comprobación; su estado de proveedor ya indica que no son modernos. El 9 de diciembre, alrededor del 97 % de los proveedores ofrecidos a los clientes ya eran modernos.',
+            sources: [],
+        },
     },
 };

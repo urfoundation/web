@@ -1,9 +1,9 @@
 
-# How to become a network operator
+# Become a network operator
 
 A network operator runs the servers of the UR privacy network: the API and Connect services that users and miners attach to, the `/verify` endpoint that validators walk, and the epoch pipeline that settles its miners' rewards on **Bittensor SN25 (netuid 25)**. An operator brings its own users and products (the [ur.io apps](https://ur.io/products) are one operator's), deposits α as a revenue-backed signal of real demand, and each settlement epoch commits the Merkle payout list that splits its pool among its miners. It reports the usage the split follows but never holds anyone else's α: the immutable settlement vault owns the pool and every miner claims from it directly.
 
-The [`server/cli/all/main.go`](https://github.com/urnetwork/server/blob/main/cli/all/main.go) entry point runs the API, Connect and the production taskworker together. You deploy one operator executable; PostgreSQL, Redis, artifact storage and public TLS ingress remain backing services. For the mechanism read the [litepaper](https://ur.xyz/docs/litepaper); for the other roles see [How to run a miner](https://ur.xyz/docs/miner) and [How to run a validator](https://ur.xyz/docs/validator).
+The [`server/cli/all/main.go`](https://github.com/urnetwork/server/blob/main/cli/all/main.go) entry point runs the API, Connect and the production taskworker together. You deploy one operator executable; PostgreSQL, Redis, artifact storage and public TLS ingress remain backing services. For the mechanism read the [litepaper](https://ur.xyz/docs/litepaper); for the other roles see [Run a miner](https://ur.xyz/docs/miner) and [Run a validator](https://ur.xyz/docs/validator).
 
 ## Who this is for
 
@@ -18,7 +18,7 @@ Teams that want to run a network space: a deployment of the open-source server s
 - **Egress probes.** The binary's taskworker runs durable probe shards configured by `config/main/provider_egress_probe.yml`, measuring what each miner's exit actually carries.
 - **A public stats feed** (`stats.json`) so the ur.xyz operators directory can list you.
 
-## Step 1: build the single operator binary
+## Step 1: build the binary
 
 Use the current [`urnetwork/server`](https://github.com/urnetwork/server) source and the Go version and **exact sibling revisions** in its [source lock](https://github.com/urnetwork/server/blob/main/local/source-graph/lock.yml). The current lock uses Go 1.27.3. Its sibling checkouts are `connect`, `glog`, `sdk`, `proxy`, `goidenticons`, `userwireguard`, `warp`, `sn` and `gvisor`; `sn` comes from `urfoundation/sn`, and the others from `urnetwork`. Keep these beside `server`: `go.mod` uses relative replacements. Follow the repository's [canonical build instructions](https://github.com/urnetwork/server#canonical-build-sources) when preparing that source tree.
 
@@ -33,7 +33,7 @@ GOWORK=off GOTOOLCHAIN=local CGO_ENABLED=0 \
 
 Copy `build/ur-operator` to `/usr/local/bin/ur-operator` on the server. Keep the binary's source revision with your release record. Build each upgrade from the dependency revisions selected by that server revision.
 
-## Step 2: create the Warp layout for main
+## Step 2: create Warp layout
 
 The executable uses the same resolver as the individual server services. `WARP_ENV=main` selects the **deployment environment**; `URNETWORK_ST_PROFILE=mainnet` separately selects the **chain profile**. This example runs the process as a dedicated `urnetwork` Unix user, with public HTTPS terminated by a reverse proxy on the same host.
 
@@ -124,7 +124,7 @@ routes:
 
 `config/main/settings.yml`, if present, supplies shared `all:` and host-specific settings, followed by `site/settings.yml` overrides. Keep secrets in the vault, not a `settings.yml` `env_vars` block: startup logs the merged settings. This example uses literal PostgreSQL/Redis/RPC authorities in vault files, so `BRINGYOUR_POSTGRES_HOSTNAME`, `BRINGYOUR_REDIS_HOSTNAME` and `BRINGYOUR_SUBTENSOR_HOSTNAME` are not needed. They are needed only if your resources explicitly interpolate them with `{{ env:NAME }}`.
 
-## Step 3: set up PostgreSQL, Redis and artifact storage
+## Step 3: set up storage
 
 Install and start PostgreSQL and Redis as separate services; the server repository's local setup uses PostgreSQL 18 and Redis 8. On a host with PostgreSQL installed, create the operator's own database and owner role:
 
@@ -480,7 +480,7 @@ url_probe:
 
 Create `vault/main/provider_egress.yml` with `ingest_secret: "<a separate random ingest secret>"`. Each live probe shard creates its own credential and credit at execution admission; the recurring `ProberBootstrap` task cleans up finished shard accounts after crashes. Re-run `ur-operator init-tasks` after changing the shard configuration. Current production probes use `url_probe`; the older `full` and `blackhole` task fields remain for compatibility. Monitor probe results and queue retries before admitting miners: an API that is reachable does not prove that miner egress is usable.
 
-## Step 8: publish your stats feed and get listed
+## Step 8: get listed
 
 The ur.xyz operators directory is the registry baked into the site at `web/ur.xyz/react/src/lib/network.js` (`NETWORK_OPERATORS`): an operator lists itself by adding an entry there by pull request with its name, site, app name, dashboard and GitHub URLs, its store listings, and its `statsUrl`. The site reads live totals from every listed feed in the visitor's browser, so the feed must be public JSON with exactly one `Access-Control-Allow-Origin` (`*` or a reflection that includes `https://ur.xyz`):
 
@@ -509,7 +509,7 @@ The ur.xyz operators directory is the registry baked into the site at `web/ur.xy
 
 `epoch` is the current settlement epoch, `epoch_start` and `epoch_end` are its bounds in unix seconds, and `epoch_start_block` and `epoch_end_block` are its bounds in chain blocks: on mainnet, epoch n ≥ 1 runs from block 9,247,228 + (n − 1) × 50,400 for 50,400 blocks, and a bound the chain has not reached yet is projected at 12 seconds a block. The accumulators are for that epoch and `prev_*` for the one before (omit them when there is no finished epoch). `block` is a deprecated alias that equals `epoch`. The site reads a feed without `epoch` as the older form, whose windows were not settlement epochs: it then runs its own epoch clock and shows none of that feed's windowed figures. `alpha_usd` is the α price you observe (the site takes the mean across operators), and `countries` is informational. Missing fields parse as null, never as zero.
 
-## What the server does every epoch
+## Each epoch's server work
 
 Once `st.yml` is present the taskworker runs the pipeline on its own; nothing here needs an operator at the keyboard:
 
@@ -538,7 +538,7 @@ bringyourctl st finalize --epoch=<epoch>
 
 A manual `--alpha_rao` deposit is still bounded by `deposit_epoch_cap_rao`. Voluntary conviction (`addConviction`, the same one-way path, which raises your tier without counting as demand) has no server task; it is a transaction from your deposit signer.
 
-## How is a network operator measured and paid?
+## Measurement and pay
 
 An operator's pool emission belongs to its miners, and the settlement vault pays the realized captured amount against the operator's root. Providers are paid **momentum**: the share of the native miner allocation used now to power the network, split between operator pools and head fleets. Momentum is 10% at launch. The [Network Capacity Reserve](https://ur.xyz/reserve), the `ur-reserve` 2-of-3 multisig, receives the rest: miner emissions × (1 − momentum). Its share is not fixed; it receives less as momentum grows. These are routing targets subject to native consensus and runtime behavior, not guaranteed fixed payouts. The native reserve is separate from the immutable deposit sink and the settlement vault's claim balances. See the [native reserve allocation](https://github.com/urfoundation/sn/blob/main/mainnet/TREASURY-EMISSIONS.md). Your operator revenue comes from your own business; the subnet pays miners for carrying that traffic.
 

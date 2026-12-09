@@ -117,8 +117,8 @@ export default {
         title: 'Cómo funciona la selección aleatoria',
         steps: [
             { title: 'Estar ahí', body: 'Ejecuta un proveedor o un extensor en el país, con cualquier operador de red, durante al menos la mitad de la época y mantente en línea cuando termine. Se usa la wallet de pago que tu red ya tiene, así que no hay nada nuevo que firmar.' },
-            { title: 'La selección aleatoria', body: 'Cuando termina la época, cada operador de red registra on-chain la lista de sus mineros elegibles. Después, una ronda pública de drand elige de esa lista hasta cinco ganadores por país para cada rol. Con cinco participantes o menos, ganan todos. Los mineros de una misma subred /29 o /48 cuentan como un solo participante.' },
-            { title: 'Reclamar', body: 'Cada ganador se lleva su slot y una quinta parte del fondo del país, así que quedarse varias épocas permite llevarse la mayor parte de un fondo grande. El alpha se acumula en tu wallet en el pool de Captura la bandera de tu operador y lo reclamas junto con tus ganancias del pool, en la app o con el programa minero.' },
+            { title: 'La selección aleatoria', body: 'Cuando termina la época, cada operador de red registra on-chain la lista de sus mineros elegibles, junto con un secreto propio. Después, una ronda pública de drand, combinada con ese secreto, elige de esa lista hasta cinco ganadores por país para cada rol. Con cinco participantes o menos, ganan todos. Los mineros de una misma subred /29 o /48 cuentan como un solo participante.' },
+            { title: 'Reclamar', body: 'Cada ganador se lleva su slot y una quinta parte del fondo del país, hasta 5 α por selección, así que quedarse varias épocas permite llevarse la mayor parte de un fondo grande. El alpha se acumula en tu wallet en el pool de Captura la bandera de tu operador y lo reclamas junto con tus ganancias del pool, en la app o con el programa minero.' },
         ],
     },
 
@@ -146,7 +146,7 @@ export default {
         rolesQ: '¿Qué diferencia hay entre un proveedor y un extensor?',
         rolesA: 'Un proveedor comparte tu conexión a internet con las personas que usan la red. Un extensor es un relé para quienes no pueden llegar a la red directamente, por ejemplo, por la censura. El programa minero y la app de escritorio ejecutan ambos por defecto, y un mismo dispositivo puede ganar en los dos roles. Un extensor solo funciona si internet puede llegar a tu computadora por el puerto TCP 443: <ext>Ejecutar un extensor</ext> explica cómo abrir ese puerto, y <miners>minar en SN25</miners> cubre el resto de lo que necesita un minero.',
         fairQ: '¿Cómo se garantiza que la selección aleatoria sea justa?',
-        fairA: 'Cuando termina la época, cada operador de red registra on-chain la lista de sus mineros elegibles. Después, una ronda de drand publicada tras ese registro elige a los ganadores, así que nadie, ni siquiera el operador, puede escogerlos. Cada selección aleatoria puede comprobarse con su censo y su ronda.',
+        fairA: 'Cuando termina la época, cada operador de red registra on-chain la lista de sus mineros elegibles y, con ella, un secreto propio. Después, una ronda de drand publicada tras ese registro, combinada con ese secreto, elige a los ganadores, así que nadie, ni siquiera el operador ni quien pudiera predecir drand, puede escogerlos. Cada selección aleatoria puede comprobarse con su censo, su ronda y su secreto, que el operador publica junto con los resultados.',
         agentsQ: '¿Puede mi asistente de IA leer estos datos?',
         agentsA: 'Sí. {lead} el JSON público que cada operador de red ofrece en <api>/sn/ctf</api>, documentado en <spec><code>sn/api/operator.yml</code></spec>, con las horas en UTC y los importes en α; la <list>lista de operadores</list> indica la API de cada operador. Cambian una vez por época.',
         agentsLive: 'Las cifras de esta página resultan de sumar',
@@ -155,10 +155,10 @@ export default {
     },
 
     fine: {
-        estimate: 'Lo que hay por ganar es una estimación: los fondos acumulados más los diez slots de esta época al importe de slot de la época pasada, {slot} α. Cada selección aleatoria puede comprobarse con su censo on-chain y su ronda de drand, publicados en el <api>/sn/ctf</api> de su operador.',
-        estimateMany: 'Lo que hay por ganar es una estimación: los fondos acumulados en cada operador más los diez slots de esta época en cada uno a su último importe de slot (de {min} a {max} α). Cada selección aleatoria puede comprobarse con su censo on-chain y su ronda de drand, publicados en el <api>/sn/ctf</api> de su operador.',
-        published: 'Cada selección aleatoria puede comprobarse con su censo on-chain y su ronda de drand, publicados en el <api>/sn/ctf</api> de su operador desde la época {first}.',
-        publishedUnannounced: 'Cuando Captura la bandera empiece, cada selección aleatoria podrá comprobarse con su censo on-chain y su ronda de drand, publicados en el <api>/sn/ctf</api> de su operador.',
+        estimate: 'Lo que hay por ganar es una estimación: los fondos acumulados más los diez slots de esta época al importe de slot de la época pasada, {slot} α. Cada selección aleatoria puede comprobarse con su censo on-chain, su ronda de drand y el secreto de su operador, publicados en el <api>/sn/ctf</api> de su operador.',
+        estimateMany: 'Lo que hay por ganar es una estimación: los fondos acumulados en cada operador más los diez slots de esta época en cada uno a su último importe de slot (de {min} a {max} α). Cada selección aleatoria puede comprobarse con su censo on-chain, su ronda de drand y el secreto de su operador, publicados en el <api>/sn/ctf</api> de su operador.',
+        published: 'Cada selección aleatoria puede comprobarse con su censo on-chain, su ronda de drand y el secreto de su operador, publicados en el <api>/sn/ctf</api> de su operador desde la época {first}.',
+        publishedUnannounced: 'Cuando Captura la bandera empiece, cada selección aleatoria podrá comprobarse con su censo on-chain, su ronda de drand y el secreto de su operador, publicados en el <api>/sn/ctf</api> de su operador.',
         chance: 'La probabilidad de ganar aparece donde se ganaron los cinco slots de un rol en un operador la época pasada. Cuenta como participantes a los elegibles de ese rol en ese operador en la época pasada más tú, y equivale a 5 ÷ participantes, la probabilidad exacta de la selección aleatoria de cinco ganadores de ese operador; con cinco participantes o menos, ganan todos.{drawn}',
         chanceDrawn: ' Donde un slot de un operador quedó sin reclamar, un minero nuevo de ese operador gana sin selección aleatoria.',
         disclosure: 'Las recompensas se pagan en alpha, el token de la subred 25 de Bittensor, cuyo valor cambia y puede bajar. Dependen del tiempo en línea, de cuántas otras personas participan en cada país y de la emisión de la red. No son un salario, un sueldo, un ingreso garantizado ni una inversión, y tú pagas tus propios costos, como la electricidad y los datos. Se aplica la ley local.',
@@ -609,7 +609,7 @@ export default {
         noProvider: 'ningún proveedor',
         providers: { one: '{count} proveedor', many: '{count} proveedores', other: '{count} proveedores' },
         drawQ: '¿Cómo se eligen los ganadores y puedo comprobarlo?',
-        drawA: 'Cuando termina la época, cada operador de red registra on-chain la lista de sus mineros elegibles {in}, y una ronda de drand publicada después selecciona al azar de esa lista hasta cinco ganadores por rol. Con cinco participantes o menos, ganan todos. Los mineros de una misma subred /29 o /48 cuentan como un solo participante. El censo y la ronda de cada selección aleatoria son públicos.',
+        drawA: 'Cuando termina la época, cada operador de red registra on-chain la lista de sus mineros elegibles {in}, junto con un secreto propio, y una ronda de drand publicada después, combinada con ese secreto, selecciona al azar de esa lista hasta cinco ganadores por rol. Con cinco participantes o menos, ganan todos. Los mineros de una misma subred /29 o /48 cuentan como un solo participante. El censo, la ronda y el secreto de cada selección aleatoria son públicos.',
         paidQ: '¿Cómo cobro?',
         paidA: 'Lo que ganes va a la wallet de pago que tu programa minero o tu app ya usa, en el pool de Captura la bandera de tu operador, y lo reclamas junto con tus ganancias del pool. Lo que ganes {in} y cómo lo retires está sujeto a la ley local.{note}',
         note: 'Nota local ({name}), revisada el <time>{day}</time>: {text}',

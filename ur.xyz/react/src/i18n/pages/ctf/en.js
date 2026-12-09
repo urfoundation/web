@@ -144,8 +144,8 @@ export default {
         title: 'How the draw works',
         steps: [
             { title: 'Be there', body: "Run a provider or an extender in the country, with any network operator, for at least half the epoch, and be online when it ends. Your network's existing payout wallet is used, so there is nothing new to sign." },
-            { title: 'The draw', body: 'When the epoch ends, each network operator commits the list of its eligible miners on chain. A public drand round then picks up to five winners per country for each role from that list. With five or fewer entries, everyone wins. Miners in one /29 or /48 share a single ticket.' },
-            { title: 'Claim', body: "Each winner takes its slot and a fifth of the country's pot, so staying several epochs captures most of a big pot. The alpha accrues to your wallet in your operator's capture the flag pool, and you claim it with your pool earnings, in the app or with the miner." },
+            { title: 'The draw', body: 'When the epoch ends, each network operator commits the list of its eligible miners on chain, with a secret of its own. A public drand round, mixed with that secret, then picks up to five winners per country for each role from that list. With five or fewer entries, everyone wins. Miners in one /29 or /48 share a single ticket.' },
+            { title: 'Claim', body: "Each winner takes its slot and a fifth of the country's pot, up to 5 α a draw, so staying several epochs captures most of a big pot. The alpha accrues to your wallet in your operator's capture the flag pool, and you claim it with your pool earnings, in the app or with the miner." },
         ],
     },
 
@@ -175,7 +175,7 @@ export default {
         rolesQ: 'What is the difference between a provider and an extender?',
         rolesA: 'A provider shares your internet connection with the people who use the network. An extender is a relay for people who cannot reach the network directly, for example behind censorship. The miner and the desktop app run both by default, and one device can win in both roles. An extender works only where the internet can reach your computer on TCP port 443: <ext>Run an extender</ext> says how to open it, and <miners>mining on SN25</miners> covers the rest of what a miner needs.',
         fairQ: 'How is the draw kept fair?',
-        fairA: 'When the epoch ends, each network operator commits the list of its eligible miners on chain. A drand round published after that commitment then picks the winners, so nobody, the operator included, can choose them. Every draw can be checked against its census and its round.',
+        fairA: 'When the epoch ends, each network operator commits the list of its eligible miners on chain, and with it a secret of its own. A drand round published after that commitment, mixed with that secret, then picks the winners, so nobody, the operator included, can choose them, not even someone who could predict drand. Every draw can be checked against its census, its round and its secret, which the operator publishes with the results.',
         agentsQ: 'Can my AI assistant read this data?',
         // <list> links the operator list (ur.xyz/operators.yml)
         agentsA: "Yes. {lead} the public JSON every network operator serves at <api>/sn/ctf</api>, documented in <spec><code>sn/api/operator.yml</code></spec>, with times in UTC and amounts in α; <list>the operator list</list> names each operator's API. They change once an epoch.",
@@ -185,11 +185,11 @@ export default {
     },
 
     fine: {
-        estimate: "Up for grabs is an estimate: the pots carried in, plus this epoch's ten slots at last epoch's slot amount of {slot} α. Every draw can be checked against its on-chain census and drand round, published at its operator's <api>/sn/ctf</api>.",
+        estimate: "Up for grabs is an estimate: the pots carried in, plus this epoch's ten slots at last epoch's slot amount of {slot} α. Every draw can be checked against its on-chain census, its drand round and the operator's secret, published at its operator's <api>/sn/ctf</api>.",
         // with more than one operator, whose slots differ: the smallest and the largest
-        estimateMany: "Up for grabs is an estimate: the pots carried in at every operator, plus this epoch's ten slots at each, at its last slot amount ({min} to {max} α). Every draw can be checked against its on-chain census and drand round, published at its operator's <api>/sn/ctf</api>.",
-        published: "Every draw can be checked against its on-chain census and drand round, published at its operator's <api>/sn/ctf</api> from epoch {first}.",
-        publishedUnannounced: "Once capture the flag starts, every draw can be checked against its on-chain census and drand round, published at its operator's <api>/sn/ctf</api>.",
+        estimateMany: "Up for grabs is an estimate: the pots carried in at every operator, plus this epoch's ten slots at each, at its last slot amount ({min} to {max} α). Every draw can be checked against its on-chain census, its drand round and the operator's secret, published at its operator's <api>/sn/ctf</api>.",
+        published: "Every draw can be checked against its on-chain census, its drand round and the operator's secret, published at its operator's <api>/sn/ctf</api> from epoch {first}.",
+        publishedUnannounced: "Once capture the flag starts, every draw can be checked against its on-chain census, its drand round and the operator's secret, published at its operator's <api>/sn/ctf</api>.",
         chance: "Chance to win shows where all five of a role's slots at an operator were won last epoch. Its entries are last epoch's eligible units in that role at that operator plus you, and it is 5 ÷ entries, the exact odds of that operator's draw of five winners; with five entries or fewer, everyone wins.{drawn}",
         chanceDrawn: " Where an operator's slot went unclaimed, a new miner with that operator wins by default.",
         disclosure: "Rewards are paid in alpha, the token of Bittensor subnet 25, whose value changes and can fall. They depend on uptime, on how many others run in each country and on the network's emission. They are not wages, a salary, a guaranteed income or an investment, and you pay your own costs, such as power and data. Local law applies.",
@@ -598,7 +598,7 @@ export default {
         // {count}: the providers online
         providers: { one: '{count} provider', other: '{count} providers' },
         drawQ: 'How are winners chosen, and can I check?',
-        drawA: "When the epoch ends, each network operator commits the list of its eligible miners in {the} on chain, and a drand round published after it draws up to five winners per role from that list. With five entries or fewer, everyone wins. Miners in one /29 or /48 share a single entry. Each draw's census and round are public.",
+        drawA: "When the epoch ends, each network operator commits the list of its eligible miners in {the} on chain, with a secret of its own, and a drand round published after it, mixed with that secret, draws up to five winners per role from that list. With five entries or fewer, everyone wins. Miners in one /29 or /48 share a single entry. Each draw's census, round and secret are public.",
         paidQ: 'How do I get paid?',
         paidA: "Winnings go to the payout wallet your miner or app already uses, in your operator's capture the flag pool, and you claim them with your pool earnings. Local law in {the} applies to what you earn and how you cash it out.{note}",
         // after two line breaks; {text} is the note itself, written by a person in this language

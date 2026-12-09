@@ -567,8 +567,9 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
     assert.match(pool.detail, /An extender that carries a contract keeps its own share of it, as one of the contract's hops, as the subnet owner decided on November 11\./);
     assert.doesNotMatch(pool.detail, /bytes that no provider carries/);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === pool.id)).id, 'after-epoch-8');
-    // listed after epoch 8's close, and before epoch 8's root, epoch 9's demand deposit and the claims of epochs 7 and 8
-    assert.deepEqual(events.slice(-4).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims']);
+    // listed after epoch 8's close, and before epoch 8's root, epoch 9's demand deposit, the claims of epochs 7 and 8
+    // and the modern provider gate of December 9
+    assert.deepEqual(events.slice(-5).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate']);
     // the signed entry is published in amendments.yml, at ur.xyz beside the price sheet and in the sn repo; epoch 9's
     // first block exists, and its source links it
     assert.deepEqual(pool.sources.map((s) => [s.label, s.ref]), [
@@ -1696,4 +1697,29 @@ test('the notice of December 7: the epoch 8 late-binding window\'s validator rel
     const window = events.find((e) => e.id === 'epoch-8-late-binding');
     const words = [notice.title, ...notice.paragraphs, milestone.title, milestone.detail, ...milestone.sources.map((s) => s.label), window.detail];
     for (const text of words) assert.doesNotMatch(text, /\d\s?%|\$|\d\s?α|\balpha\b|\bUSD\b|\bfarm|\babus|\bpump/i, text);
+});
+
+test('the modern provider gate: from the server release of December 9, clients are offered only modern providers', () => {
+    // the owner's decision of 2026-12-09 ("Apply now"), dated the day it goes live: every provider lookup returns
+    // only providers the network check has confirmed modern, and about 3% of the providers offered that day were not
+    const gate = events.find((e) => e.id === 'modern-provider-gate');
+    assert.ok(gate, 'the gate is listed');
+    assert.equal(gate.date, '2026-12-09');
+    assert.ok(['in_progress', 'done'].includes(gate.status), 'the gate is done once the release serves it, in progress while it rolls out');
+    assert.equal(gate.approximate, undefined);
+    assert.equal(whenText(parseWhen(gate.date), { approxStart: isApproximate(gate) }), 'Wed Dec 9');
+    assert.equal(gate.title, 'Modern provider gate');
+    assert.ok(gate.title.split(' ').length <= 4, 'a title is at most four words');
+    assert.equal(gate.detail, "From the network operator's server release of December 9, clients are offered only modern providers: providers on a current build that supports post-quantum encryption, as the network check confirms. Providers on older builds get no new traffic until they update and pass the check; their provider status already says they are not modern. On December 9, about 97% of the providers offered to clients were already modern.");
+    assert.deepEqual(gate.sources, []);
+    assert.equal(gate.key, undefined);
+    // a new gate beside the one retired on October 28, which keeps its id, title and date
+    const retired = events.find((e) => e.id === 'fp2-modern-provider-gate');
+    assert.deepEqual([retired.date, retired.status, retired.title], ['2026-11-11T00:00:00Z', 'done', 'Modern provider gate retired']);
+    // in date order: after the claims of epochs 7 and 8, in the group after epoch 8, the last epoch the page lists
+    const ids = events.map((e) => e.id);
+    assert.equal(ids.indexOf(gate.id), ids.indexOf('epoch-8-claims') + 1);
+    assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === gate.id)).id, `after-epoch-${mainnetEpochs.at(-1).number}`);
+    // the page is public: the check by its name in the apps' provider status, and no internal name, host or id
+    assert.doesNotMatch(gate.detail, /capability|probe|lookup|find.?providers|\bapi\b|0x[0-9a-f]|\bPQ\b/i);
 });

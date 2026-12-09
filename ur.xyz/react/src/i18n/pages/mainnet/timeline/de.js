@@ -441,5 +441,10 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
+        'modern-provider-gate': {
+            title: 'Beschränkung auf moderne Provider',
+            detail: 'Ab dem Server-Release des Netzbetreibers vom 9. Dezember werden Clients nur noch moderne Provider angeboten: Provider mit einem aktuellen Build, der Post-Quanten-Verschlüsselung unterstützt, wie die Netzwerkprüfung bestätigt. Provider mit älteren Builds erhalten keinen neuen Verkehr, bis sie aktualisiert werden und die Prüfung bestehen; ihr Provider-Status zeigt bereits, dass sie nicht modern sind. Am 9. Dezember waren etwa 97 % der Provider, die Clients angeboten wurden, bereits modern.',
+            sources: [],
+        },
     },
 };

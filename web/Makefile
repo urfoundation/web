@@ -9,6 +9,10 @@ WEB_BUILD_CHECKS ?= 1
 HASHED_ASSET_SITES := preview.ur.xyz
 IMAGE_PLATFORMS := linux/arm64/v8,linux/amd64
 LOCAL_IMAGE ?= web:local
+# BuildKit writes the digest of the image index it pushed here. A release
+# sets WARP_DOCKER_METADATA_FILE and checks that digest against the index the
+# registry then serves (build repo, all/release-checkpoints.zsh).
+WARP_DOCKER_METADATA_FILE ?= build/image-metadata.json
 
 .PHONY: all init clean build check build-preview warp_build warp_build_image image_inputs local_image
 
@@ -65,6 +69,7 @@ warp_build_image: image_inputs
 		--build-arg warp_env=${WARP_ENV} \
 		--platform $(IMAGE_PLATFORMS) \
 		-t ${WARP_DOCKER_NAMESPACE}/${WARP_DOCKER_IMAGE}:${WARP_DOCKER_VERSION} \
+		--metadata-file "$(WARP_DOCKER_METADATA_FILE)" \
 		--no-cache \
 		--push \
 		.

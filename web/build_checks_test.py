@@ -141,7 +141,7 @@ class BuildChecksTest(unittest.TestCase):
         self.assertIn("-t bringyour/main-web:hashed-assets-2026.10.15-5 --push", builds[0])
         self.assertTrue(builds[1].endswith(
             "--build-arg warp_env=main --platform linux/arm64/v8,linux/amd64 "
-            "-t bringyour/main-web:2026.10.15-5 --no-cache --push ."), builds[1])
+            "-t bringyour/main-web:2026.10.15-5 --metadata-file build/image-metadata.json --no-cache --push ."), builds[1])
         self.assertEqual((self.service / "build/hashed-assets/preview.ur.xyz.own").read_text(),
                          "_astro/site.Hashhash.js\n")
         self.assertTrue((self.service / "build/carried-assets/preview.ur.xyz").is_dir())
@@ -189,6 +189,35 @@ class BuildChecksTest(unittest.TestCase):
         for reference in ("MMM_HOME", "WARP_HOME}/mmm", "preview.ur.io", "BRINGYOUR_SITE_DIR",
                           "UR_NETWORK_SITE_DIR", "UR_IO_SITE_DIR", "pandoc", "redocly"):
             self.assertNotIn(reference, makefile)
+
+
+
+class ImagePinsTest(unittest.TestCase):
+    """The web images start only from base images pinned by digest, so a
+    swapped base cannot enter a release, and each release image build has
+    BuildKit write the digest of the index it pushed, which the release checks
+    against the registry (build repo, all/release-checkpoints.zsh)."""
+
+    def test_dockerfiles_pin_their_base_images_by_digest(self):
+        for path in ("web/Dockerfile", "manager/Dockerfile"):
+            stages = set()
+            for line in (REPO / path).read_text().splitlines():
+                fields = line.split()
+                if not fields or fields[0] != "FROM":
+                    continue
+                fields = [field for field in fields[1:] if not field.startswith("--")]
+                image = fields[0]
+                if image not in stages:
+                    self.assertRegex(image, r"@sha256:[0-9a-f]{64}$", f"{path}: {line}")
+                if len(fields) >= 3 and fields[1].upper() == "AS":
+                    stages.add(fields[2])
+
+    def test_release_image_builds_record_the_pushed_digest(self):
+        for path in ("web/Makefile", "manager/Makefile"):
+            makefile = (REPO / path).read_text()
+            self.assertIn("\nWARP_DOCKER_METADATA_FILE ?= build/image-metadata.json\n", makefile, path)
+            recipe = makefile.split("\nwarp_build_image:", 1)[1].split("\n\n", 1)[0]
+            self.assertIn('--metadata-file "$(WARP_DOCKER_METADATA_FILE)"', recipe, path)
 
 
 if __name__ == "__main__":

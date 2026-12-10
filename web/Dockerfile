@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS static-sites
+FROM --platform=$BUILDPLATFORM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 AS static-sites
 
 COPY build/preview.ur.xyz /www/preview.ur.xyz
 # Old emails' images, which bringyour.com still serves (nginx.conf.j2). They
@@ -19,7 +19,7 @@ RUN /usr/local/sbin/carry-hashed-assets merge /carried-assets /www /srv/hashed-a
     && find /www /srv/hashed-assets -type d -exec chmod ugo=rx {} + \
     && find /www /srv/hashed-assets -type f -exec chmod ugo=r {} +
 
-FROM ubuntu:24.04
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 # see https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
 
 ARG TARGETPLATFORM

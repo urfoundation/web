@@ -621,3 +621,5 @@ section[data-tab="overview"] #o-big-leg{min-height:16px}
 :is(#e-tbl,#d-tbl) td:nth-child(2){white-space:nowrap}
 /* the Total deposited card: its links and figures read like the Earned card's */
 #d-split a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}#d-split b{color:var(--ink);font-weight:500}
+/* epochs 7 and 8: a footnote at the foot of the card (upright where italics don't suit the script) */
+#d-split .d-note{margin-top:6px;font-size:12px;line-height:1.55;font-style:italic;color:var(--muted)}#d-split .d-note a{color:inherit}:is(:lang(ar),:lang(zh)) #d-split .d-note{font-style:normal}

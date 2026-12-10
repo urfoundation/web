@@ -393,9 +393,10 @@ UR.part(()=>{const ok=EP.n!=null;need($('#d-tot'),ok);if(!need($('#d-tbl'),ok))r
   const ext=(href,aria,text)=>`<a class="dtx" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${text} ↗</a>`,
     TP=D.toProviders,tp=TP&&TP.epochs&&TP.epochs.length===2?{from:TP.epochs[0],to:TP.epochs[1]}:null;
   html('#d-split',[cur>=.5?UR.h(TX.deposits.thisEpoch,{value:`<b>${v(cur)}</b>`}):'',
-    D.lock?UR.h(TX.deposits.locked,{contract:ext(D.lock,TX.deposits.lockedAria,esc(TX.deposits.lockContract))}):'',
-    tp?`${esc(UR.f(TX.deposits.toProviders,{...tp,value:v(TP.alpha)}))} ${ext(D.explorer+TP.transfer,UR.f(TX.deposits.transferAria,tp),esc(TX.deposits.transfer))} · ${ext(D.explorer+TP.payout,TX.deposits.payoutAria,esc(TX.deposits.payout))}`:'']
-    .filter(Boolean).map(x=>`<span>${x}</span>`).join(''))});
+    D.lock?UR.h(TX.deposits.locked,{contract:ext(D.lock,TX.deposits.lockedAria,esc(TX.deposits.lockContract))}):'']
+    .filter(Boolean).map(x=>`<span>${x}</span>`).join('')
+    // epochs 7 and 8: a footnote at the foot of the card, not a headline line
+    +(tp?`<span class="d-note">${esc(UR.f(TX.deposits.toProviders,{...tp,value:v(TP.alpha)}))} ${ext(D.explorer+TP.transfer,UR.f(TX.deposits.transferAria,tp),esc(TX.deposits.transfer))} · ${ext(D.explorer+TP.payout,TX.deposits.payoutAria,esc(TX.deposits.payout))}</span>`:''))});
 // reserve balance: its own period (7D / 30D / All); the reserve is daily and SN25 has no page-wide period
 {let RP=30;
   const rd=()=>{const r=UR.D.reserve,n=r.length,i0=r.findIndex(x=>x!=null),a=r[n-1],bi=RP?n-1-RP:-1,b=bi>=i0&&i0>=0?r[bi]:null;html('#r-d',a==null||i0<0?'':b!=null?`<b class="up">+${nf(Math.round(a-b))} α</b>${esc(UR.f(UR.pl(TX.reserve.inLastDays,RP),{count:RP}))}`:`<b class="up">+${nf(Math.round(a-r[i0]))} α</b>${esc(UR.f(TX.change.since,{date:fmtD(UR.dayT[i0])}))}`)};

@@ -2352,6 +2352,10 @@ export const claimNetworkName = async (
  * <=10k ids apply synchronously (empty response); more are scheduled as a
  * background task ({scheduled: true}). {already_in_progress: true} means a
  * bulk run for this network is still active — retry later. Max 1M ids.
+ * One call is one operation (idempotentPost): call it once per submit of the
+ * form, and a request whose answer is lost is sent again with the call's key,
+ * which the server answers as the first send was, reserving the hourly
+ * removal budget once. A user who submits again calls again, with a new key.
  * @param token - JWT authentication token
  * @param clientIds - client ids to deactivate
  */
@@ -2360,7 +2364,7 @@ export const removeClients = async (
   clientIds: string[]
 ): Promise<RemoveClientsResponse> => {
   try {
-    const response = await fetch(`${getApiBase()}/network/remove-clients`, {
+    const response = await idempotentPost("/network/remove-clients", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,

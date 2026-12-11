@@ -33,6 +33,7 @@ const ADDRESS = "person@example.test";
 const TOKEN = "synthetic-token";
 const CODE = "SYNTHETIC-BALANCE-CODE-0001";
 const PROXY = { description: "synthetic proxy", device_spec: "synthetic" };
+const CLIENT_ID = "00000000-0000-4000-8000-000000000001";
 
 /** api.ts compiled for node. `crypto` is what the module sees as crypto. */
 function loadApi({ fetch, stored = {}, crypto = globalThis.crypto }) {
@@ -120,6 +121,7 @@ const KEYED_CALLS = [
 		"/subscription/redeem-balance-code",
 		(api) => api.redeemTransferBalanceCode(CODE, TOKEN),
 	],
+	["/network/remove-clients", (api) => api.removeClients(TOKEN, [CLIENT_ID])],
 ];
 
 test("as shipped no POST carries a key: a browser refuses a header the api's CORS preflight does not allow", async () => {
@@ -131,7 +133,7 @@ test("as shipped no POST carries a key: a browser refuses a header the api's COR
 	for (const [, call] of KEYED_CALLS) await call(api);
 	assert.deepEqual(
 		requests.map((request) => request.key),
-		[null, null, null],
+		KEYED_CALLS.map(() => null),
 	);
 	// the request is the one the call built, as before keys
 	assert.equal(requests[2].init.headers.Authorization, `Bearer ${TOKEN}`);

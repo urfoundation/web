@@ -84,6 +84,306 @@ export function getApiBase(): string {
   return DEFAULT_API_BASE;
 }
 
+/*
+ * Idempotency keys
+ *
+ * The api runs a POST that carries an idempotency key, to a route that
+ * deduplicates, at most once for that key, and answers a repeat of the key
+ * with the first request's answer (the server's router/idempotency.go). So a
+ * retry after a lost answer gets that answer, instead of a second
+ * verification code, a second client, or a redeem refused as an unknown code.
+ *
+ * One key per operation, and the user's action decides where an operation
+ * starts: each call of sendVerificationCode, createAuthClient and
+ * redeemTransferBalanceCode is one operation (IdempotentOperation), and the
+ * manager calls each once per press of its button. A user who presses again
+ * starts a new operation, with a new key, even when the request is the same.
+ * Inside its operation, a request whose outcome is unknown (no answer, an
+ * answer that did not arrive whole, or the server's 409
+ * idempotency_in_progress) is sent again with the same key, until the
+ * operation's deadline. Any other answer ends the operation and goes to the
+ * caller, as before keys: a success, a final refusal, or an answer the server
+ * does not keep for the key (a refused credential, a rate limit, a server
+ * error). At the deadline, or on the server's 409
+ * idempotency_outcome_unknown, the operation has failed with its outcome
+ * unknown: the call reports that, and nothing is sent for it again. Two
+ * requests in flight never share a key. This mirrors connect's
+ * IdempotentOperation (api_idempotency.go). A server that does not deduplicate
+ * ignores the key.
+ */
+
+/** The header the key is sent in. The server also takes the IETF draft's
+ * Idempotency-Key; URnetwork's clients send this one until every server
+ * deduplicates. */
+export const IDEMPOTENCY_KEY_HEADER = "X-UR-Idempotency-Key";
+
+/** Tunables of the operations of this file's keyed POSTs. */
+export interface IdempotentOperationSettings {
+  /**
+   * Whether keyed POSTs carry a key. A browser sends the key's header only
+   * after the api's CORS preflight allows it (its Access-Control-Allow-Headers),
+   * and refuses the request otherwise, so this stays false until the api
+   * servers allow the header. False sends each keyed POST once, as before
+   * keys.
+   */
+  sendKeys: boolean;
+  /**
+   * How long an operation runs, its retries included, in milliseconds from
+   * its start: a fraction of the server's shortest record of an answer (10
+   * minutes on these routes), so no retry outlives the answer it asks for, as
+   * connect's operations. At its end the operation has failed. Non-positive
+   * ends it at its first outcome that is unknown.
+   */
+  timeoutMillis: number;
+  /**
+   * The first wait before a retry, in milliseconds, doubled per retry up to
+   * retryMaxIntervalMillis. A longer Retry-After from the server is waited
+   * instead. Non-positive makes no retry: the first outcome that is unknown
+   * fails the operation.
+   */
+  retryIntervalMillis: number;
+  /** The longest wait between retries, unless the server asks for longer. */
+  retryMaxIntervalMillis: number;
+}
+
+/** A new instance on every call. */
+export function defaultIdempotentOperationSettings(): IdempotentOperationSettings {
+  return {
+    sendKeys: false,
+    timeoutMillis: 60 * 1000,
+    // the server answers a copy in progress with Retry-After: 1
+    retryIntervalMillis: 1000,
+    retryMaxIntervalMillis: 10 * 1000,
+  };
+}
+
+/** What an answer means for its operation. */
+export type IdempotencyOutcome =
+  // a success or a final refusal (one the caller discards included): the
+  // key's answer, which ends the operation
+  | "answered"
+  // an answer the server does not keep for the key (a refused credential, a
+  // payment quote, a rate limit, a server error): the call returns it
+  | "notFinal"
+  // no answer yet (no status, or another copy in progress): retry with the key
+  | "unknown"
+  // the server cannot tell: a copy of the request ended without an answer
+  | "outcomeLost";
+
+/**
+ * The outcome of an answer with `status` (null for no answer) and, for a 409,
+ * the `code` of its JSON body, as the server keeps answers for a key: a status
+ * it keeps is an answer, and one it gives back for a retry is not final.
+ */
+export function idempotencyOutcomeOf(
+  status: number | null,
+  code: string | null,
+): IdempotencyOutcome {
+  if (status === null) return "unknown";
+  if (status === 409) {
+    switch (code) {
+      case "idempotency_in_progress":
+        return "unknown";
+      case "idempotency_answer_not_retained":
+        // it ran, and does not run again under the key
+        return "answered";
+      case "idempotency_outcome_unknown":
+        return "outcomeLost";
+    }
+    // the handler's own conflict
+    return "notFinal";
+  }
+  if (status < 200) return "notFinal";
+  if (status < 400) return "answered";
+  if ([401, 402, 403, 408, 412, 425, 429].includes(status)) return "notFinal";
+  if (status < 500) return "answered";
+  return "notFinal";
+}
+
+/** The message of a call whose operation failed with its outcome unknown. */
+export const IDEMPOTENT_OPERATION_FAILED_MESSAGE =
+  "The request may or may not have completed. Check before trying again.";
+
+/**
+ * The operation ended without a definitive answer: its deadline passed while
+ * the outcome was unknown, or the server answered that it cannot know it.
+ * The request may or may not have taken effect. The caller reports it as
+ * failed; a user who tries again starts a new operation.
+ */
+export class IdempotentOperationFailedError extends Error {
+  /** what the last request got: a thrown error, or the answer's status */
+  readonly lastOutcome: unknown;
+
+  constructor(lastOutcome: unknown) {
+    super(IDEMPOTENT_OPERATION_FAILED_MESSAGE);
+    this.name = "IdempotentOperationFailedError";
+    this.lastOutcome = lastOutcome;
+  }
+}
+
+/** The clock an operation reads its deadline from and waits on. */
+export interface IdempotentOperationClock {
+  /** monotonic milliseconds */
+  now: () => number;
+  sleep: (millis: number) => Promise<void>;
+}
+
+/** The real clock; tests replace its fields. */
+export const idempotentOperationClock: IdempotentOperationClock = {
+  now: () => performance.now(),
+  sleep: (millis) =>
+    new Promise<void>((resolve) => {
+      setTimeout(() => resolve(), millis);
+    }),
+};
+
+/** The `code` of a refusal's JSON body, null when it has none. */
+function idempotencyRefusalCode(body: string): string | null {
+  try {
+    const parsed: unknown = JSON.parse(body);
+    if (parsed !== null && typeof parsed === "object" && "code" in parsed) {
+      const code = (parsed as { code: unknown }).code;
+      return typeof code === "string" ? code : null;
+    }
+  } catch {
+    // not JSON: the handler's own answer
+  }
+  return null;
+}
+
+/** The wait an answer's Retry-After asks for, in milliseconds; 0 without one. */
+function retryAfterMillis(response: Response): number {
+  const seconds = Number(response.headers.get("Retry-After"));
+  return Number.isFinite(seconds) && 0 < seconds ? seconds * 1000 : 0;
+}
+
+/**
+ * One operation the user started, with a key of its own (see the comment
+ * above). It sends one request at a time.
+ */
+export class IdempotentOperation {
+  readonly key: string;
+  private readonly settings: IdempotentOperationSettings;
+  private readonly clock: IdempotentOperationClock;
+  /** the operation fails when the clock reaches this */
+  private readonly deadline: number;
+  private inFlight = false;
+  private ended = false;
+
+  constructor(
+    settings: IdempotentOperationSettings,
+    clock: IdempotentOperationClock = idempotentOperationClock,
+  ) {
+    this.settings = settings;
+    this.clock = clock;
+    this.key = crypto.randomUUID();
+    this.deadline = clock.now() + settings.timeoutMillis;
+  }
+
+  /**
+   * Sends the POST with the operation's key, and sends it again with the same
+   * key while its outcome is unknown, until the deadline. Resolves to the
+   * answer that ends the operation, its body unread; rejects with
+   * IdempotentOperationFailedError when the operation failed with its outcome
+   * unknown. No request outlives the deadline. A caller's abort (init.signal)
+   * ends the operation with the abort's error.
+   */
+  async post(url: string, init: RequestInit): Promise<Response> {
+    if (this.ended) throw new Error("the operation already ended");
+    if (this.inFlight) throw new Error("a request of the operation is in flight");
+    this.inFlight = true;
+    try {
+      let retryInterval = this.settings.retryIntervalMillis;
+      for (;;) {
+        const headers = new Headers(init.headers);
+        headers.set(IDEMPOTENCY_KEY_HEADER, this.key);
+        const attempt = new AbortController();
+        const abort = () => attempt.abort();
+        init.signal?.addEventListener("abort", abort);
+        if (init.signal?.aborted) attempt.abort();
+        const deadlineTimer =
+          0 < this.settings.timeoutMillis
+            ? setTimeout(abort, Math.max(0, this.deadline - this.clock.now()))
+            : undefined;
+        let response: Response | null = null;
+        let lastOutcome: unknown = null;
+        let code: string | null = null;
+        try {
+          response = await fetch(url, { ...init, headers, signal: attempt.signal });
+          // the body is part of the answer: one that does not arrive whole is
+          // no answer, and the clone leaves the body for the caller
+          const body = await response.clone().text();
+          if (response.status === 409) code = idempotencyRefusalCode(body);
+          lastOutcome = response.status;
+        } catch (error) {
+          if (init.signal?.aborted) throw error;
+          response = null;
+          lastOutcome = error;
+        } finally {
+          clearTimeout(deadlineTimer);
+          init.signal?.removeEventListener("abort", abort);
+        }
+        switch (idempotencyOutcomeOf(response === null ? null : response.status, code)) {
+          case "answered":
+          case "notFinal":
+            this.ended = true;
+            return response as Response;
+          case "outcomeLost":
+            this.ended = true;
+            throw new IdempotentOperationFailedError(lastOutcome);
+        }
+        // unknown: send again with the same key while the deadline allows
+        const wait = Math.max(retryInterval, response === null ? 0 : retryAfterMillis(response));
+        if (
+          retryInterval <= 0 ||
+          this.settings.timeoutMillis <= 0 ||
+          this.deadline <= this.clock.now() + wait
+        ) {
+          this.ended = true;
+          throw new IdempotentOperationFailedError(lastOutcome);
+        }
+        await this.clock.sleep(wait);
+        if (init.signal?.aborted) {
+          this.ended = true;
+          throw new Error("the request was aborted");
+        }
+        retryInterval = Math.min(
+          2 * retryInterval,
+          Math.max(retryInterval, this.settings.retryMaxIntervalMillis),
+        );
+      }
+    } finally {
+      this.inFlight = false;
+    }
+  }
+}
+
+/** The settings of this file's operations, read on every keyed POST. */
+export const idempotentOperationSettings = defaultIdempotentOperationSettings();
+
+/**
+ * One call is one operation: a POST to `route` on the api server (getApiBase),
+ * which deduplicates it by idempotency key, under a new operation's key
+ * (IdempotentOperation). A key goes only to the build's own api server
+ * (DEFAULT_API_BASE), never to a custom one, whose CORS preflight may not
+ * allow the key's header, and only while keys are sent; nor without
+ * crypto.randomUUID (a page that is not a secure context). Without a key the
+ * POST is sent once, as before keys.
+ */
+async function idempotentPost(route: string, init: RequestInit): Promise<Response> {
+  const base = getApiBase();
+  const url = `${base}${route}`;
+  if (
+    !idempotentOperationSettings.sendKeys ||
+    base !== DEFAULT_API_BASE ||
+    typeof crypto === "undefined" ||
+    typeof crypto.randomUUID !== "function"
+  ) {
+    return fetch(url, init);
+  }
+  return new IdempotentOperation(idempotentOperationSettings).post(url, init);
+}
+
 /**
  * Safely parse JSON response with fallback to text on error
  * Prevents application crashes from malformed JSON
@@ -1266,7 +1566,10 @@ export const fetchNetworkTransferBalanceCodes = async (
 };
 
 /**
- * Redeem transfer balance code to add data credit
+ * Redeem transfer balance code to add data credit. One call is one operation
+ * (idempotentPost): call it once per press, and a request whose answer is lost
+ * is sent again with the call's key, which the server answers with the redeem
+ * instead of an unknown code.
  * @param balanceCode - The 26-character transfer balance code to redeem
  * @param token - JWT authentication token
  * @returns RedeemTransferBalanceCodeResponse with error if failed
@@ -1276,7 +1579,7 @@ export const redeemTransferBalanceCode = async (
   token: string
 ): Promise<RedeemTransferBalanceCodeResponse> => {
   try {
-    const response = await fetch(`${getApiBase()}/subscription/redeem-balance-code`, {
+    const response = await idempotentPost("/subscription/redeem-balance-code", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -1358,7 +1661,10 @@ export const fetchSubscriptionBalance = async (
 };
 
 /**
- * Create an authenticated client with proxy configuration
+ * Create an authenticated client with proxy configuration. One call is one
+ * operation (idempotentPost): call it once per press, and a request whose
+ * answer is lost is sent again with the call's key, which mints no second
+ * client.
  * @param token - JWT authentication token
  * @param request - Auth client configuration
  * @returns AuthClientResponse with proxy credentials or error
@@ -1368,7 +1674,7 @@ export const createAuthClient = async (
   request: AuthClientRequest
 ): Promise<AuthClientResponse> => {
   try {
-    const response = await fetch(`${getApiBase()}/network/auth-client`, {
+    const response = await idempotentPost("/network/auth-client", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -1502,11 +1808,18 @@ export const checkNetworkName = async (
   }
 };
 
+/**
+ * Mails or texts a verification code. One call is one operation
+ * (idempotentPost): call it once per press, and a request whose answer is lost
+ * is sent again with the call's key, which sends no second code and does not
+ * void the first. A user who asks for the code again calls again, with a new
+ * key.
+ */
 export const sendVerificationCode = async (
   userAuth: string
 ): Promise<VerifySendResponse> => {
   try {
-    const response = await fetch(`${getApiBase()}/auth/verify-send`, {
+    const response = await idempotentPost("/auth/verify-send", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -2039,6 +2352,10 @@ export const claimNetworkName = async (
  * <=10k ids apply synchronously (empty response); more are scheduled as a
  * background task ({scheduled: true}). {already_in_progress: true} means a
  * bulk run for this network is still active — retry later. Max 1M ids.
+ * One call is one operation (idempotentPost): call it once per submit of the
+ * form, and a request whose answer is lost is sent again with the call's key,
+ * which the server answers as the first send was, reserving the hourly
+ * removal budget once. A user who submits again calls again, with a new key.
  * @param token - JWT authentication token
  * @param clientIds - client ids to deactivate
  */
@@ -2047,7 +2364,7 @@ export const removeClients = async (
   clientIds: string[]
 ): Promise<RemoveClientsResponse> => {
   try {
-    const response = await fetch(`${getApiBase()}/network/remove-clients`, {
+    const response = await idempotentPost("/network/remove-clients", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,

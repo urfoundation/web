@@ -1,5 +1,5 @@
 
-# How to run a miner
+# Run a miner
 
 > **If `provider setup` or `provider service install` set up your miner's background service, update it by hand once.** Since release 2026.10.22, these miners haven't updated themselves, on Linux, macOS or Windows. The miner's updater accepted versions written like `2026.10.27-1083160450`, but releases are stamped `2026.10.27+1083160450`, so every release took itself for a development build:
 >
@@ -36,7 +36,7 @@ This page gets you from nothing to a running miner. The rest of the miner guide 
 
 For the other roles, see [Run a validator](https://ur.xyz/docs/validator) and [Run a network operator](https://ur.xyz/docs/operator).
 
-## How does a UR miner get paid?
+## How miners get paid
 
 Most miners join an operator's **pool**. You don't need your own Bittensor registration: you sign in to the operator, your miner registers itself as a device, and the pool's rewards are paid to the Bittensor wallet you choose. Large fleets can instead claim their own miner UID; see [the head tier](https://ur.xyz/docs/miner/advanced#claim-your-own-miner-uid-head-tier).
 
@@ -53,7 +53,7 @@ your Bittensor coldkey (α, $UR)
 ## What you need
 
 - **A Linux, macOS or Windows computer that stays online.** A home PC, a server or a Raspberry Pi 2 or newer all work. On Windows the miner runs while you're signed in.
-- **One stable public internet address per miner.** To run more than one exit from a host, see [Several exits on one host](https://ur.xyz/docs/miner/advanced#several-exits-on-one-host).
+- **One stable public internet address per miner.** To run more than one exit from a host, see [Multiple exits per host](https://ur.xyz/docs/miner/advanced#several-exits-on-one-host).
 - **Open ports for the extender.** The miner also runs an extender, which earns a share of every contract it carries. It needs incoming TCP port 443; UDP ports 443 and 4053 are recommended, and UDP 53 is optional. On Linux it also needs permission to listen on port 443. See [Run an extender](https://ur.xyz/docs/miner/extender).
 - **An account with a network operator.** The miner uses the default operator, `bringyour.com`, unless you [choose another](https://ur.xyz/docs/miner/run#choose-an-operator). You'll get an **auth code** from your account to sign the miner in.
 - **A Bittensor wallet address (coldkey)** for your rewards. It's an ss58 address that starts with `5`. You can sign for it on another device; its secret never needs to be on the miner.
@@ -121,7 +121,7 @@ Copy the folder `~/.urnetwork` somewhere private. It holds this device's identit
 
 That's it. Rewards are counted per settlement epoch, about a week on mainnet, and are claimed after the epoch closes: see [Get paid](https://ur.xyz/docs/miner/rewards). If something didn't work, see [Troubleshooting](https://ur.xyz/docs/miner/troubleshooting).
 
-### Step by step instead of setup
+### Step by step
 
 `provider setup` runs these commands for you. To do it by hand:
 
@@ -134,6 +134,6 @@ provider service install          # in a second terminal, after Ctrl-C in the fi
 
 `provider wallet challenge` prints a message to sign; then run the `provider wallet set` command it prints, with your signature. [Get paid](https://ur.xyz/docs/miner/rewards#set-your-payout-wallet) explains it. `login`, `start` and `network` are the same commands as `auth`, `provide` and `choose_network`.
 
-## Where this guide comes from
+## Guide sources
 
 This guide follows the current [`sn/miner` implementation](https://github.com/urfoundation/sn/tree/main/miner) and its [`cli/miner` entry point](https://github.com/urfoundation/sn/tree/main/cli/miner). Many parts of it are refined in conversations [on our Discord](https://discord.gg/urnetwork), which is also the place to ask for help.

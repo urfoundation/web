@@ -314,7 +314,7 @@ allowed_hosts:
 
 ### 配置验证端点
 
-`/verify` 路由不需要单独的服务：它是 API 的一部分，位于同一主机上。它的密钥是公开的。它的统计数据和证明会列出提供者的客户端 ID、每一跳的确认时间以及其出口前缀的带密钥哈希，因此 API 只把它们返回给你自己的监控程序和已获准入的验证者：监控程序在 `X-UR-Operator-Secret` 中发送运营商密钥（`provider_egress.yml` 中的 `ingest_secret`，第 7 步），验证者则连同自己的 bearer 令牌一起发送 API 为其客户端签发的验证者速率类别令牌（`X-UR-Validator-Class`，来自 `POST /sn/validator-class`）；其他所有人都会收到 `401`。只有监控程序会获得原始转换（`originals=true`）；提出请求的验证者会收到 `403`。遍历路径和原始转换保留 30 天。
+`/verify` 路由不需要单独的服务：它是 API 的一部分，位于同一主机上。它的密钥是公开的。它的统计数据和证明会列出提供者的客户端 ID、每一跳的确认时间以及其出口前缀的带密钥哈希，因此 API 只把它们返回给你自己的监控程序和已获准入的验证者：监控程序在 `X-UR-Operator-Secret` 中发送运营商密钥（`provider_egress.yml` 中的 `ingest_secret`，第 7 步），验证者则连同自己的 bearer 令牌一起发送 API 为其客户端签发的验证者速率类别令牌（`X-UR-Validator-Class`，来自 `POST /sn/validator-class`）；其他所有人都会收到 `401`。只有监控程序会获得原始转换（`originals=true`）；提出请求的验证者会收到 `403`。遍历路径和原始转换保留 30 天。至于验证者自己的副本，现在情况不同：每个验证者用 `POST /sn/attempt-artifact` 上传自己走过的遍历路径，API 会在 `GET /sn/attempt-artifact` 按内容哈希把这些上传内容返回给任何人，验证者的链上证据会列出这个内容哈希；它们目前还不会被删除。
 
 | 路由 | 用途 |
 | --- | --- |

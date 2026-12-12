@@ -143,8 +143,11 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that epoch 8's root pays epochs 7 and 8,
-// with the compensation, that their claims open about December 6, and that
+// posted, the later first. So it shows that epoch 9's settlement root missed
+// its window, of December 11, then that a device bound in the epoch 8 window
+// kept its pool share until the validator release, of December 7, then that
+// epoch 8's root pays epochs 7 and 8, with the compensation, that their
+// claims open about December 6, and that
 // epoch 9's demand deposit is in, of December 5, with a table of each epoch's
 // demand deposit, funding and status, then
 // that epoch 7's root missed its window,
@@ -444,6 +447,17 @@ const NOTICES = [
             finalized: { kind: 'evm_tx', ref: '0x25bb1efd3a34620b4f28a422c5edcd9eecf1dcfab2fb3fa337b527f2f933f769' },
         },
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md' },
+    },
+    {
+        // the owner's text as written (2026-12-12, "Post it as written"): its first sentence is the title, the rest
+        // the paragraph. It has no full text in the sn repo, so it links its milestone
+        id: 'notice-epoch-9-root-missed',
+        date: 'December 11, 2026',
+        title: 'SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC.',
+        paragraphs: [
+            "Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything. The cause was an over-strict consistency check in our settlement builder, triggered by a routine fleet member rotation. The fix ships well before the epoch 10 window.",
+        ],
+        link: { label: 'See the milestone', href: '#epoch-9-root-missed' },
     },
 ];
 

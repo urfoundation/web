@@ -446,5 +446,10 @@ export default {
             detail: 'Ab dem Server-Release des Netzbetreibers vom 9. Dezember werden Clients nur noch moderne Provider angeboten: Provider mit einem aktuellen Build, der Post-Quanten-Verschlüsselung unterstützt, wie die Netzwerkprüfung bestätigt. Provider mit älteren Builds erhalten keinen neuen Verkehr, bis sie aktualisiert werden und die Prüfung bestehen; ihr Provider-Status zeigt bereits, dass sie nicht modern sind. Am 9. Dezember waren etwa 97 % der Provider, die Clients angeboten wurden, bereits modern.',
             sources: [],
         },
+        'epoch-9-root-missed': {
+            title: 'Root von Epoche 9 verpasst',
+            detail: 'Epoche 9 ist vollständig finanziert, und ihre Auszahlungen erfolgen mit dem Root von Epoche 10, etwa 7 Tage später als üblich. Es geht nichts verloren, und Miner müssen nichts tun.',
+            sources: [],
+        },
     },
 };

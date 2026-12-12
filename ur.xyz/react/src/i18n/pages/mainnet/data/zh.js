@@ -3,6 +3,13 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept zh <key> ...` from react/.
 export default {
     notices: {
+        'notice-epoch-9-root-missed': {
+            title: 'SN25 结算更新，12月11日：周期 9 的结算根未在其窗口内提交，该窗口已于 22:36 UTC 关闭。',
+            paragraphs: [
+                '周期 9 的资金已全部到位，其支付将随周期 10 的根进行，比平常晚约 7 天。没有任何损失，矿工无需做任何事。原因是我们的结算构建器中一项过于严格的一致性检查，由一次例行的设备群成员轮换触发。修复将远早于周期 10 的窗口发布。',
+            ],
+            link: '查看里程碑',
+        },
         'notice-epoch-8-late-binding-release': {
             title: '在周期 8 窗口内绑定的设备保留了其池份额，直到验证者版本在区块 9,617,575 上线。周期 8 的支付采用了这一规则。',
             paragraphs: [

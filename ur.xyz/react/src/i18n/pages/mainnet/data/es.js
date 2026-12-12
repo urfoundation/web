@@ -3,6 +3,13 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-epoch-9-root-missed': {
+            title: 'Actualización de la liquidación de SN25, 11 dic: la raíz de liquidación de la época 9 no se registró dentro de su ventana, que se cerró a las 22:36 UTC.',
+            paragraphs: [
+                'La época 9 está totalmente financiada, y sus pagos se harán con la raíz de la época 10, unos 7 días más tarde de lo habitual. No se pierde nada, y los mineros no necesitan hacer nada. La causa fue una comprobación de coherencia demasiado estricta en nuestro generador de liquidaciones, activada por una rotación rutinaria de miembros de la flota. La corrección se publicará mucho antes de la ventana de la época 10.',
+            ],
+            link: 'Ver el hito',
+        },
         'notice-epoch-8-late-binding-release': {
             title: 'Un dispositivo vinculado dentro de la ventana de la época 8 conservó su parte del pool hasta que la versión del validador entró en funcionamiento, en el bloque 9.617.575. El pago de la época 8 lo aplica.',
             paragraphs: [

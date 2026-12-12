@@ -3,7 +3,7 @@
 
 Facts checked 2026-11-18.
 
-This page compares mechanisms only: no earnings figures, projections or token prices for either network. Grass facts come from the [Grass terms](https://www.grass.io/terms-and-conditions) and [privacy policy](https://www.grass.io/privacy-policy). UR facts come from [How to run a miner](https://ur.xyz/docs/miner), [Get paid for mining](https://ur.xyz/docs/miner/rewards) and [Research methodology](https://ur.xyz/research/methodology). See also [all networks compared](https://ur.xyz/docs/compare). [Becoming a UR miner](https://ur.xyz/miners) walks through the UR side.
+This page compares mechanisms only: no earnings figures, projections or token prices for either network. Grass facts come from the [Grass terms](https://www.grass.io/terms-and-conditions) and [privacy policy](https://www.grass.io/privacy-policy). UR facts come from [Run a miner](https://ur.xyz/docs/miner), [Get paid for mining](https://ur.xyz/docs/miner/rewards) and [Research methodology](https://ur.xyz/research/methodology). See also [all networks compared](https://ur.xyz/docs/compare). [Becoming a UR miner](https://ur.xyz/miners) walks through the UR side.
 
 ## Side by side
 
@@ -30,7 +30,7 @@ Grass's terms say rewards depend on the uptime, quality, location and usage of t
 - **No command line or ports:** Grass's terms describe no server setup.
 - **A choice of asset:** rewards may include USDC as well as Grass tokens.
 
-## What you give up with UR
+## What you give up
 
 - A command-line setup, open ports and a signed Bittensor wallet statement.
 - Claims after each epoch closes, submitted with a relayer key that holds a little TAO for gas.

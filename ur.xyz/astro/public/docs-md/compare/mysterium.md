@@ -1,9 +1,9 @@
 
-# UR miner vs Mysterium node
+# UR miner vs Mysterium
 
 Facts checked 2026-11-18.
 
-This page compares mechanisms only: no earnings figures, projections or token prices for either network. Mysterium facts come from [mysterium.network](https://mysterium.network/), [MystNodes](https://mystnodes.com/), the [MystNodes terms](https://mystnodes.com/legal/terms-and-conditions) and the [node repository](https://github.com/mysteriumnetwork/node). UR facts come from [How to run a miner](https://ur.xyz/docs/miner), [Get paid for mining](https://ur.xyz/docs/miner/rewards) and [Research methodology](https://ur.xyz/research/methodology). See also [all networks compared](https://ur.xyz/docs/compare). For the UR side on one page, see [how to mine on UR](https://ur.xyz/miners).
+This page compares mechanisms only: no earnings figures, projections or token prices for either network. Mysterium facts come from [mysterium.network](https://mysterium.network/), [MystNodes](https://mystnodes.com/), the [MystNodes terms](https://mystnodes.com/legal/terms-and-conditions) and the [node repository](https://github.com/mysteriumnetwork/node). UR facts come from [Run a miner](https://ur.xyz/docs/miner), [Get paid for mining](https://ur.xyz/docs/miner/rewards) and [Research methodology](https://ur.xyz/research/methodology). See also [all networks compared](https://ur.xyz/docs/compare). For the UR side on one page, see [how to mine on UR](https://ur.xyz/miners).
 
 ## Side by side
 
@@ -31,7 +31,7 @@ MystNodes says rewards follow how much bandwidth a node shares, how consistently
 - **A stated license:** the node repository is GPL-3.0.
 - **A written position on liability:** its terms address exit-node liability directly.
 
-## What you give up with UR
+## What you give up
 
 - A command-line setup, open ports and a signed Bittensor wallet statement.
 - Claims after each epoch closes, submitted with a relayer key that holds a little TAO for gas.

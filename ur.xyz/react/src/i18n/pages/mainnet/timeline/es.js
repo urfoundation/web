@@ -446,5 +446,10 @@ export default {
             detail: 'Desde la versión del servidor del operador de red del 9 de diciembre, a los clientes solo se les ofrecen proveedores modernos: proveedores con una compilación actual que admite cifrado poscuántico, según confirma la comprobación de red. Los proveedores con compilaciones antiguas no reciben tráfico nuevo hasta que se actualicen y superen la comprobación; su estado de proveedor ya indica que no son modernos. El 9 de diciembre, alrededor del 97 % de los proveedores ofrecidos a los clientes ya eran modernos.',
             sources: [],
         },
+        'epoch-9-root-missed': {
+            title: 'Raíz de la época 9 sin registrar',
+            detail: 'La época 9 está totalmente financiada, y sus pagos se harán con la raíz de la época 10, unos 7 días más tarde de lo habitual. No se pierde nada, y los mineros no necesitan hacer nada.',
+            sources: [],
+        },
     },
 };

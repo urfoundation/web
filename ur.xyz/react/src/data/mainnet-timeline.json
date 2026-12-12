@@ -647,6 +647,14 @@
       "title": "Modern provider gate",
       "detail": "From the network operator's server release of December 9, clients are offered only modern providers: providers on a current build that supports post-quantum encryption, as the network check confirms. Providers on older builds get no new traffic until they update and pass the check; their provider status already says they are not modern. On December 9, about 97% of the providers offered to clients were already modern.",
       "sources": []
+    },
+    {
+      "id": "epoch-9-root-missed",
+      "date": "2026-12-11T22:36Z",
+      "status": "done",
+      "title": "Epoch 9 root missed",
+      "detail": "Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything.",
+      "sources": []
     }
   ]
 }

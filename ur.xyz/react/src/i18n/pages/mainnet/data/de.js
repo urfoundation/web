@@ -3,6 +3,13 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept de <key> ...` from react/.
 export default {
     notices: {
+        'notice-epoch-9-root-missed': {
+            title: 'SN25-Settlement-Update, 11. Dezember: Der Settlement-Root von Epoche 9 wurde nicht innerhalb seines Fensters festgeschrieben, das um 22:36 UTC endete.',
+            paragraphs: [
+                'Epoche 9 ist vollständig finanziert, und ihre Auszahlungen erfolgen mit dem Root von Epoche 10, etwa 7 Tage später als üblich. Es geht nichts verloren, und Miner müssen nichts tun. Ursache war eine übermäßig strenge Konsistenzprüfung in unserem Settlement-Builder, ausgelöst durch eine routinemäßige Rotation von Flottenmitgliedern. Die Korrektur erscheint lange vor dem Fenster von Epoche 10.',
+            ],
+            link: 'Zum Meilenstein',
+        },
         'notice-epoch-8-late-binding-release': {
             title: 'Ein im Zeitfenster von Epoche 8 gebundenes Gerät behielt seinen Pool-Anteil, bis das Release des Validators in Block 9.617.575 live ging. Die Auszahlung von Epoche 8 wendet das an.',
             paragraphs: [

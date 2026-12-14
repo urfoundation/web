@@ -41,6 +41,7 @@ const CLAUSE_SEPARATOR = ', ';
 // The words each version fixes after its operator and first epoch: the owner's
 // decisions, which a line states in full. Versions 2 and 3, capture the flag, state
 // its CTF pool and carry contract between them, and version 3 ends with its award cap.
+// Version 4, the egress hash scheme, states nothing but its words.
 const EXTENDER_CLAUSES = [
     'intra-platform and intra-network extenders',
     'units egress prefix',
@@ -68,6 +69,25 @@ const AWARD_CAP_PREFIX = 'award cap ';
 const AWARD_CAP_SUFFIX = ' alpha';
 const NO_AWARD_CAP = 'no award cap';
 const MAX_AWARD_CAP_ALPHA = 1000000000n;
+// Version 4: from its first epoch the operator keys each settlement epoch's egress
+// prefix hashes with 32 random bytes of that epoch's own, deleted a day after the
+// epoch, and the policy's egress_hash_key_id names this scheme rather than one key
+// (sn WHITEPAPER.md §8.4, amendment.EgressHashScheme).
+const EGRESS_HASH_CLAUSES = [
+    'egress hash scheme mainnet-epoch-v1',
+    'one random key per settlement epoch',
+    'units egress prefix',
+    'key deleted one day after its epoch',
+];
+// The line formats readers read, each with the kind it amends: an entry stays in
+// force until a later entry of its kind for its operator takes effect. Versions 2
+// and 3 are one kind, so a version 3 entry replaces a version 2 entry.
+const KINDS = new Map([
+    ['1', 'extender pool'],
+    ['2', 'capture the flag'],
+    ['3', 'capture the flag'],
+    ['4', 'egress hash scheme'],
+]);
 
 const WHOLE = /^(0|[1-9][0-9]*)$/;
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
@@ -194,10 +214,15 @@ function readLine(line) {
     const colon = rest.indexOf(': ');
     if (colon === -1) throw new Refusal(`a line starts ${start}`);
     const versionText = rest.slice(0, colon);
-    if (versionText !== '1' && versionText !== '2' && versionText !== '3') throw new Refusal(`version ${versionText} is not a line format readers read`);
+    if (!KINDS.has(versionText)) throw new Refusal(`version ${versionText} is not a line format readers read`);
     const version = Number(versionText);
     const clauses = rest.slice(colon + 2).split(CLAUSE_SEPARATOR);
-    const count = version === 1 ? 4 + EXTENDER_CLAUSES.length : version === 2 ? 7 + CTF_CLAUSES.length : 7 + CTF_MIXED_CLAUSES.length + 1;
+    const count = {
+        1: 4 + EXTENDER_CLAUSES.length,
+        2: 7 + CTF_CLAUSES.length,
+        3: 7 + CTF_MIXED_CLAUSES.length + 1,
+        4: 4 + EGRESS_HASH_CLAUSES.length,
+    }[version];
     if (clauses.length !== count) throw new Refusal(`a v${version} line has ${count} clauses after its version, separated by "${CLAUSE_SEPARATOR}", and this one has ${clauses.length}`);
     const value = (index, words) => {
         if (!clauses[index].startsWith(words)) throw new Refusal(`clause ${index + 1} of a v${version} line is "${clauses[index]}", and it is "${words}" and its value`);
@@ -214,8 +239,7 @@ function readLine(line) {
     };
     const terms = {
         version,
-        // Versions 2 and 3 are one kind: a later entry of either replaces an earlier one.
-        kind: version === 1 ? 'extender pool' : 'capture the flag',
+        kind: KINDS.get(versionText),
         chain: whole(0, 'chain ', 1n, MAX_UINT64),
         sn: whole(1, 'sn ', 1n, 2n ** 16n - 1n),
         no: whole(2, 'no ', 1n, CTF_POOL_BASE - 1n),
@@ -224,6 +248,8 @@ function readLine(line) {
     const want = [`chain ${terms.chain}`, `sn ${terms.sn}`, `no ${terms.no}`, `from epoch ${terms.from}`];
     if (version === 1) {
         want.push(...EXTENDER_CLAUSES);
+    } else if (version === 4) {
+        want.push(...EGRESS_HASH_CLAUSES);
     } else {
         const carry = value(6, 'carry ');
         if (!ADDRESS.test(carry)) throw new Refusal(`clause 7, "${clauses[6]}": the carry contract is 0x and 40 hex digits`);

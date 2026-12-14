@@ -1,21 +1,20 @@
 sn: 25
 # the alpha must be deposited as demand deposits per block (7 days)
 #
-# From epoch 11, an operator deposits 0.010437 alpha per GiB and 0.005218 alpha per
-# active user of the epoch before, signed below, the same price as from epochs 7 and 9.
-# Epochs 8 and 10 alone are at zero price, each signed below as a bridge: with no usage
-# statement for epoch 7, epoch 8's deposit could not be priced, and with none for epoch
-# 9, whose root missed its commit window, epoch 10's could not. When the price was set it
-# was $0.01 per GiB and $0.005 per user, at $0.958 per alpha. Every tier pays the same
-# (an operator pays the best tier whose staked-alpha threshold it meets; the 0 tier
-# applies to everyone).
+# From epoch 10, an operator deposits nothing: epoch 10 is at zero price, signed below as a
+# bridge, because with no usage statement for epoch 9, whose root missed its commit window,
+# epoch 10's deposit could not be priced (epoch 8 was the same bridge after epoch 7). Before
+# that, from epochs 7 and 9, an operator deposited 0.010437 alpha per GiB and 0.005218 alpha
+# per active user of the epoch before, signed below. When the price was set it was $0.01 per
+# GiB and $0.005 per user, at $0.958 per alpha. Every tier pays the same (an operator pays
+# the best tier whose staked-alpha threshold it meets; the 0 tier applies to everyone).
 tiered_per_block_demand_deposits:
   0:
-    alpha_per_gib: 0.010437
-    alpha_per_user: 0.005218
+    alpha_per_gib: 0
+    alpha_per_user: 0
   1000:
-    alpha_per_gib: 0.010437
-    alpha_per_user: 0.005218
+    alpha_per_gib: 0
+    alpha_per_user: 0
 signed_schedule:
   7:
     epoch_cap_alpha: 3000
@@ -57,13 +56,3 @@ signed_schedule:
       1000:
         alpha_per_gib: 0
         alpha_per_user: 0
-  11:
-    epoch_cap_alpha: 3000
-    signature: "0xb898178a0952daabb46689a20382bebacba29d1441d7df3a4ee2043478a2ef790d2341d6032e61a28c9e0ce7317ae6f528aab981dd2363a146012c70336fa58b1b"
-    tiers:
-      0:
-        alpha_per_gib: 0.010437
-        alpha_per_user: 0.005218
-      1000:
-        alpha_per_gib: 0.010437
-        alpha_per_user: 0.005218

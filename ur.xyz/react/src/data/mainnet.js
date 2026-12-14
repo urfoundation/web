@@ -143,7 +143,9 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that epoch 9's settlement root missed
+// posted, the later first. So it shows that epoch 9's missed root left the
+// provider pool without weight in epoch 10, which is at zero price as a bridge
+// and made up, of December 14, then that epoch 9's settlement root missed
 // its window, of December 11, then that a device bound in the epoch 8 window
 // kept its pool share until the validator release, of December 7, then that
 // epoch 8's root pays epochs 7 and 8, with the compensation, that their
@@ -458,6 +460,24 @@ const NOTICES = [
             "Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything. The cause was an over-strict consistency check in our settlement builder, triggered by a routine fleet member rotation. The fix ships well before the epoch 10 window.",
         ],
         link: { label: 'See the milestone', href: '#epoch-9-root-missed' },
+    },
+    {
+        // what epoch 9's missed root did to epoch 10 (no usage statement, so no price, so no pool weight from epoch
+        // 10's first block, 9,700,828 at 18:35:48 UTC), the signed bridge (sn price.yml, entries 10 and 11), the
+        // make-up for epoch 10 as for epochs 7 and 8, and what changes. It has no full text in the sn repo, so it
+        // links its milestone
+        id: 'notice-epoch-10-zero-price',
+        date: 'December 14, 2026',
+        title: "SN25 settlement update, Dec 14: epoch 9's missed root left the provider pool without weight in epoch 10. Epoch 10 is now at zero price as a bridge, and the loss will be made up.",
+        paragraphs: [
+            "Each epoch's demand deposit is priced from the previous epoch's usage statement, and epoch 9 has none, because its root missed its window (the notice of December 11). So epoch 10's deposit could not be priced, and under the published rule validators gave the provider pool no weight from the start of epoch 10, at block 9,700,828 on December 11 at 18:35 UTC. Our deposit step kept retrying without raising an alert, so we found this only on December 14. The fault is ours.",
+            "We have fixed the cause of the missed root, an over-strict check in our settlement builder that a revoked fleet binding tripped, and the fix is live. A missed root cannot be committed late, but epoch 9's funding is safe: it is in the settlement v2 vault, and epoch 10's root, due on December 18 between about 18:37 and 22:37 UTC, pays epochs 9 and 10 together.",
+            "The bridge: on December 14 the subnet owner signed a zero-price entry for epoch 10 with the MainnetSigner key, 0x16C372dbBb24cd8473345ab13971E40814C8658F, and it went live at ur.xyz/price.yml at 21:55 UTC. Validators read the sheet again within about 5 minutes, and the pool's weight returns once their new weights land on chain, about 1 to 2.5 hours after the entry went live, for the rest of epoch 10. Epoch 8 had the same bridge. Epoch 11's price, epoch 9's rates capped at 3,000 α, is published once epoch 10's root is committed on December 18, so epoch 11 starts at zero price until then.",
+            "As for epochs 7 and 8, the network operator compensates providers for epoch 10 from its own funds, in alpha: an amount equal to the missed demand deposit, 3,000 α (the cap), and an amount equal to the provider pool's estimated emission share while it had no weight, from the start of epoch 10 until its weight returned. Epoch 8's lost share, 717.29 α, which the notice of December 1 promised, is also still owed. We plan to include both in epoch 10's settlement on December 18, and will post the exact amounts here.",
+            "Epoch 11 starts about December 18 at 18:37 UTC. Once its price is published, the network operator's demand deposit for it is made from alpha it already holds. Miners don't need to do anything.",
+            'Before epoch 11 starts, we are adding alerts for every epoch step that is late, fails or is missed, and for an epoch with nothing recorded 30 minutes after it starts. The deposit step will also record and alert when it cannot run, instead of retrying silently.',
+        ],
+        link: { label: 'See the milestone', href: '#epoch-10-zero-price' },
     },
 ];
 

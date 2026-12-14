@@ -19,5 +19,7 @@ export const urChart = {
 	tooltipBody: '#b7b7b7',
 	tooltipBorder: '#282828',
 	pointBorder: '#101010',
+	/** the band behind a gap the chart does not draw: the hairline, white at 12% */
+	band: 'rgba(255, 255, 255, 0.12)',
 	fontFamily: "'PpNeueMontrealRegular', system-ui, -apple-system, sans-serif",
 } as const;

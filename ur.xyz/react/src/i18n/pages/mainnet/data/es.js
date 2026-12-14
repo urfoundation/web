@@ -3,6 +3,18 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-epoch-10-zero-price': {
+            title: 'Actualización de la liquidación de SN25, 14 dic: la raíz perdida de la época 9 dejó al pool de proveedores sin peso en la época 10. La época 10 tiene ahora precio cero como puente, y la pérdida se compensará.',
+            paragraphs: [
+                'El depósito de demanda de cada época se calcula a partir de la declaración de uso de la época anterior, y la época 9 no tiene ninguna, porque su raíz no se registró dentro de su ventana (el aviso del 11 de diciembre). Por eso no se pudo calcular el depósito de la época 10, y según la regla publicada los validadores no dieron peso al pool de proveedores desde el inicio de la época 10, en el bloque 9.700.828, el 11 de diciembre a las 18:35 UTC. Nuestro paso de depósito siguió reintentando sin lanzar ninguna alerta, así que no lo detectamos hasta el 14 de diciembre. El fallo es nuestro.',
+                'Hemos corregido la causa de la raíz perdida, una comprobación demasiado estricta en nuestro generador de liquidaciones que activó una vinculación de flota revocada, y la corrección ya está en funcionamiento. Una raíz perdida no puede registrarse tarde, pero la financiación de la época 9 está a salvo: está en la bóveda de la liquidación v2, y la raíz de la época 10, prevista para el 18 de diciembre entre las 18:37 y las 22:37 UTC aproximadamente, paga juntas las épocas 9 y 10.',
+                'El puente: el 14 de diciembre, el propietario de la subred firmó con la clave MainnetSigner, 0x16C372dbBb24cd8473345ab13971E40814C8658F, una entrada con precio cero para la época 10, que entró en vigor en ur.xyz/price.yml a las 21:55 UTC. Los validadores vuelven a leer la hoja en unos 5 minutos, y el peso del pool vuelve cuando sus nuevos pesos llegan a la cadena, entre 1 y 2,5 horas después de que la entrada entrara en vigor, durante el resto de la época 10. La época 8 tuvo el mismo puente. El precio de la época 11, las tasas de la época 9 con un tope de 3000 α, se publica cuando se registre la raíz de la época 10 el 18 de diciembre, así que la época 11 empieza con precio cero hasta entonces.',
+                'Al igual que con las épocas 7 y 8, el operador de red compensa a los proveedores por la época 10 con fondos propios, en alfa: un importe igual al depósito de demanda que faltó, 3000 α (el tope), y un importe igual a la parte estimada de la emisión que le correspondía al pool de proveedores mientras no tuvo peso, desde el inicio de la época 10 hasta que volvió su peso. También sigue pendiente la parte perdida de la época 8, 717,29 α, que prometió el aviso del 1 de diciembre. Prevemos incluir ambas en la liquidación de la época 10 el 18 de diciembre, y publicaremos aquí los importes exactos.',
+                'La época 11 empieza hacia el 18 de diciembre a las 18:37 UTC. En cuanto se publique su precio, el depósito de demanda del operador de red para ella se hará con alfa que ya tiene. Los mineros no necesitan hacer nada.',
+                'Antes de que empiece la época 11, añadimos alertas para cada paso de una época que se retrase, falle o no se realice, y para una época sin nada registrado 30 minutos después de empezar. El paso de depósito también registrará el fallo y avisará cuando no pueda ejecutarse, en lugar de reintentar en silencio.',
+            ],
+            link: 'Ver el hito',
+        },
         'notice-epoch-9-root-missed': {
             title: 'Actualización de la liquidación de SN25, 11 dic: la raíz de liquidación de la época 9 no se registró dentro de su ventana, que se cerró a las 22:36 UTC.',
             paragraphs: [

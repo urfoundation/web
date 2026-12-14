@@ -568,8 +568,9 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
     assert.doesNotMatch(pool.detail, /bytes that no provider carries/);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === pool.id)).id, 'after-epoch-8');
     // listed after epoch 8's close, and before epoch 8's root, epoch 9's demand deposit, the claims of epochs 7 and 8,
-    // the modern provider gate of December 9 and epoch 9's missed root of December 11
-    assert.deepEqual(events.slice(-6).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed']);
+    // the modern provider gate of December 9, epoch 9's missed root of December 11 and epoch 10's zero price of
+    // December 14
+    assert.deepEqual(events.slice(-7).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price']);
     // the signed entry is published in amendments.yml, at ur.xyz beside the price sheet and in the sn repo; epoch 9's
     // first block exists, and its source links it
     assert.deepEqual(pool.sources.map((s) => [s.label, s.ref]), [
@@ -910,7 +911,8 @@ test('extenders reached only over WebRTC: a milestone and a notice as the next s
 });
 
 test('the notices at the top run newest first, by the day each was posted', () => {
-    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): epoch 9's missed settlement root, of
+    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): epoch 10 without pool weight, at zero
+    // price as a bridge and made up, of December 14, then epoch 9's missed settlement root, of
     // December 11, then the epoch 8 late-binding window's validator release and a window device's pool share, of
     // December 7, then the demand deposits and payouts of epochs
     // 7 to 9, of December 5, then epoch 7's missed root and epoch 8 at
@@ -923,6 +925,7 @@ test('the notices at the top run newest first, by the day each was posted', () =
     // other way round, so this order is the sort's. The notice of November 19, that a proxy slot showed no unit,
     // came off the top when it was withdrawn on November 21; its milestone keeps the record
     assert.deepEqual(mainnetNotices.map((n) => [n.id, n.date]), [
+        ['notice-epoch-10-zero-price', 'December 14, 2026'],
         ['notice-epoch-9-root-missed', 'December 11, 2026'],
         ['notice-epoch-8-late-binding-release', 'December 7, 2026'],
         ['notice-epochs-7-9-payouts', 'December 5, 2026'],
@@ -1196,9 +1199,9 @@ test('proxy slots count like any other provider again: a milestone and a notice,
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-proxy-slots-count-again');
     assert.ok(notice, 'the notice is listed');
-    // posted the day of the milestone, below the notices of December 11, December 7, December 5, December 1 and November
-    // 27, and the full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[5], notice);
+    // posted the day of the milestone, below the notices of December 14, December 11, December 7, December 5, December 1
+    // and November 27, and the full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[6], notice);
     assert.equal(notice.date, 'November 21, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 21));
     assert.equal(notice.title, 'Proxy slots count like any other provider again.');
@@ -1284,9 +1287,9 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding');
     assert.ok(notice, 'the notice is listed');
-    // below the notices of December 11, December 7, December 5 and December 1: posted the day the window opened, and the
-    // full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[4], notice);
+    // below the notices of December 14, December 11, December 7, December 5 and December 1: posted the day the window
+    // opened, and the full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[5], notice);
     assert.equal(notice.date, 'November 27, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 27));
     assert.equal(notice.title, 'Top 200 bindings that land by November 29 count for epoch 8.');
@@ -1341,9 +1344,9 @@ test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridg
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-7-root-epoch-8-zero-price');
     assert.ok(notice, 'the notice is listed');
-    // under the notices of December 11, of December 7 and of December 5 on the payouts of epochs 7 to 9, dated the day it
-    // was posted; its full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[3], notice);
+    // under the notices of December 14, of December 11, of December 7 and of December 5 on the payouts of epochs 7 to 9,
+    // dated the day it was posted; its full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[4], notice);
     assert.equal(notice.date, 'December 1, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 1));
     assert.equal(notice.title, "Epoch 7's root missed its window. It is paid with epoch 8's root, and epoch 8 is at zero price as a bridge.");
@@ -1528,10 +1531,10 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     for (const source of [transfer, escrow, executed, close7]) assert.match(source.ref, REF_FORMATS.evm_tx);
     for (const ref of [ROOT.ref, DEPOSIT9.ref]) assert.match(ref, REF_FORMATS.evm_tx);
 
-    // under the notices of December 11 and December 7, dated the day it was posted; its full text in the sn repo is named
-    // by that day
+    // under the notices of December 14, December 11 and December 7, dated the day it was posted; its full text in the sn
+    // repo is named by that day
     const notice = mainnetNotices.find((n) => n.id === 'notice-epochs-7-9-payouts');
-    assert.equal(mainnetNotices[2], notice);
+    assert.equal(mainnetNotices[3], notice);
     assert.equal(notice.date, 'December 5, 2026');
     assert.equal(notice.link.href, 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md');
     assert.equal(notice.title, "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.");
@@ -1656,10 +1659,11 @@ test('the notice of December 7: the epoch 8 late-binding window\'s validator rel
     assert.equal(events.find((e) => e.id === 'epoch-8-root').sources[0].ref, ROOT.ref);
     assert.equal(events.find((e) => e.id === 'epoch-8-claims').sources[0].ref, FINALIZED.ref);
 
-    // under the notice of December 11, dated the day it was posted; its full text in the sn repo is named by that day
+    // under the notices of December 14 and December 11, dated the day it was posted; its full text in the sn repo is named
+    // by that day
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md';
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding-release');
-    assert.equal(mainnetNotices[1], notice);
+    assert.equal(mainnetNotices[2], notice);
     assert.equal(notice.date, 'December 7, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 7));
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
@@ -1733,8 +1737,8 @@ test('the notice of December 11: epoch 9\'s settlement root missed its window, a
     const TEXT = "SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC. Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything. The cause was an over-strict consistency check in our settlement builder, triggered by a routine fleet member rotation. The fix ships well before the epoch 10 window.";
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-9-root-missed');
     assert.ok(notice, 'the notice is listed');
-    // the newest notice, at the top, dated the day it was posted
-    assert.equal(mainnetNotices[0], notice);
+    // under the notice of December 14, dated the day it was posted
+    assert.equal(mainnetNotices[1], notice);
     assert.equal(notice.date, 'December 11, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 11));
     assert.equal(notice.title, 'SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC.');
@@ -1765,5 +1769,116 @@ test('the notice of December 11: epoch 9\'s settlement root missed its window, a
     // in date order: after the modern provider gate of December 9, in the group after epoch 8, the last epoch the page lists
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf(milestone.id), ids.indexOf('modern-provider-gate') + 1);
+    assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('epoch-10-zero-price'));
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${epoch8.number}`);
+});
+
+test('the notice of December 14: epoch 9\'s missed root left the provider pool without weight in epoch 10, which is at zero price as a bridge, and epoch 10 is made up', () => {
+    // read on chain (Bittensor EVM, chain 964; an archive node, 2026-12-14): block 9,700,828, epoch 9's last and epoch
+    // 10's first, carries 18:35:48 UTC on December 11. Epoch 9's root missed its window, so epoch 9 has no usage
+    // statement, epoch 10's deposit could not be priced, and validators gave the pool no weight from that block. The
+    // subnet owner signed a zero-price entry for epoch 10 with the MainnetSigner key (sn demand/pricesheet/pricesheet.go)
+    // on December 14, and it went live at ur.xyz/price.yml at LIVE; epoch 11's signed entry, epoch 9's rates, is held
+    // until epoch 10's root commits on December 18 (owner 2026-12-14, "Only epoch 10 now"; sn 49e88801), so the sheet
+    // ends at entry 10 and epoch 11 starts at zero price. Epoch 10's root, cumulative (sn VERSION2-FINAL.md §6.4), pays
+    // epochs 9 and 10. The make-up gives the missed deposit's cap and epoch 8's still-owed lost share, capture(6) less
+    // capture(8), 717,290,634,264 rao (vault2 fundedThrough); the exact amounts are posted when they are fixed (owner
+    // 2026-12-14, "Publish with these edits")
+    const START10 = { block: 9_700_828, at: '2026-12-11T18:35:48Z' };
+    // when ur.xyz began serving the sheet through epoch 10 (sha256 a06045602334…): the site's main block rolled at
+    // 21:55:00 UTC and the operator's deposit step read epoch 10's zero price at 21:55:33 UTC
+    const LIVE = '2026-12-14T21:55Z';
+    const SIGNER = '0x16C372dbBb24cd8473345ab13971E40814C8658F';
+    const epoch8 = mainnetEpochs.at(-1);
+    assert.equal(epoch8.number, 8);
+    assert.equal(START10.block, epoch8.end.block + 50_400);
+    const shown = (date) => whenText(parseWhen(date), { approxStart: false });
+    const hhmm = (date) => shown(date).split(' · ')[1];
+
+    const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-10-zero-price');
+    assert.ok(notice, 'the notice is listed');
+    // the newest notice, at the top, dated the day it was posted
+    assert.equal(mainnetNotices[0], notice);
+    assert.equal(notice.date, 'December 14, 2026');
+    assert.equal(noticeDay(notice), Date.UTC(2026, 11, 14));
+    assert.equal(notice.title, "SN25 settlement update, Dec 14: epoch 9's missed root left the provider pool without weight in epoch 10. Epoch 10 is now at zero price as a bridge, and the loss will be made up.");
+    assert.equal(notice.links, undefined);
+    assert.equal(notice.table, undefined);
+    // it has no full text in the sn repo, so it links its milestone on this page
+    assert.deepEqual(notice.link, { label: 'See the milestone', href: '#epoch-10-zero-price' });
+    assert.equal(notice.paragraphs.length, 6);
+    const [what, cause, bridge, makeUp, epoch11, changes] = notice.paragraphs;
+    // what happened, from epoch 10's first block, and that no alert told us
+    assert.match(what, /^Each epoch's demand deposit is priced from the previous epoch's usage statement, and epoch 9 has none, /);
+    assert.ok(what.includes(`no weight from the start of epoch 10, at block 9,700,828 on December 11 at ${hhmm(START10.at)}.`));
+    assert.match(what, / we found this only on December 14\. The fault is ours\.$/);
+    // the cause as the notice of December 11 gave it, fixed; nothing lost, and epoch 10's root pays both epochs
+    assert.match(cause, /an over-strict check in our settlement builder that a revoked fleet binding tripped, and the fix is live\./);
+    assert.match(mainnetNotices.find((n) => n.id === 'notice-epoch-9-root-missed').paragraphs[0], /an over-strict consistency check in our settlement builder/);
+    assert.match(cause, / epoch 10's root, due on December 18 between about 18:37 and 22:37 UTC, pays epochs 9 and 10 together\.$/);
+    // epoch 10 ends 50,400 blocks after it starts, about 7 days, and its root window is the next 1,200 blocks
+    assert.equal(new Date(Date.parse(START10.at) + 50_400 * SECONDS_PER_BLOCK * 1000).toISOString().slice(0, 10), '2026-12-18');
+    // the bridge: the signer and epoch 10's entry, live when the milestone says, the weight back as for epoch 8, and
+    // epoch 11's price held until epoch 10's root commits
+    assert.ok(bridge.startsWith(`The bridge: on December 14 the subnet owner signed a zero-price entry for epoch 10 with the MainnetSigner key, ${SIGNER}, and it went live at ur.xyz/price.yml at ${hhmm(LIVE)}. `));
+    assert.match(bridge, / about 1 to 2\.5 hours after the entry went live, for the rest of epoch 10\. Epoch 8 had the same bridge\. /);
+    assert.match(bridge, / Epoch 11's price, epoch 9's rates capped at 3,000 α, is published once epoch 10's root is committed on December 18, so epoch 11 starts at zero price until then\.$/);
+    assert.match(events.find((e) => e.id === 'epoch-8-zero-price').detail, / about 1 to 2\.5 hours after the entry goes live\./);
+    // the price sheet the site publishes ends at epoch 10's entry, at zero and capped, with no entry for epoch 11, and
+    // every copy the site serves is that sheet byte for byte
+    const sheet = fs.readFileSync(path.join(__dirname, '../../price/price.yml'), 'utf8');
+    const entry = (epoch) => {
+        const match = new RegExp(`\\n  ${epoch}:\\n((?:    .*\\n|      .*\\n|        .*\\n)+)`).exec(sheet);
+        return match ? match[1] : null;
+    };
+    assert.ok(entry(9) && entry(10), 'price.yml has entries 9 and 10');
+    assert.match(entry(10), /epoch_cap_alpha: 3000\n/);
+    assert.equal([...entry(10).matchAll(/alpha_per_(?:gib|user): (\S+)/g)].map((m) => m[1]).join(' '), '0 0 0 0');
+    assert.equal(entry(11), null, 'no entry for epoch 11 until epoch 10\'s root commits');
+    assert.deepEqual([...sheet.matchAll(/^  (\d+):$/gm)].map((m) => Number(m[1])).filter((n) => n < 1000 && n > 0), [7, 8, 9, 10]);
+    for (const served of ['../../astro/public/price.yml', '../public/price.yml']) {
+        assert.equal(fs.readFileSync(path.join(__dirname, served), 'utf8'), sheet, served);
+    }
+    // the make-up, as for epochs 7 and 8: the missed deposit at the cap and the pool's lost share, with epoch 8's lost
+    // share still owed, both planned for epoch 10's settlement; the exact amounts follow
+    assert.match(makeUp, /^As for epochs 7 and 8, the network operator compensates providers for epoch 10 from its own funds, in alpha: an amount equal to the missed demand deposit, 3,000 α \(the cap\), /);
+    assert.match(makeUp, / Epoch 8's lost share, 717\.29 α, which the notice of December 1 promised, is also still owed\. We plan to include both in epoch 10's settlement on December 18, and will post the exact amounts here\.$/);
+    const RAO = 10n ** 9n;
+    const lost8 = 717_290_634_264n;
+    assert.equal(`${lost8 / RAO}.${String(lost8 % RAO).padStart(9, '0').slice(0, 2)} α`, '717.29 α');
+    // the page's own rounded captures, epoch 6's (the notice of December 1) less epoch 8's (the notice of December 5)
+    assert.ok(Math.abs(1467.95 - 750.65 - 717.29) <= 0.011);
+    assert.match(mainnetNotices.find((n) => n.id === 'notice-epoch-7-root-epoch-8-zero-price').paragraphs[6], /epoch 6's capture, 1,467\.95 α, /);
+    assert.equal(mainnetNotices.find((n) => n.id === 'notice-epochs-7-9-payouts').table.rows[1].funding.alpha, '750.65');
+    assert.deepEqual([...[notice.title, ...notice.paragraphs].join(' ').matchAll(/[\d,.]+ α/g)].map((m) => m[0]), ['3,000 α', '3,000 α', '717.29 α']);
+    assert.equal(epoch11, "Epoch 11 starts about December 18 at 18:37 UTC. Once its price is published, the network operator's demand deposit for it is made from alpha it already holds. Miners don't need to do anything.");
+    assert.match(changes, /^Before epoch 11 starts, we are adding alerts for every epoch step that is late, fails or is missed, and for an epoch with nothing recorded 30 minutes after it starts\. /);
+
+    // its milestone: done when the entries went live, in the group after epoch 8, after epoch 9's missed root
+    const milestone = events.find((e) => e.id === notice.link.href.slice(1));
+    assert.ok(milestone, 'the milestone is listed');
+    assert.deepEqual([milestone.id, milestone.date, milestone.status, milestone.title], ['epoch-10-zero-price', LIVE, 'done', 'Epoch 10 zero price']);
+    assert.ok(milestone.title.split(' ').length <= 4, 'a title is at most four words');
+    assert.equal(milestone.key, undefined);
+    assert.equal(milestone.approximate, undefined);
+    assert.ok(Date.parse(LIVE) > Date.parse('2026-12-14T19:20:00Z'), 'live after it was signed');
+    assert.match(milestone.detail, /^A signed zero-price entry for epoch 10 at ur\.xyz\/price\.yml, as a bridge: /);
+    assert.match(milestone.detail, / Epoch 11's price, epoch 9's rates, is published once epoch 10's root is committed on December 18, so epoch 11 starts at zero price until then\. The network operator makes up the missed deposit and the pool's lost emission share\.$/);
+    assert.deepEqual(milestone.sources, [
+        { label: 'The signed price sheet', kind: 'doc', ref: 'https://ur.xyz/price.yml' },
+        { label: 'The signed price in the sn repo', kind: 'doc', ref: 'https://github.com/urfoundation/sn/blob/main/price.yml' },
+    ]);
+    const ids = events.map((e) => e.id);
+    assert.equal(ids.indexOf(milestone.id), ids.indexOf('epoch-9-root-missed') + 1);
+    assert.equal(ids.at(-1), milestone.id);
+    assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${epoch8.number}`);
+
+    // the page is public: no price of alpha, no internal name, host or id, and none of the words kept out of public text
+    const words = [notice.title, ...notice.paragraphs, milestone.title, milestone.detail, ...milestone.sources.map((s) => s.label)];
+    for (const text of words) {
+        assert.doesNotMatch(text, /\$|USDC|\bUSD\b|\bfarm|\babus|\bpump/i, text);
+        assert.doesNotMatch(text, /taskworker|st_publish|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bnetwork_id\b|[0-9a-f]{8}-[0-9a-f]{4}-/i, text);
+    }
+    // the only address it names is the signer's
+    assert.deepEqual([...words.join(' ').matchAll(/0x[0-9a-fA-F]+/g)].map((m) => m[0]), [SIGNER]);
 });

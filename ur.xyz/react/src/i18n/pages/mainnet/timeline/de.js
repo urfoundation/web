@@ -451,5 +451,13 @@ export default {
             detail: 'Epoche 9 ist vollständig finanziert, und ihre Auszahlungen erfolgen mit dem Root von Epoche 10, etwa 7 Tage später als üblich. Es geht nichts verloren, und Miner müssen nichts tun.',
             sources: [],
         },
+        'epoch-10-zero-price': {
+            title: 'Preis null in Epoche 10',
+            detail: 'Ein signierter Eintrag mit Preis null für Epoche 10 unter ur.xyz/price.yml, als Überbrückung: Ohne Nutzungsaufstellung für Epoche 9, deren Root sein Fenster verpasst hat, konnte die Einlage für Epoche 10 nicht bepreist werden, und der Provider-Pool hatte ab dem Beginn von Epoche 10 kein Gewicht. Das Gewicht des Pools kehrt etwa 1 bis 2,5 Stunden zurück, nachdem der Eintrag live ging. Der Preis von Epoche 11, die Sätze von Epoche 9, wird veröffentlicht, sobald der Root von Epoche 10 am 18. Dezember festgeschrieben ist; bis dahin beginnt Epoche 11 mit einem Preis von null. Der Netzbetreiber gleicht die verpasste Einlage und den verlorenen Emissionsanteil des Pools aus.',
+            sources: [
+                'Das signierte Preisblatt',
+                'Der signierte Preis im sn-Repo',
+            ],
+        },
     },
 };

@@ -451,5 +451,13 @@ export default {
             detail: 'La época 9 está totalmente financiada, y sus pagos se harán con la raíz de la época 10, unos 7 días más tarde de lo habitual. No se pierde nada, y los mineros no necesitan hacer nada.',
             sources: [],
         },
+        'epoch-10-zero-price': {
+            title: 'Precio cero en la época 10',
+            detail: 'Una entrada firmada con precio cero para la época 10 en ur.xyz/price.yml, como puente: sin declaración de uso de la época 9, cuya raíz no se registró dentro de su ventana, no se podía calcular el depósito de la época 10, y el pool de proveedores no tuvo peso desde el inicio de la época 10. El peso del pool vuelve entre 1 y 2,5 horas después de que la entrada entrara en vigor. El precio de la época 11, las tasas de la época 9, se publica cuando se registre la raíz de la época 10 el 18 de diciembre, así que la época 11 empieza con precio cero hasta entonces. El operador de red compensa el depósito que faltó y la parte de la emisión que perdió el pool.',
+            sources: [
+                'La hoja de precios firmada',
+                'El precio firmado en el repositorio sn',
+            ],
+        },
     },
 };

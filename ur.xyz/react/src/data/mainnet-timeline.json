@@ -655,6 +655,17 @@
       "title": "Epoch 9 root missed",
       "detail": "Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything.",
       "sources": []
+    },
+    {
+      "id": "epoch-10-zero-price",
+      "date": "2026-12-14T21:55Z",
+      "status": "done",
+      "title": "Epoch 10 zero price",
+      "detail": "A signed zero-price entry for epoch 10 at ur.xyz/price.yml, as a bridge: with no usage statement for epoch 9, whose root missed its window, epoch 10's deposit could not be priced, and the provider pool had no weight from the start of epoch 10. The pool's weight returns about 1 to 2.5 hours after the entry went live. Epoch 11's price, epoch 9's rates, is published once epoch 10's root is committed on December 18, so epoch 11 starts at zero price until then. The network operator makes up the missed deposit and the pool's lost emission share.",
+      "sources": [
+        { "label": "The signed price sheet", "kind": "doc", "ref": "https://ur.xyz/price.yml" },
+        { "label": "The signed price in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/price.yml" }
+      ]
     }
   ]
 }

@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth';
 import { createAuthCode, fetchNetworkUser, createAuthClient, createCustomerPortal } from '../services/api';
 import type { CreateAuthCodeResponse, AuthClientResponse } from '../services/api';
 import { subscriptionPortalOutcome } from '../services/subscriptionPortal';
+import { HTTPS_SOCKS_NO_SEAL_NOTE, WIREGUARD_NO_SEAL_NOTE } from '../services/hostedProxyNoSeal';
 import type { Location } from '../services/types';
 import toast from 'react-hot-toast';
 import PasswordResetModal from './PasswordResetModal';
@@ -603,6 +604,8 @@ const AccountSettingsSection: React.FC = () => {
             <p className="text-xs text-ur-gray mb-2">
               Auth clients provide secure proxy access to URnetwork. Generate credentials to connect applications, scripts, or devices through HTTPS, SOCKS5 or WireGuard.
             </p>
+            {/* a hosted proxy has no sealed session: said before it is made */}
+            <p className="text-xs text-ur-gray mb-2">{HTTPS_SOCKS_NO_SEAL_NOTE}</p>
             <div className="text-xs text-ur-gray">
               <strong>Use Cases:</strong>
               <ul className="list-disc list-inside mt-1 space-y-1">
@@ -684,6 +687,7 @@ const AccountSettingsSection: React.FC = () => {
                     <span className="text-sm font-medium text-ur-white">Enable WireGuard</span>
                   </label>
                   <p className="text-xs text-ur-gray mt-0.5">Generate a WireGuard VPN configuration alongside proxy credentials</p>
+                  {enableWg && <p className="text-xs text-ur-gray mt-1">{WIREGUARD_NO_SEAL_NOTE}</p>}
                 </div>
               </div>
               <button
@@ -1249,6 +1253,8 @@ const AccountSettingsSection: React.FC = () => {
                       </div>
                     </div>
 
+                    <p className="text-xs text-ur-gray">{HTTPS_SOCKS_NO_SEAL_NOTE}</p>
+
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <label className="text-sm font-medium text-ur-green">Auth Token</label>
@@ -1416,6 +1422,7 @@ const AccountSettingsSection: React.FC = () => {
                               </button>
                             </div>
                             <p className="text-xs text-ur-gray mt-1.5">Contains private key — import directly into any WireGuard client.</p>
+                            <p className="text-xs text-ur-gray mt-1.5">{WIREGUARD_NO_SEAL_NOTE}</p>
                           </div>
                         </div>
                       </div>

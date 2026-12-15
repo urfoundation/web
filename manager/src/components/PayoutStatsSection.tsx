@@ -111,7 +111,7 @@ const PayoutStatsSection: React.FC = () => {
 				toast.error(paymentsResponse.error.message);
 			} else {
 				setPayments(paymentsResponse.account_payments || []);
-				setPoints(pointsResponse.account_points || []);
+				setPoints(pointsResponse.network_points || []);
 				setLastUpdated(new Date().toISOString());
 				if (showToast) {
 					toast.success("Past USDC payouts updated");

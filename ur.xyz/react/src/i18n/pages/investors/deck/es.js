@@ -30,7 +30,7 @@ export default {
             title: 'Situación actual',
             headline: 'UR llega a Bittensor con una red P2P de privacidad que ya existe hoy y tiene distribución masiva',
             alt: 'Situación actual: más de 350K usuarios activos mensuales, más de 100K proveedores de red, más de 100 países y US$0 de costo de adquisición de clientes.',
-            summary: 'La red ya tiene demanda (350K+ usuarios activos mensuales), oferta (100K+ proveedores de red), cobertura (100+ países) y distribución (US$0 de CAC): aplicaciones de consumo operativas en iOS, Android, macOS y el navegador, con Windows y Linux muy pronto. Paga a quienes contribuyen por el ancho de banda, y la subred convierte la capacidad de enrutamiento en un mercado puntuado por confiabilidad, geografía, tiempo de actividad y tráfico real atendido.',
+            summary: 'La red ya tiene demanda (350K+ usuarios activos mensuales), oferta (100K+ proveedores de red), cobertura (una amplia selección de países) y distribución (US$0 de CAC): aplicaciones de consumo operativas en iOS, Android, macOS y el navegador, con Windows y Linux muy pronto. Paga a quienes contribuyen por el ancho de banda, y la subred convierte la capacidad de enrutamiento en un mercado puntuado por confiabilidad, geografía, tiempo de actividad y tráfico real atendido.',
         },
         {
             title: 'La misión',
@@ -42,7 +42,7 @@ export default {
             title: 'Cartera de productos e investigación',
             headline: 'La red P2P de cifrado está abriendo nuevas líneas de investigación',
             alt: 'Cartera de productos e investigación: ur.io operativo con 350K+ activos mensuales, y los proyectos Bastion, Stargate y Meridian en investigación, todos sobre la subred de UR.',
-            summary: 'ur.io es el producto operativo: 350K+ activos mensuales cuyo uso genera demanda para la red. Tres programas de investigación se construyen sobre la misma subred: el Proyecto Bastion (¿cómo desbloqueamos la conectividad de red empresarial?), el Proyecto Stargate (¿puede un solo índice abierto servir para el entrenamiento de modelos y la recuperación en vivo?) y el Proyecto Meridian (¿cómo creamos una identidad dedicada para los agentes?). La subred es la capa compartida de proveedores y validación, 100K+ proveedores residenciales en 100+ países, y los sostiene a todos mediante la puntuación de calidad y un mercado de incentivos.',
+            summary: 'ur.io es el producto operativo: 350K+ activos mensuales cuyo uso genera demanda para la red. Tres programas de investigación se construyen sobre la misma subred: el Proyecto Bastion (¿cómo desbloqueamos la conectividad de red empresarial?), el Proyecto Stargate (¿puede un solo índice abierto servir para el entrenamiento de modelos y la recuperación en vivo?) y el Proyecto Meridian (¿cómo creamos una identidad dedicada para los agentes?). La subred es la capa compartida de proveedores y validación, 100K+ proveedores residenciales en una amplia selección de países, y los sostiene a todos mediante la puntuación de calidad y un mercado de incentivos.',
         },
         {
             title: 'Diseño de la subred',

@@ -23,7 +23,7 @@ export default {
     },
     aboutHeading: 'Über UR (SN25)',
     about: [
-        'UR (SN25) ist ein Open-Source-Marktplatz für Bandbreite für privaten Internetzugang, aufgebaut auf Bittensor. Heute arbeitet UR (SN25) mit über 80.000 Netzwerk-Providern in mehr als 100 Ländern zusammen, um Datenverkehr zu transportieren. UR wird von der UR Foundation offen entwickelt; das Protokoll liegt unter github.com/urfoundation/sn. Mehr unter ur.xyz.',
+        'UR (SN25) ist ein Open-Source-Marktplatz für Bandbreite für privaten Internetzugang, aufgebaut auf Bittensor. Heute arbeitet UR (SN25) mit über 80.000 Netzwerk-Providern in einer großen Auswahl an Ländern zusammen, um Datenverkehr zu transportieren. UR wird von der UR Foundation offen entwickelt; das Protokoll liegt unter github.com/urfoundation/sn. Mehr unter ur.xyz.',
         'BringYour ist der erste Netzbetreiber, ur.io, und betreibt ein Verbraucher-VPN für mehr als 350.000 monatlich aktive Nutzer. Es ist unter github.com/urnetwork vollständig Open Source und live auf iOS, Android, Windows, macOS, Linux, Chrome und Firefox.',
     ],
     figuresAsAt: 'Alle Zahlen beziehen sich auf den 9. September 2026 und können sich ändern.',

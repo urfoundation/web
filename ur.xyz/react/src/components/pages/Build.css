@@ -360,7 +360,7 @@
 .build-page[data-version="11"] .hero-intro{padding:44px 0 38px}
 .build-page[data-version="11"] .hero-intro p{max-width:62ch}
 .build-page[data-version="11"] .boundary{display:none}
-.build-page[data-version="11"] .proof-strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule)}
+.build-page[data-version="11"] .proof-strip{display:grid;grid-template-columns:repeat(2,1fr);border-block:1px solid var(--rule)}
 .build-page[data-version="11"] .proof-strip span{display:flex;align-items:baseline;gap:10px;min-height:76px;padding:0 22px;border-inline-start:1px solid var(--rule);color:#77848c;font:9px PPNeueBit,'PPNeueBit Fallback',monospace;letter-spacing:.08em}
 .build-page[data-version="11"] .proof-strip span:first-child{border-inline-start:0;padding-inline-start:0}
 .build-page[data-version="11"] .proof-strip b{color:var(--ink);font:24px Body,sans-serif;font-weight:400;letter-spacing:-.04em}
@@ -828,7 +828,7 @@
 .build-page[data-version="12"] .hero-intro{display:block;max-width:760px;padding:0}
 .build-page[data-version="12"] .hero-intro h2{max-width:20ch;font-size:clamp(30px,3.2vw,42px);line-height:1.04;letter-spacing:-.035em}
 .build-page[data-version="12"] .hero-intro p{max-width:67ch;margin-top:20px;font-size:17px;line-height:1.65}
-.build-page[data-version="12"] .proof-strip{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:0;min-height:0;margin-top:44px;padding:28px 0 0;border:0;border-top:1px solid var(--rule)}
+.build-page[data-version="12"] .proof-strip{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;gap:0;min-height:0;margin-top:44px;padding:28px 0 0;border:0;border-top:1px solid var(--rule)}
 .build-page[data-version="12"] .proof-strip span{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:0;padding-block:0!important;padding-inline:28px 24px!important;border:0!important;border-inline-start:1px solid var(--rule)!important;color:#a3aeb5;text-transform:uppercase}
 .build-page[data-version="12"] .proof-strip span:first-child{padding-inline-start:0!important;border-inline-start:0!important}
 .build-page[data-version="12"] .proof-strip b{color:#e9eff2;font-size:clamp(32px,3vw,42px);font-weight:400;line-height:.92;letter-spacing:-.045em}
@@ -1164,8 +1164,8 @@
   .build-page[data-version="12"] .terminal3-asset{
     transform:translate(-50%,-50%) scale(.86);
   }
-  /* top-aligned, as on desktop: the third label runs to two lines in the
-     content column, and centring left its figure above the other two */
+  /* top-aligned, as on desktop: a label that runs to two lines in the
+     content column, centred, left its figure above the other's */
   .build-page[data-version="12"] .proof-strip span{
     height:70px;
     justify-content:flex-start;

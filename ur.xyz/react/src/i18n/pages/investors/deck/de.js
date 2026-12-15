@@ -30,7 +30,7 @@ export default {
             title: 'Aktueller Stand',
             headline: 'UR kommt zu Bittensor mit einem P2P-Datenschutznetzwerk, das bereits heute existiert und eine massenhafte Verbreitung hat',
             alt: 'Aktueller Stand: über 350K monatlich aktive Nutzer, über 100K Netzwerk-Provider, über 100 Länder und 0 US-Dollar Kundenakquisitionskosten.',
-            summary: 'Das Netzwerk hat bereits Nachfrage (350K+ monatlich aktive Nutzer), Angebot (100K+ Netzwerk-Provider), Abdeckung (100+ Länder) und Distribution (0 US-Dollar CAC): Live-Verbraucher-Apps für iOS, Android, macOS und den Browser, Windows und Linux folgen in Kürze. Es bezahlt Beitragende für Bandbreite, und das Subnet macht Routing-Kapazität zu einem Markt, der nach Zuverlässigkeit, Geografie, Verfügbarkeit und tatsächlich bedientem Verkehr bewertet wird.',
+            summary: 'Das Netzwerk hat bereits Nachfrage (350K+ monatlich aktive Nutzer), Angebot (100K+ Netzwerk-Provider), Abdeckung (eine große Auswahl an Ländern) und Distribution (0 US-Dollar CAC): Live-Verbraucher-Apps für iOS, Android, macOS und den Browser, Windows und Linux folgen in Kürze. Es bezahlt Beitragende für Bandbreite, und das Subnet macht Routing-Kapazität zu einem Markt, der nach Zuverlässigkeit, Geografie, Verfügbarkeit und tatsächlich bedientem Verkehr bewertet wird.',
         },
         {
             title: 'Die Mission',
@@ -42,7 +42,7 @@ export default {
             title: 'Produkt- und Forschungspipeline',
             headline: 'Ein P2P-Verschlüsselungsnetzwerk erschließt neue Forschungswege',
             alt: 'Produkt- und Forschungspipeline: ur.io live mit 350K+ monatlich Aktiven sowie die Projekte Bastion, Stargate und Meridian in der Forschung, alle auf dem UR-Subnet.',
-            summary: 'ur.io ist das Live-Produkt: 350K+ monatlich Aktive, deren Nutzung Nachfrage im Netzwerk erzeugt. Drei Forschungsprogramme bauen auf demselben Subnet auf: Projekt Bastion (wie erschließen wir Netzwerkkonnektivität für Unternehmen?), Projekt Stargate (kann ein offener Index Modelltraining und Live-Abruf unterstützen?) und Projekt Meridian (wie schaffen wir eine eigene Identität für Agenten?). Das Subnet ist die gemeinsame Provider- und Validierungsschicht, 100K+ Provider aus Privathaushalten in 100+ Ländern, und unterstützt sie alle durch Qualitätsbewertung und einen Anreizmarkt.',
+            summary: 'ur.io ist das Live-Produkt: 350K+ monatlich Aktive, deren Nutzung Nachfrage im Netzwerk erzeugt. Drei Forschungsprogramme bauen auf demselben Subnet auf: Projekt Bastion (wie erschließen wir Netzwerkkonnektivität für Unternehmen?), Projekt Stargate (kann ein offener Index Modelltraining und Live-Abruf unterstützen?) und Projekt Meridian (wie schaffen wir eine eigene Identität für Agenten?). Das Subnet ist die gemeinsame Provider- und Validierungsschicht, 100K+ Provider aus Privathaushalten in einer großen Auswahl an Ländern, und unterstützt sie alle durch Qualitätsbewertung und einen Anreizmarkt.',
         },
         {
             title: 'Subnet-Design',

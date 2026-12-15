@@ -2,7 +2,7 @@
   "about": "sha256 (first 12 hex) of the English each translation was made from, per language and key. Checked by tests/i18n-staleness.mjs; after updating a translation run `node tests/i18n-staleness.mjs --unit investors/apex-competition --accept <lang> <key> ...` (from react/).",
   "ru": {
     "body.0": "eb2fa5c42a74",
-    "body.1": "6275ea02ec68",
+    "body.1": "9cc24c4750d6",
     "brien.heading": "39035419c000",
     "brien.quote": "a03663b1b400",
     "documentTitle": "8b9c02bc41d0",
@@ -25,7 +25,7 @@
   },
   "ar": {
     "body.0": "eb2fa5c42a74",
-    "body.1": "6275ea02ec68",
+    "body.1": "9cc24c4750d6",
     "brien.heading": "39035419c000",
     "brien.quote": "a03663b1b400",
     "documentTitle": "8b9c02bc41d0",
@@ -48,7 +48,7 @@
   },
   "zh": {
     "body.0": "eb2fa5c42a74",
-    "body.1": "6275ea02ec68",
+    "body.1": "9cc24c4750d6",
     "brien.heading": "39035419c000",
     "brien.quote": "a03663b1b400",
     "documentTitle": "8b9c02bc41d0",
@@ -71,7 +71,7 @@
   },
   "de": {
     "body.0": "eb2fa5c42a74",
-    "body.1": "6275ea02ec68",
+    "body.1": "9cc24c4750d6",
     "brien.heading": "39035419c000",
     "brien.quote": "a03663b1b400",
     "documentTitle": "8b9c02bc41d0",
@@ -94,7 +94,7 @@
   },
   "es": {
     "body.0": "eb2fa5c42a74",
-    "body.1": "6275ea02ec68",
+    "body.1": "9cc24c4750d6",
     "brien.heading": "39035419c000",
     "brien.quote": "a03663b1b400",
     "documentTitle": "8b9c02bc41d0",

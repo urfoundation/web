@@ -459,5 +459,24 @@ export default {
                 'El precio firmado en el repositorio sn',
             ],
         },
+        'epoch-10-makeup-scheduled': {
+            title: 'Compensación de la época 10 programada',
+            detail: 'El operador de red transfirió 4442,99 α propios a la bóveda de la liquidación v2: la compensación, 4442,89 α, y 0,1 α para el redondeo. La compensación se compone del depósito de demanda que faltó en la época 10, 3000 α, la parte estimada de la emisión que le correspondía al pool de proveedores desde el inicio de la época 10, bloque 9.700.828, hasta el bloque 9.725.019, 725,60 α, y la parte perdida de la época 8, 717,29 α. El Safe de gobernanza programó el cambio que la añade a la financiación de la época 10 a través del timelock público de 72 horas.',
+            sources: [
+                'vault2',
+                'Programado a través del Safe de gobernanza, bloque 9.723.944',
+                '4442,99 α transferidos a la bóveda, bloque 9.723.976',
+                '4442,99 α recibidos en el escrow de la bóveda, bloque 9.723.981',
+            ],
+        },
+        'epoch-10-makeup-funding': {
+            title: 'Financiación compensatoria de la época 10',
+            detail: 'El cambio que el Safe de gobernanza programó a través del timelock público de 72 horas el 14 de diciembre puede ejecutarse desde el 17 de diciembre a las 23:40 UTC, y se ejecutará antes de que cierre la época 10, hacia el 18 de diciembre a las 18:37 UTC. Añade la compensación, 4442,89 α, a la financiación de la época 10, y después la raíz de la época 10 la paga, repartida según el uso medido de cada proveedor en la época 10. El peso del pool volvió en el bloque 9.724.053, antes del bloque 9.725.019, así que la compensación paga a los proveedores de la época 10 28,97 α más que la parte estimada del pool hasta ese bloque. El identificador de su operación en el timelock es 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.',
+            sources: [
+                'Programado a través del Safe de gobernanza, bloque 9.723.944',
+                'Timelock',
+                'Cambio ejecutado',
+            ],
+        },
     },
 };

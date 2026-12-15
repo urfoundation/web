@@ -620,8 +620,8 @@ export interface AccountPoint {
  * Response from fetching account points history
  */
 export interface AccountPointsResponse {
-  /** Array of point awards (empty on error) */
-  account_points: AccountPoint[];
+  /** Array of point awards, every page of them (empty on error) */
+  network_points: AccountPoint[];
   /** Error information if request failed */
   error?: ApiError;
 }

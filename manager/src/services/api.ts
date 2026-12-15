@@ -796,39 +796,98 @@ export const fetchNetworkUser = async (
 };
 
 /**
- * Get all clients for the authenticated user
+ * The lists the api answers a page at a time: GET /network/clients and GET
+ * /account/points with `limit` and `cursor`. A page names the next page's
+ * cursor in `next_cursor`, which is absent on the last page. A server before
+ * pages answers the first page's request with the whole list and no next
+ * cursor, and the read ends there. Without `limit` or `cursor` the api answers
+ * the whole list in one answer, which grows with the network without bound.
+ */
+interface ListPage {
+  next_cursor?: string | null;
+  error?: { message: string };
+}
+
+/** the largest page of each list the api answers */
+export const NETWORK_CLIENTS_PAGE_LIMIT = 500;
+export const ACCOUNT_POINTS_PAGE_LIMIT = 1000;
+/** pages of one read, at most: a cursor that never ends fails the read */
+const LIST_PAGE_MAX_COUNT = 10000;
+
+/**
+ * Reads the list at `path` from its first page until a page names no next
+ * cursor, `limit` a page, and returns every page's rows (`rowsOf`), in order.
+ * A refused page ends the read with no rows and the refusal as a call's
+ * failure (answerFailure, logged under `label`), as a refused list did; a page
+ * that carries an `error` ends the read with the rows so far and that error. A
+ * next cursor seen before, or more than LIST_PAGE_MAX_COUNT pages, throws, and
+ * the caller's failure is its kind (apiFailureOf), rather than read forever.
+ */
+async function fetchListPages<P extends ListPage, T>(
+  path: string,
+  limit: number,
+  headers: Record<string, string>,
+  rowsOf: (page: P) => T[],
+  label: string,
+): Promise<{ rows: T[]; error?: ApiFailure | { message: string } }> {
+  const rows: T[] = [];
+  const seenCursors = new Set<string>();
+  let cursor = "";
+  for (let i = 0; i < LIST_PAGE_MAX_COUNT; i += 1) {
+    const query = new URLSearchParams({ limit: String(limit) });
+    if (cursor) {
+      query.set("cursor", cursor);
+    }
+    const response = await fetch(`${getApiBase()}${path}?${query}`, {
+      method: "GET",
+      headers,
+    });
+    if (!response.ok) {
+      return { rows: [], error: await answerFailure(response, label) };
+    }
+    const page = await safeJsonParse<P>(response);
+    for (const row of rowsOf(page)) {
+      rows.push(row);
+    }
+    if (page.error) {
+      return { rows, error: page.error };
+    }
+    cursor = typeof page.next_cursor === "string" ? page.next_cursor : "";
+    if (!cursor) {
+      return { rows };
+    }
+    if (seenCursors.has(cursor)) {
+      break;
+    }
+    seenCursors.add(cursor);
+  }
+  throw new Error(`The ${path} list did not end.`);
+}
+
+/** a page of GET /network/clients */
+interface ClientsPage extends ListPage {
+  clients?: Client[];
+}
+
+/**
+ * Get all clients for the authenticated user, read a page at a time
  * @param token - JWT authentication token
  * @returns ClientsResponse with array of clients or error
  */
 export const fetchClients = async (token: string): Promise<ClientsResponse> => {
   try {
-    console.log(
-      "Fetching clients with token:",
-      token ? "Token present" : "No token"
-    );
-    const response = await fetch(`${getApiBase()}/network/clients`, {
-      method: "GET",
-      headers: {
+    const { rows, error } = await fetchListPages<ClientsPage, Client>(
+      "/network/clients",
+      NETWORK_CLIENTS_PAGE_LIMIT,
+      {
         Authorization: `Bearer ${token}`,
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-    });
-
-    if (!response.ok) {
-      return {
-        clients: [],
-        error: await answerFailure(response, "Fetch clients failed:"),
-      };
-    }
-
-    const data = await safeJsonParse<ClientsResponse>(response);
-
-    // Ensure clients is always an array
-    return {
-      clients: Array.isArray(data.clients) ? data.clients : [],
-      error: data.error,
-    };
+      (page) => (Array.isArray(page.clients) ? page.clients : []),
+      "Fetch clients failed:",
+    );
+    return { clients: rows, error };
   } catch (error) {
     console.error("Fetch clients error:", error);
     return {
@@ -1395,7 +1454,16 @@ export const requestPasswordReset = async (
 };
 
 /**
- * Get account points history
+ * a page of GET /account/points: `network_points`, or, from a server before
+ * the rename, its deprecated `account_points` alias alone
+ */
+interface AccountPointsPage extends ListPage {
+  network_points?: AccountPoint[];
+  account_points?: AccountPoint[];
+}
+
+/**
+ * Get account points history, read a page at a time
  * @param token - JWT authentication token
  * @returns AccountPointsResponse with points awards or error
  */
@@ -1403,31 +1471,26 @@ export const fetchAccountPoints = async (
   token: string
 ): Promise<AccountPointsResponse> => {
   try {
-    const response = await fetch(`${getApiBase()}/account/points`, {
-      method: "GET",
-      headers: {
+    const { rows, error } = await fetchListPages<AccountPointsPage, AccountPoint>(
+      "/account/points",
+      ACCOUNT_POINTS_PAGE_LIMIT,
+      {
         Authorization: `Bearer ${token}`,
         Accept: "*/*",
       },
-    });
-
-    if (!response.ok) {
-      return {
-        account_points: [],
-        error: await answerFailure(response, "fetchAccountPoints failed:"),
-      };
-    }
-
-    const data = await safeJsonParse<AccountPointsResponse>(response);
-
-    return {
-      account_points: Array.isArray(data.account_points) ? data.account_points : [],
-      error: data.error,
-    };
+      (page) =>
+        Array.isArray(page.network_points)
+          ? page.network_points
+          : Array.isArray(page.account_points)
+            ? page.account_points
+            : [],
+      "fetchAccountPoints failed:",
+    );
+    return { network_points: rows, error };
   } catch (error) {
     console.error("Fetch account points error:", error);
     return {
-      account_points: [],
+      network_points: [],
       error: apiFailureOf(error),
     };
   }

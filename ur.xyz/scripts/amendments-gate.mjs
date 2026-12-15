@@ -39,8 +39,10 @@ const SECP256K1_N = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0
 const LINE_PREFIX = 'UR settlement amendment v';
 const CLAUSE_SEPARATOR = ', ';
 // The words each version fixes after its operator and first epoch: the owner's
-// decisions, which a line states in full. Version 2 states its CTF pool and carry
-// contract between them. Version 5, the cap safe harbor, states nothing but its words.
+// decisions, which a line states in full. Versions 2 and 3, capture the flag, state
+// its CTF pool and carry contract between them, and version 3 ends with its award cap.
+// Version 4, the egress hash scheme, and version 5, the cap safe harbor, state nothing
+// but their words.
 const EXTENDER_CLAUSES = [
     'intra-platform and intra-network extenders',
     'units egress prefix',
@@ -56,6 +58,27 @@ const CTF_CLAUSES = [
     'presence half epoch',
     'units egress prefix',
     'draw drand quicknet 60s after census',
+];
+// Version 3's draw mixes the operator's draw secret, committed in the census, with the
+// drand round (sn CAPTURETHEFLAG-DRAW-MIX.md); its last clause is the award cap, whole
+// alpha from 1 to MAX_AWARD_CAP_ALPHA, or none.
+const CTF_MIXED_CLAUSES = [
+    ...CTF_CLAUSES.slice(0, -1),
+    'draw drand quicknet 60s after census mixed with operator secret committed in census',
+];
+const AWARD_CAP_PREFIX = 'award cap ';
+const AWARD_CAP_SUFFIX = ' alpha';
+const NO_AWARD_CAP = 'no award cap';
+const MAX_AWARD_CAP_ALPHA = 1000000000n;
+// Version 4: from its first epoch the operator keys each settlement epoch's egress
+// prefix hashes with 32 random bytes of that epoch's own, deleted a day after the
+// epoch, and the policy's egress_hash_key_id names this scheme rather than one key
+// (sn WHITEPAPER.md §8.4, amendment.EgressHashScheme).
+const EGRESS_HASH_CLAUSES = [
+    'egress hash scheme mainnet-epoch-v1',
+    'one random key per settlement epoch',
+    'units egress prefix',
+    'key deleted one day after its epoch',
 ];
 // Version 5: from its first epoch a deposit of exactly the epoch cap is compliant while
 // the source epoch's root is not committed, and once its statement verifies, the pool
@@ -75,10 +98,13 @@ const CAP_SAFE_HARBOR_CLAUSES = [
 const CAP_SAFE_HARBOR_FIRST_EPOCH = 12n;
 // The line formats readers read, each with the kind it amends: an entry stays in
 // force until a later entry of its kind for its operator takes effect, and leaves the
-// other kinds alone. sn numbers the cap safe harbor kind 4.
+// other kinds alone. Versions 2 and 3 are one kind, so a version 3 entry replaces a
+// version 2 entry. sn numbers the cap safe harbor kind 4.
 const KINDS = new Map([
     ['1', 'extender pool'],
     ['2', 'capture the flag'],
+    ['3', 'capture the flag'],
+    ['4', 'egress hash scheme'],
     ['5', 'cap safe harbor'],
 ]);
 
@@ -213,6 +239,8 @@ function readLine(line) {
     const count = {
         1: 4 + EXTENDER_CLAUSES.length,
         2: 7 + CTF_CLAUSES.length,
+        3: 7 + CTF_MIXED_CLAUSES.length + 1,
+        4: 4 + EGRESS_HASH_CLAUSES.length,
         5: 4 + CAP_SAFE_HARBOR_CLAUSES.length,
     }[version];
     if (clauses.length !== count) throw new Refusal(`a v${version} line has ${count} clauses after its version, separated by "${CLAUSE_SEPARATOR}", and this one has ${clauses.length}`);
@@ -240,13 +268,35 @@ function readLine(line) {
     const want = [`chain ${terms.chain}`, `sn ${terms.sn}`, `no ${terms.no}`, `from epoch ${terms.from}`];
     if (version === 1) {
         want.push(...EXTENDER_CLAUSES);
+    } else if (version === 4) {
+        want.push(...EGRESS_HASH_CLAUSES);
     } else if (version === 5) {
         want.push(...CAP_SAFE_HARBOR_CLAUSES);
     } else {
         const carry = value(6, 'carry ');
         if (!ADDRESS.test(carry)) throw new Refusal(`clause 7, "${clauses[6]}": the carry contract is 0x and 40 hex digits`);
         if (BigInt(carry) === 0n) throw new Refusal('the carry contract is the zero address');
-        want.push('capture the flag', `ctf pool ${CTF_POOL_BASE + terms.no}`, `carry ${carry}`, ...CTF_CLAUSES);
+        want.push('capture the flag', `ctf pool ${CTF_POOL_BASE + terms.no}`, `carry ${carry}`);
+        if (version === 2) {
+            want.push(...CTF_CLAUSES);
+        } else {
+            const last = count - 1;
+            let cap = NO_AWARD_CAP;
+            if (clauses[last] !== NO_AWARD_CAP) {
+                const text = value(last, AWARD_CAP_PREFIX);
+                if (!text.endsWith(AWARD_CAP_SUFFIX)) {
+                    throw new Refusal(`clause ${last + 1} of a v3 line is "${clauses[last]}", and it is "${AWARD_CAP_PREFIX}N${AWARD_CAP_SUFFIX}", N whole alpha from 1 to ${MAX_AWARD_CAP_ALPHA}, or "${NO_AWARD_CAP}"`);
+                }
+                try {
+                    terms.awardCapAlpha = wholeIn(text.slice(0, -AWARD_CAP_SUFFIX.length), 1n, MAX_AWARD_CAP_ALPHA);
+                } catch (err) {
+                    if (!(err instanceof Refusal)) throw err;
+                    throw new Refusal(`clause ${last + 1}, "${clauses[last]}": ${err.message}`);
+                }
+                cap = `${AWARD_CAP_PREFIX}${terms.awardCapAlpha}${AWARD_CAP_SUFFIX}`;
+            }
+            want.push(...CTF_MIXED_CLAUSES, cap);
+        }
     }
     want.forEach((clause, index) => {
         if (clauses[index] !== clause) throw new Refusal(`clause ${index + 1} of a v${version} line is "${clauses[index]}", and it must be "${clause}"`);

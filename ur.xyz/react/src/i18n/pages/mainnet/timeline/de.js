@@ -469,6 +469,13 @@ export default {
                 '4.442,99 α in die Treuhand des Tresors übernommen, Block 9.723.981',
             ],
         },
+        'validator-release-v4': {
+            title: 'Validator liest Version 4',
+            detail: 'Unser Validator läuft mit dem SN25-Validator-Release mit dem Tag validator-v2026.12.15, Commit 1ab10c7b auf dem main-Branch von sn. Es liest die Settlement-Amendments der Versionen 4 und 5. Ein Validator, der den sn-Validator betreibt, sollte bis zum 22. Dezember einen Build von sn main ab diesem Commit betreiben.',
+            sources: [
+                'Der Commit auf sn main',
+            ],
+        },
         'epoch-10-makeup-funding': {
             title: 'Ausgleich in der Finanzierung von Epoche 10',
             detail: 'Die Änderung, die der Governance-Safe am 14. Dezember über den öffentlichen 72-Stunden-Timelock eingeplant hat, ist ab dem 17. Dezember um 23:40 UTC ausführbar und wird ausgeführt, bevor Epoche 10 endet, am 18. Dezember gegen 18:37 UTC. Sie fügt den Ausgleich, 4.442,89 α, der Finanzierung von Epoche 10 hinzu, und der Root von Epoche 10 zahlt ihn dann nach der gemessenen Nutzung jedes Providers in Epoche 10 aus. Das Gewicht des Pools kehrte in Block 9.724.053 zurück, vor Block 9.725.019, daher zahlt der Ausgleich den Providern von Epoche 10 28,97 α mehr als den geschätzten Anteil des Pools bis zu diesem Block. Die ID der Timelock-Operation lautet 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.',
@@ -476,6 +483,15 @@ export default {
                 'Über den Governance-Safe eingeplant, Block 9.723.944',
                 'Timelock',
                 'Änderung ausgeführt',
+            ],
+        },
+        'egress-hash-scheme-epoch-12': {
+            title: 'Egress-Schlüssel pro Epoche',
+            detail: 'Wir planen, das Settlement-Amendment Version 4, das Egress-Hash-Schema, ab Epoche 12 zu signieren, die in Block 9.801.628 beginnt. Ab dann bildet der Netzbetreiber die Egress-Präfix-Hashes jeder Settlement-Epoche mit einem zufälligen Schlüssel, der nur dieser Epoche gehört, und löscht den Schlüssel einen Tag nach der Epoche, sodass niemand eine Adresse gegen die Hashes einer früheren Epoche prüfen kann. Es ändert keinen Settlement-Wert und weder den Score noch die Einstellungen eines Validators. Wir signieren es erst, wenn jeder Validator, der die Amendment-Datei liest, es lesen kann; andernfalls beginnt es mit einer späteren Epoche.',
+            sources: [
+                'Die Amendment-Datei',
+                'Amendment Version 4 im sn-Repo',
+                'Erster Block von Epoche 12, 9.801.628',
             ],
         },
     },

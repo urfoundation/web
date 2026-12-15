@@ -569,8 +569,9 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === pool.id)).id, 'after-epoch-8');
     // listed after epoch 8's close, and before epoch 8's root, epoch 9's demand deposit, the claims of epochs 7 and 8,
     // the modern provider gate of December 9, epoch 9's missed root of December 11, epoch 10's zero price of
-    // December 14 and its make-up, scheduled on December 14 and executable from December 17
-    assert.deepEqual(events.slice(-9).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'epoch-10-makeup-funding']);
+    // December 14 and its make-up, scheduled on December 14 and executable from December 17, with the validator
+    // release that reads amendment version 4, of December 15, between, and the egress hash scheme planned from epoch 12
+    assert.deepEqual(events.slice(-11).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'egress-hash-scheme-epoch-12']);
     // the signed entry is published in amendments.yml, at ur.xyz beside the price sheet and in the sn repo; epoch 9's
     // first block exists, and its source links it
     assert.deepEqual(pool.sources.map((s) => [s.label, s.ref]), [
@@ -911,7 +912,8 @@ test('extenders reached only over WebRTC: a milestone and a notice as the next s
 });
 
 test('the notices at the top run newest first, by the day each was posted', () => {
-    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): epoch 10 without pool weight, at zero
+    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): the validator upgrade by December 22 for
+    // settlement amendment version 4 from epoch 12, of December 15, then epoch 10 without pool weight, at zero
     // price as a bridge and made up, of December 14, then epoch 9's missed settlement root, of
     // December 11, then the epoch 8 late-binding window's validator release and a window device's pool share, of
     // December 7, then the demand deposits and payouts of epochs
@@ -925,6 +927,7 @@ test('the notices at the top run newest first, by the day each was posted', () =
     // other way round, so this order is the sort's. The notice of November 19, that a proxy slot showed no unit,
     // came off the top when it was withdrawn on November 21; its milestone keeps the record
     assert.deepEqual(mainnetNotices.map((n) => [n.id, n.date]), [
+        ['notice-validator-upgrade-v4', 'December 15, 2026'],
         ['notice-epoch-10-zero-price', 'December 14, 2026'],
         ['notice-epoch-9-root-missed', 'December 11, 2026'],
         ['notice-epoch-8-late-binding-release', 'December 7, 2026'],
@@ -1199,9 +1202,9 @@ test('proxy slots count like any other provider again: a milestone and a notice,
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-proxy-slots-count-again');
     assert.ok(notice, 'the notice is listed');
-    // posted the day of the milestone, below the notices of December 14, December 11, December 7, December 5, December 1
-    // and November 27, and the full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[6], notice);
+    // posted the day of the milestone, below the notices of December 15, December 14, December 11, December 7, December
+    // 5, December 1 and November 27, and the full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[7], notice);
     assert.equal(notice.date, 'November 21, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 21));
     assert.equal(notice.title, 'Proxy slots count like any other provider again.');
@@ -1287,9 +1290,9 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding');
     assert.ok(notice, 'the notice is listed');
-    // below the notices of December 14, December 11, December 7, December 5 and December 1: posted the day the window
-    // opened, and the full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[5], notice);
+    // below the notices of December 15, December 14, December 11, December 7, December 5 and December 1: posted the day
+    // the window opened, and the full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[6], notice);
     assert.equal(notice.date, 'November 27, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 27));
     assert.equal(notice.title, 'Top 200 bindings that land by November 29 count for epoch 8.');
@@ -1344,9 +1347,9 @@ test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridg
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-7-root-epoch-8-zero-price');
     assert.ok(notice, 'the notice is listed');
-    // under the notices of December 14, of December 11, of December 7 and of December 5 on the payouts of epochs 7 to 9,
-    // dated the day it was posted; its full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[4], notice);
+    // under the notices of December 15, of December 14, of December 11, of December 7 and of December 5 on the payouts of
+    // epochs 7 to 9, dated the day it was posted; its full text in the sn repo is named by that day
+    assert.equal(mainnetNotices[5], notice);
     assert.equal(notice.date, 'December 1, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 1));
     assert.equal(notice.title, "Epoch 7's root missed its window. It is paid with epoch 8's root, and epoch 8 is at zero price as a bridge.");
@@ -1534,7 +1537,7 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     // under the notices of December 14, December 11 and December 7, dated the day it was posted; its full text in the sn
     // repo is named by that day
     const notice = mainnetNotices.find((n) => n.id === 'notice-epochs-7-9-payouts');
-    assert.equal(mainnetNotices[3], notice);
+    assert.equal(mainnetNotices[4], notice);
     assert.equal(notice.date, 'December 5, 2026');
     assert.equal(notice.link.href, 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md');
     assert.equal(notice.title, "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.");
@@ -1663,7 +1666,7 @@ test('the notice of December 7: the epoch 8 late-binding window\'s validator rel
     // by that day
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md';
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding-release');
-    assert.equal(mainnetNotices[2], notice);
+    assert.equal(mainnetNotices[3], notice);
     assert.equal(notice.date, 'December 7, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 7));
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
@@ -1737,8 +1740,8 @@ test('the notice of December 11: epoch 9\'s settlement root missed its window, a
     const TEXT = "SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC. Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything. The cause was an over-strict consistency check in our settlement builder, triggered by a routine fleet member rotation. The fix ships well before the epoch 10 window.";
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-9-root-missed');
     assert.ok(notice, 'the notice is listed');
-    // under the notice of December 14, dated the day it was posted
-    assert.equal(mainnetNotices[1], notice);
+    // under the notices of December 15 and December 14, dated the day it was posted
+    assert.equal(mainnetNotices[2], notice);
     assert.equal(notice.date, 'December 11, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 11));
     assert.equal(notice.title, 'SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC.');
@@ -1797,8 +1800,8 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-10-zero-price');
     assert.ok(notice, 'the notice is listed');
-    // the newest notice, at the top, dated the day it was posted
-    assert.equal(mainnetNotices[0], notice);
+    // under the notice of December 15, dated the day it was posted
+    assert.equal(mainnetNotices[1], notice);
     assert.equal(notice.date, 'December 14, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 14));
     assert.equal(notice.title, "SN25 settlement update, Dec 14: epoch 9's missed root left the provider pool without weight in epoch 10. Epoch 10 is now at zero price as a bridge, and the loss will be made up.");
@@ -1872,8 +1875,9 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     ]);
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf(milestone.id), ids.indexOf('epoch-9-root-missed') + 1);
-    // then the make-up's two milestones, last
-    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'epoch-10-makeup-funding']);
+    // then the make-up's two milestones, with the validator release of December 15 between them, and the egress hash
+    // scheme planned from epoch 12, last
+    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'egress-hash-scheme-epoch-12']);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${epoch8.number}`);
 
     // the page is public: no price of alpha, no internal name, host or id, and none of the words kept out of public text
@@ -1967,9 +1971,10 @@ test('the make-up for epoch 10: in the v2 vault and scheduled through the timelo
     assert.equal(new Date(Date.parse('2026-12-11T18:35:48Z') + 50_400 * SECONDS_PER_BLOCK * 1000).toISOString().slice(0, 10), '2026-12-18');
     assert.ok(Date.parse(READY) < Date.parse('2026-12-18T18:35:48Z'));
 
-    // last, in date order, after epoch 10's zero price, in the group after epoch 8, and not key
+    // in date order, after epoch 10's zero price, with the validator release of December 15 between them and the
+    // egress hash scheme planned from epoch 12 after them, in the group after epoch 8, and not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-3), ['epoch-10-zero-price', scheduled.id, funding.id]);
+    assert.deepEqual(ids.slice(-5), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'egress-hash-scheme-epoch-12']);
     for (const event of [scheduled, funding]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -1989,4 +1994,95 @@ test('the make-up for epoch 10: in the v2 vault and scheduled through the timelo
         assert.doesNotMatch(text, /\$|USDC|\bUSD\b|\bUID\b|\bfarm|\babus|\bpump/i, text);
         assert.doesNotMatch(text, /taskworker|st_publish|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bnetwork_id\b|[0-9a-f]{8}-[0-9a-f]{4}-/i, text);
     }
+});
+
+test('the notice of December 15: validators that run the sn validator upgrade by December 22 to sn main at or after 1ab10c7b, before settlement amendment version 4 is signed from epoch 12', () => {
+    // sn main (2026-12-15): mainnet/SETTLEMENT-AMENDMENTS.md gives the version 4 line, the egress hash scheme
+    // mainnet-epoch-v1, from the epoch the owner announces (owner 2026-12-14, "Epoch 12, Fri 12-25"), and its order:
+    // every validator reads version 4 before the owner signs; a reader without it refuses a file that lists it.
+    // amendment/amendment.go declares `V4 Version = 4`, and amendment/cap_safe_harbor.go `V5 Version = 5`. The validator
+    // release head is the merge 1ab10c7b, tagged validator-v2026.12.15 on github.com/urfoundation/sn, with no GitHub
+    // release (owner 2026-12-15, "Hold for now"), so the page names the commit and the tag and links no release; UR's
+    // validator has run it since December 15. The release of November 28 (v2026.11.28) reads versions 1 and 2 only.
+    // The validator's settlement v2 audit refreshes the file every 10 minutes (validator/settlement_v2_amendments.go)
+    const COMMIT = '1ab10c7b6efa70b2a3536590ea366468daa17d5d';
+    const TAG = 'validator-v2026.12.15';
+    const epoch8 = mainnetEpochs.at(-1);
+    assert.equal(epoch8.number, 8);
+    // epoch 12's first block: three epochs of 50,400 blocks after epoch 9's, epoch 8's end
+    const START12 = epoch8.end.block + 3 * 50_400;
+    assert.equal(START12, 9_801_628);
+    // at 12 seconds a block from epoch 10's first block (9,700,828, 18:35:48 UTC on December 11), epoch 12 starts on
+    // December 25 near 18:36 UTC; the chain's head on December 15 projects 18:38, which the notice gives
+    const projected = Date.parse('2026-12-11T18:35:48Z') + (START12 - 9_700_828) * SECONDS_PER_BLOCK * 1000;
+    const START12_AT = '2026-12-25T18:38Z';
+    assert.ok(Math.abs(Date.parse(START12_AT) - projected) < 5 * 60 * 1000, `${START12_AT} is within five minutes of ${new Date(projected).toISOString()}`);
+    // the days the notice names: Tuesday, December 22, before epoch 12, and Friday, December 25
+    assert.equal(new Date(Date.UTC(2026, 11, 22)).getUTCDay(), 2);
+    assert.equal(new Date(Date.UTC(2026, 11, 25)).getUTCDay(), 5);
+    assert.ok(Date.UTC(2026, 11, 23) < Date.parse(START12_AT), 'the deadline is before epoch 12 starts');
+
+    const notice = mainnetNotices.find((n) => n.id === 'notice-validator-upgrade-v4');
+    assert.ok(notice, 'the notice is listed');
+    // the newest notice, at the top, dated the day it was posted
+    assert.equal(mainnetNotices[0], notice);
+    assert.equal(notice.date, 'December 15, 2026');
+    assert.equal(noticeDay(notice), Date.UTC(2026, 11, 15));
+    assert.equal(notice.title, 'SN25 validator update, Dec 15: if you run the sn validator, please upgrade by Tuesday, December 22. We plan to sign settlement amendment version 4 from epoch 12.');
+    assert.equal(notice.links, undefined);
+    assert.equal(notice.table, undefined);
+    // it has no full text in the sn repo, so it links its milestone on this page
+    assert.deepEqual(notice.link, { label: 'See the milestone', href: '#egress-hash-scheme-epoch-12' });
+    assert.equal(notice.paragraphs.length, 7);
+    const [who, what, yours, todo, check, also, signing] = notice.paragraphs;
+    assert.equal(who, 'This is for operators of SN25 validators that run the sn validator, from github.com/urfoundation/sn. The validator reads the signed settlement amendments at ur.xyz/amendments.yml.');
+    assert.ok(what.startsWith(`What changes: we plan to sign settlement amendment version 4, the egress hash scheme, from SN25 settlement epoch 12, which starts at block ${thousands(START12)}, about Friday, December 25 at 18:38 UTC. `));
+    assert.ok(what.includes("the network operator keys each settlement epoch's egress prefix hashes with 32 random bytes of that epoch's own, and deletes the key a day after the epoch."));
+    assert.ok(what.endsWith("The policy's egress_hash_key_id stays mainnet-v1 and from then on names the scheme, and the network operator's GET /verify/stats adds egress_hash_scheme_id: mainnet-epoch-v1 from that epoch."));
+    assert.equal(yours, 'What it changes for your validator: no score and no setting. Validators already compare egress hashes only within one native tempo and one settlement generation, and nothing reads the scheme id.');
+    assert.ok(todo.startsWith(`What to do: if you run the sn validator, or plan to, run a build from sn's main branch at or after commit ${COMMIT.slice(0, 8)}, tagged ${TAG}, by Tuesday, December 22. Our own validator has run it since December 15. The release of November 28 does not read version 4. `));
+    assert.match(todo, /logs a refusal at each refresh, every 10 minutes; it can't take any later amendment; and a validator with no stored copy, after a new install or a cleared state directory, can't audit settlement v2 until it upgrades\.$/);
+    assert.equal(check, 'To check your build, run grep -n "V4 Version = 4" amendment/amendment.go in your sn checkout. It prints a line when the build reads version 4.');
+    // version 5 only as part of the same build, with no date for its signing
+    assert.equal(also, 'The same build also reads settlement amendment version 5, the cap safe harbor, and has validator sign-in for attempt reads, client-key registration v2 and the census coldkey rule.');
+    assert.equal(signing, 'We sign the version 4 line only once every validator that reads the amendments file can read it. Otherwise it starts from a later epoch.');
+
+    // its milestone: the scheme, planned from epoch 12's first block, after the make-up's funding
+    const scheme = events.find((e) => e.id === notice.link.href.slice(1));
+    assert.ok(scheme, 'the milestone is listed');
+    assert.deepEqual([scheme.date, scheme.status, scheme.title], [START12_AT, 'planned', 'Per-epoch egress keys']);
+    assert.equal(scheme.approximate, undefined);
+    assert.equal(whenText(parseWhen(scheme.date), { approxStart: isApproximate(scheme) }), 'Fri Dec 25 · ≈18:38 UTC');
+    assert.equal(scheme.detail, `We plan to sign settlement amendment version 4, the egress hash scheme, from epoch 12, which starts at block ${thousands(START12)}. From then, the network operator keys each settlement epoch's egress prefix hashes with a random key of that epoch's own and deletes the key a day after the epoch, so no one can test an address against an older epoch's hashes. It changes no settlement value and no validator score or setting. We sign it only once every validator that reads the amendments file can read it; otherwise it starts from a later epoch.`);
+    assert.deepEqual(scheme.sources, [
+        { label: 'The amendments file', kind: 'doc', ref: 'https://ur.xyz/amendments.yml' },
+        { label: 'Amendment version 4 in the sn repo', kind: 'doc', ref: 'https://github.com/urfoundation/sn/blob/main/mainnet/SETTLEMENT-AMENDMENTS.md' },
+        { label: `Epoch 12's first block, ${thousands(START12)}`, kind: 'evm_block', ref: '' },
+    ]);
+
+    // the release: done on December 15, the commit on sn main, between the make-up's two milestones
+    const release = events.find((e) => e.id === 'validator-release-v4');
+    assert.ok(release, 'the release is listed');
+    assert.deepEqual([release.date, release.status, release.title], ['2026-12-15', 'done', 'Validator reads version 4']);
+    assert.equal(release.detail, `Our validator runs the SN25 validator release tagged ${TAG}, commit ${COMMIT.slice(0, 8)} on sn's main branch. It reads settlement amendment versions 4 and 5. A validator that runs the sn validator should run a build from sn main at or after that commit by December 22.`);
+    assert.deepEqual(release.sources, [{ label: 'The commit on sn main', kind: 'doc', ref: `https://github.com/urfoundation/sn/commit/${COMMIT}` }]);
+
+    const ids = events.map((e) => e.id);
+    assert.deepEqual(ids.slice(-3), [release.id, 'epoch-10-makeup-funding', scheme.id]);
+    for (const event of [release, scheme]) {
+        assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
+        assert.equal(event.key, undefined);
+        assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === event.id)).id, `after-epoch-${epoch8.number}`);
+    }
+
+    // the page is public: no GitHub release, no validator's UID or operator, no internal name, path, host or id, and
+    // no reply asked for, as the page gives no contact
+    const words = [notice.title, ...notice.paragraphs, ...[release, scheme].flatMap((e) => [e.title, e.detail, ...e.sources.map((s) => s.label)])];
+    const refs = [release, scheme].flatMap((e) => e.sources.map((s) => s.ref));
+    for (const text of [...words, ...refs]) {
+        assert.doesNotMatch(text, /\/releases\b|release notes|GitHub release/i, text);
+        assert.doesNotMatch(text, /\$|USDC|\bUSD\b|\bUID\b|\bfarm|\babus|\bpump|\breply\b|\bOQ\d|tracker/i, text);
+        assert.doesNotMatch(text, /taskworker|st_publish|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bnetwork_id\b|\bvault\b|verify\.yml|factury|[0-9a-f]{8}-[0-9a-f]{4}-/i, text);
+    }
+    assert.deepEqual([...words.join(' ').matchAll(/0x[0-9a-fA-F]+/g)], []);
 });

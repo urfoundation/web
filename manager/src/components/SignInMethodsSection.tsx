@@ -18,11 +18,17 @@ import { useAuth } from "../hooks/useAuth";
 import {
   addAuthMethod,
   fetchNetworkUser,
-  generateSeedphrase,
-  regenerateSeedphrase,
   removeAuthMethod,
 } from "../services/api";
+import { errorResultText, errorTexts } from "../services/errorText";
+import { seedphraseFlow } from "../services/flows";
 import { useWalletLogin, SolanaWalletType } from "../hooks/useWalletLogin";
+import {
+  useCooldown,
+  useFlowState,
+  useStillWorking,
+} from "../hooks/useKeyedProgress";
+import { usePhraseUnconfirmed } from "../hooks/usePhraseUnconfirmed";
 import ConfirmModal from "./ConfirmModal";
 import SeedphraseDisplayModal from "./SeedphraseDisplayModal";
 
@@ -45,6 +51,12 @@ type AddMode = "none" | "password" | "wallet";
  * (from GET /network/user auth_types), lets the user add email/password or
  * Solana wallet auth, remove methods (server refuses to drop the last one),
  * and generate/regenerate a seed phrase. Server PR #406.
+ *
+ * Generate and regenerate are services/seedphraseFlow.ts's (WEB-3): a phrase
+ * whose answer arrives after the person left the page is shown when they come
+ * back, and a call whose outcome is unknown is never reported as a plain
+ * failure. An instant account whose phrase was never confirmed is offered a
+ * new one here (owner decision 10).
  */
 const SignInMethodsSection: React.FC = () => {
   const { token } = useAuth();
@@ -66,11 +78,14 @@ const SignInMethodsSection: React.FC = () => {
   const [removeTarget, setRemoveTarget] = useState<string | null>(null);
   const [isRemoving, setIsRemoving] = useState(false);
 
-  const [seedphraseBusy, setSeedphraseBusy] = useState(false);
   const [showRegenerateConfirm, setShowRegenerateConfirm] = useState(false);
-  const [displayedSeedphrase, setDisplayedSeedphrase] = useState<string | null>(
-    null
-  );
+  const seedphrase = seedphraseFlow.stateFor(token);
+  useFlowState(seedphraseFlow.store);
+  const seedphraseBusy = seedphrase.busy !== null;
+  const seedphraseStillWorking = useStillWorking(seedphraseBusy);
+  const [seedphraseCoolingDown, startSeedphraseCooldown] = useCooldown();
+  const displayedSeedphrase = seedphrase.phrase;
+  const [phraseUnconfirmed, clearPhraseUnconfirmed] = usePhraseUnconfirmed(token);
 
   const loadAuthTypes = useCallback(async () => {
     if (!token) return;
@@ -78,6 +93,7 @@ const SignInMethodsSection: React.FC = () => {
 
     const response = await fetchNetworkUser(token);
     if (response.error || !response.network_user) {
+      // a failure's message is the manager's own words for its kind
       setLoadError(response.error?.message || "Failed to load sign-in methods");
     } else {
       setAuthTypes(response.network_user.auth_types ?? []);
@@ -89,7 +105,9 @@ const SignInMethodsSection: React.FC = () => {
     loadAuthTypes();
   }, [loadAuthTypes]);
 
-  const hasSeedphrase = authTypes?.includes("seedphrase") ?? false;
+  // a generate whose phrase may exist offers Regenerate, as one that is listed
+  const hasSeedphrase =
+    (authTypes?.includes("seedphrase") ?? false) || seedphrase.phraseMayExist;
   const isLastMethod = (authTypes?.length ?? 0) <= 1;
 
   const handleAddPassword = async (e: React.FormEvent) => {
@@ -108,7 +126,7 @@ const SignInMethodsSection: React.FC = () => {
     setIsSubmitting(false);
 
     if (result.error) {
-      toast.error(`Could not add method: ${result.error.message}`);
+      toast.error(`Could not add method: ${errorResultText(result.error)}`);
       return;
     }
 
@@ -131,7 +149,7 @@ const SignInMethodsSection: React.FC = () => {
       }
       const result = await addAuthMethod(token, { wallet_auth: payload });
       if (result.error) {
-        toast.error(`Could not add wallet: ${result.error.message}`);
+        toast.error(`Could not add wallet: ${errorResultText(result.error)}`);
         return;
       }
       toast.success("Wallet added as a sign-in method");
@@ -153,7 +171,7 @@ const SignInMethodsSection: React.FC = () => {
     setIsRemoving(false);
 
     if (result.error) {
-      toast.error(`Could not remove method: ${result.error.message}`);
+      toast.error(`Could not remove method: ${errorResultText(result.error)}`);
     } else {
       toast.success("Sign-in method removed");
       loadAuthTypes();
@@ -161,39 +179,29 @@ const SignInMethodsSection: React.FC = () => {
     setRemoveTarget(null);
   };
 
+  const afterSeedphraseCall = () => {
+    const state = seedphraseFlow.stateFor(token);
+    if (0 < state.retryAfterMillis) startSeedphraseCooldown(state.retryAfterMillis);
+    if (state.phraseMayExist) loadAuthTypes();
+  };
+
   const handleGenerateSeedphrase = async () => {
     if (!token) return;
-    setSeedphraseBusy(true);
-    const result = await generateSeedphrase(token);
-    setSeedphraseBusy(false);
-
-    if (result.error || !result.seedphrase) {
-      toast.error(
-        `Could not generate seed phrase: ${result.error?.message || "no phrase returned"}`
-      );
-      return;
-    }
-    setDisplayedSeedphrase(result.seedphrase);
+    await seedphraseFlow.generate(token);
+    afterSeedphraseCall();
   };
 
   const handleRegenerateSeedphrase = async () => {
     if (!token) return;
     setShowRegenerateConfirm(false);
-    setSeedphraseBusy(true);
-    const result = await regenerateSeedphrase(token);
-    setSeedphraseBusy(false);
-
-    if (result.error || !result.seedphrase) {
-      toast.error(
-        `Could not regenerate seed phrase: ${result.error?.message || "no phrase returned"}`
-      );
-      return;
-    }
-    setDisplayedSeedphrase(result.seedphrase);
+    await seedphraseFlow.regenerate(token);
+    afterSeedphraseCall();
   };
 
   const handleSeedphraseConfirmed = () => {
-    setDisplayedSeedphrase(null);
+    seedphraseFlow.phraseShown();
+    // a new phrase was shown: an instant account's unconfirmed one no longer matters
+    clearPhraseUnconfirmed();
     loadAuthTypes();
   };
 
@@ -412,10 +420,20 @@ const SignInMethodsSection: React.FC = () => {
                   ? "A seed phrase is bound to this account. Regenerating replaces it — the old phrase stops working immediately."
                   : "Generate a 24-word recovery phrase you can use to sign in without email or wallet."}
               </p>
+              {phraseUnconfirmed && hasSeedphrase && (
+                <div className="mb-3 bg-ur-coral/10 border border-ur-coral/40 rounded-lg p-3 text-xs text-ur-coral">
+                  {errorTexts.recovery_phrase_unconfirmed}
+                </div>
+              )}
+              {seedphrase.notice && (
+                <div className="mb-3 bg-ur-coral/10 border border-ur-coral/40 rounded-lg p-3 text-xs text-ur-coral">
+                  {seedphrase.notice.text}
+                </div>
+              )}
               {hasSeedphrase ? (
                 <button
                   onClick={() => setShowRegenerateConfirm(true)}
-                  disabled={seedphraseBusy}
+                  disabled={seedphraseBusy || seedphraseCoolingDown}
                   className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm text-ur-coral border border-ur-coral/40 hover:bg-ur-coral/10 transition-colors duration-100 disabled:opacity-50"
                 >
                   {seedphraseBusy ? (
@@ -423,12 +441,16 @@ const SignInMethodsSection: React.FC = () => {
                   ) : (
                     <RefreshCw size={14} />
                   )}
-                  Regenerate Seed Phrase
+                  {seedphraseBusy && seedphraseStillWorking
+                    ? errorTexts.api_still_working
+                    : phraseUnconfirmed
+                      ? errorTexts.recovery_phrase_show
+                      : "Regenerate Seed Phrase"}
                 </button>
               ) : (
                 <button
                   onClick={handleGenerateSeedphrase}
-                  disabled={seedphraseBusy}
+                  disabled={seedphraseBusy || seedphraseCoolingDown}
                   className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm bg-ur-blue text-ur-white hover:bg-ur-blue-hover transition-colors duration-100 disabled:opacity-50"
                 >
                   {seedphraseBusy ? (
@@ -436,7 +458,9 @@ const SignInMethodsSection: React.FC = () => {
                   ) : (
                     <Sprout size={14} />
                   )}
-                  Generate Seed Phrase
+                  {seedphraseBusy && seedphraseStillWorking
+                    ? errorTexts.api_still_working
+                    : "Generate Seed Phrase"}
                 </button>
               )}
             </div>

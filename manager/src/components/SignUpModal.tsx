@@ -15,13 +15,15 @@ import {
 import toast from "react-hot-toast";
 import {
 	checkNetworkName,
-	createNetwork,
-	createNetworkInstant,
 	sendVerificationCode,
 	verifyCode,
 } from "../services/api";
-import type { WalletAuthPayload } from "../services/types";
+import { errorResultText, errorTexts } from "../services/errorText";
+import { browserStorage, signUpFlow } from "../services/flows";
+import { clearPhraseUnconfirmed } from "../services/sessionBinding";
+import type { SignUpOutcome } from "../services/signUpFlow";
 import { useWalletLogin, SolanaWalletType } from "../hooks/useWalletLogin";
+import { useCooldown, useStillWorking } from "../hooks/useKeyedProgress";
 import SeedphraseDisplayModal from "./SeedphraseDisplayModal";
 
 type SignUpMethod = "email" | "wallet" | "instant";
@@ -58,6 +60,14 @@ interface Props {
 	initialUserAuth?: string;
 }
 
+/**
+ * Sign-up: email or phone, wallet, or instant (a recovery phrase). What a press
+ * does is services/signUpFlow.ts's: a sign-up whose outcome is unknown resumes
+ * with its key on the next press with the same details (WEB-1, WEB-2), so
+ * while one waits its details are locked (owner decision 7), and the modal
+ * cannot be closed while a sign-up runs. An instant account's session is kept
+ * the moment it is made, before its phrase is confirmed (owner decision 10).
+ */
 const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep, initialUserAuth }) => {
 	const [step, setStep] = useState<ModalStep>("form");
 	const [method, setMethod] = useState<SignUpMethod>("email");
@@ -73,6 +83,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 
 	const [verifyCodeValue, setVerifyCodeValue] = useState("");
 	const [pendingUserAuth, setPendingUserAuth] = useState("");
+	const [verifyNotice, setVerifyNotice] = useState<string | null>(null);
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [walletLoading, setWalletLoading] = useState<SolanaWalletType | null>(null);
@@ -83,9 +94,26 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 		networkName?: string;
 		jwt: string;
 	} | null>(null);
+	// moves when a waiting sign-up may have changed: another tab, or its window ended
+	const [, setPendingTick] = useState(0);
+	const [coolingDown, startCooldown] = useCooldown();
 
 	const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const { connectAndSign, isPhantomAvailable, isSolflareAvailable } = useWalletLogin();
+
+	// a sign-up runs: the modal stays open, and its controls are off
+	const signingUp = isSubmitting || walletLoading !== null;
+	const stillWorking = useStillWorking(signingUp);
+
+	// the sign-ups that wait to resume, read on every render (the instant one
+	// is the browser's, shared by its tabs)
+	const pendingInstant = isOpen ? signUpFlow.pendingInstant() : null;
+	const pendingOther = isOpen ? signUpFlow.pendingOther() : null;
+	const instantLocked = pendingInstant !== null;
+	const otherLocked =
+		pendingOther !== null && pendingOther.networkName === networkName.trim();
+	const instantStart = pendingInstant?.startTimeMillis ?? null;
+	const otherStart = pendingOther?.startTimeMillis ?? null;
 
 	const resetForm = useCallback(() => {
 		setStep("form");
@@ -99,6 +127,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 		setNetworkChecking(false);
 		setVerifyCodeValue("");
 		setPendingUserAuth("");
+		setVerifyNotice(null);
 		setIsSubmitting(false);
 		setWalletLoading(null);
 		setError(null);
@@ -112,20 +141,55 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 		} else if (initialStep && initialUserAuth) {
 			setPendingUserAuth(initialUserAuth);
 			setStep(initialStep);
+		} else {
+			// a sign-up that waits is offered again, with its details
+			const instant = signUpFlow.pendingInstant();
+			const other = signUpFlow.pendingOther();
+			if (instant) {
+				setMethod("instant");
+				setTermsAccepted(true);
+			} else if (other) {
+				setMethod(other.userAuth ? "email" : "wallet");
+				setNetworkName(other.networkName);
+				setUserAuth(other.userAuth);
+				setTermsAccepted(true);
+			}
 		}
 	}, [isOpen, resetForm, initialStep, initialUserAuth]);
 
+	// draw again when another tab changes the waiting sign-up, and when its window ends
+	useEffect(() => {
+		if (!isOpen) return;
+		const bump = () => setPendingTick((n) => n + 1);
+		window.addEventListener("storage", bump);
+		const remaining = Math.min(
+			pendingInstant?.remainingMillis ?? Infinity,
+			pendingOther?.remainingMillis ?? Infinity,
+		);
+		const timer = Number.isFinite(remaining) ? setTimeout(bump, remaining + 1) : undefined;
+		return () => {
+			window.removeEventListener("storage", bump);
+			if (timer !== undefined) clearTimeout(timer);
+		};
+		// the timer is set again only when a sign-up starts or ends
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isOpen, instantStart, otherStart]);
+
 	useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
-			// Never close while a freshly generated seed phrase is on screen —
-			// it is shown exactly once and the account already exists
-			if (e.key === "Escape" && !instantResult) onClose();
+			// Never close while a sign-up runs (its answer may hold the only
+			// copy of a recovery phrase), nor while a freshly generated seed
+			// phrase is on screen — it is shown exactly once and the account
+			// already exists
+			if (e.key === "Escape" && !instantResult && !signingUp) onClose();
 		};
 		if (isOpen) {
 			document.addEventListener("keydown", handleKeyDown);
 		}
 		return () => document.removeEventListener("keydown", handleKeyDown);
-	}, [isOpen, onClose, instantResult]);
+	}, [isOpen, onClose, instantResult, signingUp]);
+
+	const closable = !instantResult && !signingUp;
 
 	const handleNetworkNameChange = (value: string) => {
 		setNetworkName(value);
@@ -145,114 +209,96 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 		}, 500);
 	};
 
+	/** What the modal does with a sign-up's outcome. */
+	const applyOutcome = (outcome: SignUpOutcome) => {
+		switch (outcome.kind) {
+			case "signed_in":
+				setStep("success");
+				setTimeout(() => {
+					onSuccess(outcome.jwt);
+					onClose();
+				}, 1500);
+				return;
+			case "verify":
+				setPendingUserAuth(outcome.userAuth);
+				setVerifyNotice(outcome.notice ?? null);
+				setStep("verify");
+				return;
+			case "phrase":
+				setInstantResult({
+					seedphrase: outcome.seedphrase,
+					networkName: outcome.networkName,
+					jwt: outcome.jwt,
+				});
+				return;
+			case "error":
+				setError(outcome.text);
+				if (0 < outcome.retryAfterMillis) startCooldown(outcome.retryAfterMillis);
+		}
+	};
+
 	const handleEmailSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
+		if (signingUp) return;
 		setError(null);
 
 		if (!networkName.trim()) { setError("Network name is required"); return; }
-		if (networkAvailable === false) { setError("That network name is not available"); return; }
 		if (!userAuth.trim()) { setError("Email or phone is required"); return; }
 		if (!password.trim()) { setError("Password is required"); return; }
 		if (!termsAccepted) { setError("You must accept the Terms of Service and Privacy Policy"); return; }
 
 		setIsSubmitting(true);
-		const result = await createNetwork({
-			user_name: networkName.trim(),
-			user_auth: userAuth.trim(),
-			password: password.trim(),
-			network_name: networkName.trim(),
-			terms: true,
-		});
-		setIsSubmitting(false);
-
-		if (result.error?.message) {
-			setError(result.error.message);
-			return;
-		}
-
-		if (result.verification_required) {
-			setPendingUserAuth(result.verification_required.user_auth);
-			setStep("verify");
-			return;
-		}
-
-		if (result.network?.by_jwt) {
-			setStep("success");
-			setTimeout(() => {
-				onSuccess(result.network!.by_jwt);
-				onClose();
-			}, 1500);
+		try {
+			// a name that reads as taken may be the person's own new network:
+			// the flow signs in with these details before it says so
+			applyOutcome(
+				await signUpFlow.email({
+					networkName: networkName.trim(),
+					userAuth: userAuth.trim(),
+					password: password.trim(),
+					nameTaken: networkAvailable === false,
+				}),
+			);
+		} finally {
+			setIsSubmitting(false);
 		}
 	};
 
 	const handleWalletSignUp = async (walletType: SolanaWalletType) => {
+		if (signingUp) return;
 		setError(null);
 
 		if (!networkName.trim()) { setError("Network name is required"); return; }
-		if (networkAvailable === false) { setError("That network name is not available"); return; }
 		if (!termsAccepted) { setError("You must accept the Terms of Service and Privacy Policy"); return; }
 
 		setWalletLoading(walletType);
-
-		let payload: WalletAuthPayload | null;
 		try {
-			payload = await connectAndSign(walletType);
+			applyOutcome(
+				await signUpFlow.wallet({
+					networkName: networkName.trim(),
+					nameTaken: networkAvailable === false,
+					sign: () => connectAndSign(walletType),
+				}),
+			);
 		} catch (err) {
+			// the wallet's own failure: no extension, a refused signature
 			setError(err instanceof Error ? err.message : "Wallet connection failed");
+		} finally {
 			setWalletLoading(null);
-			return;
-		}
-
-		if (!payload) {
-			setError("Failed to get wallet signature");
-			setWalletLoading(null);
-			return;
-		}
-
-		const result = await createNetwork({
-			user_name: networkName.trim(),
-			network_name: networkName.trim(),
-			terms: true,
-			wallet_auth: payload,
-		});
-		setWalletLoading(null);
-
-		if (result.error?.message) {
-			setError(result.error.message);
-			return;
-		}
-
-		if (result.network?.by_jwt) {
-			setStep("success");
-			setTimeout(() => {
-				onSuccess(result.network!.by_jwt);
-				onClose();
-			}, 1500);
 		}
 	};
 
 	const handleInstantSubmit = async () => {
+		if (signingUp) return;
 		setError(null);
 
 		if (!termsAccepted) { setError("You must accept the Terms of Service and Privacy Policy"); return; }
 
 		setIsSubmitting(true);
-		const result = await createNetworkInstant();
-		setIsSubmitting(false);
-
-		if (result.error?.message) {
-			setError(result.error.message);
-			return;
-		}
-
-		if (result.seedphrase && result.network?.by_jwt) {
-			setInstantResult({
-				seedphrase: result.seedphrase,
-				networkName: result.network.network_name,
-				jwt: result.network.by_jwt,
-			});
-		} else {
-			setError("Unexpected response from server — no seed phrase returned");
+		try {
+			applyOutcome(await signUpFlow.instant());
+		} finally {
+			setIsSubmitting(false);
 		}
 	};
 
@@ -260,6 +306,8 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 		if (!instantResult) return;
 		const jwt = instantResult.jwt;
 		setInstantResult(null);
+		// the phrase was shown and confirmed: the account's mark goes
+		clearPhraseUnconfirmed(browserStorage());
 		onSuccess(jwt);
 		onClose();
 	};
@@ -274,8 +322,8 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 		const result = await verifyCode(pendingUserAuth, verifyCodeValue.trim());
 		setIsSubmitting(false);
 
-		if (result.error?.message) {
-			setError(result.error.message);
+		if (result.error) {
+			setError(errorResultText(result.error));
 			return;
 		}
 
@@ -293,8 +341,9 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 		const result = await sendVerificationCode(pendingUserAuth);
 		setResending(false);
 
-		if (result.error?.message) {
-			toast.error(`Failed to resend: ${result.error.message}`);
+		if (result.error) {
+			// a code that may have been sent is not a failure to resend (WEB-11)
+			toast.error(errorResultText(result.error, errorTexts.code_send_outcome_unknown));
 		} else {
 			toast.success("Verification code resent");
 		}
@@ -315,7 +364,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 	return createPortal(
 		<div
 			className="fixed inset-0 z-50 flex items-center justify-center p-4"
-			onClick={(e) => { if (e.target === e.currentTarget && !instantResult) onClose(); }}
+			onClick={(e) => { if (e.target === e.currentTarget && closable) onClose(); }}
 		>
 			<div className="absolute inset-0 bg-ur-black/70 backdrop-blur-xs" />
 
@@ -335,8 +384,9 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 							</div>
 						</div>
 						<button
-							onClick={() => { if (!instantResult) onClose(); }}
-							className="text-ur-white/70 hover:text-ur-white transition-colors p-1 rounded-lg hover:bg-white/10"
+							onClick={() => { if (closable) onClose(); }}
+							disabled={!closable}
+							className="text-ur-white/70 hover:text-ur-white transition-colors p-1 rounded-lg hover:bg-white/10 disabled:opacity-40"
 						>
 							<X size={20} />
 						</button>
@@ -356,6 +406,11 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 
 					{step === "verify" && (
 						<form onSubmit={handleVerify} className="space-y-4">
+							{verifyNotice && (
+								<div className="text-ur-green text-sm py-2.5 px-4 bg-ur-green/10 border border-ur-green/30 rounded-lg">
+									{verifyNotice}
+								</div>
+							)}
 							<div className="text-center mb-2">
 								<p className="text-ur-gray text-sm">
 									A verification code was sent to
@@ -464,6 +519,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 											type="text"
 											value={networkName}
 											onChange={(e) => handleNetworkNameChange(e.target.value)}
+											disabled={otherLocked || signingUp}
 											placeholder="Pick a unique network name"
 											className={`w-full px-4 py-2.5 pr-9 bg-ur-raised border rounded-lg text-ur-white placeholder-ur-gray-dark focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all text-sm ${
 												networkAvailable === true
@@ -477,8 +533,13 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 											{networkNameIndicator()}
 										</div>
 									</div>
-									{networkAvailable === false && (
+									{networkAvailable === false && !otherLocked && (
 										<p className="text-ur-coral text-xs mt-1">That network name is already taken</p>
+									)}
+									{otherLocked && (
+										<p className="text-ur-blue-light text-xs mt-1">
+											{method === "wallet" ? errorTexts.sign_up_wallet_pending : errorTexts.sign_up_pending}
+										</p>
 									)}
 									{networkAvailable === true && (
 										<p className="text-ur-green text-xs mt-1">Network name is available</p>
@@ -494,6 +555,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 												type="text"
 												value={userAuth}
 												onChange={(e) => setUserAuth(e.target.value)}
+												disabled={otherLocked || signingUp}
 												placeholder="Enter your email or phone number"
 												className="w-full px-4 py-2.5 bg-ur-raised border border-ur-border rounded-lg text-ur-white placeholder-ur-gray-dark focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all text-sm"
 											/>
@@ -524,6 +586,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 												type="checkbox"
 												checked={termsAccepted}
 												onChange={(e) => setTermsAccepted(e.target.checked)}
+												disabled={otherLocked || signingUp}
 												className="mt-0.5 accent-ur-blue w-4 h-4 shrink-0"
 											/>
 											<span className="text-xs text-ur-gray leading-relaxed">
@@ -558,9 +621,9 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 
 										<button
 											type="submit"
-											disabled={isSubmitting}
+											disabled={isSubmitting || coolingDown}
 											className={`w-full py-3 px-4 rounded-lg font-medium text-ur-white transition-all duration-200 ${
-												isSubmitting
+												isSubmitting || coolingDown
 													? "bg-ur-hover cursor-not-allowed opacity-60"
 													: "bg-ur-blue hover:bg-ur-blue-hover active:scale-[0.98]"
 											}`}
@@ -568,7 +631,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 											{isSubmitting ? (
 												<span className="flex items-center justify-center gap-2">
 													<Loader2 size={16} className="animate-spin" />
-													Creating Account...
+													{stillWorking ? errorTexts.api_still_working : "Creating Account..."}
 												</span>
 											) : (
 												"Create Account"
@@ -584,6 +647,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 												type="checkbox"
 												checked={termsAccepted}
 												onChange={(e) => setTermsAccepted(e.target.checked)}
+												disabled={otherLocked || signingUp}
 												className="mt-0.5 accent-ur-blue w-4 h-4 shrink-0"
 											/>
 											<span className="text-xs text-ur-gray leading-relaxed">
@@ -620,7 +684,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 											<button
 												type="button"
 												onClick={() => handleWalletSignUp("phantom")}
-												disabled={!isPhantomAvailable || walletLoading !== null}
+												disabled={!isPhantomAvailable || walletLoading !== null || coolingDown}
 												title={!isPhantomAvailable ? "Phantom extension not detected" : undefined}
 												className={`flex items-center gap-3 w-full py-3 px-4 rounded-lg font-medium text-ur-white transition-all duration-200 border ${
 													!isPhantomAvailable
@@ -641,7 +705,9 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 													<span className="block text-sm font-semibold">Phantom</span>
 													<span className="block text-xs text-ur-gray">
 														{walletLoading === "phantom"
-															? "Waiting for signature..."
+															? stillWorking
+																? errorTexts.api_still_working
+																: "Waiting for signature..."
 															: isPhantomAvailable
 															? "Sign up with Phantom"
 															: "Extension not installed"}
@@ -652,7 +718,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 											<button
 												type="button"
 												onClick={() => handleWalletSignUp("solflare")}
-												disabled={!isSolflareAvailable || walletLoading !== null}
+												disabled={!isSolflareAvailable || walletLoading !== null || coolingDown}
 												title={!isSolflareAvailable ? "Solflare extension not detected" : undefined}
 												className={`flex items-center gap-3 w-full py-3 px-4 rounded-lg font-medium text-ur-white transition-all duration-200 border ${
 													!isSolflareAvailable
@@ -673,7 +739,9 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 													<span className="block text-sm font-semibold">Solflare</span>
 													<span className="block text-xs text-ur-gray">
 														{walletLoading === "solflare"
-															? "Waiting for signature..."
+															? stillWorking
+																? errorTexts.api_still_working
+																: "Waiting for signature..."
 															: isSolflareAvailable
 															? "Sign up with Solflare"
 															: "Extension not installed"}
@@ -710,11 +778,18 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 											</p>
 										</div>
 
+										{instantLocked && (
+											<div className="text-ur-blue-light text-xs py-2.5 px-4 bg-ur-blue/10 border border-ur-blue/40 rounded-lg">
+												{errorTexts.sign_up_instant_pending}
+											</div>
+										)}
+
 										<label className="flex items-start gap-3 cursor-pointer group">
 											<input
 												type="checkbox"
 												checked={termsAccepted}
 												onChange={(e) => setTermsAccepted(e.target.checked)}
+												disabled={instantLocked || signingUp}
 												className="mt-0.5 accent-ur-blue w-4 h-4 shrink-0"
 											/>
 											<span className="text-xs text-ur-gray leading-relaxed">
@@ -750,9 +825,9 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 										<button
 											type="button"
 											onClick={handleInstantSubmit}
-											disabled={isSubmitting}
+											disabled={isSubmitting || coolingDown}
 											className={`w-full py-3 px-4 rounded-lg font-medium text-ur-white transition-all duration-200 ${
-												isSubmitting
+												isSubmitting || coolingDown
 													? "bg-ur-hover cursor-not-allowed opacity-60"
 													: "bg-ur-blue hover:bg-ur-blue-hover active:scale-[0.98]"
 											}`}
@@ -760,7 +835,7 @@ const SignUpModal: React.FC<Props> = ({ isOpen, onClose, onSuccess, initialStep,
 											{isSubmitting ? (
 												<span className="flex items-center justify-center gap-2">
 													<Loader2 size={16} className="animate-spin" />
-													Generating your account...
+													{stillWorking ? errorTexts.api_still_working : "Generating your account..."}
 												</span>
 											) : (
 												"Create Instant Account"

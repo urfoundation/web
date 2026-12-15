@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, Lock, CheckCircle, Mail } from "lucide-react";
 import { requestPasswordReset } from "../services/api";
+import { errorResultText, errorTexts } from "../services/errorText";
 import toast from "react-hot-toast";
 
 interface PasswordResetModalProps {
@@ -63,22 +64,23 @@ const PasswordResetModal: React.FC<PasswordResetModalProps> = ({
   }, [isOpen, onClose, state]);
 
   const handleSendResetEmail = async () => {
+    if (state === "loading") return;
     setState("loading");
 
     try {
       const response = await requestPasswordReset(userEmail);
 
       if (response.error) {
-        toast.error(response.error.message);
+        // a code that may have been sent is not a failure (WEB-11): check the
+        // inbox before asking again
+        toast.error(errorResultText(response.error, errorTexts.code_send_outcome_unknown));
         setState("initial");
       } else {
         setState("success");
         toast.success("Password reset email sent!");
       }
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to send reset email"
-      );
+    } catch {
+      toast.error(errorTexts.api_error_failed);
       setState("initial");
     }
   };

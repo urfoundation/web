@@ -16,6 +16,7 @@ import {
 	loginWithSeedphrase as apiLoginWithSeedphrase,
 } from "../services/api";
 import toast from "react-hot-toast";
+import { errorTexts, failureMayHaveRun } from "../services/errorText";
 import {
 	clearSession,
 	forgetSession,
@@ -24,7 +25,7 @@ import {
 	writeSession,
 	type StorageLike,
 } from "../services/sessionBinding";
-import { AuthResponse, PasswordLoginResponse, SeedphraseLoginResponse, WalletAuthPayload, WalletLoginResponse } from "../services/types";
+import { ApiError, AuthResponse, PasswordLoginResponse, SeedphraseLoginResponse, WalletAuthPayload, WalletLoginResponse } from "../services/types";
 
 interface AuthContextType {
 	token: string | null;
@@ -84,6 +85,15 @@ const SERVER_CHANGED =
 	"The API server changed while you were signing in. Sign in again.";
 const SIGNED_OUT_ELSEWHERE =
 	"You were signed out: this browser's API server was changed in another tab.";
+
+/** What a failed sign-in says (WEB-12): a server's refusal in its own words, a
+ * failure in the manager's (its message is already worded by its kind), and a
+ * sign-in that may have gone through as one that couldn't be confirmed (a
+ * second press is safe: another session). */
+const signInFailed = (error: Partial<ApiError> | undefined): string =>
+	error && failureMayHaveRun(error)
+		? errorTexts.sign_in_outcome_unknown
+		: `Login failed: ${error?.message || "Invalid response received"}`;
 
 /** The server the browser is set to right now, by the name sessions carry. */
 const currentServer = () => serverMark(getApiBase(), DEFAULT_API_BASE);
@@ -235,9 +245,7 @@ export const AuthContextProvider: FC<PropsWithChildren> = ({ children }) => {
 		const response = await exchangeAuthCode(code);
 
 		if (response.error || !response.by_jwt) {
-			toast.error(
-				`Login failed: ${response.error?.message || "Invalid response received"}`,
-			);
+			toast.error(signInFailed(response.error));
 			return null;
 		}
 
@@ -261,9 +269,7 @@ export const AuthContextProvider: FC<PropsWithChildren> = ({ children }) => {
 
 		const jwt = response.network?.by_jwt;
 		if (response.error || !jwt) {
-			toast.error(
-				`Login failed: ${response.error?.message || "Invalid response received"}`,
-			);
+			toast.error(signInFailed(response.error));
 			return null;
 		}
 
@@ -280,9 +286,7 @@ export const AuthContextProvider: FC<PropsWithChildren> = ({ children }) => {
 
 		const jwt = response.network?.by_jwt;
 		if (response.error || !jwt) {
-			toast.error(
-				`Login failed: ${response.error?.message || "Invalid response received"}`,
-			);
+			toast.error(signInFailed(response.error));
 			return null;
 		}
 
@@ -301,9 +305,7 @@ export const AuthContextProvider: FC<PropsWithChildren> = ({ children }) => {
 
 		const jwt = response.network?.by_jwt;
 		if (response.error || !jwt) {
-			toast.error(
-				`Login failed: ${response.error?.message || "Invalid response received"}`,
-			);
+			toast.error(signInFailed(response.error));
 			return null;
 		}
 

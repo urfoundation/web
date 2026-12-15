@@ -2,8 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Settings, Key, Copy, Clock, Users, AlertCircle, CheckCircle, Shield, Lock, CreditCard, ExternalLink, Server, ChevronDown, ChevronUp, MapPin, Wifi, Eye, EyeOff, Network, Download, Smartphone, Trash2, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { createAuthCode, fetchNetworkUser, createAuthClient, createCustomerPortal } from '../services/api';
-import type { CreateAuthCodeResponse, AuthClientResponse } from '../services/api';
+import { createAuthCode, fetchNetworkUser, createCustomerPortal } from '../services/api';
+import type { CreateAuthCodeResponse } from '../services/api';
+import { errorResultText, errorTexts } from '../services/errorText';
+import { authClientFlow } from '../services/flows';
+import { useCooldown, useFlowState, useStillWorking } from '../hooks/useKeyedProgress';
 import { subscriptionPortalOutcome } from '../services/subscriptionPortal';
 import type { Location } from '../services/types';
 import toast from 'react-hot-toast';
@@ -31,8 +34,15 @@ const AccountSettingsSection: React.FC = () => {
   const [description, setDescription] = useState('');
   const [deviceSpec, setDeviceSpec] = useState('');
   const [countryCode, setCountryCode] = useState('us');
-  const [isGeneratingAuthClient, setIsGeneratingAuthClient] = useState(false);
-  const [authClientResponse, setAuthClientResponse] = useState<AuthClientResponse | null>(null);
+  // the auth client is services/authClientFlow.ts's (WEB-6): its answer is
+  // kept for this page when it arrives after the person left it
+  const authClient = authClientFlow.stateFor(token);
+  useFlowState(authClientFlow.store);
+  const isGeneratingAuthClient = authClient.busy;
+  const authClientResponse = authClient.response;
+  const authClientStillWorking = useStillWorking(isGeneratingAuthClient);
+  const [authClientCoolingDown, startAuthClientCooldown] = useCooldown();
+  const authCodeStillWorking = useStillWorking(isGenerating);
   const [copiedFields, setCopiedFields] = useState<Record<string, boolean>>({});
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showWgQR, setShowWgQR] = useState(false);
@@ -139,15 +149,18 @@ const AccountSettingsSection: React.FC = () => {
     
     try {
       const response = await createAuthCode(token, durationMinutes, uses);
-      setAuthCodeResponse(response);
-      
       if (response.error) {
-        toast.error(response.error.message);
+        // worded by its kind, never by its text (WEB-13); a code that may have
+        // been made expires on its own, so another press is safe
+        const message = errorResultText(response.error, errorTexts.auth_code_outcome_unknown);
+        setAuthCodeResponse({ ...response, error: { ...response.error, message } });
+        toast.error(message);
       } else {
+        setAuthCodeResponse(response);
         toast.success('Authentication code generated successfully!');
       }
-    } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : 'Failed to generate authentication code');
+    } catch {
+      toast.error(errorTexts.api_error_failed);
     } finally {
       setIsGenerating(false);
     }
@@ -193,10 +206,8 @@ const AccountSettingsSection: React.FC = () => {
   };
 
   const handleGenerateAuthClient = async () => {
-    if (!token) return;
+    if (!token || isGeneratingAuthClient) return;
 
-    setIsGeneratingAuthClient(true);
-    setAuthClientResponse(null);
     setCopiedFields({});
 
     try {
@@ -307,18 +318,27 @@ const AccountSettingsSection: React.FC = () => {
         }
       }
 
-      const response = await createAuthClient(token, request);
-      setAuthClientResponse(response);
-
-      if (response.error) {
-        toast.error(response.error.message);
-      } else {
+      await authClientFlow.generate(token, request);
+      const outcome = authClientFlow.stateFor(token);
+      if (outcome.notice) {
+        toast.error(outcome.notice.text);
+        if (0 < outcome.retryAfterMillis) startAuthClientCooldown(outcome.retryAfterMillis);
+      } else if (outcome.response?.error) {
+        toast.error(errorResultText(outcome.response.error));
+      } else if (outcome.response) {
         toast.success('Auth client generated successfully!');
       }
-    } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : 'Failed to generate auth client');
-    } finally {
-      setIsGeneratingAuthClient(false);
+    } catch {
+      toast.error(errorTexts.api_error_failed);
+    }
+  };
+
+  const handleRemoveOrphanClient = async () => {
+    if (!token) return;
+    if (await authClientFlow.removeOrphan(token)) {
+      toast.success('Client removed. Generate a new one.');
+    } else {
+      toast.error(errorTexts.api_error_failed);
     }
   };
 
@@ -493,7 +513,7 @@ const AccountSettingsSection: React.FC = () => {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Generating Authentication Code...
+                {authCodeStillWorking ? errorTexts.api_still_working : 'Generating Authentication Code...'}
               </>
             ) : (
               <>
@@ -1108,9 +1128,9 @@ const AccountSettingsSection: React.FC = () => {
 
           <button
             onClick={handleGenerateAuthClient}
-            disabled={isGeneratingAuthClient}
+            disabled={isGeneratingAuthClient || authClientCoolingDown}
             className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-lg font-medium transition-all duration-200 ${
- isGeneratingAuthClient
+ isGeneratingAuthClient || authClientCoolingDown
  ? 'bg-ur-hover cursor-not-allowed border border-ur-border text-ur-gray'
  : 'bg-ur-blue hover:bg-ur-blue-hover text-ur-white border border-ur-blue transform hover:scale-[1.02]'
  }`}
@@ -1121,7 +1141,7 @@ const AccountSettingsSection: React.FC = () => {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Generating Auth Client...
+                {authClientStillWorking ? errorTexts.api_still_working : 'Generating Auth Client...'}
               </>
             ) : (
               <>
@@ -1131,6 +1151,25 @@ const AccountSettingsSection: React.FC = () => {
             )}
           </button>
 
+          {authClient.notice && (
+            <div className="mt-6 bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
+              <AlertCircle size={20} className="text-ur-coral mt-0.5 shrink-0" />
+              <div className="space-y-2">
+                <p className="text-ur-coral text-sm">{authClient.notice.text}</p>
+                {authClient.notice.orphanClientId && (
+                  <button
+                    onClick={handleRemoveOrphanClient}
+                    disabled={authClient.removing}
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-ur-coral border border-ur-coral/40 hover:bg-ur-coral/10 transition-colors duration-100 disabled:opacity-50"
+                  >
+                    <Trash2 size={14} />
+                    Remove client {authClient.notice.orphanClientId}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
           {authClientResponse && (
             <div className="mt-6 space-y-4">
               {authClientResponse.error ? (
@@ -1138,7 +1177,7 @@ const AccountSettingsSection: React.FC = () => {
                   <AlertCircle size={20} className="text-ur-coral mt-0.5 shrink-0" />
                   <div>
                     <h4 className="font-medium text-ur-coral">Error generating auth client</h4>
-                    <p className="text-ur-coral text-sm mt-1">{authClientResponse.error.message}</p>
+                    <p className="text-ur-coral text-sm mt-1">{errorResultText(authClientResponse.error)}</p>
                     {authClientResponse.error.client_limit_exceeded && (
                       <p className="text-ur-coral text-sm mt-2">
                         <strong>Rate Limit:</strong> You have exceeded the client creation limit. Please remove unused clients before creating new ones.

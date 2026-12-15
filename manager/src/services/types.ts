@@ -3,6 +3,26 @@
  * All types include proper null/undefined handling and comprehensive field documentation
  */
 
+import type { ApiErrorKind } from "./apiErrorKind";
+
+/**
+ * A call's error. A failure (services/api.ts apiFailureOf) carries its kind
+ * and the manager's own words for it as its message, never the failure's own
+ * text; a server's refusal, an answer with a message a person wrote, carries
+ * that message and no kind (services/errorText.ts words both).
+ */
+export interface ApiError {
+  message: string;
+  /** the failure's kind (services/apiErrorKind.ts); absent for the server's refusal */
+  kind?: ApiErrorKind;
+  /** the server's wait before another attempt, in milliseconds */
+  retryAfterMillis?: number;
+  /** the status the server answered with, when it answered with one that is not a success (401: the session is no longer valid) */
+  status?: number;
+  /** the server's code for the refusal or answer, when it has one (already_redeemed, idempotency_answer_not_retained) */
+  code?: string;
+}
+
 /**
  * Configuration settings for the Wallet Stats display and behavior
  */
@@ -37,9 +57,7 @@ export interface AuthResponse {
   /** JWT token for authenticated requests (present on success) */
   by_jwt?: string;
   /** Error information (present on failure) */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -99,9 +117,7 @@ export interface ClientsResponse {
   /** Array of client objects (empty array if none found or on error) */
   clients: Client[];
   /** Error information if request failed */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -110,8 +126,7 @@ export interface ClientsResponse {
  */
 export interface RemoveClientResponse {
   /** Error information if request failed */
-  error?: {
-    message: string;
+  error?: ApiError & {
     /** Indicates if the request was aborted by user */
     isAborted?: boolean;
   };
@@ -163,9 +178,7 @@ export interface StatsResponse {
   /** Array of provider statistics (empty on error) */
   providers: Provider[];
   /** Error information if request failed */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -189,9 +202,7 @@ export interface LeaderboardResponse {
   /** Array of leaderboard entries sorted by rank (empty on error) */
   earners: LeaderboardEntry[];
   /** Error information if request failed */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -208,9 +219,7 @@ export interface NetworkRanking {
     leaderboard_public: boolean;
   };
   /** Error information if request failed */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -297,9 +306,7 @@ export interface ProviderLocationsResponse {
   /** Array of provider devices (empty on error) */
   devices: Device[];
   /** Error information if request failed */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -321,9 +328,7 @@ export interface WalletStatsResponse {
   /** Bytes provided awaiting payment (in bytes) */
   unpaid_bytes_provided: number;
   /** Error information if request failed */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -379,7 +384,7 @@ export type AccountPaymentsResponse = {
   /** Array of payment transactions (empty on error) */
   account_payments: AccountPayment[];
   /** Error information if request failed */
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -408,7 +413,7 @@ export interface NetworkUser {
 export interface SeedphraseLoginResponse {
   /** Present on successful login */
   network?: { by_jwt: string };
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -424,7 +429,7 @@ export interface InstantNetworkCreateResponse {
     network_name?: string;
     is_pro?: boolean;
   };
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -432,7 +437,7 @@ export interface InstantNetworkCreateResponse {
  */
 export interface SeedphraseResponse {
   seedphrase?: string;
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -450,7 +455,7 @@ export interface AddAuthMethodRequest {
 
 /** Response from add-auth / remove-auth — empty object on success */
 export interface AuthMethodMutationResponse {
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -458,7 +463,7 @@ export interface AuthMethodMutationResponse {
  */
 export interface NetworkNameChangeResponse {
   network_name?: string;
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -470,7 +475,7 @@ export interface NetworkNameChangeResponse {
 export interface RemoveClientsResponse {
   scheduled?: boolean;
   already_in_progress?: boolean;
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -490,9 +495,7 @@ export interface PasswordLoginResponse {
     name: string;
   };
   /** Error information if login failed */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -525,9 +528,7 @@ export type WalletAuthChallengeResponse =
     }
   | {
       success: false;
-      error: {
-        message: string;
-      };
+      error: ApiError;
     };
 
 /**
@@ -542,9 +543,8 @@ export interface WalletLoginResponse {
     by_jwt: string;
   };
   wallet_auth?: WalletAuthPayload;
-  error?: {
+  error?: ApiError & {
     suggested_user_auth?: string;
-    message: string;
   };
 }
 
@@ -555,11 +555,7 @@ export interface NetworkUserResponse {
   /** User information (present on success) */
   network_user?: NetworkUser;
   /** Error information if request failed */
-  error?: {
-    message?: string;
-    /** HTTP status when the api answered with an error status (401: the session is no longer valid) */
-    status?: number;
-  };
+  error?: Partial<ApiError>;
 }
 
 /**
@@ -573,12 +569,9 @@ export interface CreateAuthCodeResponse {
   /** Number of times the code can be used */
   uses?: number;
   /** Error information if creation failed */
-  error?: {
+  error?: ApiError & {
     /** Whether the limit for active auth codes was exceeded */
     auth_code_limit_exceeded?: boolean;
-    message: string;
-    /** HTTP status when the api answered with an error status (401: the session is no longer valid) */
-    status?: number;
   };
 }
 
@@ -591,11 +584,8 @@ export interface CustomerPortalResponse {
   /** The portal session link (present on success) */
   url?: string;
   /** Why no session was made */
-  error?: {
-    /** The server's code: "no_customer" when the network has no Stripe customer, "store_unavailable" when Stripe failed */
-    code?: string;
-    message: string;
-  };
+  /** Why no session was made; its code is "no_customer" when the network has no Stripe customer, "store_unavailable" when Stripe failed */
+  error?: ApiError;
 }
 
 /**
@@ -603,9 +593,7 @@ export interface CustomerPortalResponse {
  */
 export interface PasswordResetResponse {
   /** Error information if request failed */
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 /**
@@ -635,7 +623,7 @@ export interface AccountPointsResponse {
   /** Array of point awards (empty on error) */
   account_points: AccountPoint[];
   /** Error information if request failed */
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -694,7 +682,7 @@ export interface AccountEpochsResponse {
   /** absent while the server can't place the open epoch */
   current_block?: AccountCurrentBlock;
   /** Error information if request failed */
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -754,7 +742,7 @@ export interface NetworkReliabilityResponse {
   /** Reliability window data */
   reliability_window?: ReliabilityWindow;
   /** Error information if request failed */
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -773,14 +761,14 @@ export interface RedeemedTransferBalanceCode {
  */
 export interface RedeemedTransferBalanceCodesResponse {
   balance_codes: RedeemedTransferBalanceCode[];
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
  * Response from redeeming a transfer balance code
  */
 export interface RedeemTransferBalanceCodeResponse {
-  error?: { message: string };
+  error?: ApiError;
 }
 
 /**
@@ -889,9 +877,8 @@ export interface WindowSizeSettings {
 export interface AuthClientResponse {
   by_client_jwt?: string;
   proxy_config_result?: ProxyConfigResult;
-  error?: {
+  error?: ApiError & {
     client_limit_exceeded?: boolean;
-    message: string;
   };
 }
 
@@ -942,9 +929,7 @@ export interface NetworkCreateResponse {
   verification_required?: {
     user_auth: string;
   };
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 export interface NetworkCheckResponse {
@@ -953,9 +938,7 @@ export interface NetworkCheckResponse {
 
 export interface VerifySendResponse {
   user_auth?: string;
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 export interface VerifyResponse {
@@ -964,9 +947,7 @@ export interface VerifyResponse {
     network_id: string;
     network_name: string;
   };
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 export interface CreateApiKeyArgs {
@@ -977,9 +958,7 @@ export interface CreateApiKeyResult {
   id?: string;
   api_key?: string;
   name?: string;
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 export interface ApiKeyMetadata {
@@ -990,9 +969,7 @@ export interface ApiKeyMetadata {
 
 export interface GetApiKeysResult {
   api_keys: ApiKeyMetadata[];
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }
 
 export interface DeleteApiKeyArgs {
@@ -1000,7 +977,5 @@ export interface DeleteApiKeyArgs {
 }
 
 export interface DeleteApiKeyResult {
-  error?: {
-    message: string;
-  };
+  error?: ApiError;
 }

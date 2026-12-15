@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { Trash2, AlertTriangle, Clock, Users } from "lucide-react";
 import { useAuth } from '../hooks/useAuth';
-import { removeClients } from "../services/api";
+import { fetchClients, removeClients } from "../services/api";
 import type { Client } from "../services/api";
+import { removeClientsAndRecheck } from "../services/bulkRemoveFlow";
+import { errorTexts } from "../services/errorText";
 import toast from "react-hot-toast";
 import ConfirmModal from "./ConfirmModal";
 
@@ -38,22 +40,31 @@ const BulkDeleteForm: React.FC<BulkDeleteFormProps> = ({
   const clientsToDelete = getClientsToDelete(selectedDays);
 
   const handleBulkDelete = async () => {
-    if (!token || clientsToDelete.length === 0) return;
+    if (!token || clientsToDelete.length === 0 || isDeleting) return;
 
     setIsDeleting(true);
     const clientIds = clientsToDelete.map((client) => client.client_id);
 
     try {
-      const result = await removeClients(token, clientIds);
+      // an outcome that is unknown is re-read (WEB-13): only the clients that
+      // are gone leave the list
+      const result = await removeClientsAndRecheck(
+        { removeClients, fetchClients },
+        token,
+        clientIds
+      );
 
-      if (result.error) {
-        toast.error(`Bulk delete failed: ${result.error.message}`);
-      } else if (result.already_in_progress) {
+      if (result.outcome === "failed") {
+        toast.error(`Bulk delete failed: ${result.text}`);
+      } else if (result.outcome === "unknown") {
+        onClientsRemoved(result.removedIds);
+        toast.error(result.text, { duration: 6000 });
+      } else if (result.outcome === "already_in_progress") {
         toast.error(
           "A bulk delete is already running for this network. Wait for it to finish, then try again.",
           { duration: 6000 }
         );
-      } else if (result.scheduled) {
+      } else if (result.outcome === "scheduled") {
         onClientsRemoved(clientIds);
         toast.success(
           `Removal of ${clientIds.length.toLocaleString()} clients scheduled — the server is processing them in the background`,
@@ -66,7 +77,7 @@ const BulkDeleteForm: React.FC<BulkDeleteFormProps> = ({
         );
       }
     } catch (error) {
-      toast.error("Bulk delete operation failed");
+      toast.error(`Bulk delete failed: ${errorTexts.api_error_failed}`);
       console.error("Bulk delete error:", error);
     } finally {
       setIsDeleting(false);

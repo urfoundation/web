@@ -291,6 +291,7 @@ for lang in '' /ru /ar /zh /de /es; do
     expect_successor ur.xyz "$lang/api" "$lang/docs"
     expect_successor ur.xyz "$lang/roadmap" "$lang/investors"
     expect_successor ur.xyz "$lang/whitepaper" "$lang/docs/litepaper"
+    expect_successor ur.xyz "$lang/litepaper" "$lang/docs/litepaper"
     expect_successor ur.xyz "$lang/docs/provider" "$lang/docs/miner"
     expect_successor ur.xyz "$lang/docs/cli" "$lang/docs/miner"
     expect_successor ur.xyz "$lang/docs/archive/whitepaper" "$lang/docs/litepaper"
@@ -304,6 +305,7 @@ for variant in / .html; do
     expect_response ur.xyz "/es/api$variant" 301 /es/docs
     expect_response ur.xyz "/roadmap$variant" 301 /investors
     expect_response ur.xyz "/zh/whitepaper$variant" 301 /zh/docs/litepaper
+    expect_response ur.xyz "/litepaper$variant" 301 /docs/litepaper
 done
 expect_successor ur.xyz /sitemap.xml /sitemap-index.xml
 

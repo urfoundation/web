@@ -451,5 +451,48 @@ export default {
             detail: 'La época 9 está totalmente financiada, y sus pagos se harán con la raíz de la época 10, unos 7 días más tarde de lo habitual. No se pierde nada, y los mineros no necesitan hacer nada.',
             sources: [],
         },
+        'epoch-10-zero-price': {
+            title: 'Precio cero en la época 10',
+            detail: 'Una entrada firmada con precio cero para la época 10 en ur.xyz/price.yml, como puente: sin declaración de uso de la época 9, cuya raíz no se registró dentro de su ventana, no se podía calcular el depósito de la época 10, y el pool de proveedores no tuvo peso desde el inicio de la época 10. El peso del pool vuelve entre 1 y 2,5 horas después de que la entrada entrara en vigor. El precio de la época 11, las tasas de la época 9, se publica cuando se registre la raíz de la época 10 el 18 de diciembre, así que la época 11 empieza con precio cero hasta entonces. El operador de red compensa el depósito que faltó y la parte de la emisión que perdió el pool.',
+            sources: [
+                'La hoja de precios firmada',
+                'El precio firmado en el repositorio sn',
+            ],
+        },
+        'epoch-10-makeup-scheduled': {
+            title: 'Compensación de la época 10 programada',
+            detail: 'El operador de red transfirió 4442,99 α propios a la bóveda de la liquidación v2: la compensación, 4442,89 α, y 0,1 α para el redondeo. La compensación se compone del depósito de demanda que faltó en la época 10, 3000 α, la parte estimada de la emisión que le correspondía al pool de proveedores desde el inicio de la época 10, bloque 9.700.828, hasta el bloque 9.725.019, 725,60 α, y la parte perdida de la época 8, 717,29 α. El Safe de gobernanza programó el cambio que la añade a la financiación de la época 10 a través del timelock público de 72 horas.',
+            sources: [
+                'vault2',
+                'Programado a través del Safe de gobernanza, bloque 9.723.944',
+                '4442,99 α transferidos a la bóveda, bloque 9.723.976',
+                '4442,99 α recibidos en el escrow de la bóveda, bloque 9.723.981',
+            ],
+        },
+        'validator-release-v4': {
+            title: 'Validador con versión 4',
+            detail: 'Nuestro validador ejecuta la versión del validador de SN25 etiquetada validator-v2026.12.15, el commit 1ab10c7b de la rama main de sn. Lee las enmiendas de liquidación de las versiones 4 y 5. Un validador que ejecuta el validador sn debería ejecutar a más tardar el 22 de diciembre una compilación de sn main en ese commit o posterior.',
+            sources: [
+                'El commit en sn main',
+            ],
+        },
+        'epoch-10-makeup-funding': {
+            title: 'Financiación compensatoria de la época 10',
+            detail: 'El cambio que el Safe de gobernanza programó a través del timelock público de 72 horas el 14 de diciembre puede ejecutarse desde el 17 de diciembre a las 23:40 UTC, y se ejecutará antes de que cierre la época 10, hacia el 18 de diciembre a las 18:37 UTC. Añade la compensación, 4442,89 α, a la financiación de la época 10, y después la raíz de la época 10 la paga, repartida según el uso medido de cada proveedor en la época 10. El peso del pool volvió en el bloque 9.724.053, antes del bloque 9.725.019, así que la compensación paga a los proveedores de la época 10 28,97 α más que la parte estimada del pool hasta ese bloque. El identificador de su operación en el timelock es 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.',
+            sources: [
+                'Programado a través del Safe de gobernanza, bloque 9.723.944',
+                'Timelock',
+                'Cambio ejecutado',
+            ],
+        },
+        'egress-hash-scheme-epoch-12': {
+            title: 'Claves de salida por época',
+            detail: 'Planeamos firmar la enmienda de liquidación versión 4, el esquema de hash de salida, desde la época 12, que empieza en el bloque 9.801.628. Desde entonces, el operador de red calcula los hashes de prefijos de salida de cada época de liquidación con una clave aleatoria propia de esa época y borra la clave un día después de la época, así que nadie puede comprobar una dirección contra los hashes de una época anterior. No cambia ningún valor de la liquidación ni ninguna puntuación o ajuste de los validadores. Solo la firmamos cuando todos los validadores que leen el archivo de enmiendas puedan leerla; si no, empieza desde una época posterior.',
+            sources: [
+                'El archivo de enmiendas',
+                'La enmienda versión 4 en el repositorio sn',
+                'Primer bloque de la época 12, 9.801.628',
+            ],
+        },
     },
 };

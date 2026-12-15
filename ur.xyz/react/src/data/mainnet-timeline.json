@@ -655,6 +655,65 @@
       "title": "Epoch 9 root missed",
       "detail": "Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything.",
       "sources": []
+    },
+    {
+      "id": "epoch-10-zero-price",
+      "date": "2026-12-14T21:55Z",
+      "status": "done",
+      "title": "Epoch 10 zero price",
+      "detail": "A signed zero-price entry for epoch 10 at ur.xyz/price.yml, as a bridge: with no usage statement for epoch 9, whose root missed its window, epoch 10's deposit could not be priced, and the provider pool had no weight from the start of epoch 10. The pool's weight returns about 1 to 2.5 hours after the entry went live. Epoch 11's price, epoch 9's rates, is published once epoch 10's root is committed on December 18, so epoch 11 starts at zero price until then. The network operator makes up the missed deposit and the pool's lost emission share.",
+      "sources": [
+        { "label": "The signed price sheet", "kind": "doc", "ref": "https://ur.xyz/price.yml" },
+        { "label": "The signed price in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/price.yml" }
+      ]
+    },
+    {
+      "id": "epoch-10-makeup-scheduled",
+      "date": "2026-12-14T23:48:12Z",
+      "status": "done",
+      "title": "Epoch 10 make-up scheduled",
+      "detail": "The network operator moved 4,442.99 α of its own into the settlement v2 vault: the make-up, 4,442.89 α, and 0.1 α to cover rounding. The make-up is epoch 10's missed demand deposit, 3,000 α, the provider pool's estimated emission share from the start of epoch 10, block 9,700,828, to block 9,725,019, 725.60 α, and epoch 8's lost share, 717.29 α. The governance Safe scheduled the change that adds it to epoch 10's funding through the 72-hour public timelock.",
+      "sources": [
+        { "label": "vault2", "kind": "evm_address", "ref": "0xe4865eb1bebdf5c6a10c9d37f3ccdd59aee8f20c" },
+        { "label": "Scheduled through the governance Safe, block 9,723,944", "kind": "evm_tx", "ref": "0x06bb7d3c72db8887e64f8027a8e39db516ff6936abc9cbc6883908a6f4f124a3" },
+        { "label": "4,442.99 α transferred to the vault, block 9,723,976", "kind": "evm_tx", "ref": "0x3cd15a5733f65b6c88e9c488d0f241ff652e5dce2aff3658bb4539ae63c35f4b" },
+        { "label": "4,442.99 α taken into the vault's escrow, block 9,723,981", "kind": "evm_tx", "ref": "0x1191bc5dbe0970f56e13ef335fa4873eeb92913a934b04a27e4703f9f523c0d5" }
+      ]
+    },
+    {
+      "id": "validator-release-v4",
+      "date": "2026-12-15",
+      "status": "done",
+      "title": "Validator reads version 4",
+      "detail": "Our validator runs the SN25 validator release tagged validator-v2026.12.15, commit 1ab10c7b on sn's main branch. It reads settlement amendment versions 4 and 5. A validator that runs the sn validator should run a build from sn main at or after that commit by December 22.",
+      "sources": [
+        { "label": "The commit on sn main", "kind": "doc", "ref": "https://github.com/urfoundation/sn/commit/1ab10c7b6efa70b2a3536590ea366468daa17d5d" }
+      ]
+    },
+    {
+      "id": "epoch-10-makeup-funding",
+      "date": "2026-12-17T23:40:48Z",
+      "status": "scheduled",
+      "approximate": false,
+      "title": "Epoch 10 make-up funding",
+      "detail": "The change the governance Safe scheduled through the 72-hour public timelock on December 14 can be executed from December 17 at 23:40 UTC, and will be executed before epoch 10 closes, about December 18 at 18:37 UTC. It adds the make-up, 4,442.89 α, to epoch 10's funding, and epoch 10's root then pays it, shared by each provider's measured usage in epoch 10. The pool's weight returned at block 9,724,053, before block 9,725,019, so the make-up pays epoch 10's providers 28.97 α more than the pool's estimated share up to that block. Its timelock operation id is 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.",
+      "sources": [
+        { "label": "Scheduled through the governance Safe, block 9,723,944", "kind": "evm_tx", "ref": "0x06bb7d3c72db8887e64f8027a8e39db516ff6936abc9cbc6883908a6f4f124a3" },
+        { "label": "Timelock", "kind": "evm_address", "ref": "0x5529dfe070f73A96C14b5aFCf4fb3DdeA6122fAc" },
+        { "label": "Change executed", "kind": "evm_tx", "ref": "" }
+      ]
+    },
+    {
+      "id": "egress-hash-scheme-epoch-12",
+      "date": "2026-12-25T18:38Z",
+      "status": "planned",
+      "title": "Per-epoch egress keys",
+      "detail": "We plan to sign settlement amendment version 4, the egress hash scheme, from epoch 12, which starts at block 9,801,628. From then, the network operator keys each settlement epoch's egress prefix hashes with a random key of that epoch's own and deletes the key a day after the epoch, so no one can test an address against an older epoch's hashes. It changes no settlement value and no validator score or setting. We sign it only once every validator that reads the amendments file can read it; otherwise it starts from a later epoch.",
+      "sources": [
+        { "label": "The amendments file", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
+        { "label": "Amendment version 4 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/SETTLEMENT-AMENDMENTS.md" },
+        { "label": "Epoch 12's first block, 9,801,628", "kind": "evm_block", "ref": "" }
+      ]
     }
   ]
 }

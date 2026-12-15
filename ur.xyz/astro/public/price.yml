@@ -1,19 +1,20 @@
 sn: 25
 # the alpha must be deposited as demand deposits per block (7 days)
 #
-# From epoch 9, an operator deposits 0.010437 alpha per GiB and 0.005218 alpha per
-# active user of the epoch before, signed below, the same price as from epoch 7. Epoch 8
-# alone is at zero price, signed below as a bridge: with no usage statement for epoch 7,
-# epoch 8's deposit could not be priced. When the price was set it was $0.01 per GiB and
-# $0.005 per user, at $0.958 per alpha. Every tier pays the same (an operator pays the
-# best tier whose staked-alpha threshold it meets; the 0 tier applies to everyone).
+# From epoch 10, an operator deposits nothing: epoch 10 is at zero price, signed below as a
+# bridge, because with no usage statement for epoch 9, whose root missed its commit window,
+# epoch 10's deposit could not be priced (epoch 8 was the same bridge after epoch 7). Before
+# that, from epochs 7 and 9, an operator deposited 0.010437 alpha per GiB and 0.005218 alpha
+# per active user of the epoch before, signed below. When the price was set it was $0.01 per
+# GiB and $0.005 per user, at $0.958 per alpha. Every tier pays the same (an operator pays
+# the best tier whose staked-alpha threshold it meets; the 0 tier applies to everyone).
 tiered_per_block_demand_deposits:
   0:
-    alpha_per_gib: 0.010437
-    alpha_per_user: 0.005218
+    alpha_per_gib: 0
+    alpha_per_user: 0
   1000:
-    alpha_per_gib: 0.010437
-    alpha_per_user: 0.005218
+    alpha_per_gib: 0
+    alpha_per_user: 0
 signed_schedule:
   7:
     epoch_cap_alpha: 3000
@@ -45,3 +46,13 @@ signed_schedule:
       1000:
         alpha_per_gib: 0.010437
         alpha_per_user: 0.005218
+  10:
+    epoch_cap_alpha: 3000
+    signature: "0xce6bf9784029285e8fccab0981f9d90aca7baff6569d4bef9de116916c3b0c2c248e9e7968c7bc20c4d0f9eba9aa81cc46bdb235cef2eb7e1e327f639090b1d71c"
+    tiers:
+      0:
+        alpha_per_gib: 0
+        alpha_per_user: 0
+      1000:
+        alpha_per_gib: 0
+        alpha_per_user: 0

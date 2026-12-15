@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkAmendments } from './amendments-gate.mjs';
+import { amendmentEntries, checkAmendments } from './amendments-gate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TRACKED = fs.readFileSync(path.join(ROOT, 'amendments/amendments.yml'), 'utf8');
@@ -36,6 +36,14 @@ const v1 = (from = 8, { chain = 964, sn = 25, no = 1 } = {}) =>
     `UR settlement amendment v1: chain ${chain}, sn ${sn}, no ${no}, from epoch ${from}, intra-platform and intra-network extenders, units egress prefix, free and paid, zeta 1, half by unit half by relay bytes`;
 const v2 = (from = 8, { chain = 964, sn = 25, no = 1, pool = 2 ** 32 + no, carry = CARRY } = {}) =>
     `UR settlement amendment v2: chain ${chain}, sn ${sn}, no ${no}, from epoch ${from}, capture the flag, ctf pool ${pool}, carry ${carry}, shares pool 4/10 ctf 1/10 head 5/10, head cedes to pool, slots 5 providers 5 extenders, countries iso 3166-1 249, presence half epoch, units egress prefix, draw drand quicknet 60s after census`;
+// Version 5, the cap safe harbor (sn mainnet/CAP-SAFE-HARBOR.md).
+const v5 = (from = 12, { chain = 964, sn = 25, no = 1 } = {}) =>
+    `UR settlement amendment v5: chain ${chain}, sn ${sn}, no ${no}, from epoch ${from}, cap safe harbor, deposit exactly the epoch cap, compliant while the source root is not committed or once its statement verifies, pool weight from last verified usage within 8 epochs`;
+// The cap safe harbor's line from epoch 12, which the owner is to sign during epoch
+// 11, and the one from epoch 13 if that slips: written out, not built, so that the
+// tests pin the exact bytes.
+const HARBOR12 = 'UR settlement amendment v5: chain 964, sn 25, no 1, from epoch 12, cap safe harbor, deposit exactly the epoch cap, compliant while the source root is not committed or once its statement verifies, pool weight from last verified usage within 8 epochs';
+const HARBOR13 = 'UR settlement amendment v5: chain 964, sn 25, no 1, from epoch 13, cap safe harbor, deposit exactly the epoch cap, compliant while the source root is not committed or once its statement verifies, pool weight from last verified usage within 8 epochs';
 // A signature in the one form readers take, r ‖ s ‖ v with v 27 and s in the lower
 // half of the curve order. It signs nothing.
 const SIGNATURE = `0x${'11'.repeat(32)}${'22'.repeat(32)}1b`;
@@ -45,6 +53,9 @@ const entry = (line, { signature = SIGNATURE, indent = '  ' } = {}) =>
 const signed = (...entries) => `${LAUNCH}signed_amendments:\n${entries.join('')}`;
 // Epoch 8's two entries, as the owner signs them during epoch 7.
 const SIGNED = signed(entry(v1()), entry(v2()));
+// The file published from epoch 9 on, byte for byte: the extender pool's entry, as the
+// owner signed it. Like LAUNCH, it stays put while the tracked file moves on.
+const EPOCH9 = signed(entry(v1(9), { signature: '0x39aebae53b8aeecd94645728c304987ce156c8d2d3cd88df337a8b9443c13d1a167ee22e0aed94f5963d06e9edc065df69d327fcd41333f2fd99af6dfe81d7721b' }));
 
 const replaced = (text, from, to) => {
     assert.ok(text.includes(from), `no ${from}`);
@@ -56,6 +67,27 @@ test('the file sn published first passes, and so does the tracked one', () => {
     assert.deepEqual(checkAmendments(LAUNCH), []);
     assert.deepEqual(checkAmendments(TRACKED), []);
     assert.deepEqual(checkAmendments('sn: 25\n'), []);
+    assert.deepEqual(checkAmendments(EPOCH9), []);
+});
+
+test("the cap safe harbor's entry from epoch 12 joins the file published from epoch 9", () => {
+    // The line the owner is to sign: 248 bytes, exactly what version 5 writes.
+    assert.equal(v5(12), HARBOR12);
+    assert.equal(Buffer.byteLength(HARBOR12, 'utf8'), 248);
+    // The amendment tool's attach writes the new entry after the file's own bytes.
+    const next = `${EPOCH9}${entry(HARBOR12)}`;
+    assert.deepEqual(checkAmendments(next), []);
+    assert.deepEqual(checkAmendments(next, { previous: EPOCH9 }), []);
+    assert.deepEqual(checkAmendments(next, { previous: LAUNCH }), []);
+    assert.deepEqual(amendmentEntries(next).map(({ line }) => line), [v1(9), HARBOR12]);
+    // The line from epoch 13, which the owner signs during epoch 12 instead if
+    // epoch 12's is not signed in time.
+    assert.deepEqual(checkAmendments(`${EPOCH9}${entry(HARBOR13)}`, { previous: EPOCH9 }), []);
+    // Once published, it is permanent too.
+    assert.match(checkAmendments(EPOCH9, { previous: next }).join('; '), /the v5 entry from epoch 12 for no 1, entry 2, is already published, and this file drops it/);
+    assert.match(checkAmendments(`${EPOCH9}${entry(HARBOR13)}`, { previous: next }).join('; '), /the v5 entry from epoch 12 for no 1, entry 2, is already published, and this file changes it/);
+    // And not ahead of the entry published before it.
+    assert.match(checkAmendments(signed(entry(HARBOR12), entry(v1(9))), { previous: EPOCH9 }).join('; '), /the v1 entry from epoch 9 for no 1, entry 1, is already published, and this file changes it or puts another entry in its place/);
 });
 
 test('a well-made signed file passes', () => {
@@ -70,6 +102,13 @@ test('a well-made signed file passes', () => {
     // Either kind may follow, for any operator, and a later entry of a kind replaces
     // the one before it from its own epoch.
     assert.deepEqual(checkAmendments(signed(entry(v1()), entry(v2()), entry(v2(8, { no: 2 })), entry(v1(9)), entry(v2(12, { no: 2 })))), []);
+    // Version 5, the cap safe harbor, is a kind of its own: it may take effect in the
+    // same epoch as an entry of another kind, listed before or after it, and a later
+    // version 5 entry for the same operator restates it from its own epoch.
+    assert.deepEqual(checkAmendments(signed(entry(v1(9)), entry(v5(12)))), []);
+    assert.deepEqual(checkAmendments(signed(entry(v1()), entry(v2(12)), entry(v5(12)))), []);
+    assert.deepEqual(checkAmendments(signed(entry(v1()), entry(v5(12)), entry(v2(12)))), []);
+    assert.deepEqual(checkAmendments(signed(entry(v1()), entry(v2()), entry(v5(12)), entry(v5(12, { no: 2 })), entry(v5(13)), entry(v5(2 ** 32, { no: 2 ** 32 - 1 })))), []);
     // The other recovery byte, and the largest s readers take.
     assert.deepEqual(checkAmendments(signed(entry(v1(), { signature: `0x${'11'.repeat(32)}${HALF_ORDER}1c` }))), []);
     // A comment may say anything YAML can read, a no-break space or § included.
@@ -112,6 +151,37 @@ const BROKEN = {
     'a mapping for a list': [`${LAUNCH}signed_amendments:\n  line: "${v1()}"\n  signature: "${SIGNATURE}"\n`, /unexpected field line in signed_amendments/],
     'a line that is no amendment': [signed(entry('hello')), /a line starts "UR settlement amendment vN: "/],
     'an unknown version': [signed(entry(v1().replace(' v1:', ' v3:'))), /version 3 is not a line format readers read/],
+    'a version past those readers read': [signed(entry(v5().replace(' v5:', ' v6:'))), /version 6 is not a line format readers read/],
+    // The cap safe harbor: signed entries only, from epoch 12 on, its own kind, and
+    // exactly its words.
+    'an unsigned v5 entry': [`${EPOCH9}  - line: "${HARBOR12}"\n`, /line 14: the entry has no signature/],
+    'an unsigned v5 entry ahead of another': [`${EPOCH9}  - line: "${HARBOR12}"\n${entry(v2(12))}`, /line 14: the entry has no signature/],
+    'a v5 entry with an empty signature': [`${EPOCH9}${entry(HARBOR12, { signature: '' })}`, /line 15: the signature is not 0x and 65 bytes of lowercase hex/],
+    'a v5 entry with a placeholder signature': [`${EPOCH9}${entry(HARBOR12, { signature: '0x' })}`, /line 15: the signature is not 0x and 65 bytes/],
+    'a v5 entry from epoch 11': [`${EPOCH9}${entry(v5(11))}`, /line 14: the v5 entry from epoch 11 for no 1 is from before epoch 12, the cap safe harbor's earliest first epoch/],
+    'a v5 entry from the epoch of the entry before it': [`${EPOCH9}${entry(v5(9))}`, /line 14: the v5 entry from epoch 9 for no 1 is from before epoch 12/],
+    'a v5 entry from epoch 0': [signed(entry(v5(0))), /the v5 entry from epoch 0 for no 1 is from before epoch 12/],
+    'a v5 entry from epoch 11 for another operator': [signed(entry(v1(9)), entry(v5(12)), entry(v5(11, { no: 2 }))), /the v5 entry from epoch 11 for no 2 is from before epoch 12/],
+    "a v5 line with the egress hash scheme's terms": [signed(entry('UR settlement amendment v5: chain 964, sn 25, no 1, from epoch 12, egress hash scheme mainnet-epoch-v1, one random key per settlement epoch, units egress prefix, key deleted one day after its epoch')), /clause 5 of a v5 line is "egress hash scheme mainnet-epoch-v1", and it must be "cap safe harbor"/],
+    "a v5 line with the extender pool's terms": [signed(entry(v1(12).replace(' v1:', ' v5:'))), /a v5 line has 8 clauses .* this one has 9/],
+    "a v5 line with capture the flag's terms": [signed(entry(v2(12).replace(' v2:', ' v5:'))), /a v5 line has 8 clauses .* this one has 14/],
+    "a v1 line with the cap safe harbor's terms": [signed(entry(v5().replace(' v5:', ' v1:'))), /a v1 line has 9 clauses .* this one has 8/],
+    "a v2 line with the cap safe harbor's terms": [signed(entry(v5().replace(' v5:', ' v2:'))), /a v2 line has 14 clauses .* this one has 8/],
+    "a v5 entry from a v5 entry's epoch": [signed(entry(v1(9)), entry(v5(12)), entry(v5(12))), /the v5 entry from epoch 12 for no 1 is not after the entry of its kind for its operator from epoch 12/],
+    'a v5 entry ahead of the epoch before it': [signed(entry(v1(13)), entry(v5(12))), /the v5 entry from epoch 12 for no 1 takes effect before an entry listed ahead of it, from epoch 13/],
+    'a v5 line with another lookback': [signed(entry(v5().replace('within 8 epochs', 'within 7 epochs'))), /clause 8 of a v5 line is "pool weight from last verified usage within 7 epochs", and it must be "pool weight from last verified usage within 8 epochs"/],
+    'a v5 line with no lookback': [signed(entry(v5().replace(' within 8 epochs', ''))), /clause 8 of a v5 line is "pool weight from last verified usage", and it must be/],
+    'a v5 line with a deposit at least the cap': [signed(entry(v5().replace('deposit exactly the epoch cap', 'deposit at least the epoch cap'))), /clause 6 of a v5 line is "deposit at least the epoch cap", and it must be "deposit exactly the epoch cap"/],
+    'a v5 line covering only a missed window': [signed(entry(v5().replace('compliant while the source root is not committed or once its statement verifies', 'compliant after a missed root window'))), /clause 7 of a v5 line is "compliant after a missed root window", and it must be "compliant while the source root is not committed or once its statement verifies"/],
+    'a v5 line without its weight': [signed(entry(v5().replace(', pool weight from last verified usage within 8 epochs', ''))), /a v5 line has 8 clauses .* this one has 7/],
+    'a v5 line with an extra term': [signed(entry(`${v5()}, award cap 5 alpha`)), /a v5 line has 8 clauses .* this one has 9/],
+    'a v5 line with clauses swapped': [signed(entry(v5().replace('cap safe harbor, deposit exactly the epoch cap', 'deposit exactly the epoch cap, cap safe harbor'))), /clause 5 of a v5 line is "deposit exactly the epoch cap", and it must be "cap safe harbor"/],
+    'a v5 line in capitals': [signed(entry(v5().replace('cap safe harbor', 'Cap safe harbor'))), /clause 5 of a v5 line is "Cap safe harbor", and it must be "cap safe harbor"/],
+    'a v5 line with a doubled space': [signed(entry(v5().replace('cap safe harbor', 'cap  safe harbor'))), /clause 5 of a v5 line is "cap {2}safe harbor"/],
+    'a v5 line with a full stop': [signed(entry(`${v5()}.`)), /clause 8 of a v5 line is "pool weight from last verified usage within 8 epochs\."/],
+    'a v5 epoch with a leading zero': [signed(entry(v5('012'))), /clause 4, "from epoch 012": "012" is not a plain whole number/],
+    'a v5 line for another chain': [signed(entry(v5(12, { chain: 945 }))), /the v5 entry from epoch 12 for no 1 is for chain 945 sn 25/],
+    'a v5 line for operator 0': [signed(entry(v5(12, { no: 0 }))), /clause 3, "no 0": 0 is not 1 to 4294967295/],
     'a version with a leading zero': [signed(entry(v1().replace(' v1:', ' v01:'))), /version 01 is not a line format/],
     'a changed term': [signed(entry(v1().replace('zeta 1', 'zeta 2'))), /clause 8 of a v1 line is "zeta 2", and it must be "zeta 1"/],
     'a changed share': [signed(entry(v2().replace('ctf 1/10', 'ctf 2/10'))), /clause 8 of a v2 line is "shares pool 4\/10 ctf 2\/10 head 5\/10"/],
@@ -311,7 +381,7 @@ test("every copy is sn's file, byte for byte", (t) => {
 test('a broken file stops the sync before it writes anything', (t) => {
     const context = launchSite(t);
     const before = published(context.site);
-    for (const name of ['a wrong sn', 'an unsigned entry', 'a misspelt list', 'an unknown version', 'a changed term', 'another chain', 's in the upper half', 'entries out of order']) {
+    for (const name of ['a wrong sn', 'an unsigned entry', 'a misspelt list', 'an unknown version', 'a changed term', 'another chain', 's in the upper half', 'entries out of order', 'an unsigned v5 entry', 'a v5 entry from epoch 11', 'a v5 line with another lookback']) {
         checkout(context, BROKEN[name][0]);
         const run = sync(context);
         assert.equal(run.status, 1, name);
@@ -382,6 +452,39 @@ test('a signed entry is published through the gate and the tool', (t) => {
     assert.equal(slipped.status, 1);
     assert.match(slipped.stderr, /entry 1, is already published, and this file changes it or puts another entry in its place/);
     assert.deepEqual(published(context.site), published1);
+});
+
+test("the cap safe harbor's entry publishes after the file published from epoch 9, and --check holds it", (t) => {
+    const context = launchSite(t);
+    checkout(context, EPOCH9);
+    const epoch9 = sync(context);
+    assert.equal(epoch9.status, 0, epoch9.stderr);
+    const before = published(context.site);
+
+    // A v5 entry the gate refuses never reaches the tool: a changed clause, or a first
+    // epoch before 12.
+    for (const [line, reason] of [
+        [HARBOR12.replace('within 8 epochs', 'within 7 epochs'), /clause 8 of a v5 line is "pool weight from last verified usage within 7 epochs"/],
+        [HARBOR12.replace('from epoch 12', 'from epoch 11'), /the v5 entry from epoch 11 for no 1 is from before epoch 12/],
+    ]) {
+        fs.rmSync(path.join(context.root, 'saw.yml'), { force: true });
+        checkout(context, `${EPOCH9}${entry(line)}`);
+        const refused = sync(context);
+        assert.equal(refused.status, 1);
+        assert.match(refused.stderr, reason);
+        assert.ok(!fs.existsSync(path.join(context.root, 'saw.yml')), 'the tool was asked');
+        assert.deepEqual(published(context.site), before);
+    }
+
+    const next = `${EPOCH9}${entry(HARBOR12)}`;
+    checkout(context, next);
+    const run = sync(context);
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /amendments changed: 2 signed entries/);
+    assert.equal(read(context.root, 'saw.yml'), next);
+    for (const file of PUBLISHED) assert.equal(read(context.site, file), next, file);
+    const check = sync(context, ['--check'], { STAND_IN_DOES_NOT_BUILD: '1' });
+    assert.equal(check.status, 0, check.stderr);
 });
 
 test('--check passes what a sync leaves and refuses anything else', (t) => {
@@ -629,4 +732,92 @@ test("sn's own tool refuses a forged or unsigned copy, each for its own reason, 
     const forgedRun = sync(context, [], { STAND_IN_TOOL: tool });
     assert.match(forgedRun.stderr, /amendment verify: /);
     assert.ok(forgedRun.stderr.includes(`signed by ${signer}`), forgedRun.stderr);
+});
+
+// The cap safe harbor as the checkout's own amendment package writes it: the file
+// from epoch 9 and the version 5 entry from the epoch given as its argument, both
+// signed by a generated key, whose address it prints before the entries. A checkout
+// from before version 5 cannot build it.
+const HARBOR_WRITER = String.raw`package main
+
+import (
+	"encoding/hex"
+	"fmt"
+	"os"
+	"strconv"
+
+	"github.com/ethereum/go-ethereum/crypto"
+
+	"github.com/urfoundation/sn/amendment"
+)
+
+func main() {
+	from, err := strconv.ParseUint(os.Args[1], 10, 64)
+	if err != nil {
+		panic(err)
+	}
+	key, err := crypto.GenerateKey()
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(crypto.PubkeyToAddress(key.PublicKey).Hex())
+	fmt.Println("signed_amendments:")
+	for _, entry := range []*amendment.Entry{
+		amendment.NewExtenders(964, 25, 1, 9),
+		amendment.NewCapSafeHarbor(964, 25, 1, from),
+	} {
+		if err := entry.Sign(key); err != nil {
+			panic(err)
+		}
+		line, err := entry.Line()
+		if err != nil {
+			panic(err)
+		}
+		fmt.Printf("  - line: \"%s\"\n    signature: \"0x%s\"\n", line, hex.EncodeToString(entry.Signature))
+	}
+}
+`;
+
+test("the gate reads the cap safe harbor's line as sn's package writes it, and sn's tool reads the same file", (t) => {
+    const { tool, skip } = snTool();
+    if (skip) return t.skip(skip);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'amendments-gate-harbor-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    fs.writeFileSync(path.join(dir, 'writer.go'), HARBOR_WRITER);
+    const write = (from) => {
+        const run = spawnSync('go', ['run', path.join(dir, 'writer.go'), String(from)], { cwd: SN_DIR, encoding: 'utf8' });
+        if (run.error || run.status !== 0) return { skip: `${SN_DIR} does not write the cap safe harbor (version 5): ${run.error?.message ?? run.stderr.trim()}` };
+        const [signer, ...file] = run.stdout.split('\n');
+        return { signer, text: `${LAUNCH}${file.join('\n')}` };
+    };
+    const written = write(12);
+    if (written.skip) return t.skip(written.skip);
+    const { signer, text } = written;
+
+    // Exactly the line the owner is to sign, and the gate passes it.
+    assert.deepEqual(amendmentEntries(text).map(({ line }) => line), [v1(9), HARBOR12]);
+    assert.deepEqual(checkAmendments(text), []);
+
+    // sn's tool reads every line and the order, then refuses only the signer: it
+    // parses the whole file before it checks any signature.
+    const refused = verify(t, tool, text);
+    assert.equal(refused.status, 1);
+    assert.ok(refused.stderr.includes(`signed by ${signer}`), refused.stderr);
+    // A clause the gate refuses, sn's tool refuses too, for the line, not the signer.
+    const shorter = text.replace('within 8 epochs', 'within 7 epochs');
+    assert.match(checkAmendments(shorter).join('; '), /clause 8 of a v5 line is "pool weight from last verified usage within 7 epochs"/);
+    const both = verify(t, tool, shorter);
+    assert.equal(both.status, 1);
+    assert.ok(!both.stderr.includes(`signed by ${signer}`), both.stderr);
+    assert.match(both.stderr, /clause 8 of a v5 line/);
+
+    // A first epoch before 12 is the gate's own refusal, stricter than readers: sn's
+    // tool reads that line and refuses only the signer.
+    const early = write(11);
+    if (early.skip) return t.skip(early.skip);
+    assert.deepEqual(amendmentEntries(early.text).map(({ line }) => line), [v1(9), v5(11)]);
+    assert.match(checkAmendments(early.text).join('; '), /the v5 entry from epoch 11 for no 1 is from before epoch 12/);
+    const read11 = verify(t, tool, early.text);
+    assert.equal(read11.status, 1);
+    assert.ok(read11.stderr.includes(`signed by ${early.signer}`), read11.stderr);
 });

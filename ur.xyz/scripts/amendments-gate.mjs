@@ -14,8 +14,8 @@
  * It must never read the file otherwise than YAML does, or it could count entries
  * that readers do not see, or miss some they do. So it takes no character YAML
  * refuses or reads as a line break, and only spaces as blanks. It also refuses some
- * files readers would take (a tab, even in a comment, as the price gate does, or a
- * byte-order mark): that fails safe.
+ * files readers would take (a tab, even in a comment, as the price gate does, a
+ * byte-order mark, or a cap safe harbor entry from before epoch 12): that fails safe.
  *
  * Signatures are not checked here, nor the carry contract's EIP-55 checksum, which
  * takes Keccak-256. That is the amendment tool's work, which scripts/sync-amendments.mjs
@@ -40,7 +40,7 @@ const LINE_PREFIX = 'UR settlement amendment v';
 const CLAUSE_SEPARATOR = ', ';
 // The words each version fixes after its operator and first epoch: the owner's
 // decisions, which a line states in full. Version 2 states its CTF pool and carry
-// contract between them.
+// contract between them. Version 5, the cap safe harbor, states nothing but its words.
 const EXTENDER_CLAUSES = [
     'intra-platform and intra-network extenders',
     'units egress prefix',
@@ -57,6 +57,30 @@ const CTF_CLAUSES = [
     'units egress prefix',
     'draw drand quicknet 60s after census',
 ];
+// Version 5: from its first epoch a deposit of exactly the epoch cap is compliant while
+// the source epoch's root is not committed, and once its statement verifies, the pool
+// weighted by the last verified usage within 8 epochs (sn mainnet/CAP-SAFE-HARBOR.md,
+// amendment.KindCapSafeHarbor). Only a signed entry puts it in force, and this file
+// holds nothing else.
+const CAP_SAFE_HARBOR_CLAUSES = [
+    'cap safe harbor',
+    'deposit exactly the epoch cap',
+    'compliant while the source root is not committed or once its statement verifies',
+    'pool weight from last verified usage within 8 epochs',
+];
+// The earliest first epoch of a version 5 entry. The owner signs its line once every
+// reader runs version 5 (CAP-SAFE-HARBOR.md §8), during epoch 11 at the earliest, so
+// an entry from before epoch 12 was not signed in that order. Readers would read it;
+// the gate refuses it, which fails safe.
+const CAP_SAFE_HARBOR_FIRST_EPOCH = 12n;
+// The line formats readers read, each with the kind it amends: an entry stays in
+// force until a later entry of its kind for its operator takes effect, and leaves the
+// other kinds alone. sn numbers the cap safe harbor kind 4.
+const KINDS = new Map([
+    ['1', 'extender pool'],
+    ['2', 'capture the flag'],
+    ['5', 'cap safe harbor'],
+]);
 
 const WHOLE = /^(0|[1-9][0-9]*)$/;
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
@@ -183,10 +207,14 @@ function readLine(line) {
     const colon = rest.indexOf(': ');
     if (colon === -1) throw new Refusal(`a line starts ${start}`);
     const versionText = rest.slice(0, colon);
-    if (versionText !== '1' && versionText !== '2') throw new Refusal(`version ${versionText} is not a line format readers read`);
+    if (!KINDS.has(versionText)) throw new Refusal(`version ${versionText} is not a line format readers read`);
     const version = Number(versionText);
     const clauses = rest.slice(colon + 2).split(CLAUSE_SEPARATOR);
-    const count = version === 1 ? 4 + EXTENDER_CLAUSES.length : 7 + CTF_CLAUSES.length;
+    const count = {
+        1: 4 + EXTENDER_CLAUSES.length,
+        2: 7 + CTF_CLAUSES.length,
+        5: 4 + CAP_SAFE_HARBOR_CLAUSES.length,
+    }[version];
     if (clauses.length !== count) throw new Refusal(`a v${version} line has ${count} clauses after its version, separated by "${CLAUSE_SEPARATOR}", and this one has ${clauses.length}`);
     const value = (index, words) => {
         if (!clauses[index].startsWith(words)) throw new Refusal(`clause ${index + 1} of a v${version} line is "${clauses[index]}", and it is "${words}" and its value`);
@@ -203,6 +231,7 @@ function readLine(line) {
     };
     const terms = {
         version,
+        kind: KINDS.get(versionText),
         chain: whole(0, 'chain ', 1n, MAX_UINT64),
         sn: whole(1, 'sn ', 1n, 2n ** 16n - 1n),
         no: whole(2, 'no ', 1n, CTF_POOL_BASE - 1n),
@@ -211,6 +240,8 @@ function readLine(line) {
     const want = [`chain ${terms.chain}`, `sn ${terms.sn}`, `no ${terms.no}`, `from epoch ${terms.from}`];
     if (version === 1) {
         want.push(...EXTENDER_CLAUSES);
+    } else if (version === 5) {
+        want.push(...CAP_SAFE_HARBOR_CLAUSES);
     } else {
         const carry = value(6, 'carry ');
         if (!ADDRESS.test(carry)) throw new Refusal(`clause 7, "${clauses[6]}": the carry contract is 0x and 40 hex digits`);
@@ -252,7 +283,7 @@ function checkOrder(entries, problems) {
             problems.push(`line ${at}: ${describe(terms)} takes effect before an entry listed ahead of it, from epoch ${newest}: a file lists its entries in the order they take effect`);
         }
         if (terms.from > newest) newest = terms.from;
-        const series = `${terms.version} ${terms.no}`;
+        const series = `${terms.kind} ${terms.no}`;
         if (latest.has(series) && terms.from <= latest.get(series)) {
             problems.push(`line ${at}: ${describe(terms)} is not after the entry of its kind for its operator from epoch ${latest.get(series)}`);
         }
@@ -331,6 +362,9 @@ export function checkAmendments(text, { previous } = {}) {
             const terms = readLine(entry.line);
             if (String(terms.chain) !== PUBLISHED_CHAIN || String(terms.sn) !== PUBLISHED_SN) {
                 problems.push(`line ${entry.at}: ${describe(terms)} is for chain ${terms.chain} sn ${terms.sn}, and this site publishes the amendments of chain ${PUBLISHED_CHAIN} sn ${PUBLISHED_SN}`);
+            }
+            if (terms.version === 5 && terms.from < CAP_SAFE_HARBOR_FIRST_EPOCH) {
+                problems.push(`line ${entry.at}: ${describe(terms)} is from before epoch ${CAP_SAFE_HARBOR_FIRST_EPOCH}, the cap safe harbor's earliest first epoch: its line is signed once every reader runs version 5, during epoch ${CAP_SAFE_HARBOR_FIRST_EPOCH - 1n} at the earliest`);
             }
             read.push({ terms, at: entry.at });
         } catch (err) {

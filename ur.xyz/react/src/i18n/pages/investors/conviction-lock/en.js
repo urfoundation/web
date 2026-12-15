@@ -27,7 +27,7 @@ export default {
     },
     aboutHeading: 'About UR (SN25)',
     about: [
-        'UR (SN25) is an open-source, bandwidth marketplace for private internet access built on Bittensor. Today, UR (SN25) partners with over 80,000 network providers across more than 100 countries to carry traffic. UR is developed in the open by UR Foundation, with the protocol at github.com/urfoundation/sn. More at ur.xyz.',
+        'UR (SN25) is an open-source, bandwidth marketplace for private internet access built on Bittensor. Today, UR (SN25) partners with over 80,000 network providers across a large selection of countries to carry traffic. UR is developed in the open by UR Foundation, with the protocol at github.com/urfoundation/sn. More at ur.xyz.',
         'BringYour is the first Network Operator, ur.io, running a consumer VPN serving more than 350,000 monthly active users. It is fully open source at github.com/urnetwork and is live on iOS, Android, Windows, macOS, Linux, Chrome and Firefox.',
     ],
     // follows the group's disclosure in the closing note

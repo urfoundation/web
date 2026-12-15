@@ -23,7 +23,7 @@ export default {
             scenario: 'Ein Kunde wählt in der App des Betreibers eine Region. Der Betreiber authentifiziert den Nutzer und wendet die Richtlinien an; SN25 ordnet einen gemessenen Miner-Pfad einem Exit über einen Privatanschluss zu und gibt die verschlüsselte Sitzung zurück.',
             traffic: 'Kunde → Identität + Richtlinien des Betreibers → Miner-Kette → Exit über Privatanschluss → öffentliches Ziel. Die Antwort kehrt über denselben vertraglich vereinbarten Pfad zurück.',
             owns: 'Marke, Client- oder SDK-Integration, Konten, Rechnungsstellung, Support, Verkehrsrichtlinien, Missbrauchskontrollen und das Leistungsversprechen.',
-            inherits: 'Verschlüsseltes Multi-Hop-Routing, ein Angebot von 100K+ Providern, Reichweite in 100+ Ländern, gemessene Übertragung und der Anreizmarkt des Subnets.',
+            inherits: 'Verschlüsseltes Multi-Hop-Routing, ein Angebot von 100K+ Providern, Reichweite in einer großen Auswahl an Ländern, gemessene Übertragung und der Anreizmarkt des Subnets.',
             value: 'Die Kundennachfrage kann abonnement- oder dienstleistungsgetrieben sein. Die Netzwerkgebühr des Betreibers spiegelt aktive Nutzung und GB/Tag wider; diese reale Nutzung bringt SN25 zusätzliche Nachfrage.',
             constraints: ['Regionale Kapazität und Latenz', 'Missbrauchsprävention und Zielrichtlinien', 'Plattformintegration', 'Verbraucherschutz und Datenschutz-Compliance'],
             demandProfile: 'Nutzergetrieben · anhaltendes Datenvolumen',

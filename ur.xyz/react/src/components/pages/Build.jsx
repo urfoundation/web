@@ -651,9 +651,9 @@ export default function BuildPage({ lang = 'en' }) {
                 </div>
                 <div className="proof-strip v11-only" aria-label={t.hero.proofAria}>
                     {isV12 ? (
-                        <><span><b>100K+</b>{` ${t.hero.proof.providers}`}</span><span><b>100+</b>{` ${t.hero.proof.countries}`}</span><span><b>350K+</b>{` ${t.hero.proof.users}`}</span></>
+                        <><span><b>100K+</b>{` ${t.hero.proof.providers}`}</span><span><b>350K+</b>{` ${t.hero.proof.users}`}</span></>
                     ) : (
-                        <><span><b>100K+</b>{` ${t.hero.proofV11.providers}`}</span><span><b>100+</b>{` ${t.hero.proofV11.countries}`}</span><span><b>{t.hero.proofV11.live}</b>{` ${t.hero.proofV11.infrastructure}`}</span></>
+                        <><span><b>100K+</b>{` ${t.hero.proofV11.providers}`}</span><span><b>{t.hero.proofV11.live}</b>{` ${t.hero.proofV11.infrastructure}`}</span></>
                     )}
                 </div>
                 <p className="hero-quiet v12-only">{t.hero.quiet}</p>

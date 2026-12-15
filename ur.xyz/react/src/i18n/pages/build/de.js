@@ -14,7 +14,6 @@ export default {
         intro: 'Starte neue Produkte auf dem Datenschutznetzwerk von UR, das über Privatanschlüsse läuft, oder migriere bestehende dorthin. Netzbetreiber verantworten das Kundenerlebnis und bringen die Nachfrage mit; UR stellt die Infrastruktur bereit. UR (SN25) dehnt die Koordination des Netzwerks und seine Anreize auf Bittensor aus.',
         proof: {
             providers: 'Provider',
-            countries: 'Länder',
             users: 'monatliche Nutzer von URnetwork',
         },
         quiet: 'Das Netzwerk ist live. Sein nächstes Produkt gibt es vielleicht noch nicht.',
@@ -29,10 +28,9 @@ export default {
             heading: ['Bring das Produkt mit.', 'Entwickle auf dem Netzwerk.'],
             intro: 'Entwickle ein Kundenprodukt auf dem gemeinsam genutzten Netzwerk von UR, das über Privatanschlüsse läuft. Erlebnis, Nutzer und Geschäftsmodell gehören dir; SN25 koordiniert darunter den Zugang, die Messung der Dienstqualität und die Anreize.',
         },
-        // rendered as "100K+ NETZWERK-PROVIDER", "100+ LÄNDER", "LIVE NETZWERKINFRASTRUKTUR"
+        // rendered as "100K+ NETZWERK-PROVIDER", "LIVE NETZWERKINFRASTRUKTUR"
         proofV11: {
             providers: 'NETZWERK-PROVIDER',
-            countries: 'LÄNDER',
             live: 'LIVE',
             infrastructure: 'NETZWERKINFRASTRUKTUR',
         },
@@ -45,7 +43,7 @@ export default {
         provides: {
             label: 'DAS SUBNET LIEFERT',
             title: 'Angebot, Messung und Anreize',
-            body: '100K+ Provider mit Privatanschluss in 100+ Ländern, Validatoren, Miner-UIDs und die Abrechnung über SN25.',
+            body: '100K+ Provider mit Privatanschluss in einer großen Auswahl an Ländern, Validatoren, Miner-UIDs und die Abrechnung über SN25.',
         },
     },
 
@@ -226,7 +224,7 @@ export default {
         chain: [
             { label: 'KUNDENPRODUKT', value: 'URnetwork-VPN' },
             { label: 'NETZWERKNACHFRAGE', value: 'Aktive Nutzer + übertragene Daten' },
-            { label: 'GEMEINSAMES ANGEBOT', value: '100K+ Provider in 100+ Ländern' },
+            { label: 'GEMEINSAMES ANGEBOT', value: '100K+ Provider' },
         ],
         link: 'DAS URNETWORK-VPN ENTDECKEN ↗',
     },

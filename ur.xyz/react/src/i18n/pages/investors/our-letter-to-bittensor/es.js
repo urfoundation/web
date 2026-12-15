@@ -83,7 +83,6 @@ export default {
         subnetTitle: 'Capa compartida de proveedores y validación',
         subnetText: 'Una sola infraestructura sostiene la demanda en vivo y los tres programas de investigación, mediante la puntuación de calidad y un mercado de incentivos.',
         minersLabel: 'mineros residenciales',
-        countriesLabel: 'países',
         expandAria: 'Abrir el diagrama ampliado de la pila de red',
         dialogTitle: 'Pila de red',
         zoomAria: 'Controles de zoom del diagrama',

@@ -115,7 +115,7 @@ export default {
         minersLabel: '05 / MINER-UID-SWITCH',
         minersName: '~200 Top-UIDs + Pools',
         providersLabel: '06 / PRIVATANSCHLÜSSE',
-        providersCore: ['100K+ PROVIDER', '100+ LÄNDER'],
+        providersCore: '100K+ PROVIDER',
         providersName: 'Gemeinsames Provider-Dock',
         operatorLabel: '02 / NETZBETREIBER',
         operatorName: 'Produkt · Nutzer · Rechnungen · Richtlinien',
@@ -159,7 +159,7 @@ export default {
     // 07: the subnet tower model
     tower: {
         providersLabel: '06 / ANGEBOTS-DOCK',
-        providersName: '100K+ Provider · 100+ Länder',
+        providersName: '100K+ Provider',
         minersLabel: '05 / MINER-MARKT',
         ringTop: '~200 TOP-UIDs',
         ringTail: 'ÜBRIGE PROVIDER IN BETREIBER-POOLS',
@@ -197,7 +197,7 @@ export default {
         // vertical text: kept short
         productChanges: 'DIESES MODUL WECHSELT',
         providersLabel: '06 / PRIVATANSCHLÜSSE',
-        providersName: '100K+ Provider · 100+ Länder',
+        providersName: '100K+ Provider',
         minersLabel: '05 / MINER-UID-ROUTER',
         minersName: '~200 Top-UIDs + Betreiber-Pools',
         emissionName: '07 / EMISSION BELOHNT GEMESSENEN DIENST · BETREIBER-EINLAGEN BLEIBEN IN DER RESERVE',
@@ -232,7 +232,7 @@ export default {
         subnetName: 'UR / SN25 · GEMEINSAMES TERMINAL-FUNDAMENT',
         validatorsLabel: '04 / SCAN-EBENE DER VALIDATOREN',
         providersLabel: '06 / SCHNITTSTELLE ZU PRIVATANSCHLÜSSEN',
-        providersName: '100K+ Provider · 100+ Länder',
+        providersName: '100K+ Provider',
         minersLabel: '05 / KOPPELFELD DER MINER-UIDS',
         minersName: '~200 Top-UIDs + Betreiber-Pools',
         emissionName: '07 / EMISSION BELOHNT GEMESSENEN DIENST · BETREIBER-EINLAGEN VERBLEIBEN IN DER RESERVE',
@@ -332,7 +332,7 @@ export default {
         {
             verb: 'ROUTET',
             name: 'Flotte von Providern mit Privatanschluss',
-            short: '100K+ Provider in 100+ Ländern transportieren verschlüsselten Verkehr.',
+            short: '100K+ Provider in einer großen Auswahl an Ländern transportieren verschlüsselten Verkehr.',
             detail: 'Unabhängige Telefone, Computer und Nodes steuern routbaren Ingress und Egress über Privatanschlüsse bei. Der Betreiber greift auf dieses gemeinsame Angebot zurück, statt eine isolierte Flotte aufzubauen.',
         },
         {

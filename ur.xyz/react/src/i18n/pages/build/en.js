@@ -24,10 +24,9 @@ export default {
         // version 12
         eyebrow: 'Build',
         intro: 'Launch or migrate existing products onto UR’s residential privacy network. Network Operators own the customer experience and bring demand; UR provides the infrastructure. UR (SN25) is extending network coordination and incentives to Bittensor.',
-        // three figures, each a number (kept) and the words after it
+        // two figures, each a number (kept) and the words after it
         proof: {
             providers: 'providers',
-            countries: 'countries',
             users: 'monthly users on URnetwork',
         },
         quiet: 'The network is live. Its next product may not exist yet.',
@@ -43,10 +42,9 @@ export default {
             heading: ['Bring the product.', 'Build on the network.'],
             intro: 'Build a customer product on top of UR’s shared residential network. You own the experience, users and commercial model; SN25 coordinates access, service measurement and incentives underneath.',
         },
-        // version 10 and 11's three figures: "100K+ NETWORK PROVIDERS", "100+ COUNTRIES", "LIVE NETWORK INFRASTRUCTURE"
+        // version 10 and 11's two figures: "100K+ NETWORK PROVIDERS", "LIVE NETWORK INFRASTRUCTURE"
         proofV11: {
             providers: 'NETWORK PROVIDERS',
-            countries: 'COUNTRIES',
             live: 'LIVE',
             infrastructure: 'NETWORK INFRASTRUCTURE',
         },
@@ -61,7 +59,7 @@ export default {
         provides: {
             label: 'THE SUBNET PROVIDES',
             title: 'Supply, measurement and incentives',
-            body: '100K+ residential providers across 100+ countries, validators, miner UIDs and SN25 settlement.',
+            body: '100K+ residential providers across a large selection of countries, validators, miner UIDs and SN25 settlement.',
         },
     },
 
@@ -273,7 +271,7 @@ export default {
         chain: [
             { label: 'CUSTOMER PRODUCT', value: 'URnetwork VPN' },
             { label: 'NETWORK DEMAND', value: 'Active users + data moved' },
-            { label: 'SHARED SUPPLY', value: '100K+ providers across 100+ countries' },
+            { label: 'SHARED SUPPLY', value: '100K+ providers' },
         ],
         // a link to the VPN's page on ur.io
         link: 'EXPLORE THE URNETWORK VPN ↗',

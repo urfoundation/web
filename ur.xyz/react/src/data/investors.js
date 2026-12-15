@@ -43,6 +43,10 @@ const deck = {
     // left (`title`), its headline, the alt text of its image and a summary for
     // the page's outline, which is the deck's text for readers who do not see
     // the images and for search. Update these with the slides.
+    // The page states no fixed count of countries (owner, 2026-12-15): slides 2
+    // and 4 still print "100+" countries, so their summaries say "a large
+    // selection of countries" and slide 2's alt text, which says what its
+    // image shows, keeps the figure until the deck is exported without it.
     slides: [
         {
             title: 'Introduction to SN25',
@@ -54,7 +58,7 @@ const deck = {
             title: 'Current State',
             headline: 'UR enters Bittensor with a P2P privacy network that already exists today with mass distribution',
             alt: 'Current State: 350K+ monthly active users, 100K+ network providers, 100+ countries and $0 customer acquisition cost.',
-            summary: 'The network already has demand (350K+ monthly active users), supply (100K+ network providers), coverage (100+ countries) and distribution ($0 CAC): live consumer apps on iOS, Android, macOS and the browser, with Windows and Linux coming soon. It pays contributors for bandwidth, and the subnet turns routing capacity into a market scored by reliability, geography, uptime and real traffic served.',
+            summary: 'The network already has demand (350K+ monthly active users), supply (100K+ network providers), coverage (a large selection of countries) and distribution ($0 CAC): live consumer apps on iOS, Android, macOS and the browser, with Windows and Linux coming soon. It pays contributors for bandwidth, and the subnet turns routing capacity into a market scored by reliability, geography, uptime and real traffic served.',
         },
         {
             title: 'The Mission',
@@ -66,7 +70,7 @@ const deck = {
             title: 'Product & Research Pipeline',
             headline: 'P2P encryption network is unlocking new research paths',
             alt: 'Product and research pipeline: ur.io live with 350K+ monthly actives, and Projects Bastion, Stargate and Meridian in research, all on the UR subnet.',
-            summary: 'ur.io is the live product: 350K+ monthly actives whose usage creates network demand. Three research programmes build on the same subnet: Project Bastion (how do we unlock enterprise network connectivity?), Project Stargate (can one open index support model training and live retrieval?) and Project Meridian (how do we create dedicated identity for agents?). The subnet is the shared provider and validation layer, 100K+ residential providers in 100+ countries, and supports them all through quality scoring and an incentive market.',
+            summary: 'ur.io is the live product: 350K+ monthly actives whose usage creates network demand. Three research programmes build on the same subnet: Project Bastion (how do we unlock enterprise network connectivity?), Project Stargate (can one open index support model training and live retrieval?) and Project Meridian (how do we create dedicated identity for agents?). The subnet is the shared provider and validation layer, 100K+ residential providers in a large selection of countries, and supports them all through quality scoring and an incentive market.',
         },
         {
             title: 'Subnet Design',

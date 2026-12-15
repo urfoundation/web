@@ -56,7 +56,7 @@ export const BUILD_ARCH = {
       n: '06',
       verb: 'ROUTES',
       name: 'Residential provider fleet',
-      short: '100K+ providers across 100+ countries carry encrypted traffic.',
+      short: '100K+ providers across a large selection of countries carry encrypted traffic.',
       detail: 'Independent phones, computers and nodes contribute routable residential ingress and egress. The operator draws on this shared supply rather than building an isolated fleet.'
     },
     {
@@ -88,7 +88,7 @@ export const BUILD_ARCH = {
       scenario: 'A customer chooses a region in the operator’s app. The operator authenticates the user and applies policy; SN25 matches a measured miner path to a residential exit and returns the encrypted session.',
       traffic: 'Customer → operator identity + policy → miner chain → residential exit → public destination. The response returns through the same contracted path.',
       owns: 'Brand, client or SDK integration, accounts, billing, support, traffic policy, abuse controls and the service promise.',
-      inherits: 'Multi-hop encrypted routing, 100K+ provider supply, 100+ country reach, measured transfer and the subnet incentive market.',
+      inherits: 'Multi-hop encrypted routing, 100K+ provider supply, reach across a large selection of countries, measured transfer and the subnet incentive market.',
       value: 'Customer demand can be subscription- or service-led. The operator’s network charge reflects active usage and GB/day; that real usage adds demand to SN25.',
       constraints: ['Regional capacity and latency', 'Abuse prevention and destination policy', 'Platform integration', 'Consumer and privacy compliance'],
       demandProfile: 'User-led · sustained data', reliance: 'Critical', networkUse: 'Active users + GB/day'
@@ -220,7 +220,7 @@ export const BUILD_V12 = [
     opportunityTitle: 'Launch your audience\'s VPN',
     opportunity: 'A telecom, security company, community or consumer brand may already have the trust and distribution needed to launch a VPN. The infrastructure challenge is providing regional exits, maintaining route diversity and monitoring network quality. A Network Operator could build the VPN experience, subscription and policy layer on top of UR’s provider network. The result could be a standalone VPN, an embedded privacy feature or a travel product designed for a specific audience.',
     sn25Title: 'Use UR’s provider network',
-    sn25: 'UR provides access to residential bandwidth contributed by more than 100K providers across 100+ countries. Providers carry encrypted ingress and egress traffic, while the operator matches users to available routes. Independent validators test provider trails for liveness, latency and real-time transit, supplying a network-quality signal without validating each customer session. The operator can focus on the VPN product, distribution and service.',
+    sn25: 'UR provides access to residential bandwidth contributed by more than 100K providers across a large selection of countries. Providers carry encrypted ingress and egress traffic, while the operator matches users to available routes. Independent validators test provider trails for liveness, latency and real-time transit, supplying a network-quality signal without validating each customer session. The operator can focus on the VPN product, distribution and service.',
     owns: 'Brand, client or SDK integration, identity, accounts, billing, support, route policy, abuse controls, compliance and the promise made to customers. UR supplies network leverage; the operator remains responsible for the service.',
     customer: 'Telecom, security, privacy or community brand',
     demand: 'Sustained user traffic',

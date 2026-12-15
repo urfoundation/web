@@ -21,7 +21,7 @@ export default {
             scenario: 'Un cliente elige una región en la app del operador. El operador autentica al usuario y aplica las políticas; SN25 asigna una ruta medida de mineros hacia una salida residencial y devuelve la sesión cifrada.',
             traffic: 'Cliente → identidad + políticas del operador → cadena de mineros → salida residencial → destino público. La respuesta vuelve por la misma ruta contratada.',
             owns: 'La marca, la app cliente o la integración del SDK, las cuentas, la facturación, el soporte, las políticas de tráfico, los controles contra abusos y la promesa del servicio.',
-            inherits: 'Enrutamiento cifrado de varios saltos, oferta de más de 100K proveedores, alcance en más de 100 países, transferencia medida y el mercado de incentivos de la subred.',
+            inherits: 'Enrutamiento cifrado de varios saltos, oferta de más de 100K proveedores, alcance en una amplia selección de países, transferencia medida y el mercado de incentivos de la subred.',
             value: 'La demanda de los clientes puede basarse en suscripciones o en el servicio. El cargo de red del operador refleja el uso activo y los GB/día; ese uso real suma demanda a SN25.',
             constraints: ['Capacidad y latencia regionales', 'Prevención de abusos y política de destinos', 'Integración con plataformas', 'Cumplimiento normativo de consumo y privacidad'],
             demandProfile: 'Impulsada por usuarios · datos sostenidos',

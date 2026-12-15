@@ -456,7 +456,7 @@
 .letter-stack__subnet {
     display: grid;
     grid-column: 1 / 5;
-    grid-template-columns: 1fr 150px 130px;
+    grid-template-columns: 1fr 150px;
     gap: 24px;
     align-items: center;
     padding: 25px;

@@ -739,6 +739,12 @@ export interface ReliabilityWindow {
   total_client_counts: number[];
   /** Country-specific reliability multipliers */
   country_multipliers: CountryMultiplier[];
+  /**
+   * Per bucket: true where no network had data, a network-wide event that
+   * counts against no one (reliabilityChart.ts draws it as a gap). An older
+   * server sends none, and a missing flag is false.
+   */
+  excused?: boolean[];
 }
 
 /**

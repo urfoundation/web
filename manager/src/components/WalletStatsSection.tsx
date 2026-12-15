@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { fetchWalletStats, fetchNetworkUser, fetchNetworkReliability, fetchAccountEpochs } from '../services/api';
 import { saveWalletStats, getWalletStatsHistory, clearWalletStatsHistory, getStorageInfo, type WalletStatsRecord } from '../services/localStorage';
 import { servedEpochRows, servedThisBlock, accountEpochsRefreshDue } from '../services/servedBytes';
+import { reliabilityChartOf, reliabilitySeries, type ReliabilityChart } from '../services/reliabilityChart';
 import type { NetworkUser } from '../services/api';
 import type { AccountEpochsResponse, ReliabilityWindow } from '../services/types';
 import toast from 'react-hot-toast';
@@ -21,6 +22,8 @@ import {
   Legend,
   Filler,
   ChartOptions,
+  type ChartType,
+  type Plugin,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { urChart } from '../theme/chartColors';
@@ -38,6 +41,45 @@ ChartJS.register(
 
 ChartJS.defaults.font.family = urChart.fontFamily;
 ChartJS.defaults.color = urChart.legend;
+
+// The reliability chart's excused stretches, each a network-wide event that
+// counts against no one (reliabilityChart.ts), in options.plugins.excusedBands.
+interface ExcusedBandsOptions {
+  chart?: ReliabilityChart;
+}
+
+declare module 'chart.js' {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface PluginOptionsByType<TType extends ChartType> {
+    excusedBands?: ExcusedBandsOptions;
+  }
+}
+
+// The narrowest band, in px: it shows when the buckets are a fraction of a
+// pixel apart.
+const EXCUSED_BAND_MIN_WIDTH = 3;
+
+// A band in the hairline colour behind each excused stretch, filling the gap in
+// the lines: from the last drawn bucket before it to the first after it.
+const excusedBandsPlugin: Plugin<'line', ExcusedBandsOptions> = {
+  id: 'excusedBands',
+  beforeDatasetsDraw(chart, _args, options) {
+    const reliabilityChart = options.chart;
+    if (!reliabilityChart || reliabilityChart.excusedRuns.length === 0) return;
+    const { ctx, chartArea, scales } = chart;
+    const last = Math.max(reliabilityChart.bucketCount - 1, 0);
+    ctx.save();
+    ctx.fillStyle = urChart.band;
+    for (const run of reliabilityChart.excusedRuns) {
+      const gapStart = scales.x.getPixelForValue(Math.max(run.start - 1, 0));
+      const gapEnd = scales.x.getPixelForValue(Math.min(run.end, last));
+      const width = Math.min(Math.max(gapEnd - gapStart, EXCUSED_BAND_MIN_WIDTH), chartArea.width);
+      const left = Math.min(Math.max((gapStart + gapEnd - width) / 2, chartArea.left), chartArea.right - width);
+      ctx.fillRect(left, chartArea.top, width, chartArea.height);
+    }
+    ctx.restore();
+  },
+};
 
 // Default settings
 const DEFAULT_SETTINGS: WalletStatsSettings = {
@@ -482,12 +524,16 @@ const WalletStatsSection: React.FC = () => {
     };
   };
 
+  // how the window draws: an excused bucket, a network-wide event that counts
+  // against no one, is a gap in every series under a band (reliabilityChart.ts)
+  const reliabilityChart = reliabilityChartOf(reliabilityData);
+
   const createReliabilityChartData = () => {
     if (!reliabilityData || reliabilityData.reliability_weights.length === 0) return null;
 
-    const weights = reliabilityData.reliability_weights;
-    const clientCounts = reliabilityData.client_counts;
-    const totalClientCounts = reliabilityData.total_client_counts;
+    const weights = reliabilitySeries(reliabilityData.reliability_weights, reliabilityChart);
+    const clientCounts = reliabilitySeries(reliabilityData.client_counts, reliabilityChart);
+    const totalClientCounts = reliabilitySeries(reliabilityData.total_client_counts, reliabilityChart);
     const bucketDuration = reliabilityData.bucket_duration_seconds * 1000;
     const startTime = reliabilityData.min_time_unix_milli;
 
@@ -585,6 +631,9 @@ const WalletStatsSection: React.FC = () => {
             return `${context.dataset.label}: ${value.toFixed(2)}`;
           },
         },
+      },
+      excusedBands: {
+        chart: reliabilityChart,
       },
     },
     scales: {
@@ -1123,11 +1172,17 @@ const WalletStatsSection: React.FC = () => {
                   </div>
                   {reliabilityChartData && reliabilityChartData.datasets.length > 0 ? (
                     <div className="h-64 md:h-80">
-                      <Line data={reliabilityChartData} options={reliabilityChartOptions as ComponentProps<typeof Line>["options"]} />
+                      <Line data={reliabilityChartData} options={reliabilityChartOptions as ComponentProps<typeof Line>["options"]} plugins={[excusedBandsPlugin]} />
                     </div>
                   ) : (
                     <div className="flex items-center justify-center h-64 text-ur-gray">
                       Select at least one data series to display
+                    </div>
+                  )}
+                  {reliabilityChart.showExcusedLegend && (
+                    <div className="mt-3 flex items-center gap-2 text-sm text-ur-gray">
+                      <span aria-hidden className="inline-block h-3 w-3 rounded-sm" style={{ background: urChart.band }} />
+                      Network-wide event, not counted
                     </div>
                   )}
                 </div>

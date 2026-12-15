@@ -19,6 +19,8 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { createAppModules } from "./helpers/app-modules.mjs";
+
 import {
 	accountEpochsRefreshDue,
 	servedEpochRows,
@@ -164,13 +166,6 @@ test("an automatic read waits out the minimum interval; a clock gone back reads 
 
 /** api.ts compiled for node, run against a fake fetch (it is Vite code: import.meta.env) */
 function loadApi(responses) {
-	const ts = require("typescript");
-	const raw = fs.readFileSync(new URL("../src/services/api.ts", import.meta.url), "utf8");
-	assert.ok(raw.includes("import.meta.env.VITE_API_BASE"));
-	const source = raw.replace("import.meta.env.VITE_API_BASE", "undefined");
-	const { outputText } = ts.transpileModule(source, {
-		compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-	});
 	const requests = [];
 	const fakeFetch = async (url, init) => {
 		requests.push({ url, init });
@@ -186,18 +181,10 @@ function loadApi(responses) {
 	};
 	const fakeStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 	const quietConsole = { log: () => {}, warn: () => {}, error: () => {}, info: () => {} };
-	const module = { exports: {} };
-	new Function("require", "module", "exports", "fetch", "localStorage", "console", outputText)(
-		(name) => {
-			throw new Error(`unexpected import ${name}`);
-		},
-		module,
-		module.exports,
-		fakeFetch,
-		fakeStorage,
-		quietConsole,
-	);
-	return { api: module.exports, requests };
+	const api = createAppModules({
+		globals: { fetch: fakeFetch, localStorage: fakeStorage, console: quietConsole },
+	}).load("services/api");
+	return { api, requests };
 }
 
 test("fetchAccountEpochs reads GET /account/epochs with the network's token", async () => {
@@ -218,14 +205,18 @@ test("fetchAccountEpochs reads GET /account/epochs with the network's token", as
 test("fetchAccountEpochs answers an empty list with the error when the read fails", async () => {
 	{
 		const { api } = loadApi([{ status: 503, body: "busy", type: "text/plain" }]);
+		// a failure is its kind and the manager's words, never the status line (WEB-4)
 		assert.deepEqual(await api.fetchAccountEpochs("t"), {
 			epochs: [],
-			error: { message: "HTTP error! status: 503" },
+			error: { message: "The service is busy. Try again in a moment.", kind: "retry_shortly", retryAfterMillis: 0, status: 503 },
 		});
 	}
 	{
 		const { api } = loadApi([new Error("offline")]);
-		assert.deepEqual(await api.fetchAccountEpochs("t"), { epochs: [], error: { message: "offline" } });
+		assert.deepEqual(await api.fetchAccountEpochs("t"), {
+			epochs: [],
+			error: { message: "Something went wrong. Please try again.", kind: "failed", retryAfterMillis: 0 },
+		});
 	}
 	{
 		// the shape is checked: a non-list and non-objects read as absent

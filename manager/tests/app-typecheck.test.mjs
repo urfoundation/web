@@ -20,12 +20,19 @@ const CHECKED = [
 	// the auth context keeps a session with the server that issued it
 	"src/services/sessionBinding.ts",
 	"src/context/AuthContext.tsx",
+	// the keyed calls' outcomes: classified, worded, resumed
+	"src/services/api.ts",
+	"src/services/types.ts",
+	"src/services/apiErrorKind.ts",
+	"src/services/apiHttpError.ts",
+	"src/services/errorText.ts",
+	"src/services/signUpResume.ts",
 ];
 
 /** TypeScript spells paths with forward slashes, whatever the platform */
 const normal = (file) => path.resolve(file).replace(/\\/g, "/").toLowerCase();
 
-test("Layout, the entry point and the auth context have no TypeScript diagnostics", () => {
+test("Layout, the entry point, the auth context and the api's files have no TypeScript diagnostics", () => {
 	const configPath = path.join(managerRoot, "tsconfig.app.json");
 	const read = ts.readConfigFile(configPath, ts.sys.readFile);
 	assert.equal(read.error, undefined, "tsconfig.app.json can be read");

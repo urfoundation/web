@@ -1,12 +1,16 @@
 // The idempotency keys of the manager's keyed POSTs (src/services/api.ts). The
 // api runs a keyed POST to a route that deduplicates at most once and answers a
 // repeat of its key with the first answer, so a retry after a lost answer gets
-// that answer instead of a second code, client or redeem. One call is one
+// that answer instead of a second account, code, client, key or redeem. Every
+// POST of the manager to a route the server keys carries a key once sendKeys is
+// on (WEB-8), and none while it is off, as shipped (owner decision 16): each
+// keyed call runs both ways below. One call is one
 // operation, which the manager starts once per press: inside the call, a
 // request whose outcome is unknown is sent again with the call's key until the
 // operation's deadline, and a call made again, as a user who presses again
 // makes it, carries a new key. Any other answer ends the call, and the server's
-// 409 idempotency_outcome_unknown fails it. A key goes only to the build's own
+// 409 idempotency_outcome_unknown fails it. No request starts after the
+// deadline, however late the wait before it ended (WEB-9). A key goes only to the build's own
 // api server, and only once sendKeys is on: a browser refuses a request whose
 // header the api's CORS preflight does not allow. api.ts is Vite code
 // (import.meta.env), so it is compiled here and run against a fake fetch and a
@@ -15,10 +19,10 @@
 // releases.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { createRequire } from "node:module";
 import test from "node:test";
 
-const require = createRequire(import.meta.url);
+import { createAppModules, fakeStorage } from "./helpers/app-modules.mjs";
+
 const source = fs.readFileSync(
 	new URL("../src/services/api.ts", import.meta.url),
 	"utf8",
@@ -34,48 +38,26 @@ const TOKEN = "synthetic-token";
 const CODE = "SYNTHETIC-BALANCE-CODE-0001";
 const PROXY = { description: "synthetic proxy", device_spec: "synthetic" };
 const CLIENT_ID = "00000000-0000-4000-8000-000000000001";
+const PASSWORD = "synthetic-password";
+const NAME = "synthetic-network";
+const PHRASE = "synthetic phrase words";
+const WALLET = {
+	wallet_address: "SyntheticWalletAddress",
+	wallet_message: "synthetic message",
+	wallet_signature: "c3ludGhldGlj",
+	blockchain: "solana",
+	challenge: "synthetic-challenge",
+	timestamp: 1,
+};
 
-/** api.ts compiled for node. `crypto` is what the module sees as crypto. */
-function loadApi({ fetch, stored = {}, crypto = globalThis.crypto }) {
-	const ts = require("typescript");
+/** api.ts compiled for node, with the modules it imports. `crypto` is what the
+ * modules see as crypto. */
+function loadApi({ fetch, stored = {}, crypto = globalThis.crypto, storage = fakeStorage(stored) }) {
 	assert.ok(source.includes("import.meta.env.VITE_API_BASE"));
-	const { outputText } = ts.transpileModule(
-		source.replace("import.meta.env.VITE_API_BASE", "undefined"),
-		{
-			compilerOptions: {
-				module: ts.ModuleKind.CommonJS,
-				target: ts.ScriptTarget.ES2022,
-			},
-		},
-	);
-	const storage = {
-		getItem: (key) => (key in stored ? stored[key] : null),
-		setItem: () => {},
-		removeItem: () => {},
-	};
 	const quiet = { log: () => {}, warn: () => {}, error: () => {}, info: () => {} };
-	const module = { exports: {} };
-	new Function(
-		"require",
-		"module",
-		"exports",
-		"fetch",
-		"localStorage",
-		"console",
-		"crypto",
-		outputText,
-	)(
-		(name) => {
-			throw new Error(`unexpected import ${name}`);
-		},
-		module,
-		module.exports,
-		fetch,
-		storage,
-		quiet,
-		crypto,
-	);
-	return module.exports;
+	return createAppModules({
+		globals: { fetch, localStorage: storage, console: quiet, crypto },
+	}).load("services/api");
 }
 
 /** api.ts with keys sent, as once the api servers allow the key's header, on a
@@ -113,7 +95,8 @@ const json = (status, body = {}, headers = {}) =>
 		headers: { "Content-Type": "application/json", ...headers },
 	});
 
-/** the manager's POSTs to the routes the api deduplicates */
+/** the manager's POSTs to the routes the api deduplicates: all twelve of the
+ * server's keyed routes it calls (WEB-8), sign-up and sign-in each way */
 const KEYED_CALLS = [
 	["/auth/verify-send", (api) => api.sendVerificationCode(ADDRESS)],
 	["/network/auth-client", (api) => api.createAuthClient(TOKEN, PROXY)],
@@ -122,18 +105,48 @@ const KEYED_CALLS = [
 		(api) => api.redeemTransferBalanceCode(CODE, TOKEN),
 	],
 	["/network/remove-clients", (api) => api.removeClients(TOKEN, [CLIENT_ID])],
+	[
+		"/auth/network-create",
+		(api) =>
+			api.createNetwork({
+				user_name: NAME,
+				user_auth: ADDRESS,
+				password: PASSWORD,
+				network_name: NAME,
+				terms: true,
+			}),
+	],
+	["/auth/network-create", (api) => api.createNetworkInstant()],
+	["/auth/login-with-password", (api) => api.loginWithPassword(ADDRESS, PASSWORD)],
+	["/auth/login", (api) => api.loginWithWallet(WALLET)],
+	["/auth/login", (api) => api.loginWithSeedphrase(PHRASE)],
+	["/auth/password-reset", (api) => api.requestPasswordReset(ADDRESS)],
+	["/auth/code-create", (api) => api.createAuthCode(TOKEN, 2, 1)],
+	["/account/api-key", (api) => api.createApiKey(TOKEN, "synthetic key")],
+	["/auth/generate-seedphrase", (api) => api.generateSeedphrase(TOKEN)],
+	["/auth/regenerate-seedphrase", (api) => api.regenerateSeedphrase(TOKEN)],
 ];
+
+/** the keyed calls that carry the session's token */
+const SIGNED_OUT_ROUTES = new Set([
+	"/auth/verify-send",
+	"/auth/network-create",
+	"/auth/login-with-password",
+	"/auth/login",
+	"/auth/password-reset",
+]);
 
 test("as shipped no POST carries a key: a browser refuses a header the api's CORS preflight does not allow", async () => {
 	// Turn sendKeys on only once the api servers allow X-UR-Idempotency-Key
-	// in Access-Control-Allow-Headers; this test changes with that switch.
+	// in Access-Control-Allow-Headers and idempotency.yml is in every vault
+	// (owner decision 16); this test changes with that switch.
 	const { fetch, requests } = recordingFetch(KEYED_CALLS.map(() => json(200)));
 	const api = loadApi({ fetch });
 	assert.equal(api.defaultIdempotentOperationSettings().sendKeys, false);
 	for (const [, call] of KEYED_CALLS) await call(api);
 	assert.deepEqual(
-		requests.map((request) => request.key),
-		KEYED_CALLS.map(() => null),
+		requests.map((request) => [request.url.replace("https://api.bringyour.com", ""), request.key]),
+		KEYED_CALLS.map(([route]) => [route, null]),
 	);
 	// the request is the one the call built, as before keys
 	assert.equal(requests[2].init.headers.Authorization, `Bearer ${TOKEN}`);
@@ -152,7 +165,7 @@ test("each keyed call carries a random 36-character key of its own to the build'
 		assert.equal(headers.get("Content-Type"), "application/json", route);
 		assert.equal(
 			headers.get("Authorization"),
-			route === "/auth/verify-send" ? null : `Bearer ${TOKEN}`,
+			SIGNED_OUT_ROUTES.has(route) ? null : `Bearer ${TOKEN}`,
 			route,
 		);
 	}
@@ -168,24 +181,71 @@ test("each keyed call carries a random 36-character key of its own to the build'
 
 test("a POST to any other route, and a GET, carries no key", async () => {
 	const { fetch, requests } = recordingFetch([
-		json(200, { auth_code: "SYNTHETIC" }),
+		json(200, {}),
 		json(200, { url: "https://billing.example.test/p/session/synthetic" }),
 		json(200, {}),
+		json(200, { by_jwt: "synthetic" }),
 		json(200, { network_user: { network_name: "synthetic" } }),
 	]);
 	const api = keyedApi({ fetch });
-	await api.createAuthCode(TOKEN, 2, 1);
+	await api.removeClient(TOKEN, CLIENT_ID);
 	await api.createCustomerPortal(TOKEN);
-	await api.requestPasswordReset(ADDRESS);
+	await api.addAuthMethod(TOKEN, { user_auth: ADDRESS, password: PASSWORD });
+	// code sign-in's natural key is the body's request_id (WEB-12)
+	await api.login("SYNTHETIC-CODE");
 	await api.fetchNetworkUser(TOKEN);
 	assert.deepEqual(
 		requests.map((request) => [request.url, request.key]),
 		[
-			["https://api.bringyour.com/auth/code-create", null],
+			["https://api.bringyour.com/network/remove-client", null],
 			["https://api.bringyour.com/stripe/customer-portal", null],
-			["https://api.bringyour.com/auth/password-reset", null],
+			["https://api.bringyour.com/auth/add-auth", null],
+			["https://api.bringyour.com/auth/code-login", null],
 			["https://api.bringyour.com/network/user", null],
 		],
+	);
+});
+
+// The server's keyed routes (server routeidempotency/routes.go, every "POST"
+// entry with a Policy). A POST of api.ts to one of them that is a plain fetch
+// sends no key once sendKeys is on: this fails for it, and for the next keyed
+// route someone adds that way (WEB-8).
+const SERVER_KEYED_ROUTES = [
+	"/account/api-key", "/auth/code-create", "/auth/email-change",
+	"/auth/email-change/confirm", "/auth/generate-seedphrase", "/auth/login",
+	"/auth/login-with-password", "/auth/network-create", "/auth/password-reset",
+	"/auth/regenerate-seedphrase", "/auth/verify-send", "/device/confirm-adopt",
+	"/device/create-adopt-code", "/device/create-share-code",
+	"/feedback/send-feedback", "/friends/apply", "/lag/drift-test",
+	"/lag/drift-test/start", "/lag/session", "/lag/track",
+	"/network/auth-client", "/network/client-exit/rotate",
+	"/network/extender-activate", "/network/proxy/openvpn-profile",
+	"/network/proxy/rotate-exit", "/network/proxy/wg-config",
+	"/network/remove-clients", "/pay/crypto/intent", "/pay/crypto/requote",
+	"/pay/data/checkout", "/pay/data/crypto-intent", "/pay/data/solana-intent",
+	"/pay/gamma/claim", "/pay/gamma/intent", "/pay/gift/checkout",
+	"/pay/gift/crypto-intent", "/pay/gift/gamma-intent",
+	"/preferences/set-preferences", "/services/contact-sales",
+	"/sn/claim-relay/claim-now", "/sn/fleet/top-up", "/sn/wallet/disconnect",
+	"/sn/wallet/disconnect-code", "/solana/payment-intent",
+	"/stripe/create-checkout-session", "/stripe/payment-intent",
+	"/subscription/create-payment-id", "/subscription/redeem-balance-code",
+	"/subscription/stripe/payment-sheet",
+	"/subscription/verify-apple-transaction",
+	"/subscription/verify-play-purchase",
+	"/subscription/verify-stripe-checkout", "/wallet/circle-init",
+	"/x402/purchase",
+];
+
+test("no POST of api.ts to a route the server keys is a plain fetch", () => {
+	const plain = [];
+	for (const match of source.matchAll(/fetch\(\s*`\$\{getApiBase\(\)\}(\/[^`?]*)`([^;]*?)method:\s*"POST"/gs)) {
+		if (SERVER_KEYED_ROUTES.includes(match[1])) plain.push(match[1]);
+	}
+	assert.deepEqual(plain, []);
+	// the guard sees a plain POST when there is one
+	assert.ok(
+		/fetch\(\s*`\$\{getApiBase\(\)\}\/network\/remove-client`/.test(source),
 	);
 });
 
@@ -279,7 +339,7 @@ test("the server's 409 idempotency_outcome_unknown fails the call with its outco
 	]);
 	const api = keyedApi({ fetch });
 	const redeemed = await api.redeemTransferBalanceCode(CODE, TOKEN);
-	assert.equal(redeemed.error.message, api.IDEMPOTENT_OPERATION_FAILED_MESSAGE);
+	assert.equal(redeemed.error.kind, "outcome_unknown");
 	assert.equal(requests.length, 1);
 	assert.deepEqual(api.clock.waits, []);
 });
@@ -290,7 +350,7 @@ test("an operation whose outcome is unknown at its deadline fails, and sends not
 	const api = keyedApi({ fetch });
 	const started = api.clock.now;
 	const sent = await api.sendVerificationCode(ADDRESS);
-	assert.equal(sent.error.message, api.IDEMPOTENT_OPERATION_FAILED_MESSAGE);
+	assert.equal(sent.error.kind, "outcome_unknown");
 	// waits of 1, 2, 4 and 8 s, then 10 s each, while the next request would
 	// still leave before the 60 s deadline
 	assert.deepEqual(api.clock.waits, [1000, 2000, 4000, 8000, 10000, 10000, 10000, 10000]);
@@ -300,6 +360,23 @@ test("an operation whose outcome is unknown at its deadline fails, and sends not
 	// nothing more, on a timer or otherwise
 	await new Promise((resolve) => setImmediate(resolve));
 	assert.equal(requests.length, 9);
+});
+
+test("a request never starts after the deadline, however late the wait before it ended (WEB-9)", async () => {
+	// a hidden tab's timers, a laptop that slept: the wait ends two minutes late
+	const { fetch, requests } = recordingFetch([
+		new TypeError("Failed to fetch"),
+		json(200, { transfer_balance: { transfer_balance_id: "synthetic" } }),
+	]);
+	const api = keyedApi({ fetch });
+	api.idempotentOperationClock.sleep = async (millis) => {
+		api.clock.waits.push(millis);
+		api.clock.now += millis + 120_000;
+	};
+	const redeemed = await api.redeemTransferBalanceCode(CODE, TOKEN);
+	assert.equal(requests.length, 1, "nothing is sent after the deadline");
+	assert.deepEqual(api.clock.waits, [1000]);
+	assert.equal(redeemed.error.kind, "outcome_unknown");
 });
 
 test("two calls in flight at once are two operations with two keys", async () => {

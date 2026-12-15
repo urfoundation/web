@@ -181,6 +181,9 @@ test("writeSession puts the record first, so a reader that finds the new session
 	assert.deepEqual(storage.log, [
 		`remove ${SESSION_KEY}`,
 		`remove ${SESSION_SERVER_KEY}`,
+		// a sign-up waiting to resume and an unconfirmed phrase's mark end with the session
+		"remove urnPendingSignUp",
+		"remove urPhraseUnconfirmed",
 	]);
 	assert.equal(storage.data.size, 0);
 });
@@ -937,6 +940,8 @@ run(
 				assert.deepEqual(provider.events, [
 					"remove byToken",
 					"remove byTokenServer",
+					"remove urnPendingSignUp",
+					"remove urPhraseUnconfirmed",
 				]);
 				assert.deepEqual(provider.toasts, [
 					{ kind: "success", message: "Logged out" },

@@ -126,18 +126,13 @@ export function failureText(kind: ApiErrorKind | "" | undefined): string {
 
 /**
  * Whether the call may have taken effect, so a re-check must come before any
- * word of failure: its outcome is unknown, or the server said it ran but kept
- * no answer to give back (409 idempotency_answer_not_retained, WEB-10). The
- * sdk's classifier reads that answer as "failed"; it is read here by the
- * server's code, never by text.
+ * word of failure: its kind is outcome_unknown or in_progress. The server's
+ * 409 idempotency_answer_not_retained (it ran, and kept no answer to give
+ * back, WEB-10) reads as outcome_unknown (sdk 1777f390, owner 2026-12-15).
  */
 export function failureMayHaveRun(error: FailureLike | undefined): boolean {
   if (!error) return false;
-  return (
-    error.kind === ApiErrorKindOutcomeUnknown ||
-    error.kind === ApiErrorKindInProgress ||
-    error.code === "idempotency_answer_not_retained"
-  );
+  return error.kind === ApiErrorKindOutcomeUnknown || error.kind === ApiErrorKindInProgress;
 }
 
 /**

@@ -99,7 +99,7 @@ test("the manager's apiErrorKindFor replays the sdk's vectors", () => {
 		assert.equal(kinds.apiErrorKindFor(error), v.kind, v.name);
 		assert.equal(kinds.apiErrorRetryAfterMillisFor(error), v.retry_after_millis, v.name);
 	}
-	assert.ok(16 <= replayed, `replayed ${replayed} vectors`);
+	assert.ok(18 <= replayed, `replayed ${replayed} vectors`);
 	// an Error the wasm (or any sdk code) marked is read as it is
 	assert.equal(kinds.apiErrorKindFor(Object.assign(new Error("x"), { apiErrorKind: "not_sent" })), "not_sent");
 	assert.equal(kinds.apiErrorKindFor(undefined), "");
@@ -159,13 +159,13 @@ const rows = [
 		code: "idempotency_key_reused",
 	},
 	{
+		// it ran, and must not simply be tried again (sdk 1777f390, owner 2026-12-15)
 		name: "it ran, and the server kept no answer (409 idempotency_answer_not_retained)",
 		answers: () => [json(409, { error: "synthetic-body", code: "idempotency_answer_not_retained" })],
-		kind: "failed",
+		kind: "outcome_unknown",
 		retryAfterMillis: 0,
 		status: 409,
 		code: "idempotency_answer_not_retained",
-		mayHaveRun: true,
 	},
 	{
 		name: "a 500",
@@ -188,7 +188,7 @@ for (const row of rows) {
 		const words = modules.load("services/errorText");
 		assert.equal(error.message, words.failureText(row.kind));
 		// what a screen says: never the message of a failure that may have run
-		assert.equal(words.failureMayHaveRun(error), row.kind === "outcome_unknown" || row.kind === "in_progress" || row.mayHaveRun === true);
+		assert.equal(words.failureMayHaveRun(error), row.kind === "outcome_unknown" || row.kind === "in_progress");
 		if (words.failureMayHaveRun(error)) {
 			assert.equal(words.errorResultText(error, "couldn't confirm"), "couldn't confirm");
 		}

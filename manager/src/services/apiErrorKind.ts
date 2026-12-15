@@ -1,6 +1,8 @@
 // The manager's copy of the sdk's TypeScript classifier,
-// @urnetwork/sdk/client's api_error_kind.ts (sdk branch
-// feat/api-error-kinds-1214, SDK-W1), with the same names, kinds and rules.
+// @urnetwork/sdk/client's api_error_kind.ts (SDK-W1; as of sdk 1777f390,
+// branch fix/api-error-kind-answer-not-retained-1215, which reads a 409
+// idempotency_answer_not_retained or a bare idempotency_outcome_unknown as
+// outcome_unknown), with the same names, kinds and rules.
 // The manager does not depend on the sdk's npm package, which is held until
 // warp's CORS allows the key's header everywhere (decision 42), so until then
 // it keeps this copy, and tests/api-error-kind.test.mjs replays the sdk's own
@@ -28,7 +30,12 @@
 //   request timed out, since its first copy may still run, else
 //   "outcome_unknown" (apiErrorKindOfOperationFailure);
 // - URNetworkApiError: a 503 is "retry_shortly"; a 409 idempotency_in_progress
-//   (the caller ended the call while another copy ran) "in_progress";
+//   (the caller ended the call while another copy ran) "in_progress"; a 409
+//   idempotency_answer_not_retained (a repeat of a request that ran, whose
+//   answer was too large to keep, which IdempotentOperation hands back as
+//   the key's answer) or idempotency_outcome_unknown (a copy ended without an
+//   answer, met without an operation) "outcome_unknown", since the request
+//   may have run and must not simply be tried again (owner 2026-12-15);
 //   anything else "failed", a call without a key that got no answer included
 //   (apiErrorKindOfCallFailure);
 // - a client's own token source that refused (a session guard): the call was
@@ -67,8 +74,10 @@ const apiErrorKinds: readonly string[] = [
   ApiErrorKindFailed,
 ];
 
-/** The code of the server's answer to a copy of a keyed request while another copy holds the key. */
+/** The codes of the server's 409 answers about a keyed request (server router/idempotency.go). */
 const idempotencyErrorCodeInProgress = "idempotency_in_progress";
+const idempotencyErrorCodeAnswerNotRetained = "idempotency_answer_not_retained";
+const idempotencyErrorCodeOutcomeUnknown = "idempotency_outcome_unknown";
 
 /** The `code` a JSON refusal body carries, "" for none. */
 function refusalCode(body: unknown): string {
@@ -101,8 +110,15 @@ export function apiErrorKindOfCallFailure(kind: string, status: number, body: un
   if (kind === "http" && status === 503) {
     return ApiErrorKindRetryShortly;
   }
-  if (kind === "http" && status === 409 && refusalCode(body) === idempotencyErrorCodeInProgress) {
-    return ApiErrorKindInProgress;
+  if (kind === "http" && status === 409) {
+    switch (refusalCode(body)) {
+      case idempotencyErrorCodeInProgress:
+        return ApiErrorKindInProgress;
+      case idempotencyErrorCodeAnswerNotRetained:
+      case idempotencyErrorCodeOutcomeUnknown:
+        // the server cannot give the answer: the request may have run
+        return ApiErrorKindOutcomeUnknown;
+    }
   }
   return ApiErrorKindFailed;
 }

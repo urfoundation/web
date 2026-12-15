@@ -3,6 +3,19 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept de <key> ...` from react/.
 export default {
     notices: {
+        'notice-validator-upgrade-v4': {
+            title: 'SN25-Validator-Update, 15. Dezember: Wenn du den sn-Validator betreibst, aktualisiere ihn bitte bis Dienstag, 22. Dezember. Wir planen, das Settlement-Amendment Version 4 ab Epoche 12 zu signieren.',
+            paragraphs: [
+                'Diese Mitteilung richtet sich an Betreiber von SN25-Validatoren, die den sn-Validator von github.com/urfoundation/sn betreiben. Der Validator liest die signierten Settlement-Amendments unter ur.xyz/amendments.yml.',
+                'Was sich ändert: Wir planen, das Settlement-Amendment Version 4, das Egress-Hash-Schema, ab SN25-Settlement-Epoche 12 zu signieren, die in Block 9.801.628 beginnt, etwa am Freitag, 25. Dezember, um 18:38 UTC. Ab dieser Epoche bildet der Netzbetreiber die Egress-Präfix-Hashes jeder Settlement-Epoche mit einem Schlüssel aus 32 Zufallsbytes, der nur dieser Epoche gehört, und löscht den Schlüssel einen Tag nach der Epoche. Danach kann niemand, auch nicht der Netzbetreiber, eine Adresse gegen die Hashes dieser Epoche prüfen. Die egress_hash_key_id der Policy bleibt mainnet-v1 und benennt ab dann das Schema, und GET /verify/stats des Netzbetreibers ergänzt ab dieser Epoche egress_hash_scheme_id: mainnet-epoch-v1.',
+                'Was sich für deinen Validator ändert: kein Score und keine Einstellung. Validatoren vergleichen Egress-Hashes schon jetzt nur innerhalb eines nativen Tempos und einer Settlement-Generation, und nichts liest die Schema-ID.',
+                'Was zu tun ist: Wenn du den sn-Validator betreibst oder es planst, betreibe bis Dienstag, 22. Dezember, einen Build vom main-Branch von sn ab Commit 1ab10c7b, getaggt als validator-v2026.12.15. Unser eigener Validator läuft seit dem 15. Dezember damit. Das Release vom 28. November liest Version 4 nicht. Ein Build ohne Version 4 lehnt die gesamte Amendment-Datei ab, sobald die Datei eine Zeile der Version 4 enthält: Er behält die Kopie, die er bereits hat, und protokolliert bei jeder Aktualisierung, alle 10 Minuten, eine Ablehnung; er kann kein späteres Amendment übernehmen; und ein Validator ohne gespeicherte Kopie, nach einer Neuinstallation oder mit geleertem Statusverzeichnis, kann Settlement v2 erst prüfen, wenn er aktualisiert ist.',
+                'Um deinen Build zu prüfen, führe in deinem sn-Checkout grep -n "V4 Version = 4" amendment/amendment.go aus. Der Befehl gibt eine Zeile aus, wenn der Build Version 4 liest.',
+                'Derselbe Build liest auch das Settlement-Amendment Version 5, die Safe-Harbor-Regel für die Obergrenze, und enthält die Anmeldung der Validatoren für das Lesen von Attempts, die Client-Key-Registrierung v2 und die Coldkey-Regel des Zensus.',
+                'Wir signieren die Zeile der Version 4 erst, wenn jeder Validator, der die Amendment-Datei liest, sie lesen kann. Andernfalls beginnt sie mit einer späteren Epoche.',
+            ],
+            link: 'Zum Meilenstein',
+        },
         'notice-epoch-10-zero-price': {
             title: 'SN25-Settlement-Update, 14. Dezember: Der verpasste Root von Epoche 9 ließ den Provider-Pool in Epoche 10 ohne Gewicht. Für Epoche 10 gilt jetzt als Überbrückung ein Preis von null, und der Verlust wird ausgeglichen.',
             paragraphs: [

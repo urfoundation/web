@@ -143,7 +143,9 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that epoch 9's missed root left the
+// posted, the later first. So it shows that validators that run the sn
+// validator should upgrade by December 22, before settlement amendment version
+// 4 is signed from epoch 12, of December 15, then that epoch 9's missed root left the
 // provider pool without weight in epoch 10, which is at zero price as a bridge
 // and made up, of December 14, with its update of December 15 on the make-up,
 // then that epoch 9's settlement root missed
@@ -481,6 +483,26 @@ const NOTICES = [
             "Update, December 15: the make-up, 4,442.89 α, is scheduled to be added to epoch 10's funding. It is the missed demand deposit, 3,000 α; the provider pool's estimated emission share from the start of epoch 10, block 9,700,828, to block 9,725,019, 725.60 α; and epoch 8's lost share, 717.29 α. The network operator has moved it into the settlement v2 vault from its own funds, with 0.1 α to cover rounding, and the governance Safe has scheduled the change through the 72-hour public timelock. It can be executed from December 17 at 23:40 UTC, and will be executed before epoch 10 closes, about December 18 at 18:37 UTC. Epoch 10's root then pays it, shared by each provider's measured usage in epoch 10. Block 9,725,019 was a rounded-up estimate of when the pool's weight would return, so that the change could be scheduled before it did and providers would not be underpaid. The weight returned at block 9,724,053, on December 15 at 00:02 UTC, so the make-up pays epoch 10's providers 28.97 α more than the pool's estimated share up to that block. Each figure is rounded to the hundredth of an alpha.",
         ],
         link: { label: 'See the milestone', href: '#epoch-10-zero-price' },
+    },
+    {
+        // to operators of SN25 validators that run the sn validator (owner 2026-12-15, "Post on ur.xyz /mainnet now"):
+        // settlement amendment version 4, the egress hash scheme (sn mainnet/SETTLEMENT-AMENDMENTS.md), planned from
+        // epoch 12 (owner 2026-12-14, "Epoch 12, Fri 12-25"), and the build that reads it, sn main at or after
+        // 1ab10c7b, tagged validator-v2026.12.15. It names no GitHub release: none is published for that tag. It has
+        // no full text in the sn repo, so it links its milestone
+        id: 'notice-validator-upgrade-v4',
+        date: 'December 15, 2026',
+        title: 'SN25 validator update, Dec 15: if you run the sn validator, please upgrade by Tuesday, December 22. We plan to sign settlement amendment version 4 from epoch 12.',
+        paragraphs: [
+            'This is for operators of SN25 validators that run the sn validator, from github.com/urfoundation/sn. The validator reads the signed settlement amendments at ur.xyz/amendments.yml.',
+            "What changes: we plan to sign settlement amendment version 4, the egress hash scheme, from SN25 settlement epoch 12, which starts at block 9,801,628, about Friday, December 25 at 18:38 UTC. From that epoch, the network operator keys each settlement epoch's egress prefix hashes with 32 random bytes of that epoch's own, and deletes the key a day after the epoch. After that, no one, the network operator included, can test an address against that epoch's hashes. The policy's egress_hash_key_id stays mainnet-v1 and from then on names the scheme, and the network operator's GET /verify/stats adds egress_hash_scheme_id: mainnet-epoch-v1 from that epoch.",
+            'What it changes for your validator: no score and no setting. Validators already compare egress hashes only within one native tempo and one settlement generation, and nothing reads the scheme id.',
+            "What to do: if you run the sn validator, or plan to, run a build from sn's main branch at or after commit 1ab10c7b, tagged validator-v2026.12.15, by Tuesday, December 22. Our own validator has run it since December 15. The release of November 28 does not read version 4. A build without version 4 refuses the whole amendments file once the file lists a version 4 line: it keeps the copy it already holds and logs a refusal at each refresh, every 10 minutes; it can't take any later amendment; and a validator with no stored copy, after a new install or a cleared state directory, can't audit settlement v2 until it upgrades.",
+            'To check your build, run grep -n "V4 Version = 4" amendment/amendment.go in your sn checkout. It prints a line when the build reads version 4.',
+            'The same build also reads settlement amendment version 5, the cap safe harbor, and has validator sign-in for attempt reads, client-key registration v2 and the census coldkey rule.',
+            'We sign the version 4 line only once every validator that reads the amendments file can read it. Otherwise it starts from a later epoch.',
+        ],
+        link: { label: 'See the milestone', href: '#egress-hash-scheme-epoch-12' },
     },
 ];
 

@@ -3,6 +3,19 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-validator-upgrade-v4': {
+            title: 'Actualización de validadores de SN25, 15 dic: si ejecutas el validador sn, actualízalo a más tardar el martes 22 de diciembre. Planeamos firmar la enmienda de liquidación versión 4 desde la época 12.',
+            paragraphs: [
+                'Este aviso es para los operadores de validadores de SN25 que ejecutan el validador sn, de github.com/urfoundation/sn. El validador lee las enmiendas de liquidación firmadas en ur.xyz/amendments.yml.',
+                'Qué cambia: planeamos firmar la enmienda de liquidación versión 4, el esquema de hash de salida, desde la época de liquidación 12 de SN25, que empieza en el bloque 9.801.628, prevista para el viernes 25 de diciembre hacia las 18:38 UTC. Desde esa época, el operador de red calcula los hashes de prefijos de salida de cada época de liquidación con una clave de 32 bytes aleatorios propia de esa época, y borra la clave un día después de la época. A partir de entonces, nadie, ni siquiera el operador de red, puede comprobar una dirección contra los hashes de esa época. El egress_hash_key_id de la política sigue siendo mainnet-v1 y desde entonces nombra el esquema, y GET /verify/stats del operador de red añade egress_hash_scheme_id: mainnet-epoch-v1 desde esa época.',
+                'Qué cambia para tu validador: ninguna puntuación y ningún ajuste. Los validadores ya comparan los hashes de salida solo dentro de un mismo tempo nativo y una misma generación de liquidación, y nada lee el id del esquema.',
+                'Qué hacer: si ejecutas el validador sn, o piensas hacerlo, ejecuta a más tardar el martes 22 de diciembre una compilación de la rama main de sn en el commit 1ab10c7b o posterior, etiquetado como validator-v2026.12.15. Nuestro propio validador la ejecuta desde el 15 de diciembre. La versión del 28 de noviembre no lee la versión 4. Una compilación sin la versión 4 rechaza todo el archivo de enmiendas en cuanto el archivo incluye una línea de la versión 4: conserva la copia que ya tiene y registra un rechazo en cada actualización, cada 10 minutos; no puede aceptar ninguna enmienda posterior; y un validador sin copia guardada, tras una instalación nueva o con el directorio de estado vacío, no puede auditar la liquidación v2 hasta que se actualice.',
+                'Para comprobar tu compilación, ejecuta grep -n "V4 Version = 4" amendment/amendment.go en tu copia de sn. Imprime una línea cuando la compilación lee la versión 4.',
+                'La misma compilación también lee la enmienda de liquidación versión 5, el puerto seguro del tope, e incluye el inicio de sesión de los validadores para leer los intentos, el registro de claves de cliente v2 y la regla de coldkeys del censo.',
+                'Solo firmamos la línea de la versión 4 cuando todos los validadores que leen el archivo de enmiendas puedan leerla. Si no, empieza desde una época posterior.',
+            ],
+            link: 'Ver el hito',
+        },
         'notice-epoch-10-zero-price': {
             title: 'Actualización de la liquidación de SN25, 14 dic: la raíz perdida de la época 9 dejó al pool de proveedores sin peso en la época 10. La época 10 tiene ahora precio cero como puente, y la pérdida se compensará.',
             paragraphs: [

@@ -568,9 +568,9 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
     assert.doesNotMatch(pool.detail, /bytes that no provider carries/);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === pool.id)).id, 'after-epoch-8');
     // listed after epoch 8's close, and before epoch 8's root, epoch 9's demand deposit, the claims of epochs 7 and 8,
-    // the modern provider gate of December 9, epoch 9's missed root of December 11 and epoch 10's zero price of
-    // December 14
-    assert.deepEqual(events.slice(-7).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price']);
+    // the modern provider gate of December 9, epoch 9's missed root of December 11, epoch 10's zero price of
+    // December 14 and its make-up, scheduled on December 14 and executable from December 17
+    assert.deepEqual(events.slice(-9).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'epoch-10-makeup-funding']);
     // the signed entry is published in amendments.yml, at ur.xyz beside the price sheet and in the sn repo; epoch 9's
     // first block exists, and its source links it
     assert.deepEqual(pool.sources.map((s) => [s.label, s.ref]), [
@@ -1806,8 +1806,8 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     assert.equal(notice.table, undefined);
     // it has no full text in the sn repo, so it links its milestone on this page
     assert.deepEqual(notice.link, { label: 'See the milestone', href: '#epoch-10-zero-price' });
-    assert.equal(notice.paragraphs.length, 6);
-    const [what, cause, bridge, makeUp, epoch11, changes] = notice.paragraphs;
+    assert.equal(notice.paragraphs.length, 7);
+    const [what, cause, bridge, makeUp, epoch11, changes, update] = notice.paragraphs;
     // what happened, from epoch 10's first block, and that no alert told us
     assert.match(what, /^Each epoch's demand deposit is priced from the previous epoch's usage statement, and epoch 9 has none, /);
     assert.ok(what.includes(`no weight from the start of epoch 10, at block 9,700,828 on December 11 at ${hhmm(START10.at)}.`));
@@ -1850,7 +1850,9 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     assert.ok(Math.abs(1467.95 - 750.65 - 717.29) <= 0.011);
     assert.match(mainnetNotices.find((n) => n.id === 'notice-epoch-7-root-epoch-8-zero-price').paragraphs[6], /epoch 6's capture, 1,467\.95 α, /);
     assert.equal(mainnetNotices.find((n) => n.id === 'notice-epochs-7-9-payouts').table.rows[1].funding.alpha, '750.65');
-    assert.deepEqual([...[notice.title, ...notice.paragraphs].join(' ').matchAll(/[\d,.]+ α/g)].map((m) => m[0]), ['3,000 α', '3,000 α', '717.29 α']);
+    // the amounts as posted on December 14, then the update of December 15's (the next test holds it)
+    assert.deepEqual([...[notice.title, ...notice.paragraphs].join(' ').matchAll(/[\d,.]+ α/g)].map((m) => m[0]), ['3,000 α', '3,000 α', '717.29 α', '4,442.89 α', '3,000 α', '725.60 α', '717.29 α', '0.1 α', '28.97 α']);
+    assert.match(update, /^Update, December 15: /);
     assert.equal(epoch11, "Epoch 11 starts about December 18 at 18:37 UTC. Once its price is published, the network operator's demand deposit for it is made from alpha it already holds. Miners don't need to do anything.");
     assert.match(changes, /^Before epoch 11 starts, we are adding alerts for every epoch step that is late, fails or is missed, and for an epoch with nothing recorded 30 minutes after it starts\. /);
 
@@ -1870,7 +1872,8 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     ]);
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf(milestone.id), ids.indexOf('epoch-9-root-missed') + 1);
-    assert.equal(ids.at(-1), milestone.id);
+    // then the make-up's two milestones, last
+    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'epoch-10-makeup-funding']);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${epoch8.number}`);
 
     // the page is public: no price of alpha, no internal name, host or id, and none of the words kept out of public text
@@ -1881,4 +1884,109 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     }
     // the only address it names is the signer's
     assert.deepEqual([...words.join(' ').matchAll(/0x[0-9a-fA-F]+/g)].map((m) => m[0]), [SIGNER]);
+});
+
+test('the make-up for epoch 10: in the v2 vault and scheduled through the timelock on December 14, executable from December 17 at 23:40 UTC, and the update of December 15', () => {
+    // read on chain (Bittensor EVM, chain 964, 2026-12-15): the governance Safe's transaction at block 9,723,944,
+    // 23:40:48 UTC on December 14, scheduled timelock operation 0xb95a…5d73 (CallScheduled): settlement v2's
+    // assignSurplus(1, 10, 4,442,889,906,167), with a delay of 259,200 seconds, so the timelock's getTimestamp is
+    // 2026-12-17T23:40:48Z. The network operator's alpha wallet moved 4,442,989,906,167 rao of stake to the vault at
+    // block 9,723,976, 23:47:12 UTC, and the vault took it into its escrow at block 9,723,981, 23:48:12 UTC
+    // (StakeAbsorbed, the same amount). The make-up is the missed deposit at the cap; the pool's lost share by the rule
+    // of epochs 7 and 8, from epoch 10's first block (owner 2026-12-14, "From epoch start"), floor(1,511,727,638,541 ×
+    // blocks / 50,400), counted to block 9,725,019, rounded up so that the change could be scheduled before the weight
+    // returned (owner 2026-12-14, "Schedule now, rounded up"); and epoch 8's lost share, 717,290,634,264 rao. The
+    // validator's weights include the pool again from block 9,724,053, 00:02:36 UTC on December 15 (its weights row
+    // read at 9,724,052 and 9,724,053), so the make-up overpays by the 966 blocks between; nobody is underpaid
+    const RAO = 10n ** 9n;
+    const alpha = (rao) => {
+        const hundredths = (rao * 100n + RAO / 2n) / RAO;
+        return `${thousands(Number(hundredths / 100n))}.${String(hundredths % 100n).padStart(2, '0')} α`;
+    };
+    const START10 = 9_700_828n;
+    const ROUNDED_UP = 9_725_019n;
+    const RETURNED = 9_724_053n;
+    const lost10 = (block) => (1_511_727_638_541n * (block - START10)) / 50_400n;
+    const cap = 3_000n * RAO;
+    const lost8 = 717_290_634_264n;
+    const makeUp = 4_442_889_906_167n;
+    const moved = 4_442_989_906_167n;
+    assert.equal(cap + lost10(ROUNDED_UP) + lost8, makeUp);
+    assert.equal(lost10(ROUNDED_UP), 725_599_271_903n);
+    assert.equal(lost10(RETURNED), 696_624_492_164n);
+    assert.equal(moved, makeUp + RAO / 10n);
+    const overpay = lost10(ROUNDED_UP) - lost10(RETURNED);
+    assert.equal(overpay, 28_974_779_739n);
+    assert.equal(ROUNDED_UP - RETURNED, 966n);
+    assert.ok(RETURNED <= ROUNDED_UP, 'the weight returned by the block the make-up counts to: nobody is underpaid');
+    assert.deepEqual([makeUp, lost10(ROUNDED_UP), lost8, overpay, moved].map(alpha), ['4,442.89 α', '725.60 α', '717.29 α', '28.97 α', '4,442.99 α']);
+    // epoch 10's first block is the one the notice of December 14 gives, 50,400 blocks after epoch 8's end
+    const epoch8 = mainnetEpochs.at(-1);
+    assert.equal(epoch8.number, 8);
+    assert.equal(START10, BigInt(epoch8.end.block + 50_400));
+    const SCHEDULE = { block: '9,723,944', at: '2026-12-14T23:40:48Z', ref: '0x06bb7d3c72db8887e64f8027a8e39db516ff6936abc9cbc6883908a6f4f124a3' };
+    const TRANSFER = { block: '9,723,976', ref: '0x3cd15a5733f65b6c88e9c488d0f241ff652e5dce2aff3658bb4539ae63c35f4b' };
+    const ESCROW = { block: '9,723,981', at: '2026-12-14T23:48:12Z', ref: '0x1191bc5dbe0970f56e13ef335fa4873eeb92913a934b04a27e4703f9f523c0d5' };
+    const OPERATION = '0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73';
+    const READY = new Date(Date.parse(SCHEDULE.at) + 72 * 3600 * 1000).toISOString().replace('.000Z', 'Z');
+    assert.equal(READY, '2026-12-17T23:40:48Z');
+    const shown = (event) => whenText(parseWhen(event.date), { approxStart: isApproximate(event) });
+    const byId = (id) => events.find((e) => e.id === id);
+    const groupOf = (id) => groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === id)).id;
+
+    // in the vault and scheduled: done when the vault took it into its escrow
+    const scheduled = byId('epoch-10-makeup-scheduled');
+    assert.ok(scheduled, 'the make-up in the vault is listed');
+    assert.deepEqual([scheduled.date, scheduled.status, scheduled.title], [ESCROW.at, 'done', 'Epoch 10 make-up scheduled']);
+    assert.equal(shown(scheduled), 'Mon Dec 14 · 23:48 UTC');
+    assert.equal(scheduled.detail, `The network operator moved ${alpha(moved)} of its own into the settlement v2 vault: the make-up, ${alpha(makeUp)}, and 0.1 α to cover rounding. The make-up is epoch 10's missed demand deposit, 3,000 α, the provider pool's estimated emission share from the start of epoch 10, block 9,700,828, to block 9,725,019, ${alpha(lost10(ROUNDED_UP))}, and epoch 8's lost share, ${alpha(lost8)}. The governance Safe scheduled the change that adds it to epoch 10's funding through the 72-hour public timelock.`);
+    const vault2 = byId('compensation-in-v2-vault').sources.find((s) => s.label === 'vault2');
+    assert.deepEqual(scheduled.sources, [
+        vault2,
+        { label: `Scheduled through the governance Safe, block ${SCHEDULE.block}`, kind: 'evm_tx', ref: SCHEDULE.ref },
+        { label: `${alpha(moved)} transferred to the vault, block ${TRANSFER.block}`, kind: 'evm_tx', ref: TRANSFER.ref },
+        { label: `${alpha(moved)} taken into the vault's escrow, block ${ESCROW.block}`, kind: 'evm_tx', ref: ESCROW.ref },
+    ]);
+
+    // added to epoch 10's funding: scheduled, exactly when the timelock allows, with the execution still to come
+    const funding = byId('epoch-10-makeup-funding');
+    assert.ok(funding, 'the make-up funding is listed');
+    assert.deepEqual([funding.date, funding.status, funding.approximate, funding.title], [READY, 'scheduled', false, 'Epoch 10 make-up funding']);
+    assert.equal(shown(funding), 'Thu Dec 17 · 23:40 UTC');
+    assert.match(funding.detail, /^The change the governance Safe scheduled through the 72-hour public timelock on December 14 can be executed from December 17 at 23:40 UTC, and will be executed before epoch 10 closes, about December 18 at 18:37 UTC\. /);
+    assert.ok(funding.detail.includes(`It adds the make-up, ${alpha(makeUp)}, to epoch 10's funding, and epoch 10's root then pays it, shared by each provider's measured usage in epoch 10.`));
+    assert.ok(funding.detail.includes(`The pool's weight returned at block 9,724,053, before block 9,725,019, so the make-up pays epoch 10's providers ${alpha(overpay)} more than the pool's estimated share up to that block.`));
+    assert.match(funding.detail, new RegExp(` Its timelock operation id is ${OPERATION}\\.$`));
+    const timelock = byId('compensation-epoch-8-funding').sources.find((s) => s.label === 'Timelock');
+    assert.deepEqual(funding.sources, [
+        { label: `Scheduled through the governance Safe, block ${SCHEDULE.block}`, kind: 'evm_tx', ref: SCHEDULE.ref },
+        timelock,
+        { label: 'Change executed', kind: 'evm_tx', ref: '' },
+    ]);
+    // epoch 10 closes about 7 days after it starts, on December 18, after the change can be executed
+    assert.equal(new Date(Date.parse('2026-12-11T18:35:48Z') + 50_400 * SECONDS_PER_BLOCK * 1000).toISOString().slice(0, 10), '2026-12-18');
+    assert.ok(Date.parse(READY) < Date.parse('2026-12-18T18:35:48Z'));
+
+    // last, in date order, after epoch 10's zero price, in the group after epoch 8, and not key
+    const ids = events.map((e) => e.id);
+    assert.deepEqual(ids.slice(-3), ['epoch-10-zero-price', scheduled.id, funding.id]);
+    for (const event of [scheduled, funding]) {
+        assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
+        assert.equal(event.key, undefined);
+        assert.equal(groupOf(event.id), `after-epoch-${epoch8.number}`);
+    }
+
+    // the notice of December 14's update of December 15, last, says the same
+    const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-10-zero-price');
+    assert.equal(notice.paragraphs.at(-1), `Update, December 15: the make-up, ${alpha(makeUp)}, is scheduled to be added to epoch 10's funding. It is the missed demand deposit, 3,000 α; the provider pool's estimated emission share from the start of epoch 10, block 9,700,828, to block 9,725,019, ${alpha(lost10(ROUNDED_UP))}; and epoch 8's lost share, ${alpha(lost8)}. The network operator has moved it into the settlement v2 vault from its own funds, with 0.1 α to cover rounding, and the governance Safe has scheduled the change through the 72-hour public timelock. It can be executed from December 17 at 23:40 UTC, and will be executed before epoch 10 closes, about December 18 at 18:37 UTC. Epoch 10's root then pays it, shared by each provider's measured usage in epoch 10. Block 9,725,019 was a rounded-up estimate of when the pool's weight would return, so that the change could be scheduled before it did and providers would not be underpaid. The weight returned at block 9,724,053, on December 15 at 00:02 UTC, so the make-up pays epoch 10's providers ${alpha(overpay)} more than the pool's estimated share up to that block. Each figure is rounded to the hundredth of an alpha.`);
+    // the time the weight returned, as the page writes the block's
+    assert.equal(whenText(parseWhen('2026-12-15T00:02:36Z')), 'Tue Dec 15 · 00:02 UTC');
+    // epoch 8's lost share is the one the notice of December 14 said was still owed
+    assert.ok(notice.paragraphs[3].includes(`Epoch 8's lost share, ${alpha(lost8)}, which the notice of December 1 promised, is also still owed.`));
+
+    // the page is public: no price of alpha, no internal name, host or id
+    for (const text of [notice.paragraphs.at(-1), scheduled.title, scheduled.detail, funding.title, funding.detail, ...scheduled.sources.map((s) => s.label), ...funding.sources.map((s) => s.label)]) {
+        assert.doesNotMatch(text, /\$|USDC|\bUSD\b|\bUID\b|\bfarm|\babus|\bpump/i, text);
+        assert.doesNotMatch(text, /taskworker|st_publish|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bnetwork_id\b|[0-9a-f]{8}-[0-9a-f]{4}-/i, text);
+    }
 });

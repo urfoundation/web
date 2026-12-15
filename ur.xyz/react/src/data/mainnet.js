@@ -145,7 +145,8 @@ export const mainnetActions = {
 // was posted ("November 11, 2026"), and within a day by the order they were
 // posted, the later first. So it shows that epoch 9's missed root left the
 // provider pool without weight in epoch 10, which is at zero price as a bridge
-// and made up, of December 14, then that epoch 9's settlement root missed
+// and made up, of December 14, with its update of December 15 on the make-up,
+// then that epoch 9's settlement root missed
 // its window, of December 11, then that a device bound in the epoch 8 window
 // kept its pool share until the validator release, of December 7, then that
 // epoch 8's root pays epochs 7 and 8, with the compensation, that their
@@ -464,8 +465,9 @@ const NOTICES = [
     {
         // what epoch 9's missed root did to epoch 10 (no usage statement, so no price, so no pool weight from epoch
         // 10's first block, 9,700,828 at 18:35:48 UTC), the signed bridge (sn price.yml, entries 10 and 11), the
-        // make-up for epoch 10 as for epochs 7 and 8, and what changes. It has no full text in the sn repo, so it
-        // links its milestone
+        // make-up for epoch 10 as for epochs 7 and 8, and what changes; then its update of December 15, last: the
+        // make-up in the v2 vault and scheduled through the timelock, and the block where the pool's weight returned.
+        // It has no full text in the sn repo, so it links its milestone
         id: 'notice-epoch-10-zero-price',
         date: 'December 14, 2026',
         title: "SN25 settlement update, Dec 14: epoch 9's missed root left the provider pool without weight in epoch 10. Epoch 10 is now at zero price as a bridge, and the loss will be made up.",
@@ -476,6 +478,7 @@ const NOTICES = [
             "As for epochs 7 and 8, the network operator compensates providers for epoch 10 from its own funds, in alpha: an amount equal to the missed demand deposit, 3,000 α (the cap), and an amount equal to the provider pool's estimated emission share while it had no weight, from the start of epoch 10 until its weight returned. Epoch 8's lost share, 717.29 α, which the notice of December 1 promised, is also still owed. We plan to include both in epoch 10's settlement on December 18, and will post the exact amounts here.",
             "Epoch 11 starts about December 18 at 18:37 UTC. Once its price is published, the network operator's demand deposit for it is made from alpha it already holds. Miners don't need to do anything.",
             'Before epoch 11 starts, we are adding alerts for every epoch step that is late, fails or is missed, and for an epoch with nothing recorded 30 minutes after it starts. The deposit step will also record and alert when it cannot run, instead of retrying silently.',
+            "Update, December 15: the make-up, 4,442.89 α, is scheduled to be added to epoch 10's funding. It is the missed demand deposit, 3,000 α; the provider pool's estimated emission share from the start of epoch 10, block 9,700,828, to block 9,725,019, 725.60 α; and epoch 8's lost share, 717.29 α. The network operator has moved it into the settlement v2 vault from its own funds, with 0.1 α to cover rounding, and the governance Safe has scheduled the change through the 72-hour public timelock. It can be executed from December 17 at 23:40 UTC, and will be executed before epoch 10 closes, about December 18 at 18:37 UTC. Epoch 10's root then pays it, shared by each provider's measured usage in epoch 10. Block 9,725,019 was a rounded-up estimate of when the pool's weight would return, so that the change could be scheduled before it did and providers would not be underpaid. The weight returned at block 9,724,053, on December 15 at 00:02 UTC, so the make-up pays epoch 10's providers 28.97 α more than the pool's estimated share up to that block. Each figure is rounded to the hundredth of an alpha.",
         ],
         link: { label: 'See the milestone', href: '#epoch-10-zero-price' },
     },

@@ -58,6 +58,23 @@ your Bittensor coldkey (α, $UR)
 - **An account with a network operator.** The miner uses the default operator, `bringyour.com`, unless you [choose another](https://ur.xyz/docs/miner/run#choose-an-operator). You'll get an **auth code** from your account to sign the miner in.
 - **A Bittensor wallet address (coldkey)** for your rewards. It's an ss58 address that starts with `5`. You can sign for it on another device; its secret never needs to be on the miner.
 
+## Mine without a GPU
+
+SN25 mining needs no GPU. A UR miner does not compute anything for a model: it carries internet traffic. The miner shares your connection as an exit for a network operator, validators check that it really carries traffic, and the subnet pays for that work in its α token, branded $UR. So what counts is a connection that stays up, not processing power.
+
+**On a computer.** A computer that stays online is enough: a home PC, a server or a Raspberry Pi 2 or newer all work. Every release carries the miner for Linux on 64-bit and 32-bit Intel, AMD and ARM (not a Pi Zero or Pi 1), for macOS on Apple silicon and Intel (the installer needs macOS 12 or later), and for Windows on 64-bit Intel or AMD and on ARM64. Each miner also needs:
+
+- one stable public internet address;
+- incoming TCP port 443 for its extender, with UDP ports 443 and 4053 recommended ([Run an extender](https://ur.xyz/docs/miner/extender));
+- an account with a network operator, which gives you the auth code that signs the miner in;
+- a Bittensor wallet address (coldkey) for your rewards. You can sign for it on another device; its secret never needs to be on the miner.
+
+The miner takes a soft memory target with `--max-memory`, and picks one from the computer's memory if you don't set it.
+
+**On a phone or laptop.** A URnetwork app can mine in the background instead, with URnetwork as its operator. Install one from [ur.io/install](https://ur.io/install) and turn providing on. There is no program to install, no port to open and no Bittensor registration of your own. It is paid the same way, in SN25 α, to the wallet you set under Earnings in the app.
+
+**How it pays.** Most miners join an operator's pool, so no registration of your own is needed: the pool's rewards are paid to the coldkey you choose. A device's share follows the traffic it completed and how reliably validators measured it, and paid and free traffic of the same size earn the same credit. There is no fixed price for your bandwidth. See [Get paid](https://ur.xyz/docs/miner/rewards).
+
 ## Quick start
 
 The miner program is called `provider`. Install it, run `provider setup`, and check on it with `provider status`.

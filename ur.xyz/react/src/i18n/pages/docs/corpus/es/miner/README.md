@@ -61,6 +61,23 @@ your Bittensor coldkey (α, $UR)
 - **Una cuenta con un operador de red.** El minero usa el operador predeterminado, `bringyour.com`, a menos que [elijas otro](/docs/miner/run#choose-an-operator). Obtendrás de tu cuenta un **código de autorización** (auth code) para iniciar la sesión del minero.
 - **Una dirección de wallet de Bittensor (coldkey)** para tus recompensas. Es una dirección ss58 que empieza por `5`. Puedes firmar por ella en otro dispositivo; su secreto nunca tiene que estar en el minero.
 
+## Minar sin GPU
+
+Minar en SN25 no requiere GPU. Un minero de UR no calcula nada para un modelo: transporta tráfico de internet. El minero comparte tu conexión como salida para un operador de red, los validadores comprueban que realmente transporta tráfico, y la subred paga ese trabajo en su token α, con la marca $UR. Así que lo que cuenta es una conexión que se mantenga activa, no la potencia de procesamiento.
+
+**En una computadora.** Basta una computadora que permanezca en línea: sirven un PC doméstico, un servidor o una Raspberry Pi 2 o posterior. Cada versión incluye el minero para Linux en Intel, AMD y ARM de 64 y 32 bits (no una Pi Zero ni una Pi 1), para macOS en Apple silicon e Intel (el instalador necesita macOS 12 o posterior) y para Windows en Intel o AMD de 64 bits y en ARM64. Cada minero también necesita:
+
+- una dirección pública de internet estable;
+- el puerto TCP 443 entrante para su extensor, y se recomiendan los puertos UDP 443 y 4053 ([Ejecutar un extensor](/docs/miner/extender));
+- una cuenta con un operador de red, que te da el código de autorización con el que el minero inicia sesión;
+- una dirección de wallet de Bittensor (coldkey) para tus recompensas. Puedes firmar por ella en otro dispositivo; su secreto nunca tiene que estar en el minero.
+
+El minero acepta un objetivo de memoria flexible con `--max-memory` y, si no lo defines, elige uno según la memoria de la computadora.
+
+**En un teléfono o una computadora portátil.** En su lugar, una app de URnetwork puede minar en segundo plano, con URnetwork como operador. Instala una desde [ur.io/install](https://ur.io/install) y activa la provisión. No hay ningún programa que instalar, ningún puerto que abrir ni un registro propio en Bittensor. Se paga de la misma forma, en α de SN25, a la wallet que configures en la sección Ganancias de la app.
+
+**Cómo se paga.** La mayoría de los mineros se unen al pool de un operador, así que no necesitas un registro propio: las recompensas del pool se pagan a la coldkey que elijas. La parte de un dispositivo sigue el tráfico que completó y la confiabilidad con que lo midieron los validadores, y el tráfico pagado y el gratuito del mismo tamaño ganan el mismo crédito. No hay un precio fijo por tu ancho de banda. Consulta [Cobrar](/docs/miner/rewards).
+
 ## Inicio rápido
 
 El programa del minero se llama `provider`. Instálalo, ejecuta `provider setup` y compruébalo con `provider status`.

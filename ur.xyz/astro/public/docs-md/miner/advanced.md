@@ -44,7 +44,7 @@ With `--all-operators`, one process looks after a miner for each listed operator
 
 To run it as a [service of your own](https://ur.xyz/docs/miner/run#a-service-of-your-own), use `ExecStart=%h/.local/bin/provider provide --all-operators --auto-register --hotkey_seed_file=/absolute/private/hotkey.seed`. In auto mode the service keeps `--auto-register`, so each newly listed operator registers its first device; it never replaces an identity the miner already has. If you sign in to operators yourself, leave out `--auto-register`, keep `--hotkey_seed_file` if you use the hotkey payout below, and add `--allow-client-registration` only for the first start after signing in to a new operator.
 
-### Sign once for every listed operator
+### Sign for all operators
 
 With `--all-operators`, one coldkey signature sets the payout wallet at every operator. The coldkey and the hotkey both sign one global statement that maps the hotkey to the coldkey, kept as a chain in `~/.urnetwork/hotkey-wallet/`. Each signed-in operator then stores the chain, and the hotkey alone signs a delegation of your network there to the chain's latest entry. The coldkey never signs per operator.
 
@@ -82,7 +82,7 @@ provider claim --epoch='<settlement_epoch>' --rpc='https://<evm-json-rpc>' \
   --api_url='<operator api_url>'
 ```
 
-## Several exits on one host
+## Multiple exits per host
 
 The miner supports SOCKS5 exits, with a separate device for each proxy address:
 
@@ -98,7 +98,7 @@ Use the registration flag only when you add genuinely new exits; ordinary restar
 
 ## Claim automatically
 
-### Submit claims from another computer
+### Submit claims elsewhere
 
 To keep the relayer key off the miner, check the claim on the miner with `provider claim`, then submit its exact claim data and vault address from another computer with `snclaim`. Build it from the same source:
 
@@ -154,7 +154,7 @@ Run one daemon for each queue and relayer key, and don't submit one-off claims o
 
 For settlement v2 accounts, `provider claim-daemon-v2` claims an account once its claimable balance reaches `--threshold-rao` (default 1.9 α), and `--claim-now` claims everything claimable once at start. `--v1-config` runs the v1 daemon above in the same process, sharing one relayer key. See `provider claim-daemon-v2 --help` for its options.
 
-## Claim your own miner UID (head tier)
+## Claim a miner UID
 
 By default every miner earns in its operator's **pool**: the operator's pool UID is paid, and the pool is split among its devices. A large fleet can instead claim **its own miner UID** on the subnet. Validators then weight that UID directly and the chain pays it natively, as α staked on the fleet's own hotkey under its own coldkey, every tempo. There's no pool, no operator and no claim in the payout path.
 
@@ -170,7 +170,7 @@ A single home connection counts as about one prefix. A head UID pays off for fle
 
 To see where you stand, the ur.io **Top 200** page shows your account's estimated score and rank against the cutoff, and whether your devices are bound to a hotkey yet.
 
-### What it costs, and the risks
+### Costs and risks
 
 - **Registration burns TAO, and it isn't refundable.** The fleet's coldkey pays the subnet's current registration burn, 0.0005 TAO at its floor. Each new registration raises it by about a quarter, and it halves about every 72 minutes. `provider fleet register` shows the live burn before it signs anything.
 - **Binding costs gas.** About 263,640 gas per device, or 0.0013 TAO at 5 gwei.

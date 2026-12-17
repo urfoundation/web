@@ -20,7 +20,7 @@ Validators earn Bittensor-native dividends for accurate, consensus-aligned scori
 
 Because commit-reveal hides each validator's scores until they are stale, copying earns nothing. A validator has to run real trails. The measurement stays honest, and no single party controls it.
 
-## How do you run a validator on SN25?
+## Run a validator
 
 ### What do you run?
 
@@ -38,13 +38,13 @@ Validators earn native Bittensor dividends for accurate, consensus-aligned scori
 
 Download the validator from the build releases page (binaries for Linux and macOS) or build it from source, create its service keys, register and stake on SN25, authenticate with every operator, then provision the configuration and run it. The validator guide walks each step.
 
-## How does SN25 scoring differ?
+## SN25 scoring
 
-### Proof of transit, not self-reports
+### Proof of transit
 
 A validator walks operator-assigned chains of miners and keeps a signed, self-proving record of each completed hop, so a score rests on traffic that was actually carried, and anyone can check the proof.
 
-### Pools by demand and quality, fleets by breadth
+### Pools and fleets
 
 Each cycle a validator scores every operator's pool by demand and measured quality, and ranks the top fleets by how many distinct, routable exit IPs they serve rather than by traffic volume. While the published rate is 0, every pool is given equal demand, so measured quality alone steers the pool channel.
 
@@ -58,8 +58,8 @@ The routing and matching the network runs are improved under one discipline: a c
 
 ## The guides
 
-- [How to run a miner](https://ur.xyz/docs/miner) ([markdown](https://ur.xyz/docs-md/miner.md))
+- [Run a miner](https://ur.xyz/docs/miner) ([markdown](https://ur.xyz/docs-md/miner.md))
 - [Get paid for mining](https://ur.xyz/docs/miner/rewards) ([markdown](https://ur.xyz/docs-md/miner/rewards.md))
-- [How to run a validator](https://ur.xyz/docs/validator) ([markdown](https://ur.xyz/docs-md/validator.md))
-- [How to become a network operator](https://ur.xyz/docs/operator) ([markdown](https://ur.xyz/docs-md/operator.md))
+- [Run a validator](https://ur.xyz/docs/validator) ([markdown](https://ur.xyz/docs-md/validator.md))
+- [Become a network operator](https://ur.xyz/docs/operator) ([markdown](https://ur.xyz/docs-md/operator.md))
 - [The litepaper](https://ur.xyz/docs/litepaper) ([markdown](https://ur.xyz/litepaper.md))

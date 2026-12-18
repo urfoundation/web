@@ -3,9 +3,12 @@
 // POST /auth/code-create (one use, about a minute).
 //
 // The code is a bearer secret. It leaves the address bar as soon as the app
-// sees it, whether or not it is needed and whether or not it works, and a code
-// for another network than the signed-in one is never applied without asking.
-// The same rules as ur.io (mmm ur.io/react/src/auth/urlAuthCode.js).
+// sees it, whether or not it is needed and whether or not it works, and it
+// never signs in without asking: any page or app can open a link with a code,
+// so a signed-out manager asks "Sign in to <network>?" and a manager signed in
+// to another network asks to switch (owner 2026-12-18: "Yes, add the
+// confirm"). The same rules as ur.io (mmm ur.io/react/src/auth/urlAuthCode.js)
+// and the apps (sdk SignInLinkPromptFor).
 //
 // Pure (tests/auth-code-url.test.mjs); useAutoLogin does the I/O.
 
@@ -84,22 +87,23 @@ export function parseJwtClaims(jwt: string | null | undefined): JwtClaims | null
 	}
 }
 
-export type AuthCodeDecision = "invalid" | "sign-in" | "same-account" | "ask-to-switch";
+export type AuthCodeDecision = "invalid" | "confirm-sign-in" | "same-account" | "ask-to-switch";
 
 /** What a code means for the current session (network_id is the account):
  * - "invalid": no usable jwt came back, so the session stays as it is
- * - "sign-in": signed out, so sign in with the code's jwt
+ * - "confirm-sign-in": signed out, so ask "Sign in to <network>?" and sign in
+ *   with the code's jwt only when the user agrees
  * - "same-account": already signed in to that network, so nothing changes
  * - "ask-to-switch": signed in to another network, so ask first */
 export function authCodeAccountDecision(
 	current: JwtClaims | null,
 	linked: JwtClaims | null,
 ): AuthCodeDecision {
-	if (!linked?.network_id) {
+	if (!linked?.network_id || !linked?.network_name) {
 		return "invalid";
 	}
 	if (!current?.network_id) {
-		return "sign-in";
+		return "confirm-sign-in";
 	}
 	const same = String(current.network_id).toLowerCase() === String(linked.network_id).toLowerCase();
 	return same ? "same-account" : "ask-to-switch";

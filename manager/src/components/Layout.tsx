@@ -63,7 +63,14 @@ const Layout: React.FC = () => {
 	}, [isAuthenticated]); // eslint-disable-line react-hooks/exhaustive-deps
 
 	// a sign-in link (?auth_code=…) for another network waits for an answer
-	const { pendingSwitch, confirmSwitch, cancelSwitch } = useAutoLogin();
+	const {
+		pendingSwitch,
+		confirmSwitch,
+		cancelSwitch,
+		pendingSignIn,
+		confirmSignIn,
+		cancelSignIn,
+	} = useAutoLogin();
 
 	// Get current tab from URL
 	const getCurrentTab = (): TabType => {
@@ -340,6 +347,18 @@ const Layout: React.FC = () => {
 					</p>
 				</div>
 			</footer>
+			<ConfirmModal
+				isOpen={pendingSignIn !== null}
+				onClose={cancelSignIn}
+				onConfirm={confirmSignIn}
+				title={`Sign in to ${pendingSignIn?.linkNetwork ?? ""}?`}
+				confirmText="Sign in"
+			>
+				<p className="text-ur-gray wrap-break-word">
+					Sign in only if you opened this link yourself: a link from
+					someone else signs you in to their network.
+				</p>
+			</ConfirmModal>
 			<ConfirmModal
 				isOpen={pendingSwitch !== null}
 				onClose={cancelSwitch}

@@ -1,7 +1,10 @@
 // ?auth_code=<code>: ur.io's "Operator Client UI" opens the manager with a
 // one-time sign-in code (POST /auth/code-create). The code always leaves the
-// address bar first, even when it is not needed or does not work, and a code
-// for another network than the signed-in one is never applied unasked.
+// address bar first, even when it is not needed or does not work, and it never
+// signs in unasked: any page or app can open such a link, so a signed-out
+// manager asks "Sign in to <network>?" (owner 2026-12-18: "Yes, add the
+// confirm"), and a code for another network than the signed-in one asks to
+// switch.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -50,10 +53,19 @@ test("jwt claims are read without verifying, and junk reads as none", () => {
 	assert.equal(parseJwtClaims(null), null);
 });
 
+// The root cause: a signed-out manager opened from any page with a code was
+// signed in to the code's network unasked.
+test("a code never signs a signed-out manager in unasked", () => {
+	const alpha = parseJwtClaims(ALPHA);
+	assert.equal(authCodeAccountDecision(null, alpha), "confirm-sign-in");
+	assert.equal(authCodeAccountDecision({}, alpha), "confirm-sign-in");
+	// a code's sign-in without the network the prompt names cannot be used
+	assert.equal(authCodeAccountDecision(null, { network_id: "network-alpha" }), "invalid");
+});
+
 test("a code for another network is never applied unasked", () => {
 	const alpha = parseJwtClaims(ALPHA);
 	const beta = parseJwtClaims(BETA);
-	assert.equal(authCodeAccountDecision(null, alpha), "sign-in");
 	assert.equal(authCodeAccountDecision(alpha, parseJwtClaims(ALPHA_OLDER)), "same-account");
 	assert.equal(authCodeAccountDecision(beta, alpha), "ask-to-switch");
 	assert.equal(authCodeAccountDecision(beta, null), "invalid");
@@ -153,13 +165,27 @@ async function settled(mounted) {
 
 const kinds = (events) => events.map((e) => Object.keys(e)[0]).filter((k) => k !== "attempted");
 
-test("a signed-out manager cleans the url, then signs in with the code", async () => {
+test("a signed-out manager cleans the url, then asks before the code signs it in", async () => {
 	const mounted = mountAutoLogin({ search: `?tab=clients&auth_code=${CODE}`, hash: "#top", codeLogin: () => ({ by_jwt: ALPHA }) });
 	const result = await settled(mounted);
-	assert.deepEqual(kinds(mounted.events), ["navigate", "exchange", "commit"]);
+	assert.deepEqual(kinds(mounted.events), ["navigate", "exchange"], "nothing is signed in before the answer");
 	assert.deepEqual(mounted.events.find((e) => e.navigate), { navigate: { pathname: "/", search: "?tab=clients", hash: "#top" }, replace: true });
-	assert.equal(mounted.events.find((e) => e.commit).commit, ALPHA);
+	assert.deepEqual({ ...result.pendingSignIn }, { linkNetwork: "alpha" });
+	assert.equal(JSON.stringify(result.pendingSignIn).includes(ALPHA), false, "the link's jwt is not exposed");
 	assert.equal(result.pendingSwitch, null);
+
+	result.confirmSignIn();
+	assert.equal(mounted.render().pendingSignIn, null);
+	assert.deepEqual(kinds(mounted.events), ["navigate", "exchange", "commit"]);
+	assert.equal(mounted.events.find((e) => e.commit).commit, ALPHA);
+});
+
+test("Cancel leaves a signed-out manager signed out", async () => {
+	const mounted = mountAutoLogin({ search: `?auth_code=${CODE}`, codeLogin: () => ({ by_jwt: ALPHA }) });
+	const result = await settled(mounted);
+	result.cancelSignIn();
+	assert.equal(mounted.render().pendingSignIn, null);
+	assert.equal(mounted.events.some((e) => e.commit), false);
 });
 
 test("a code that does not work is still removed from the url", async () => {

@@ -1827,8 +1827,9 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     assert.match(bridge, / about 1 to 2\.5 hours after the entry went live, for the rest of epoch 10\. Epoch 8 had the same bridge\. /);
     assert.match(bridge, / Epoch 11's price, epoch 9's rates capped at 3,000 α, is published once epoch 10's root is committed on December 18, so epoch 11 starts at zero price until then\.$/);
     assert.match(events.find((e) => e.id === 'epoch-8-zero-price').detail, / about 1 to 2\.5 hours after the entry goes live\./);
-    // the price sheet the site publishes ends at epoch 10's entry, at zero and capped, with no entry for epoch 11, and
-    // every copy the site serves is that sheet byte for byte
+    // the price sheet the site publishes holds epoch 10's entry, at zero and capped, and, since epoch 10's root was
+    // committed on December 18, epoch 11's entry at epoch 9's rates and the same cap; every copy the site serves is that
+    // sheet byte for byte
     const sheet = fs.readFileSync(path.join(__dirname, '../../price/price.yml'), 'utf8');
     const entry = (epoch) => {
         const match = new RegExp(`\\n  ${epoch}:\\n((?:    .*\\n|      .*\\n|        .*\\n)+)`).exec(sheet);
@@ -1837,8 +1838,10 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     assert.ok(entry(9) && entry(10), 'price.yml has entries 9 and 10');
     assert.match(entry(10), /epoch_cap_alpha: 3000\n/);
     assert.equal([...entry(10).matchAll(/alpha_per_(?:gib|user): (\S+)/g)].map((m) => m[1]).join(' '), '0 0 0 0');
-    assert.equal(entry(11), null, 'no entry for epoch 11 until epoch 10\'s root commits');
-    assert.deepEqual([...sheet.matchAll(/^  (\d+):$/gm)].map((m) => Number(m[1])).filter((n) => n < 1000 && n > 0), [7, 8, 9, 10]);
+    assert.ok(entry(11), 'epoch 11\'s entry, published once epoch 10\'s root committed');
+    assert.match(entry(11), /epoch_cap_alpha: 3000\n/);
+    assert.equal([...entry(11).matchAll(/alpha_per_(?:gib|user): (\S+)/g)].map((m) => m[1]).join(' '), [...entry(9).matchAll(/alpha_per_(?:gib|user): (\S+)/g)].map((m) => m[1]).join(' '));
+    assert.deepEqual([...sheet.matchAll(/^  (\d+):$/gm)].map((m) => Number(m[1])).filter((n) => n < 1000 && n > 0), [7, 8, 9, 10, 11]);
     for (const served of ['../../astro/public/price.yml', '../public/price.yml']) {
         assert.equal(fs.readFileSync(path.join(__dirname, served), 'utf8'), sheet, served);
     }

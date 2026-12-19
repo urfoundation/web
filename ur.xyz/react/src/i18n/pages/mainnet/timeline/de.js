@@ -478,11 +478,35 @@ export default {
         },
         'epoch-10-makeup-funding': {
             title: 'Ausgleich in der Finanzierung von Epoche 10',
-            detail: 'Die Änderung, die der Governance-Safe am 14. Dezember über den öffentlichen 72-Stunden-Timelock eingeplant hat, ist ab dem 17. Dezember um 23:40 UTC ausführbar und wird ausgeführt, bevor Epoche 10 endet, am 18. Dezember gegen 18:37 UTC. Sie fügt den Ausgleich, 4.442,89 α, der Finanzierung von Epoche 10 hinzu, und der Root von Epoche 10 zahlt ihn dann nach der gemessenen Nutzung jedes Providers in Epoche 10 aus. Das Gewicht des Pools kehrte in Block 9.724.053 zurück, vor Block 9.725.019, daher zahlt der Ausgleich den Providern von Epoche 10 28,97 α mehr als den geschätzten Anteil des Pools bis zu diesem Block. Die ID der Timelock-Operation lautet 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.',
+            detail: 'Die Änderung, die der Governance-Safe am 14. Dezember über den öffentlichen 72-Stunden-Timelock eingeplant hat, wurde am 18. Dezember um 10:50 UTC in Block 9.748.882 ausgeführt, bevor Epoche 10 endete. Sie fügte den Ausgleich, 4.442,89 α, der Finanzierung von Epoche 10 hinzu, und der Root von Epoche 10 zahlt ihn nach der gemessenen Nutzung jedes Providers in Epoche 10 aus. Das Gewicht des Pools kehrte in Block 9.724.053 zurück, vor Block 9.725.019, daher zahlt der Ausgleich den Providern von Epoche 10 28,97 α mehr als den geschätzten Anteil des Pools bis zu diesem Block. Die ID der Timelock-Operation lautet 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.',
             sources: [
                 'Über den Governance-Safe eingeplant, Block 9.723.944',
                 'Timelock',
-                'Änderung ausgeführt',
+                'Änderung ausgeführt, Block 9.748.882',
+            ],
+        },
+        'epoch-10-root': {
+            title: 'Root von Epoche 10 festgeschrieben',
+            detail: 'Epoche 10 wurde in Block 9.751.231 abgeschlossen, und ihr Root wurde innerhalb seines Fensters festgeschrieben, in Block 9.751.372. Er zahlt die Epochen 9 und 10 zusammen aus, insgesamt 27.409,90 α, mit dem Ausgleich für Epoche 10, da der Root von Epoche 9 sein Fenster verpasst hat. Die Claims öffnen, wenn er nach seiner Anfechtungsfrist von 14.400 Blöcken finalisiert ist.',
+            sources: [
+                'Root festgeschrieben, Block 9.751.372',
+                'Epoche 10 abgeschlossen, Block 9.751.231',
+            ],
+        },
+        'epoch-11-price': {
+            title: 'Preis von Epoche 11',
+            detail: 'Der signierte Eintrag ab Epoche 11 unter ur.xyz/price.yml, veröffentlicht, sobald der Root von Epoche 10 festgeschrieben und seine Nutzungsaufstellung erfasst war: die Sätze von Epoche 9, 0,010437 α pro GiB und 0,005218 α pro aktivem Nutzer von Epoche 10, begrenzt auf 3.000 α pro Betreiber und Epoche. Bis dahin galt für Epoche 11 der Preis null aus dem Eintrag für Epoche 10.',
+            sources: [
+                'Das signierte Preisblatt',
+                'Der signierte Preis im sn-Repo',
+            ],
+        },
+        'epoch-11-demand-deposit': {
+            title: 'Nachfrage-Einlage für Epoche 11',
+            detail: 'Die Nachfrage-Einlage des Netzbetreibers für Epoche 11 ging in Block 9.755.232 ein: 3.000 α, die Obergrenze, da die Nutzung von Epoche 10 sie nach dem veröffentlichten Preis für Epoche 11 mit 12.215,72 α bepreist hat. Sie wurde aus Alpha bezahlt, das der Betreiber bereits hielt.',
+            sources: [
+                'Einlage, Block 9.755.232',
+                'Das signierte Preisblatt',
             ],
         },
         'egress-hash-scheme-epoch-12': {

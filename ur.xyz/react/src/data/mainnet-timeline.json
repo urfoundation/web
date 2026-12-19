@@ -692,15 +692,48 @@
     },
     {
       "id": "epoch-10-makeup-funding",
-      "date": "2026-12-17T23:40:48Z",
-      "status": "scheduled",
+      "date": "2026-12-18T10:50:36Z",
+      "status": "done",
       "approximate": false,
       "title": "Epoch 10 make-up funding",
-      "detail": "The change the governance Safe scheduled through the 72-hour public timelock on December 14 can be executed from December 17 at 23:40 UTC, and will be executed before epoch 10 closes, about December 18 at 18:37 UTC. It adds the make-up, 4,442.89 α, to epoch 10's funding, and epoch 10's root then pays it, shared by each provider's measured usage in epoch 10. The pool's weight returned at block 9,724,053, before block 9,725,019, so the make-up pays epoch 10's providers 28.97 α more than the pool's estimated share up to that block. Its timelock operation id is 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.",
+      "detail": "The change the governance Safe scheduled through the 72-hour public timelock on December 14 was executed on December 18 at 10:50 UTC, at block 9,748,882, before epoch 10 closed. It added the make-up, 4,442.89 α, to epoch 10's funding, and epoch 10's root pays it, shared by each provider's measured usage in epoch 10. The pool's weight returned at block 9,724,053, before block 9,725,019, so the make-up pays epoch 10's providers 28.97 α more than the pool's estimated share up to that block. Its timelock operation id is 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.",
       "sources": [
         { "label": "Scheduled through the governance Safe, block 9,723,944", "kind": "evm_tx", "ref": "0x06bb7d3c72db8887e64f8027a8e39db516ff6936abc9cbc6883908a6f4f124a3" },
         { "label": "Timelock", "kind": "evm_address", "ref": "0x5529dfe070f73A96C14b5aFCf4fb3DdeA6122fAc" },
-        { "label": "Change executed", "kind": "evm_tx", "ref": "" }
+        { "label": "Change executed, block 9,748,882", "kind": "evm_tx", "ref": "0x76c00bd872c5df3302a05b96f4b54829d33cf8cb381c02191aa1d8c49b1ce21f" }
+      ]
+    },
+    {
+      "id": "epoch-10-root",
+      "date": "2026-12-18T19:08:36Z",
+      "status": "done",
+      "title": "Epoch 10 root committed",
+      "detail": "Epoch 10 was closed at block 9,751,231, and its root was committed within its window, at block 9,751,372. It pays epochs 9 and 10 together, 27,409.90 α in all, with the make-up for epoch 10, since epoch 9's root missed its window. Claims open when it finalizes after its 14,400-block challenge period.",
+      "sources": [
+        { "label": "Root committed, block 9,751,372", "kind": "evm_tx", "ref": "0x9be8fd217ce7e2b544c11a11818acef64d05cb29bebf3ac60e79b72b6e4f8915" },
+        { "label": "Epoch 10 closed, block 9,751,231", "kind": "evm_tx", "ref": "0x89e481eb978caa7e59182c3800410da868da23c22635f7a0c72da67a7e79b67b" }
+      ]
+    },
+    {
+      "id": "epoch-11-price",
+      "date": "2026-12-19T07:58Z",
+      "status": "done",
+      "title": "Epoch 11 price",
+      "detail": "The signed entry from epoch 11 at ur.xyz/price.yml, published once epoch 10's root was committed and its usage statement recorded: epoch 9's rates, 0.010437 α per GiB and 0.005218 α per active user of epoch 10, capped at 3,000 α per operator per epoch. Until then epoch 11 was at zero price under epoch 10's entry.",
+      "sources": [
+        { "label": "The signed price sheet", "kind": "doc", "ref": "https://ur.xyz/price.yml" },
+        { "label": "The signed price in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/price.yml" }
+      ]
+    },
+    {
+      "id": "epoch-11-demand-deposit",
+      "date": "2026-12-19T08:00:36Z",
+      "status": "done",
+      "title": "Epoch 11 demand deposit",
+      "detail": "The network operator's demand deposit for epoch 11 landed at block 9,755,232: 3,000 α, the cap, since epoch 10's usage priced it at 12,215.72 α under the published epoch 11 price. It was paid from alpha the operator already held.",
+      "sources": [
+        { "label": "Deposit, block 9,755,232", "kind": "evm_tx", "ref": "0x9322554092d788f25ed86468ace8d31836337e799ca2fc550cdc98ae93293104" },
+        { "label": "The signed price sheet", "kind": "doc", "ref": "https://ur.xyz/price.yml" }
       ]
     },
     {

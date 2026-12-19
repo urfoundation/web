@@ -242,20 +242,28 @@ function base58Decode(s) {
     return new Uint8Array([...new Array(zeros).fill(0), ...bytes]);
 }
 
-/** The 32-byte public key of an SS58 address (checksum verified). */
+/**
+ * The 32-byte public key of an SS58 address (checksum verified). An account has
+ * one spelling per network: a first byte of 128 or more is reserved, and the
+ * two-byte form of a prefix that one byte holds (below 64) is refused.
+ */
 export function ss58Decode(address) {
     const b = base58Decode(address);
-    const prefixLen = b[0] & 0x40 ? 2 : 1;
+    if (b[0] > 127) throw new Error('ss58: reserved prefix');
+    const prefixLen = b[0] < 64 ? 1 : 2;
     if (b.length !== prefixLen + 32 + 2) throw new Error('ss58: not a 32-byte account');
+    if (prefixLen === 2 && (((b[0] & 0x3f) << 2) | (b[1] >> 6) | ((b[1] & 0x3f) << 8)) < 64) throw new Error('ss58: two-byte form of a one-byte prefix');
     const body = b.subarray(0, b.length - 2);
     const check = blake2b(concat(utf8('SS58PRE'), body), 64);
     if (check[0] !== b[b.length - 2] || check[1] !== b[b.length - 1]) throw new Error('ss58: checksum mismatch');
     return new Uint8Array(b.subarray(prefixLen, b.length - 2));
 }
 
-/** The SS58 address (generic prefix 42, as Bittensor displays keys) of a public key. */
+/** The SS58 address (generic prefix 42, as Bittensor displays keys) of a public key; a prefix is 0 to 16383. */
 export function ss58Encode(pubkey, prefix = 42) {
-    const body = concat(new Uint8Array([prefix]), pubkey);
+    if (!Number.isInteger(prefix) || prefix < 0 || prefix > 16383) throw new Error('ss58: not a network prefix');
+    const lead = prefix < 64 ? [prefix] : [((prefix & 0xfc) >> 2) | 0x40, (prefix >> 8) | ((prefix & 3) << 6)];
+    const body = concat(new Uint8Array(lead), pubkey);
     const check = blake2b(concat(utf8('SS58PRE'), body), 64).subarray(0, 2);
     const all = concat(body, check);
     let n = 0n;

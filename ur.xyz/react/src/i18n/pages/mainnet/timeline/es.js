@@ -478,11 +478,35 @@ export default {
         },
         'epoch-10-makeup-funding': {
             title: 'Financiación compensatoria de la época 10',
-            detail: 'El cambio que el Safe de gobernanza programó a través del timelock público de 72 horas el 14 de diciembre puede ejecutarse desde el 17 de diciembre a las 23:40 UTC, y se ejecutará antes de que cierre la época 10, hacia el 18 de diciembre a las 18:37 UTC. Añade la compensación, 4442,89 α, a la financiación de la época 10, y después la raíz de la época 10 la paga, repartida según el uso medido de cada proveedor en la época 10. El peso del pool volvió en el bloque 9.724.053, antes del bloque 9.725.019, así que la compensación paga a los proveedores de la época 10 28,97 α más que la parte estimada del pool hasta ese bloque. El identificador de su operación en el timelock es 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.',
+            detail: 'El cambio que el Safe de gobernanza programó a través del timelock público de 72 horas el 14 de diciembre se ejecutó el 18 de diciembre a las 10:50 UTC, en el bloque 9.748.882, antes de que cerrara la época 10. Añadió la compensación, 4442,89 α, a la financiación de la época 10, y la raíz de la época 10 la paga, repartida según el uso medido de cada proveedor en la época 10. El peso del pool volvió en el bloque 9.724.053, antes del bloque 9.725.019, así que la compensación paga a los proveedores de la época 10 28,97 α más que la parte estimada del pool hasta ese bloque. El identificador de su operación en el timelock es 0xb95a821ff0a7cc2aace2b0405bf2fb17f2a37787e170a3550ee85ccebe2b5d73.',
             sources: [
                 'Programado a través del Safe de gobernanza, bloque 9.723.944',
                 'Timelock',
-                'Cambio ejecutado',
+                'Cambio ejecutado, bloque 9.748.882',
+            ],
+        },
+        'epoch-10-root': {
+            title: 'Raíz de la época 10 registrada',
+            detail: 'La época 10 se cerró en el bloque 9.751.231, y su raíz se registró dentro de su ventana, en el bloque 9.751.372. Paga juntas las épocas 9 y 10, 27.409,90 α en total, con la compensación de la época 10, porque la raíz de la época 9 no se registró dentro de su ventana. Las reclamaciones se abren cuando se finaliza tras su período de impugnación de 14.400 bloques.',
+            sources: [
+                'Raíz registrada, bloque 9.751.372',
+                'Época 10 cerrada, bloque 9.751.231',
+            ],
+        },
+        'epoch-11-price': {
+            title: 'Precio de la época 11',
+            detail: 'La entrada firmada desde la época 11 en ur.xyz/price.yml, publicada una vez registrada la raíz de la época 10 y su declaración de uso: las tasas de la época 9, 0,010437 α por GiB y 0,005218 α por usuario activo de la época 10, con un tope de 3000 α por operador y época. Hasta entonces la época 11 tuvo precio cero según la entrada de la época 10.',
+            sources: [
+                'La hoja de precios firmada',
+                'El precio firmado en el repositorio sn',
+            ],
+        },
+        'epoch-11-demand-deposit': {
+            title: 'Depósito de demanda de la época 11',
+            detail: 'El depósito de demanda del operador de red para la época 11 llegó en el bloque 9.755.232: 3000 α, el tope, porque el uso de la época 10 lo valoró en 12.215,72 α según el precio publicado para la época 11. Se pagó con alfa que el operador ya tenía.',
+            sources: [
+                'Depósito, bloque 9.755.232',
+                'La hoja de precios firmada',
             ],
         },
         'egress-hash-scheme-epoch-12': {

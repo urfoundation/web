@@ -59,7 +59,7 @@ curl -fsSL https://raw.githubusercontent.com/urnetwork/connect/main/scripts/Prov
 curl -fsSL https://raw.githubusercontent.com/urnetwork/connect/main/scripts/Provider_Install_macOS.sh | sh
 ```
 
-然后打开一个新的终端窗口。它需要 macOS 12 或更高版本，不需要其他任何东西，可在 Apple silicon 和 Intel 的 Mac 上运行（在 Rosetta 终端中运行也可以，它会选择原生版本）。它会：
+然后打开一个新的终端窗口。它需要 macOS 13 或更高版本，不需要其他任何东西，可在 Apple silicon 和 Intel 的 Mac 上运行（在 Rosetta 终端中运行也可以，它会选择原生版本）。它会：
 
 - 把 `urnetwork` 和 `urnet-tools` 安装到 `~/.local/share/urnetwork-provider/bin`，并把该文件夹添加到 `~/.zshrc` 中的 `PATH`（如果你使用 bash，也会添加到 `~/.bash_profile`）。传入 `-B` 可让它不改动这些文件；
 - 将矿工作为 launchd 代理运行，它会在你登录时启动，并在矿工崩溃时将其重启。macOS 可能会显示 “Background Items Added” 通知；这是正常的。它以 `urnet-tools` 的名称列在 System Settings → General → Login Items 下；

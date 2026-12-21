@@ -291,7 +291,7 @@ operators: {
                 },
                 {
                     title: '¿Qué hardware necesitas?',
-                    body: 'Una computadora que siga en línea: sirven un PC de casa, un servidor o una Raspberry Pi 2 o más nueva. Cada versión incluye el minero para Linux en Intel, AMD y ARM de 64 y 32 bits (no una Pi Zero ni una Pi 1), para macOS en Apple silicon e Intel (el instalador necesita macOS 12 o posterior) y para Windows en Intel o AMD de 64 bits y en ARM64. Cada minero necesita una dirección pública de internet estable. Su extensor necesita el puerto TCP 443 entrante; se recomiendan los puertos UDP 443 y 4053.',
+                    body: 'Una computadora que siga en línea: sirven un PC de casa, un servidor o una Raspberry Pi 2 o más nueva. Cada versión incluye el minero para Linux en Intel, AMD y ARM de 64 y 32 bits (no una Pi Zero ni una Pi 1), para macOS en Apple silicon e Intel (el instalador necesita macOS 13 o posterior) y para Windows en Intel o AMD de 64 bits y en ARM64. Cada minero necesita una dirección pública de internet estable. Su extensor necesita el puerto TCP 443 entrante; se recomiendan los puertos UDP 443 y 4053.',
                     link: {
                         label: 'Ver las versiones de build',
                         href: 'https://github.com/urnetwork/build/releases'
@@ -299,7 +299,7 @@ operators: {
                 },
                 {
                     title: '¿De dónde vienen las recompensas?',
-                    body: 'De la emisión de mineros de la subred, no de un precio fijo por byte. En el pool de un operador, la parte de un dispositivo sigue el tráfico que completó y la confiabilidad con que lo midieron los validadores, y el tráfico pagado y el gratuito del mismo tamaño ganan el mismo crédito. El momentum, la parte de la emisión de mineros que se paga ahora, es del 10%; el resto va a la Network Capacity Reserve. La política publicada y los archivos de pago de tu operador muestran lo que realmente se paga.',
+                    body: 'De la emisión de mineros de la subred, no de un precio fijo por byte. En el pool de un operador, la parte de un dispositivo sigue el tráfico que completó, y el tráfico pagado y el gratuito del mismo tamaño ganan el mismo crédito. El momentum, la parte de la emisión de mineros que se paga ahora, es del 10%; el resto va a la Network Capacity Reserve. La política publicada y los archivos de pago de tu operador muestran lo que realmente se paga.',
                     link: {
                         label: 'Cómo se cuentan las recompensas',
                         href: '/docs/miner/rewards#how-rewards-are-counted'

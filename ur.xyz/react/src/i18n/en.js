@@ -318,7 +318,7 @@ operators: {
                 },
                 {
                     title: 'What hardware do you need?',
-                    body: 'A computer that stays online: a home PC, a server or a Raspberry Pi 2 or newer all work. Every release carries the miner for Linux on 64-bit and 32-bit Intel, AMD and ARM (not a Pi Zero or Pi 1), for macOS on Apple silicon and Intel (the installer needs macOS 12 or later), and for Windows on 64-bit Intel or AMD and on ARM64. Each miner needs one stable public internet address. Its extender needs incoming TCP port 443; UDP ports 443 and 4053 are recommended.',
+                    body: 'A computer that stays online: a home PC, a server or a Raspberry Pi 2 or newer all work. Every release carries the miner for Linux on 64-bit and 32-bit Intel, AMD and ARM (not a Pi Zero or Pi 1), for macOS on Apple silicon and Intel (the installer needs macOS 13 or later), and for Windows on 64-bit Intel or AMD and on ARM64. Each miner needs one stable public internet address. Its extender needs incoming TCP port 443; UDP ports 443 and 4053 are recommended.',
                     link: {
                         label: 'See the build releases',
                         href: 'https://github.com/urnetwork/build/releases'
@@ -326,7 +326,7 @@ operators: {
                 },
                 {
                     title: 'Where do the rewards come from?',
-                    body: 'From the subnet\'s miner emission, not from a fixed price per byte. In an operator\'s pool, a device\'s share follows the traffic it completed and how reliably validators measured it, and paid and free traffic of the same size earn the same credit. Momentum, the share of miner emission paid out now, is 10%; the rest goes to the Network Capacity Reserve. Your operator\'s published policy and payout files show what is actually paid.',
+                    body: 'From the subnet\'s miner emission, not from a fixed price per byte. In an operator\'s pool, a device\'s share follows the traffic it completed, and paid and free traffic of the same size earn the same credit. Momentum, the share of miner emission paid out now, is 10%; the rest goes to the Network Capacity Reserve. Your operator\'s published policy and payout files show what is actually paid.',
                     link: {
                         label: 'How rewards are counted',
                         href: '/docs/miner/rewards#how-rewards-are-counted'

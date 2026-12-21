@@ -28,7 +28,7 @@ Miners are paid from the subnet's emission. Inside an operator's pool you claim 
 
 Miners compete on reach. The network ranks fleets by how many distinct, routable exit IPs they actually serve rather than by traffic volume, and the roughly 200 with the broadest coverage are promoted to top-level miners: their own on-chain slot, paid natively, earning more. Shared IPs are split among the fleets that claim them, so unique coverage is what wins. Grow your distinct-IP breadth to climb, and if your reach slips you fall back to the pool.
 
-## How do you start mining on SN25?
+## Start mining
 
 ### What do you run?
 
@@ -36,11 +36,11 @@ You run the miner program, provider, on a computer that stays online. Every mine
 
 ### What hardware do you need?
 
-A computer that stays online: a home PC, a server or a Raspberry Pi 2 or newer all work. Every release carries the miner for Linux on 64-bit and 32-bit Intel, AMD and ARM (not a Pi Zero or Pi 1), for macOS on Apple silicon and Intel (the installer needs macOS 12 or later), and for Windows on 64-bit Intel or AMD and on ARM64. Each miner needs one stable public internet address. Its extender needs incoming TCP port 443; UDP ports 443 and 4053 are recommended. [See the build releases](https://github.com/urnetwork/build/releases)
+A computer that stays online: a home PC, a server or a Raspberry Pi 2 or newer all work. Every release carries the miner for Linux on 64-bit and 32-bit Intel, AMD and ARM (not a Pi Zero or Pi 1), for macOS on Apple silicon and Intel (the installer needs macOS 13 or later), and for Windows on 64-bit Intel or AMD and on ARM64. Each miner needs one stable public internet address. Its extender needs incoming TCP port 443; UDP ports 443 and 4053 are recommended. [See the build releases](https://github.com/urnetwork/build/releases)
 
 ### Where do the rewards come from?
 
-From the subnet's miner emission, not from a fixed price per byte. In an operator's pool, a device's share follows the traffic it completed and how reliably validators measured it, and paid and free traffic of the same size earn the same credit. Momentum, the share of miner emission paid out now, is 10%; the rest goes to the Network Capacity Reserve. Your operator's published policy and payout files show what is actually paid. [How rewards are counted](https://ur.xyz/docs/miner/rewards#how-rewards-are-counted)
+From the subnet's miner emission, not from a fixed price per byte. In an operator's pool, a device's share follows the traffic it completed, and paid and free traffic of the same size earn the same credit. Momentum, the share of miner emission paid out now, is 10%; the rest goes to the Network Capacity Reserve. Your operator's published policy and payout files show what is actually paid. [How rewards are counted](https://ur.xyz/docs/miner/rewards#how-rewards-are-counted)
 
 ### How do you start?
 
@@ -58,8 +58,8 @@ Compared with: [Mysterium](https://ur.xyz/docs/compare/mysterium), [Grass](https
 
 ## The guides
 
-- [How to run a miner](https://ur.xyz/docs/miner) ([markdown](https://ur.xyz/docs-md/miner.md))
+- [Run a miner](https://ur.xyz/docs/miner) ([markdown](https://ur.xyz/docs-md/miner.md))
 - [Get paid for mining](https://ur.xyz/docs/miner/rewards) ([markdown](https://ur.xyz/docs-md/miner/rewards.md))
-- [How to run a validator](https://ur.xyz/docs/validator) ([markdown](https://ur.xyz/docs-md/validator.md))
-- [How to become a network operator](https://ur.xyz/docs/operator) ([markdown](https://ur.xyz/docs-md/operator.md))
+- [Run a validator](https://ur.xyz/docs/validator) ([markdown](https://ur.xyz/docs-md/validator.md))
+- [Become a network operator](https://ur.xyz/docs/operator) ([markdown](https://ur.xyz/docs-md/operator.md))
 - [The litepaper](https://ur.xyz/docs/litepaper) ([markdown](https://ur.xyz/litepaper.md))

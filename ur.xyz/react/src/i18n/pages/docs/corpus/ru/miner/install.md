@@ -59,7 +59,7 @@ curl -fsSL https://raw.githubusercontent.com/urnetwork/connect/main/scripts/Prov
 curl -fsSL https://raw.githubusercontent.com/urnetwork/connect/main/scripts/Provider_Install_macOS.sh | sh
 ```
 
-Затем откройте новое окно Terminal. Нужна macOS 12 или новее и больше ничего; установщик работает на Mac с Apple silicon и с Intel (и из терминала Rosetta тоже — он выбирает нативную сборку). Он:
+Затем откройте новое окно Terminal. Нужна macOS 13 или новее и больше ничего; установщик работает на Mac с Apple silicon и с Intel (и из терминала Rosetta тоже — он выбирает нативную сборку). Он:
 
 - устанавливает `urnetwork` и `urnet-tools` в `~/.local/share/urnetwork-provider/bin` и добавляет эту папку в ваш `PATH` в `~/.zshrc` (и в `~/.bash_profile`, если вы используете bash). Передайте `-B`, чтобы не трогать эти файлы;
 - запускает майнер как агент launchd, который стартует при входе в систему и перезапускает майнер, если тот аварийно завершился. macOS может показать уведомление «Background Items Added» — это ожидаемо. В System Settings → General → Login Items он указан как `urnet-tools`;

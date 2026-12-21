@@ -59,7 +59,7 @@ Las opciones van después de `sh -s --`, por ejemplo `curl -fsSL … | sh -s -- 
 curl -fsSL https://raw.githubusercontent.com/urnetwork/connect/main/scripts/Provider_Install_macOS.sh | sh
 ```
 
-Luego abre una ventana nueva de Terminal. Necesita macOS 12 o posterior y nada más, y funciona en Mac con Apple silicon e Intel (también desde una terminal de Rosetta: elige la compilación nativa). El instalador:
+Luego abre una ventana nueva de Terminal. Necesita macOS 13 o posterior y nada más, y funciona en Mac con Apple silicon e Intel (también desde una terminal de Rosetta: elige la compilación nativa). El instalador:
 
 - instala `urnetwork` y `urnet-tools` en `~/.local/share/urnetwork-provider/bin` y añade esa carpeta a tu `PATH` en `~/.zshrc` (y en `~/.bash_profile` si usas bash). Pasa `-B` para no tocarlos;
 - ejecuta el minero como un agente de launchd que se inicia cuando inicias sesión y reinicia el minero si se bloquea. macOS puede mostrar una notificación «Background Items Added»; es lo esperado. Aparece como `urnet-tools` en System Settings → General → Login Items;

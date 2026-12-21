@@ -289,7 +289,7 @@ operators: {
                 },
                 {
                     title: '需要什么硬件？',
-                    body: '一台保持在线的电脑：家用电脑、服务器或 Raspberry Pi 2 及更新机型都可以。每个版本都包含适用于以下系统的矿工：64 位和 32 位 Intel、AMD 与 ARM 上的 Linux（不支持 Pi Zero 或 Pi 1），Apple 芯片和 Intel 上的 macOS（安装程序需要 macOS 12 或更高版本），以及 64 位 Intel 或 AMD 和 ARM64 上的 Windows。每个矿工需要一个稳定的公网地址。其扩展器需要开放入站 TCP 443 端口；建议开放 UDP 443 和 4053 端口。',
+                    body: '一台保持在线的电脑：家用电脑、服务器或 Raspberry Pi 2 及更新机型都可以。每个版本都包含适用于以下系统的矿工：64 位和 32 位 Intel、AMD 与 ARM 上的 Linux（不支持 Pi Zero 或 Pi 1），Apple 芯片和 Intel 上的 macOS（安装程序需要 macOS 13 或更高版本），以及 64 位 Intel 或 AMD 和 ARM64 上的 Windows。每个矿工需要一个稳定的公网地址。其扩展器需要开放入站 TCP 443 端口；建议开放 UDP 443 和 4053 端口。',
                     link: {
                         label: '查看构建版本',
                         href: 'https://github.com/urnetwork/build/releases'
@@ -297,7 +297,7 @@ operators: {
                 },
                 {
                     title: '奖励从哪里来？',
-                    body: '来自子网的矿工发行，而不是按字节计的固定价格。在运营商的矿池中，一台设备的份额取决于它完成的流量以及验证者测得的可靠程度；同样大小的付费流量和免费流量获得相同的积分。Momentum 是现在发放的矿工发行份额，为 10%；其余部分进入 Network Capacity Reserve。实际发放多少，以你的运营商公布的政策和支付文件为准。',
+                    body: '来自子网的矿工发行，而不是按字节计的固定价格。在运营商的矿池中，一台设备的份额取决于它完成的流量；同样大小的付费流量和免费流量获得相同的积分。Momentum 是现在发放的矿工发行份额，为 10%；其余部分进入 Network Capacity Reserve。实际发放多少，以你的运营商公布的政策和支付文件为准。',
                     link: {
                         label: '奖励如何计算',
                         href: '/docs/miner/rewards#how-rewards-are-counted'

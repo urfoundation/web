@@ -55,7 +55,7 @@ Options go after `sh -s --`, for example `curl -fsSL … | sh -s -- --no-start`.
 curl -fsSL https://raw.githubusercontent.com/urnetwork/connect/main/scripts/Provider_Install_macOS.sh | sh
 ```
 
-Then open a new Terminal window. It needs macOS 12 or later and nothing else, and it works on Apple silicon and Intel Macs (from a Rosetta terminal too, it picks the native build). It:
+Then open a new Terminal window. It needs macOS 13 or later and nothing else, and it works on Apple silicon and Intel Macs (from a Rosetta terminal too, it picks the native build). It:
 
 - installs `urnetwork` and `urnet-tools` into `~/.local/share/urnetwork-provider/bin` and adds that folder to your `PATH` in `~/.zshrc` (and in `~/.bash_profile` if you use bash). Pass `-B` to leave them alone;
 - runs the miner as a launchd agent that starts when you log in and restarts the miner if it crashes. macOS may show a "Background Items Added" notification; that's expected. It's listed as `urnet-tools` under System Settings → General → Login Items;
@@ -223,6 +223,6 @@ To keep the state in a folder on the host instead of a volume, give each contain
 
 `docker exec urnetwork bringyour-provider status` shows whether it's signed in and connected; `docker exec urnetwork bringyour-provider doctor` also checks that the state directory outlives the container, DNS, the connection and the clock, and says when a newer release is out. The extender needs the container's ports published; see [Run an extender](https://ur.xyz/docs/miner/extender#docker). A container never updates itself; see [Updates](https://ur.xyz/docs/miner/updates#docker).
 
-## A binary from your operator
+## Your operator's binary
 
 You can also run a `provider` binary your operator builds from the same release source.

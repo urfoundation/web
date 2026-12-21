@@ -291,7 +291,7 @@ operators: {
                 },
                 {
                     title: 'Welche Hardware brauchst du?',
-                    body: 'Einen Computer, der online bleibt: Ein Heim-PC, ein Server oder ein Raspberry Pi 2 oder neuer funktionieren. Jedes Release enthält den Miner für Linux auf 64- und 32-Bit-Intel, -AMD und -ARM (kein Pi Zero oder Pi 1), für macOS auf Apple Silicon und Intel (der Installer braucht macOS 12 oder neuer) und für Windows auf 64-Bit-Intel oder -AMD und auf ARM64. Jeder Miner braucht eine stabile öffentliche Internetadresse. Sein Extender braucht eingehenden TCP-Port 443; UDP-Ports 443 und 4053 werden empfohlen.',
+                    body: 'Einen Computer, der online bleibt: Ein Heim-PC, ein Server oder ein Raspberry Pi 2 oder neuer funktionieren. Jedes Release enthält den Miner für Linux auf 64- und 32-Bit-Intel, -AMD und -ARM (kein Pi Zero oder Pi 1), für macOS auf Apple Silicon und Intel (der Installer braucht macOS 13 oder neuer) und für Windows auf 64-Bit-Intel oder -AMD und auf ARM64. Jeder Miner braucht eine stabile öffentliche Internetadresse. Sein Extender braucht eingehenden TCP-Port 443; UDP-Ports 443 und 4053 werden empfohlen.',
                     link: {
                         label: 'Die Build-Releases ansehen',
                         href: 'https://github.com/urnetwork/build/releases'
@@ -299,7 +299,7 @@ operators: {
                 },
                 {
                     title: 'Woher kommen die Belohnungen?',
-                    body: 'Aus der Miner-Emission des Subnets, nicht aus einem festen Preis pro Byte. Im Pool eines Betreibers richtet sich der Anteil eines Geräts nach dem Verkehr, den es abgeschlossen hat, und danach, wie zuverlässig die Validatoren es gemessen haben; bezahlter und kostenloser Verkehr gleicher Größe bringt dieselbe Gutschrift. Momentum, der jetzt ausgezahlte Anteil der Miner-Emission, beträgt 10%; der Rest geht an die Network Capacity Reserve. Was tatsächlich ausgezahlt wird, zeigen die veröffentlichte Richtlinie und die Auszahlungsdateien deines Betreibers.',
+                    body: 'Aus der Miner-Emission des Subnets, nicht aus einem festen Preis pro Byte. Im Pool eines Betreibers richtet sich der Anteil eines Geräts nach dem Verkehr, den es abgeschlossen hat; bezahlter und kostenloser Verkehr gleicher Größe bringt dieselbe Gutschrift. Momentum, der jetzt ausgezahlte Anteil der Miner-Emission, beträgt 10%; der Rest geht an die Network Capacity Reserve. Was tatsächlich ausgezahlt wird, zeigen die veröffentlichte Richtlinie und die Auszahlungsdateien deines Betreibers.',
                     link: {
                         label: 'Wie Belohnungen gezählt werden',
                         href: '/docs/miner/rewards#how-rewards-are-counted'

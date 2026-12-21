@@ -314,14 +314,14 @@ Die vollständige API und der Worker unterstützen außerdem Produktfunktionen w
 
 ### Den Verifizierungsendpunkt konfigurieren
 
-Die Route `/verify` braucht keinen separaten Dienst: Sie ist Teil der API, und ihre Statistiken, Nachweise und Schlüssel sind öffentliche Routen auf demselben Host:
+Die Route `/verify` braucht keinen separaten Dienst: Sie ist Teil der API, auf demselben Host. Ihre Schlüssel sind öffentlich. Ihre Statistiken und Nachweise nennen die Client-IDs der Provider, wann jeder Hop bestätigt wurde, und schlüsselbasierte Hashes ihrer Egress-Präfixe, daher liefert die API sie nur an deinen eigenen Monitor, der das Betreibergeheimnis (`ingest_secret` aus Schritt 7 der Datei `provider_egress.yml`) in `X-UR-Operator-Secret` sendet, und an einen zugelassenen Validator, der sein Bearer-Token zusammen mit dem Token der Validator-Ratenklasse sendet, das die API für seinen Client ausstellt (`X-UR-Validator-Class`, von `POST /sn/validator-class`); alle anderen erhalten die Antwort `401`. Nur der Monitor erhält die ursprünglichen Übergänge (`originals=true`); ein Validator, der danach fragt, erhält die Antwort `403`. Trails und ursprüngliche Übergänge werden 30 Tage lang aufbewahrt. Bei den eigenen Kopien der Validatoren ist das derzeit anders: Jeder Validator lädt die Trails, die er durchläuft, mit `POST /sn/attempt-artifact` hoch, und die API liefert diese Uploads unter `GET /sn/attempt-artifact` an alle per Content-Hash, den die Evidenz der Validatoren auf der Chain nennt; bisher wird davon nichts gelöscht.
 
 | Route | Zweck |
 | --- | --- |
 | `POST /verify` | das Trail-Protokoll (SEED, EXTEND, FINAL), authentifiziert durch die eigenen Ed25519-Signaturen des Protokolls, nicht durch ein JWT |
 | `GET /verify/keys` | die Signaturschlüssel des Servers, aktuelle und historische |
-| `GET /verify/stats` | vom Betreiber beobachtete Aggregate für Prüfung und Rekonstruktion (Validatoren bewerten nicht auf ihrer Grundlage) |
-| `GET /verify/proofs` | jeder signierte, nicht vergiftete Trail, ob abgeschlossen oder abgelaufen |
+| `GET /verify/stats` | vom Betreiber beobachtete Aggregate für Prüfung und Rekonstruktion (Validatoren bewerten nicht auf ihrer Grundlage); nur für deinen Monitor und zugelassene Validatoren |
+| `GET /verify/proofs` | jeder signierte, nicht vergiftete Trail der letzten 30 Tage, ob abgeschlossen oder abgelaufen; nur für deinen Monitor und zugelassene Validatoren |
 | `GET /key/<client_id>` | der öffentliche Ed25519-Schlüssel eines Clients, ohne Authentifizierung |
 | `POST /sn/wallet`, `GET /sn/wallet` | der Claim-Coldkey eines Miners |
 | `GET /sn/pool/claim` | der Merkle-Nachweis eines Miners für eine Epoche |

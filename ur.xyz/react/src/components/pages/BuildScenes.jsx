@@ -231,7 +231,7 @@ export function ChassisScene({ active, op, t, locale, focus, onFocus }) {
                 </Piece>
                 <Piece cls="subnet-core" k="providers" label={c.aria.providers} focus={focus} onFocus={onFocus}>
                     <span className="piece-label">{c.providersLabel}</span>
-                    <span className="core-copy">{c.providersCore[0]}<br />{c.providersCore[1]}</span>
+                    <span className="core-copy">{c.providersCore}</span>
                     <div className="mini-provider-grid">{dots(20)}</div>
                     <span className="piece-name">{c.providersName}</span>
                 </Piece>

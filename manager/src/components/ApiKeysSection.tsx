@@ -10,12 +10,21 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { createApiKey, fetchApiKeys, deleteApiKey } from "../services/api";
+import { fetchApiKeys, deleteApiKey } from "../services/api";
 import type { ApiKeyMetadata } from "../services/api";
+import { errorResultText, errorTexts } from "../services/errorText";
+import { apiKeyFlow } from "../services/flows";
+import { useCooldown, useFlowState, useStillWorking } from "../hooks/useKeyedProgress";
 import toast from "react-hot-toast";
 import ApiKeyCreatedModal from "./ApiKeyCreatedModal";
 import ApiKeyDeleteModal from "./ApiKeyDeleteModal";
 
+/**
+ * The network's API keys. Creating one is services/apiKeyFlow.ts's (WEB-7):
+ * a secret that arrives after the person left the page is shown when they come
+ * back, and a create whose outcome is unknown re-reads the list, offering to
+ * delete a key that may have been made with a secret nobody holds.
+ */
 const ApiKeysSection: React.FC = () => {
   const { token } = useAuth();
   const navigate = useNavigate();
@@ -23,12 +32,12 @@ const ApiKeysSection: React.FC = () => {
   const [keys, setKeys] = useState<ApiKeyMetadata[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [newKeyName, setNewKeyName] = useState("");
-  const [isCreating, setIsCreating] = useState(false);
-
-  const [createdKey, setCreatedKey] = useState<{
-    apiKey: string;
-    name: string;
-  } | null>(null);
+  const creation = apiKeyFlow.stateFor(token);
+  useFlowState(apiKeyFlow.store);
+  const isCreating = creation.busy;
+  const createdKey = creation.created;
+  const stillWorking = useStillWorking(isCreating);
+  const [coolingDown, startCooldown] = useCooldown();
 
   const [deleteTarget, setDeleteTarget] = useState<ApiKeyMetadata | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -39,7 +48,7 @@ const ApiKeysSection: React.FC = () => {
     try {
       const result = await fetchApiKeys(token);
       if (result.error) {
-        toast.error(result.error.message);
+        toast.error(errorResultText(result.error));
       } else {
         setKeys(result.api_keys);
       }
@@ -55,23 +64,26 @@ const ApiKeysSection: React.FC = () => {
   }, [loadKeys]);
 
   const handleCreate = async () => {
-    if (!token || !newKeyName.trim()) return;
+    if (!token || !newKeyName.trim() || isCreating) return;
 
-    setIsCreating(true);
-    try {
-      const result = await createApiKey(token, newKeyName.trim());
-      if (result.error) {
-        toast.error(result.error.message);
-      } else if (result.api_key) {
-        setCreatedKey({ apiKey: result.api_key, name: newKeyName.trim() });
-        setNewKeyName("");
-        toast.success("API key created successfully!");
-        loadKeys();
-      }
-    } catch {
-      toast.error("Failed to create API key");
-    } finally {
-      setIsCreating(false);
+    await apiKeyFlow.create(
+      token,
+      newKeyName.trim(),
+      keys.map((key) => key.id)
+    );
+    const outcome = apiKeyFlow.stateFor(token);
+    if (outcome.created) {
+      setNewKeyName("");
+      toast.success("API key created successfully!");
+    } else if (outcome.notice) {
+      toast.error(outcome.notice.text);
+      if (0 < outcome.retryAfterMillis) startCooldown(outcome.retryAfterMillis);
+    }
+    // the list shows what the call did, whatever it answered
+    if (outcome.keys) {
+      setKeys(outcome.keys);
+    } else {
+      loadKeys();
     }
   };
 
@@ -82,9 +94,12 @@ const ApiKeysSection: React.FC = () => {
     try {
       const result = await deleteApiKey(token, deleteTarget.id);
       if (result.error) {
-        toast.error(result.error.message);
+        toast.error(errorResultText(result.error));
       } else {
         toast.success("API key deleted");
+        if (creation.notice?.orphan?.id === deleteTarget.id) {
+          apiKeyFlow.dismissNotice();
+        }
         setDeleteTarget(null);
         loadKeys();
       }
@@ -178,7 +193,7 @@ const ApiKeysSection: React.FC = () => {
               onChange={(e) => setNewKeyName(e.target.value)}
               placeholder="e.g., Production Server, CI/CD Pipeline"
               className="w-full px-4 py-3 bg-ur-raised border border-ur-border rounded-lg focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all duration-200 text-ur-white placeholder-ur-gray-dark"
-              disabled={isCreating}
+              disabled={isCreating || coolingDown}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && newKeyName.trim()) handleCreate();
               }}
@@ -190,9 +205,9 @@ const ApiKeysSection: React.FC = () => {
 
           <button
             onClick={handleCreate}
-            disabled={isCreating || !newKeyName.trim()}
+            disabled={isCreating || coolingDown || !newKeyName.trim()}
             className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-lg font-medium transition-all duration-200 ${
- isCreating || !newKeyName.trim()
+ isCreating || coolingDown || !newKeyName.trim()
  ? "bg-ur-hover cursor-not-allowed border border-ur-border text-ur-gray"
                 : "bg-ur-yellow-light hover:bg-ur-yellow-light/90 text-ur-black border border-ur-yellow-light transform hover:scale-[1.02]"
             }`}
@@ -219,7 +234,7 @@ const ApiKeysSection: React.FC = () => {
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                   />
                 </svg>
-                Creating API Key...
+                {stillWorking ? errorTexts.api_still_working : "Creating API Key..."}
               </>
             ) : (
               <>
@@ -228,6 +243,24 @@ const ApiKeysSection: React.FC = () => {
               </>
             )}
           </button>
+
+          {creation.notice && (
+            <div className="bg-ur-coral/15 border border-ur-coral p-4 rounded-ur flex items-start gap-3">
+              <AlertCircle size={20} className="text-ur-coral mt-0.5 shrink-0" />
+              <div className="space-y-2">
+                <p className="text-ur-coral text-sm">{creation.notice.text}</p>
+                {creation.notice.orphan && (
+                  <button
+                    onClick={() => setDeleteTarget(creation.notice?.orphan ?? null)}
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-ur-coral border border-ur-coral/40 hover:bg-ur-coral/10 transition-colors duration-100"
+                  >
+                    <Trash2 size={14} />
+                    Delete it
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -333,7 +366,7 @@ const ApiKeysSection: React.FC = () => {
 
       <ApiKeyCreatedModal
         isOpen={!!createdKey}
-        onClose={() => setCreatedKey(null)}
+        onClose={() => apiKeyFlow.createdShown()}
         apiKey={createdKey?.apiKey ?? ""}
         keyName={createdKey?.name ?? ""}
       />

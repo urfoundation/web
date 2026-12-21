@@ -103,7 +103,6 @@ export default {
         subnetTitle: 'Shared provider and validation layer',
         subnetText: 'One infrastructure supports live demand and all three research programmes, through quality scoring and an incentive market.',
         minersLabel: 'residential miners',
-        countriesLabel: 'countries',
         expandAria: 'Open expanded network stack diagram',
         dialogTitle: 'Network stack',
         zoomAria: 'Diagram zoom controls',

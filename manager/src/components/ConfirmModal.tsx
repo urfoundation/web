@@ -11,6 +11,8 @@ interface ConfirmModalProps {
   disableOnLoading?: boolean;
   isLoading?: boolean;
   icon?: React.ReactNode;
+  // the confirm button's label
+  confirmText?: string;
 }
 
 const ConfirmModal: React.FC<ConfirmModalProps> = ({
@@ -22,6 +24,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
   disableOnLoading = false,
   isLoading = false,
   icon,
+  confirmText = "Confirm",
 }) => {
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -123,7 +126,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
                   Processing...
                 </span>
               ) : (
-                "Confirm"
+                confirmText
               )}
             </button>
           </div>

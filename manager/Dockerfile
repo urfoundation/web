@@ -5,6 +5,11 @@ ARG TARGETPLATFORM
 ARG warp_env
 ENV WARP_ENV=$warp_env
 
+# The AMD64 archive also serves noble-security. Use it first so the security
+# pocket can still install packages during a security mirror sync.
+RUN sed -i 's|^URIs: http://security\.ubuntu\.com/ubuntu/|URIs: http://archive.ubuntu.com/ubuntu/ http://security.ubuntu.com/ubuntu/|' \
+    /etc/apt/sources.list.d/ubuntu.sources
+
 # use the latest stable nginx
 # https://nginx.org/en/CHANGES
 RUN apt-get update && apt-get install -y \

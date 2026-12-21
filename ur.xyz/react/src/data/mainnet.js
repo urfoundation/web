@@ -143,8 +143,16 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that epoch 8's root pays epochs 7 and 8,
-// with the compensation, that their claims open about December 6, and that
+// posted, the later first. So it shows that validators that run the sn
+// validator should upgrade by December 22, before settlement amendment version
+// 4 is signed from epoch 12, of December 15, then that epoch 9's missed root left the
+// provider pool without weight in epoch 10, which is at zero price as a bridge
+// and made up, of December 14, with its update of December 15 on the make-up,
+// then that epoch 9's settlement root missed
+// its window, of December 11, then that a device bound in the epoch 8 window
+// kept its pool share until the validator release, of December 7, then that
+// epoch 8's root pays epochs 7 and 8, with the compensation, that their
+// claims open about December 6, and that
 // epoch 9's demand deposit is in, of December 5, with a table of each epoch's
 // demand deposit, funding and status, then
 // that epoch 7's root missed its window,
@@ -444,6 +452,58 @@ const NOTICES = [
             finalized: { kind: 'evm_tx', ref: '0x25bb1efd3a34620b4f28a422c5edcd9eecf1dcfab2fb3fa337b527f2f933f769' },
         },
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md' },
+    },
+    {
+        // the owner's text as written (2026-12-12, "Post it as written"): its first sentence is the title, the rest
+        // the paragraph. It has no full text in the sn repo, so it links its milestone
+        id: 'notice-epoch-9-root-missed',
+        date: 'December 11, 2026',
+        title: 'SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC.',
+        paragraphs: [
+            "Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything. The cause was an over-strict consistency check in our settlement builder, triggered by a routine fleet member rotation. The fix ships well before the epoch 10 window.",
+        ],
+        link: { label: 'See the milestone', href: '#epoch-9-root-missed' },
+    },
+    {
+        // what epoch 9's missed root did to epoch 10 (no usage statement, so no price, so no pool weight from epoch
+        // 10's first block, 9,700,828 at 18:35:48 UTC), the signed bridge (sn price.yml, entries 10 and 11), the
+        // make-up for epoch 10 as for epochs 7 and 8, and what changes; then its update of December 15, last: the
+        // make-up in the v2 vault and scheduled through the timelock, and the block where the pool's weight returned.
+        // It has no full text in the sn repo, so it links its milestone
+        id: 'notice-epoch-10-zero-price',
+        date: 'December 14, 2026',
+        title: "SN25 settlement update, Dec 14: epoch 9's missed root left the provider pool without weight in epoch 10. Epoch 10 is now at zero price as a bridge, and the loss will be made up.",
+        paragraphs: [
+            "Each epoch's demand deposit is priced from the previous epoch's usage statement, and epoch 9 has none, because its root missed its window (the notice of December 11). So epoch 10's deposit could not be priced, and under the published rule validators gave the provider pool no weight from the start of epoch 10, at block 9,700,828 on December 11 at 18:35 UTC. Our deposit step kept retrying without raising an alert, so we found this only on December 14. The fault is ours.",
+            "We have fixed the cause of the missed root, an over-strict check in our settlement builder that a revoked fleet binding tripped, and the fix is live. A missed root cannot be committed late, but epoch 9's funding is safe: it is in the settlement v2 vault, and epoch 10's root, due on December 18 between about 18:37 and 22:37 UTC, pays epochs 9 and 10 together.",
+            "The bridge: on December 14 the subnet owner signed a zero-price entry for epoch 10 with the MainnetSigner key, 0x16C372dbBb24cd8473345ab13971E40814C8658F, and it went live at ur.xyz/price.yml at 21:55 UTC. Validators read the sheet again within about 5 minutes, and the pool's weight returns once their new weights land on chain, about 1 to 2.5 hours after the entry went live, for the rest of epoch 10. Epoch 8 had the same bridge. Epoch 11's price, epoch 9's rates capped at 3,000 α, is published once epoch 10's root is committed on December 18, so epoch 11 starts at zero price until then.",
+            "As for epochs 7 and 8, the network operator compensates providers for epoch 10 from its own funds, in alpha: an amount equal to the missed demand deposit, 3,000 α (the cap), and an amount equal to the provider pool's estimated emission share while it had no weight, from the start of epoch 10 until its weight returned. Epoch 8's lost share, 717.29 α, which the notice of December 1 promised, is also still owed. We plan to include both in epoch 10's settlement on December 18, and will post the exact amounts here.",
+            "Epoch 11 starts about December 18 at 18:37 UTC. Once its price is published, the network operator's demand deposit for it is made from alpha it already holds. Miners don't need to do anything.",
+            'Before epoch 11 starts, we are adding alerts for every epoch step that is late, fails or is missed, and for an epoch with nothing recorded 30 minutes after it starts. The deposit step will also record and alert when it cannot run, instead of retrying silently.',
+            "Update, December 15: the make-up, 4,442.89 α, is scheduled to be added to epoch 10's funding. It is the missed demand deposit, 3,000 α; the provider pool's estimated emission share from the start of epoch 10, block 9,700,828, to block 9,725,019, 725.60 α; and epoch 8's lost share, 717.29 α. The network operator has moved it into the settlement v2 vault from its own funds, with 0.1 α to cover rounding, and the governance Safe has scheduled the change through the 72-hour public timelock. It can be executed from December 17 at 23:40 UTC, and will be executed before epoch 10 closes, about December 18 at 18:37 UTC. Epoch 10's root then pays it, shared by each provider's measured usage in epoch 10. Block 9,725,019 was a rounded-up estimate of when the pool's weight would return, so that the change could be scheduled before it did and providers would not be underpaid. The weight returned at block 9,724,053, on December 15 at 00:02 UTC, so the make-up pays epoch 10's providers 28.97 α more than the pool's estimated share up to that block. Each figure is rounded to the hundredth of an alpha.",
+            "Update, December 19: the make-up, 4,442.89 α, was added to epoch 10's funding on December 18 at 10:50 UTC, at block 9,748,882, before epoch 10 closed. Epoch 10's root was committed within its window on December 18 at 19:08 UTC, at block 9,751,372. It pays epochs 9 and 10 together, 27,409.90 α in all, with the make-up, shared by each provider's measured usage, and claims open when it finalizes after its 14,400-block challenge period. Epoch 11's price, epoch 9's rates capped at 3,000 α, went live at ur.xyz/price.yml on December 19 at 07:58 UTC, rather than on December 18 as planned, and the network operator's demand deposit for epoch 11, 3,000 α, landed at block 9,755,232, paid from alpha it already held.",
+        ],
+        link: { label: 'See the milestone', href: '#epoch-10-zero-price' },
+    },
+    {
+        // to operators of SN25 validators that run the sn validator (owner 2026-12-15, "Post on ur.xyz /mainnet now"):
+        // settlement amendment version 4, the egress hash scheme (sn mainnet/SETTLEMENT-AMENDMENTS.md), planned from
+        // epoch 12 (owner 2026-12-14, "Epoch 12, Fri 12-25"), and the build that reads it, sn main at or after
+        // 1ab10c7b, tagged validator-v2026.12.15. It names no GitHub release: none is published for that tag. It has
+        // no full text in the sn repo, so it links its milestone
+        id: 'notice-validator-upgrade-v4',
+        date: 'December 15, 2026',
+        title: 'SN25 validator update, Dec 15: if you run the sn validator, please upgrade by Tuesday, December 22. We plan to sign settlement amendment version 4 from epoch 12.',
+        paragraphs: [
+            'This is for operators of SN25 validators that run the sn validator, from github.com/urfoundation/sn. The validator reads the signed settlement amendments at ur.xyz/amendments.yml.',
+            "What changes: we plan to sign settlement amendment version 4, the egress hash scheme, from SN25 settlement epoch 12, which starts at block 9,801,628, about Friday, December 25 at 18:38 UTC. From that epoch, the network operator keys each settlement epoch's egress prefix hashes with 32 random bytes of that epoch's own, and deletes the key a day after the epoch. After that, no one, the network operator included, can test an address against that epoch's hashes. The policy's egress_hash_key_id stays mainnet-v1 and from then on names the scheme, and the network operator's GET /verify/stats adds egress_hash_scheme_id: mainnet-epoch-v1 from that epoch.",
+            'What it changes for your validator: no score and no setting. Validators already compare egress hashes only within one native tempo and one settlement generation, and nothing reads the scheme id.',
+            "What to do: if you run the sn validator, or plan to, run a build from sn's main branch at or after commit 1ab10c7b, tagged validator-v2026.12.15, by Tuesday, December 22. Our own validator has run it since December 15. The release of November 28 does not read version 4. A build without version 4 refuses the whole amendments file once the file lists a version 4 line: it keeps the copy it already holds and logs a refusal at each refresh, every 10 minutes; it can't take any later amendment; and a validator with no stored copy, after a new install or a cleared state directory, can't audit settlement v2 until it upgrades.",
+            'To check your build, run grep -n "V4 Version = 4" amendment/amendment.go in your sn checkout. It prints a line when the build reads version 4.',
+            'The same build also reads settlement amendment version 5, the cap safe harbor, and has validator sign-in for attempt reads, client-key registration v2 and the census coldkey rule.',
+            'We sign the version 4 line only once every validator that reads the amendments file can read it. Otherwise it starts from a later epoch.',
+        ],
+        link: { label: 'See the milestone', href: '#egress-hash-scheme-epoch-12' },
     },
 ];
 

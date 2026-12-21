@@ -13,6 +13,7 @@ import { createRequire } from "node:module";
 import test from "node:test";
 
 import * as sessionBinding from "../src/services/sessionBinding.ts";
+import { createAppModules } from "./helpers/app-modules.mjs";
 import { createHooksRuntime } from "./helpers/hooks-runtime.mjs";
 
 const require = createRequire(import.meta.url);
@@ -181,6 +182,9 @@ test("writeSession puts the record first, so a reader that finds the new session
 	assert.deepEqual(storage.log, [
 		`remove ${SESSION_KEY}`,
 		`remove ${SESSION_SERVER_KEY}`,
+		// a sign-up waiting to resume and an unconfirmed phrase's mark end with the session
+		"remove urnPendingSignUp",
+		"remove urPhraseUnconfirmed",
 	]);
 	assert.equal(storage.data.size, 0);
 });
@@ -321,6 +325,10 @@ function mountProvider({
 		"react-hot-toast": { __esModule: true, default: toast },
 		"../services/sessionBinding": sessionBinding,
 		"../services/types": {},
+		// the manager's words for a failure (WEB-12), loaded when the context asks
+		get "../services/errorText"() {
+			return createAppModules().load("services/errorText");
+		},
 	};
 
 	const saved = {};
@@ -756,6 +764,26 @@ run(
 );
 
 run(
+	"a sign-in that may have gone through is told it couldn't be confirmed, never with a failure's text (WEB-12)",
+	async () => {
+		for (const [kind, message] of [
+			["outcome_unknown", "We couldn't confirm whether that went through. Check before trying again."],
+			["in_progress", "That is still being processed. Wait a moment, then check before trying again."],
+		]) {
+			await withProvider({}, async (provider) => {
+				const pending = provider.value().loginWithPassword("u", "p");
+				await provider.flush();
+				provider.asked.password[0].resolve({ error: { message, kind } });
+				assert.equal(await pending, null);
+				assert.deepEqual(errorToasts(provider), [
+					"We couldn't confirm the sign-in. Try again.",
+				]);
+			});
+		}
+	},
+);
+
+run(
 	"another tab pointed the browser at a different server: this tab's session goes with the storage event, and the stored copy goes if it is still this one",
 	async () => {
 		await withProvider({ stored: { byToken: "T" } }, async (provider) => {
@@ -937,6 +965,8 @@ run(
 				assert.deepEqual(provider.events, [
 					"remove byToken",
 					"remove byTokenServer",
+					"remove urnPendingSignUp",
+					"remove urPhraseUnconfirmed",
 				]);
 				assert.deepEqual(provider.toasts, [
 					{ kind: "success", message: "Logged out" },

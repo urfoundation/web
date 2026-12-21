@@ -314,14 +314,14 @@ La API y el worker completos también admiten funciones de producto como OAuth, 
 
 ### Configura el endpoint de verificación
 
-La ruta `/verify` no necesita un servicio aparte: forma parte de la API, y sus estadísticas, pruebas y claves son rutas públicas del mismo host:
+La ruta `/verify` no necesita un servicio aparte: forma parte de la API, en el mismo host. Sus claves son públicas. Sus estadísticas y pruebas indican los ID de cliente de los proveedores, cuándo se confirmó cada salto y hashes con clave de sus prefijos de salida, así que la API solo las sirve a tu propio monitor, que envía el secreto de operador (`ingest_secret` en `provider_egress.yml`, paso 7) en `X-UR-Operator-Secret`, y a un validador admitido, que envía su token bearer junto con el token de clase de tasa de validador que la API emite para su cliente (`X-UR-Validator-Class`, de `POST /sn/validator-class`); a todos los demás se les responde `401`. Solo al monitor se le sirven las transiciones originales (`originals=true`); a un validador que las pide se le responde `403`. Los recorridos y las transiciones originales se conservan durante 30 días. Con las copias propias de los validadores, hoy es distinto: cada validador sube con `POST /sn/attempt-artifact` los recorridos que hace, y la API sirve esas subidas a cualquiera en `GET /sn/attempt-artifact` por el hash de contenido que indican las evidencias on-chain de los validadores; todavía nada las elimina.
 
 | Ruta | Propósito |
 | --- | --- |
 | `POST /verify` | el protocolo de recorridos (SEED, EXTEND, FINAL), autenticado con las propias firmas Ed25519 del protocolo, no con un JWT |
 | `GET /verify/keys` | las claves de firma del servidor, actuales e históricas |
-| `GET /verify/stats` | agregados observados por el operador para auditoría y reconstrucción (los validadores no puntúan a partir de ellos) |
-| `GET /verify/proofs` | cada recorrido firmado y no envenenado, completado o caducado |
+| `GET /verify/stats` | agregados observados por el operador para auditoría y reconstrucción (los validadores no puntúan a partir de ellos); solo para tu monitor y los validadores admitidos |
+| `GET /verify/proofs` | cada recorrido firmado y no envenenado, completado o caducado, de los últimos 30 días; solo para tu monitor y los validadores admitidos |
 | `GET /key/<client_id>` | la clave pública Ed25519 de un cliente, sin autenticación |
 | `POST /sn/wallet`, `GET /sn/wallet` | la coldkey de reclamación de un minero |
 | `GET /sn/pool/claim` | la prueba Merkle de un minero para una época |

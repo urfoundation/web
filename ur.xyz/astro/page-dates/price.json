@@ -2,28 +2,28 @@
   "about": "The day each page of the ur.xyz page group price (react/src/i18n/pages/price/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/ar/price": {
-      "fingerprint": "8af45114157f850e",
-      "lastmod": "2026-12-02"
+      "fingerprint": "5c5a22d6f52a1af4",
+      "lastmod": "2026-12-19"
     },
     "/de/price": {
-      "fingerprint": "8b779facb3a8a887",
-      "lastmod": "2026-12-02"
+      "fingerprint": "067a02493f627e3a",
+      "lastmod": "2026-12-19"
     },
     "/es/price": {
-      "fingerprint": "132b9a9cedb9bfb5",
-      "lastmod": "2026-12-02"
+      "fingerprint": "5378b0b4f7edc71c",
+      "lastmod": "2026-12-19"
     },
     "/price": {
-      "fingerprint": "ea03305772fa47a0",
-      "lastmod": "2026-12-02"
+      "fingerprint": "6f9ba6e94426d36b",
+      "lastmod": "2026-12-19"
     },
     "/ru/price": {
-      "fingerprint": "d4b1ddea25c54eda",
-      "lastmod": "2026-12-02"
+      "fingerprint": "a4571e1a5719c390",
+      "lastmod": "2026-12-19"
     },
     "/zh/price": {
-      "fingerprint": "99ae1c9c945b5268",
-      "lastmod": "2026-12-02"
+      "fingerprint": "08a9adfb15cca8b8",
+      "lastmod": "2026-12-19"
     }
   }
 }

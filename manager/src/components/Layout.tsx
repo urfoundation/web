@@ -16,6 +16,8 @@ import BalanceCodesSection from "./BalanceCodesSection";
 import ApiKeysSection from "./ApiKeysSection";
 import LoginExtension from "../pages/LoginExtension";
 import ConfirmModal from "./ConfirmModal";
+import { errorTexts } from "../services/errorText";
+import { usePhraseUnconfirmed } from "../hooks/usePhraseUnconfirmed";
 
 const EXTENSION_RETURN_KEY = 'extension_return_to';
 
@@ -29,7 +31,9 @@ const Layout: React.FC = () => {
 		| "account"
 		| "balance-codes";
 
-	const { isAuthenticated, logout, isLoggingOut, isTransitioning } = useAuth();
+	const { isAuthenticated, logout, isLoggingOut, isTransitioning, token } = useAuth();
+	// an instant account whose phrase was never confirmed (owner decision 10)
+	const [phraseUnconfirmed] = usePhraseUnconfirmed(token);
 	const navigate = useNavigate();
 	const location = useLocation();
 	const [showMobileMenu, setShowMobileMenu] = useState(false);
@@ -59,7 +63,14 @@ const Layout: React.FC = () => {
 	}, [isAuthenticated]); // eslint-disable-line react-hooks/exhaustive-deps
 
 	// a sign-in link (?auth_code=…) for another network waits for an answer
-	const { pendingSwitch, confirmSwitch, cancelSwitch } = useAutoLogin();
+	const {
+		pendingSwitch,
+		confirmSwitch,
+		cancelSwitch,
+		pendingSignIn,
+		confirmSignIn,
+		cancelSignIn,
+	} = useAutoLogin();
 
 	// Get current tab from URL
 	const getCurrentTab = (): TabType => {
@@ -257,6 +268,19 @@ const Layout: React.FC = () => {
 							)}
 						</div>
 
+						{phraseUnconfirmed && location.pathname !== "/account" && (
+							<div className="mt-6 bg-ur-coral/10 border border-ur-coral/40 rounded-ur p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+								<p className="text-sm text-ur-coral">
+									{errorTexts.recovery_phrase_unconfirmed}
+								</p>
+								<button
+									onClick={() => navigate("/account")}
+									className="shrink-0 px-4 py-2 rounded-lg text-sm text-ur-white bg-ur-blue hover:bg-ur-blue-hover transition-colors duration-100"
+								>
+									{errorTexts.recovery_phrase_show}
+								</button>
+							</div>
+						)}
 						<div
 							className={`mt-8 tab-content-wrapper ${
 								isLoggingOut
@@ -323,6 +347,18 @@ const Layout: React.FC = () => {
 					</p>
 				</div>
 			</footer>
+			<ConfirmModal
+				isOpen={pendingSignIn !== null}
+				onClose={cancelSignIn}
+				onConfirm={confirmSignIn}
+				title={`Sign in to ${pendingSignIn?.linkNetwork ?? ""}?`}
+				confirmText="Sign in"
+			>
+				<p className="text-ur-gray wrap-break-word">
+					Sign in only if you opened this link yourself: a link from
+					someone else signs you in to their network.
+				</p>
+			</ConfirmModal>
 			<ConfirmModal
 				isOpen={pendingSwitch !== null}
 				onClose={cancelSwitch}

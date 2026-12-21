@@ -267,7 +267,6 @@ export default function NetworkStackExhibit({ lang = 'en' }) {
                             <small>{t.subnetText}</small>
                         </div>
                         <div className="letter-stack__stat"><strong>100k+</strong><span>{t.minersLabel}</span></div>
-                        <div className="letter-stack__stat"><strong>100+</strong><span>{t.countriesLabel}</span></div>
                     </section>
                 </div>
                 </div>

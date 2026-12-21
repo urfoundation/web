@@ -1,32 +1,30 @@
 // createAuthCode and fetchNetworkUser say which HTTP status failed (so a 401 can
 // mean "signed out") and take an optional abort signal (so a hung api can be
-// given up), and nothing else about them or about any other call changes. The
-// answer to createAuthCode is the credential itself, so it is read by a parser
-// of its own whose failures say nothing about the body. src/services/api.ts is
-// Vite code (import.meta.env), so it is compiled here and run against a fake
-// fetch and a fake localStorage.
+// given up). Every call's failure is its kind and the manager's own words for
+// it (WEB-4, owner decision 5), never a status line, a body or the browser's
+// error text; the answer to createAuthCode is the credential itself, so it is
+// read by a parser of its own whose failures say nothing about the body, in
+// the result or in the console. src/services/api.ts is Vite code
+// (import.meta.env), so it is compiled here and run against a fake fetch and a
+// fake localStorage.
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import { createRequire } from "node:module";
 import test from "node:test";
 import { inspect } from "node:util";
 
-const require = createRequire(import.meta.url);
+import { createAppModules } from "./helpers/app-modules.mjs";
+
+/** The manager's words for a failure (src/services/errorText.ts). */
+const FAILED = "Something went wrong. Please try again.";
+const BUSY = "The service is busy. Try again in a moment.";
+/** a call's failure, as its result's error */
+const failure = (status) => ({
+	message: status === 503 ? BUSY : FAILED,
+	kind: status === 503 ? "retry_shortly" : "failed",
+	retryAfterMillis: 0,
+	...(status === undefined ? {} : { status }),
+});
 
 function loadApi({ responses, stored = {} }) {
-	const ts = require("typescript");
-	const raw = fs.readFileSync(
-		new URL("../src/services/api.ts", import.meta.url),
-		"utf8",
-	);
-	assert.ok(raw.includes("import.meta.env.VITE_API_BASE"));
-	const source = raw.replace("import.meta.env.VITE_API_BASE", "undefined");
-	const { outputText } = ts.transpileModule(source, {
-		compilerOptions: {
-			module: ts.ModuleKind.CommonJS,
-			target: ts.ScriptTarget.ES2022,
-		},
-	});
 	const requests = [];
 	const logged = [];
 	const abortError = () =>
@@ -86,53 +84,33 @@ function loadApi({ responses, stored = {} }) {
 		error: (...a) => logged.push(a),
 		info: (...a) => logged.push(a),
 	};
-	const module = { exports: {} };
-	new Function(
-		"require",
-		"module",
-		"exports",
-		"fetch",
-		"localStorage",
-		"console",
-		outputText,
-	)(
-		(name) => {
-			throw new Error(`unexpected import ${name}`);
-		},
-		module,
-		module.exports,
-		fakeFetch,
-		fakeStorage,
-		fakeConsole,
-	);
-	return { api: module.exports, requests, logged };
+	const api = createAppModules({
+		globals: { fetch: fakeFetch, localStorage: fakeStorage, console: fakeConsole },
+	}).load("services/api");
+	return { api, requests, logged };
 }
 
-test("createAuthCode names the failed status and keeps its message", async () => {
+test("createAuthCode names the failed status, worded by the manager", async () => {
 	for (const status of [400, 401, 403, 429, 500, 503]) {
 		const { api } = loadApi({
 			responses: [{ status, body: "nope", type: "text/plain" }],
 		});
 		assert.deepEqual(
 			await api.createAuthCode("token", 2, 1),
-			{
-				error: { message: `HTTP error! status: ${status}`, status },
-			},
+			{ error: failure(status) },
 			String(status),
 		);
 	}
 });
 
-test("fetchNetworkUser names the failed status and keeps its message", async () => {
+test("fetchNetworkUser names the failed status, worded by the manager", async () => {
 	for (const status of [401, 403, 404, 500]) {
 		const { api } = loadApi({
 			responses: [{ status, body: "nope", type: "text/plain" }],
 		});
 		assert.deepEqual(
 			await api.fetchNetworkUser("token"),
-			{
-				error: { message: `HTTP error! status: ${status}`, status },
-			},
+			{ error: failure(status) },
 			String(status),
 		);
 	}
@@ -176,11 +154,11 @@ test("a success is the parsed body, and a failure with no HTTP status has none",
 
 	const down = loadApi({ responses: [new Error("Failed to fetch")] });
 	assert.deepEqual(await down.api.createAuthCode("token", 2, 1), {
-		error: { message: "Failed to fetch" },
+		error: failure(),
 	});
 	const down2 = loadApi({ responses: [new Error("Failed to fetch")] });
 	assert.deepEqual(await down2.api.fetchNetworkUser("token"), {
-		error: { message: "Failed to fetch" },
+		error: failure(),
 	});
 
 	const user = loadApi({
@@ -235,27 +213,27 @@ test("the request is the one it always was: bearer token, JSON body, the stored 
 	assert.equal(custom.api.DEFAULT_API_BASE, "https://api.bringyour.com");
 });
 
-test("every other call keeps its error object exactly as it was", async () => {
+test("every other call's failure is worded by the manager too: never the status line or the body", async () => {
 	const { api } = loadApi({
 		responses: [{ status: 401, body: "no", type: "text/plain" }],
 	});
 	assert.deepEqual(
 		await api.login("code"),
-		{ error: { message: "HTTP error! status: 401" } },
+		{ error: failure(401) },
 		"code-login",
 	);
 	const other = loadApi({
 		responses: [{ status: 401, body: "no", type: "text/plain" }],
 	});
 	const clients = await other.api.fetchClients("tok");
-	assert.equal("status" in (clients.error ?? {}), false, "fetchClients");
+	assert.deepEqual(clients, { clients: [], error: failure(401) }, "fetchClients");
 	const payments = loadApi({
-		responses: [{ status: 401, body: "no", type: "text/plain" }],
+		responses: [{ status: 503, body: "no", type: "text/plain" }],
 	});
 	const result = await payments.api.fetchAccountPayments("tok");
-	assert.equal(
-		"status" in (result.error ?? {}),
-		false,
+	assert.deepEqual(
+		result,
+		{ account_payments: [], error: failure(503) },
 		"fetchAccountPayments",
 	);
 });
@@ -388,9 +366,11 @@ for (const [name, answer, message] of [
 		const result = await api.createAuthCode("tok", 2, 1);
 		assert.deepEqual(
 			result,
-			{ error: { message } },
-			"one fixed message, no status and no code",
+			{ error: failure() },
+			"the manager's words, no status and no code",
 		);
+		// the console says which: one of the two fixed messages
+		assert.ok(shown(logged).includes(message), "the console names the reason");
 		assert.equal(leaks(JSON.stringify(result)), false, "the result");
 		assert.equal(leaks(shown(logged)), false, "the console");
 	});
@@ -471,9 +451,7 @@ test("an aborted request is an error answer like any other failure, and carries 
 		const pending = call(api, abort.signal);
 		abort.abort();
 		const result = await pending;
-		assert.deepEqual(result, {
-			error: { message: "The operation was aborted." },
-		});
+		assert.deepEqual(result, { error: failure() });
 		assert.equal(leaks(shown(logged)), false);
 	}
 	// already aborted before the call
@@ -481,7 +459,7 @@ test("an aborted request is an error answer like any other failure, and carries 
 	abort.abort();
 	const { api } = loadApi({ responses: [{ status: 200, hang: true }] });
 	assert.deepEqual(await api.fetchNetworkUser("tok", abort.signal), {
-		error: { message: "The operation was aborted." },
+		error: failure(),
 	});
 });
 
@@ -501,7 +479,8 @@ test("an abort while the mint's answer is being read is one of the two fixed mes
 	await new Promise((resolve) => setTimeout(resolve, 0));
 	abort.abort();
 	const result = await pending;
-	assert.deepEqual(result, { error: { message: UNREADABLE } });
+	assert.deepEqual(result, { error: failure() });
+	assert.ok(shown(logged).includes(UNREADABLE));
 	assert.equal(leaks(JSON.stringify(result)), false);
 	assert.equal(leaks(shown(logged)), false);
 });

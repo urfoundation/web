@@ -314,14 +314,14 @@ The full API and worker also support product features such as OAuth, email, subs
 
 ### Configure the verification endpoint
 
-The `/verify` route needs no separate service: it is part of the API, and its statistics, proofs and keys are public routes on the same host:
+The `/verify` route needs no separate service: it is part of the API, on the same host. Its keys are public. Its statistics and proofs name providers' client ids, when each hop was confirmed and keyed hashes of their egress prefixes, so the API answers them only to your own monitor, which sends the operator secret (`ingest_secret` in `provider_egress.yml`, Step 7) in `X-UR-Operator-Secret`, and to an admitted validator, which sends its bearer with the validator rate class token the API mints for its client (`X-UR-Validator-Class`, from `POST /sn/validator-class`); everyone else is answered `401`. Only the monitor is served the original transitions (`originals=true`); a validator that asks is answered `403`. Trails and original transitions are kept 30 days. The validators' own copies are different today: each validator uploads the trails it walks with `POST /sn/attempt-artifact`, and the API serves those uploads to anyone at `GET /sn/attempt-artifact` by content hash, which the validators' evidence on chain names; nothing deletes them yet.
 
 | Route | Purpose |
 | --- | --- |
 | `POST /verify` | the trail protocol (SEED, EXTEND, FINAL), authenticated by the protocol's own Ed25519 signatures, not a JWT |
 | `GET /verify/keys` | the server signing keys, current and historical |
-| `GET /verify/stats` | operator-observed rollups for audit and reconstruction (validators do not score from these) |
-| `GET /verify/proofs` | every signed, non-poison completed or expired trail |
+| `GET /verify/stats` | operator-observed rollups for audit and reconstruction (validators do not score from these); your monitor and admitted validators only |
+| `GET /verify/proofs` | every signed, non-poison completed or expired trail of the last 30 days; your monitor and admitted validators only |
 | `GET /key/<client_id>` | a client's public Ed25519 key, unauthenticated |
 | `POST /sn/wallet`, `GET /sn/wallet` | a miner's claim coldkey |
 | `GET /sn/pool/claim` | a miner's Merkle proof for an epoch |

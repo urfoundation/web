@@ -51,6 +51,37 @@ makes that change, from any tab, so the dashboard's auth context
   if it is still the one the tab held: another tab may have signed in to
   something newer.
 
+## Calls that may have gone through
+
+Every POST to a route the server keys (sign-up, the three sign-ins,
+verify-send, password-reset, code-create, api-key, generate- and
+regenerate-seedphrase, auth-client, redeem-balance-code, remove-clients) is one
+operation per press, sent again with its idempotency key while its outcome is
+unknown, for up to a minute (`src/services/api.ts`). A failure is classified by
+`apiErrorKindFor` (`src/services/apiErrorKind.ts`, the manager's copy of the
+sdk's, to be replaced by `@urnetwork/sdk/client` once it ships) and worded by
+its kind in one place (`src/services/errorText.ts`): no transport error, body
+or server error text reaches the page. A call whose outcome is unknown is
+re-checked where the state can tell (a redeem, a recovery phrase, an auth
+client, an API key, a bulk removal), and otherwise "couldn't confirm". A
+sign-up resumes with its key (`src/services/signUpResume.ts`); an instant
+sign-up's pending record lives in localStorage (`urnPendingSignUp`, no secret),
+and its session is kept the moment the account is made.
+
+**Rollout gate: keys are off.** `idempotentOperationSettings.sendKeys` is
+`false`, so today every keyed POST is sent once without a key, as before. It
+turns on only when both are live (owner decision 16):
+
+- `idempotency.yml` (the server's pepper) in every vault: without it every
+  keyed sign-up, regenerate-seedphrase and redeem is answered 503;
+- warp's CORS on every edge: `X-UR-Idempotency-Key` in
+  `Access-Control-Allow-Headers`, and `Retry-After` exposed. Check it with a
+  real preflight from https://manager.bringyour.com: before it is live, a
+  browser refuses every keyed request, which would spin for a minute and end as
+  an unknown outcome with nothing sent.
+
+`tests/idempotency-keys.test.mjs` runs all twelve routes both ways.
+
 ## Branding
 
 The UI follows the URnetwork design system defined in

@@ -56,6 +56,43 @@ test('a mistyped address is rejected by its checksum', () => {
     assert.throws(() => ss58Decode('not-an-address'));
 });
 
+// the bytes 01 to 20 as a public key, and its addresses from go-subkey v2.0.0
+const KEY = Uint8Array.from({ length: 32 }, (_, i) => i + 1);
+
+test('an address has one spelling per network: reserved and two-byte forms of a small prefix are refused', () => {
+    assert.deepEqual(ss58Decode('5C62W7ELLAAfjCQeBU3me9ykaYomD8XTg2B9Hk6ki6Cm3v58'), KEY);
+    // the same key with a correct checksum under a first byte of 80, bf, c0 and ff
+    for (const reserved of [
+        'DmnkjRo1PBPBAFCY5Fhp7erJAH73vtgDtupSCXQeXdLhFdbr',
+        'L4PK1vuQbWUxzwgm8o8JuRc4sr7aPSM1nAihxavchVoQytec',
+        '2TZUz4vpbozag46yFqYbyFEtunsPiqchwRX95GzDUR1uHpVGrg',
+        '2wJjWZmJrGQtEP3fqVBJ6KGS7AM63GnV9wkunqTjkLadE1SGng',
+    ]) assert.throws(() => ss58Decode(reserved), /reserved prefix/, reserved);
+    // and under the prefixes 0, 42 and 63 written in two bytes
+    for (const longForm of [
+        'VBo5geuM4zitY6TZZe6RvUY64N5j888VNH5SoRY17MoPJDtoT',
+        'Zp1AmTeip4mpFvEzWFD7mUnxHcN7Xem2TKNZjAniRxFhziMRA',
+        'c87DJs2QgboH7q8hyYmTgyvPQEWJjR5HzqX8C3R56FUsLxUg1',
+    ]) assert.throws(() => ss58Decode(longForm), /two-byte form/, longForm);
+});
+
+test('a prefix of 64 or more is written in two bytes, and one past the format is refused', () => {
+    for (const [prefix, address] of [
+        [42, '5C62W7ELLAAfjCQeBU3me9ykaYomD8XTg2B9Hk6ki6Cm3v58'],
+        [63, '7HcsvwboQGXw1RuPCeXGa5Zg9jowMykPdmouD6c5S3gzxYK6'],
+        [64, 'cEVbXQX4VCRFdptbfWqmD9bQbbZTYvobJuiabRAEMtCvYy7Lk'],
+        [255, 'yGCkq7sYwCtNR2RpHB1TZ16M1vwW1q6bpjSXa2HkqphV7CyHA'],
+        [256, 'VBtsLuttUP1mGFWy2YdJwrSMV1ZsRBK7tU1zw3DeQpeynWM6R'],
+        [16383, 'yNVMPQNfLRDUCs8JWEYt3ns6neWWYHeGcchRqnMGozZwpw6fX'],
+    ]) {
+        assert.equal(ss58Encode(KEY, prefix), address, `prefix ${prefix}`);
+        assert.deepEqual(ss58Decode(address), KEY, `prefix ${prefix}`);
+    }
+    for (const prefix of [-1, 1.5, 16384, 65536 + 42, NaN, '42']) {
+        assert.throws(() => ss58Encode(KEY, prefix), /not a network prefix/, `prefix ${prefix}`);
+    }
+});
+
 test('a stake computed from storage is the figure the runtime API reports', () => {
     // SN25 owner coldkey under its hotkey at finalized block 9,221,748 (2026-10-06): the raw
     // AlphaV2 shares, TotalHotkeySharesV2 and TotalHotkeyAlpha values, and the stake

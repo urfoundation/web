@@ -13,13 +13,19 @@ export interface PendingAccountSwitch {
 	linkNetwork: string;
 }
 
+export interface PendingLinkSignIn {
+	linkNetwork: string;
+}
+
 const AUTH_CODE_LINK_INVALID =
 	"This sign-in link could not be used. It may have expired or already been used.";
 
 // ?auth_code=<code> (ur.io's Operator Client UI; see services/authCodeUrl).
-// The code leaves the url first, whether or not it is needed. Then it signs in
-// a signed-out manager, changes nothing for the network already signed in, and
-// waits for an answer (pendingSwitch) when another network is signed in.
+// The code leaves the url first, whether or not it is needed. Then it changes
+// nothing for the network already signed in, and otherwise waits for an
+// answer: "Sign in to <network>?" while signed out (pendingSignIn), the switch
+// prompt while another network is signed in (pendingSwitch). Any page or app
+// can open a link with a code, so it never signs in unasked.
 export function useAutoLogin() {
 	const navigate = useNavigate();
 	const location = useLocation();
@@ -34,6 +40,8 @@ export function useAutoLogin() {
 	const linkedJwtRef = useRef<string | null>(null);
 	const [pendingSwitch, setPendingSwitch] =
 		useState<PendingAccountSwitch | null>(null);
+	const [pendingSignIn, setPendingSignIn] =
+		useState<PendingLinkSignIn | null>(null);
 
 	useEffect(() => {
 		const { authCode, search } = takeAuthCode(location.search);
@@ -60,11 +68,10 @@ export function useAutoLogin() {
 			const linked = parseJwtClaims(jwt);
 
 			switch (authCodeAccountDecision(current, linked)) {
-				case "sign-in":
-					if (jwt) {
-						console.info("Auto login successful");
-						commitToken(jwt, "Login successful");
-					}
+				case "confirm-sign-in":
+					linkedJwtRef.current = jwt;
+					setPendingSignIn({ linkNetwork: linked?.network_name ?? "" });
+					setIsAutoLoginAttempted(false);
 					return;
 				case "same-account":
 					setIsAutoLoginAttempted(false);
@@ -109,5 +116,27 @@ export function useAutoLogin() {
 		setPendingSwitch(null);
 	};
 
-	return { inProgress: isLoading, pendingSwitch, confirmSwitch, cancelSwitch };
+	const confirmSignIn = () => {
+		const jwt = linkedJwtRef.current;
+		linkedJwtRef.current = null;
+		setPendingSignIn(null);
+		if (jwt) {
+			commitToken(jwt, "Login successful");
+		}
+	};
+
+	const cancelSignIn = () => {
+		linkedJwtRef.current = null;
+		setPendingSignIn(null);
+	};
+
+	return {
+		inProgress: isLoading,
+		pendingSwitch,
+		confirmSwitch,
+		cancelSwitch,
+		pendingSignIn,
+		confirmSignIn,
+		cancelSignIn,
+	};
 }

@@ -1,9 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, CheckCircle, TicketCheck } from "lucide-react";
-import { redeemTransferBalanceCode } from "../services/api";
+import {
+  fetchNetworkTransferBalanceCodes,
+  redeemTransferBalanceCode,
+} from "../services/api";
 import toast from "react-hot-toast";
 import { useAuth } from "../hooks/useAuth";
+import { errorTexts } from "../services/errorText";
+import { redeemAndRecheck } from "../services/redeemFlow";
+import { useCooldown, useStillWorking } from "../hooks/useKeyedProgress";
 
 interface RedeemTransferBalanceCodeModalProps {
   isOpen: boolean;
@@ -13,6 +19,11 @@ interface RedeemTransferBalanceCodeModalProps {
 
 type ModalState = "initial" | "loading" | "success";
 
+/**
+ * Redeem a balance code. A redeem whose outcome is unknown is re-checked
+ * against the network's redeemed codes (services/redeemFlow.ts, WEB-5), so one
+ * that went through is reported as done, never as a failure.
+ */
 const RedeemTransferBalanceCodeModal: React.FC<RedeemTransferBalanceCodeModalProps> = ({
   isOpen,
   onClose,
@@ -24,6 +35,11 @@ const RedeemTransferBalanceCodeModal: React.FC<RedeemTransferBalanceCodeModalPro
   const balanceCodeInputRef = useRef<HTMLInputElement>(null);
   const [balanceCodeFocused, setBalanceCodeFocused] = useState<boolean>(false);
   const [isBalanceCodeValid, setIsBalanceCodeValid] = useState<boolean>(false);
+  // the code of the last redeem whose outcome stayed unknown: its retry's
+  // "already redeemed" is the redeem that went through
+  const lastUnknownCode = useRef("");
+  const stillWorking = useStillWorking(state === "loading");
+  const [coolingDown, startCooldown] = useCooldown();
 
 
   useEffect(() => {
@@ -90,23 +106,30 @@ const RedeemTransferBalanceCodeModal: React.FC<RedeemTransferBalanceCodeModalPro
       return;
     }
 
+    if (state === "loading") return;
     setState("loading");
 
     try {
-      const response = await redeemTransferBalanceCode(balanceCode, token);
+      const outcome = await redeemAndRecheck(
+        { redeemTransferBalanceCode, fetchNetworkTransferBalanceCodes },
+        token,
+        balanceCode,
+        lastUnknownCode.current
+      );
 
-      if (response.error) {
-        toast.error(response.error.message);
-        setState("initial");
-      } else {
+      if (outcome.outcome === "done") {
+        lastUnknownCode.current = "";
         setState("success");
         toast.success("Transfer balance redeemed!");
         onSuccess();
+        return;
       }
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Failed to redeem balance code"
-      );
+      lastUnknownCode.current = outcome.outcome === "unknown" ? balanceCode : "";
+      toast.error(outcome.text);
+      if (0 < outcome.retryAfterMillis) startCooldown(outcome.retryAfterMillis);
+      setState("initial");
+    } catch {
+      toast.error(errorTexts.api_error_failed);
       setState("initial");
     }
   };
@@ -198,9 +221,9 @@ const RedeemTransferBalanceCodeModal: React.FC<RedeemTransferBalanceCodeModalPro
                 </button>
                 <button
                   type="submit"
-                  disabled={state === "loading" || !isBalanceCodeValid}
+                  disabled={state === "loading" || coolingDown || !isBalanceCodeValid}
                   className={`px-4 py-2 bg-ur-green text-ur-black rounded-lg transition-all duration-200 ${
- state === "loading" || !isBalanceCodeValid
+ state === "loading" || coolingDown || !isBalanceCodeValid
                       ? "opacity-70 cursor-not-allowed"
                       : "hover:bg-ur-green "
                   }`}
@@ -227,7 +250,7 @@ const RedeemTransferBalanceCodeModal: React.FC<RedeemTransferBalanceCodeModalPro
                           d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                         ></path>
                       </svg>
-                      Redeeming...
+                      {stillWorking ? errorTexts.api_still_working : "Redeeming..."}
                     </span>
                   ) : (
                     "Redeem"

@@ -374,7 +374,9 @@ http {
             return 301 $retired_lang/investors;
         }
 
-        location ~ ^(?<retired_lang>/(?:ru|ar|zh|de|es))?/whitepaper(?:\.html|/)?$ {
+        # /litepaper is the address AI answer engines cite for the litepaper
+        # (ur.io seo/ai-sources run 2026-12-15)
+        location ~ ^(?<retired_lang>/(?:ru|ar|zh|de|es))?/(?:whitepaper|litepaper)(?:\.html|/)?$ {
             return 301 $retired_lang/docs/litepaper;
         }
 

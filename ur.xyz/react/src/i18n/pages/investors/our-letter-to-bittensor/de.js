@@ -83,7 +83,6 @@ export default {
         subnetTitle: 'Gemeinsame Provider- und Validierungsschicht',
         subnetText: 'Eine Infrastruktur trägt die Live-Nachfrage und alle drei Forschungsprogramme, durch Qualitätsbewertung und einen Anreizmarkt.',
         minersLabel: 'Miner in Privathaushalten',
-        countriesLabel: 'Länder',
         expandAria: 'Erweitertes Netzwerk-Stack-Diagramm öffnen',
         dialogTitle: 'Netzwerk-Stack',
         zoomAria: 'Zoomsteuerung des Diagramms',

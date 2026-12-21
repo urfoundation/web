@@ -22,6 +22,7 @@ import {
 	SUBSCRIPTION_PORTAL_NO_CUSTOMER_MESSAGE,
 	subscriptionPortalOutcome,
 } from "../src/services/subscriptionPortal.ts";
+import { createAppModules } from "./helpers/app-modules.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -71,13 +72,6 @@ test("a session link opens; no Stripe customer and failures say why instead", ()
 
 /** api.ts compiled for node, run against a fake fetch (it is Vite code: import.meta.env) */
 function loadApi(responses) {
-	const ts = require("typescript");
-	const raw = fs.readFileSync(new URL("../src/services/api.ts", import.meta.url), "utf8");
-	assert.ok(raw.includes("import.meta.env.VITE_API_BASE"));
-	const source = raw.replace("import.meta.env.VITE_API_BASE", "undefined");
-	const { outputText } = ts.transpileModule(source, {
-		compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-	});
 	const requests = [];
 	const logged = [];
 	const fakeFetch = async (url, init) => {
@@ -96,18 +90,10 @@ function loadApi(responses) {
 	const fakeStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 	const record = (...args) => logged.push(args.map(String).join(" "));
 	const recordingConsole = { log: record, warn: record, error: record, info: record };
-	const module = { exports: {} };
-	new Function("require", "module", "exports", "fetch", "localStorage", "console", outputText)(
-		(name) => {
-			throw new Error(`unexpected import ${name}`);
-		},
-		module,
-		module.exports,
-		fakeFetch,
-		fakeStorage,
-		recordingConsole,
-	);
-	return { api: module.exports, requests, logged };
+	const api = createAppModules({
+		globals: { fetch: fakeFetch, localStorage: fakeStorage, console: recordingConsole },
+	}).load("services/api");
+	return { api, requests, logged };
 }
 
 test("createCustomerPortal posts to /stripe/customer-portal with the network's token", async () => {
@@ -133,11 +119,16 @@ test("createCustomerPortal returns the server's refusal and reports failures wit
 	}
 	{
 		const { api } = loadApi([{ status: 503, body: "busy", type: "text/plain" }]);
-		assert.deepEqual(await api.createCustomerPortal("t"), { error: { message: "HTTP error! status: 503" } });
+		// a failure is its kind and the manager's words, never the status line (WEB-4)
+		assert.deepEqual(await api.createCustomerPortal("t"), {
+			error: { message: "The service is busy. Try again in a moment.", kind: "retry_shortly", retryAfterMillis: 0, status: 503 },
+		});
 	}
 	{
 		const { api } = loadApi([new Error("offline")]);
-		assert.deepEqual(await api.createCustomerPortal("t"), { error: { message: "offline" } });
+		assert.deepEqual(await api.createCustomerPortal("t"), {
+			error: { message: "Something went wrong. Please try again.", kind: "failed", retryAfterMillis: 0 },
+		});
 	}
 	{
 		// an answer that is not JSON is a failure whose message quotes none of it

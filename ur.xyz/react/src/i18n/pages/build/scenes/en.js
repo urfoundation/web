@@ -132,8 +132,7 @@ export default {
         minersLabel: '05 / MINER UID SWITCH',
         minersName: '~200 top UIDs + pools',
         providersLabel: '06 / RESIDENTIAL SUPPLY',
-        // two lines
-        providersCore: ['100K+ PROVIDERS', '100+ COUNTRIES'],
+        providersCore: '100K+ PROVIDERS',
         providersName: 'Shared provider dock',
         operatorLabel: '02 / NETWORK OPERATOR',
         operatorName: 'Product · users · billing · policy',
@@ -179,7 +178,7 @@ export default {
     // 07: the subnet tower model
     tower: {
         providersLabel: '06 / SUPPLY DOCK',
-        providersName: '100K+ providers · 100+ countries',
+        providersName: '100K+ providers',
         minersLabel: '05 / MINER MARKET',
         // above and below the miner market's ring
         ringTop: '~200 TOP UIDs',
@@ -221,7 +220,7 @@ export default {
         // written down the product module's edge (vertical text: keep it short)
         productChanges: 'THIS MODULE CHANGES',
         providersLabel: '06 / RESIDENTIAL SUPPLY',
-        providersName: '100K+ providers · 100+ countries',
+        providersName: '100K+ providers',
         minersLabel: '05 / MINER UID ROUTER',
         minersName: '~200 top UIDs + operator pools',
         emissionName: '07 / EMISSION REWARDS MEASURED SERVICE · OPERATOR DEPOSITS STAY IN RESERVE',
@@ -258,7 +257,7 @@ export default {
         // on the validators' scan plane
         validatorsLabel: '04 / VALIDATOR SCAN PLANE',
         providersLabel: '06 / RESIDENTIAL NETWORK INTERFACE',
-        providersName: '100K+ providers · 100+ countries',
+        providersName: '100K+ providers',
         minersLabel: '05 / MINER UID SWITCHING FABRIC',
         minersName: '~200 top UIDs + operator pools',
         emissionName: '07 / EMISSION REWARDS MEASURED SERVICE · OPERATOR DEPOSITS REMAIN IN RESERVE',

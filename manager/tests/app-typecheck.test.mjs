@@ -20,12 +20,37 @@ const CHECKED = [
 	// the auth context keeps a session with the server that issued it
 	"src/services/sessionBinding.ts",
 	"src/context/AuthContext.tsx",
+	// the keyed calls' outcomes: classified, worded, re-checked, resumed
+	"src/services/api.ts",
+	"src/services/types.ts",
+	"src/services/apiErrorKind.ts",
+	"src/services/apiHttpError.ts",
+	"src/services/errorText.ts",
+	"src/services/signUpResume.ts",
+	"src/services/signUpFlow.ts",
+	"src/services/seedphraseFlow.ts",
+	"src/services/apiKeyFlow.ts",
+	"src/services/authClientFlow.ts",
+	"src/services/redeemFlow.ts",
+	"src/services/bulkRemoveFlow.ts",
+	"src/services/flows.ts",
+	"src/services/flowStore.ts",
+	"src/services/leaveGuard.ts",
+	"src/hooks/useKeyedProgress.ts",
+	"src/hooks/usePhraseUnconfirmed.ts",
+	"src/components/SignUpModal.tsx",
+	"src/components/SignInMethodsSection.tsx",
+	"src/components/ApiKeysSection.tsx",
+	"src/components/AccountSettingsSection.tsx",
+	"src/components/RedeemTransferBalanceCodeModal.tsx",
+	"src/components/PasswordResetModal.tsx",
+	"src/components/BulkDeleteForm.tsx",
 ];
 
 /** TypeScript spells paths with forward slashes, whatever the platform */
 const normal = (file) => path.resolve(file).replace(/\\/g, "/").toLowerCase();
 
-test("Layout, the entry point and the auth context have no TypeScript diagnostics", () => {
+test("Layout, the entry point, the auth context and the keyed calls' files have no TypeScript diagnostics", () => {
 	const configPath = path.join(managerRoot, "tsconfig.app.json");
 	const read = ts.readConfigFile(configPath, ts.sys.readFile);
 	assert.equal(read.error, undefined, "tsconfig.app.json can be read");

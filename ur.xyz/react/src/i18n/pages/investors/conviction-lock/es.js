@@ -23,7 +23,7 @@ export default {
     },
     aboutHeading: 'Acerca de UR (SN25)',
     about: [
-        'UR (SN25) es un mercado de ancho de banda de código abierto para el acceso privado a internet, construido sobre Bittensor. Hoy, UR (SN25) colabora con más de 80.000 proveedores de red en más de 100 países para transportar tráfico. UR Foundation desarrolla UR de forma abierta, con el protocolo en github.com/urfoundation/sn. Más información en ur.xyz.',
+        'UR (SN25) es un mercado de ancho de banda de código abierto para el acceso privado a internet, construido sobre Bittensor. Hoy, UR (SN25) colabora con más de 80.000 proveedores de red en una amplia selección de países para transportar tráfico. UR Foundation desarrolla UR de forma abierta, con el protocolo en github.com/urfoundation/sn. Más información en ur.xyz.',
         'BringYour es el primer operador de red, ur.io, y gestiona una VPN de consumo que da servicio a más de 350.000 usuarios activos mensuales. Es totalmente de código abierto en github.com/urnetwork y está disponible en iOS, Android, Windows, macOS, Linux, Chrome y Firefox.',
     ],
     figuresAsAt: 'Todas las cifras corresponden al 9 de septiembre de 2026 y están sujetas a cambios.',

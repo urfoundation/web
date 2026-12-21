@@ -21,6 +21,17 @@ export const SESSION_KEY = "byToken";
  * a version that kept no record has none, and is taken as it always was. */
 export const SESSION_SERVER_KEY = "byTokenServer";
 
+/** The instant sign-up that waits to resume (services/signUpResume.ts, the sdk's
+ * key): it is the browser's, not an account's, and a sign-out ends it, so a
+ * sign-up on a shared browser never resumes into another person's account. */
+export const PENDING_SIGN_UP_KEY = "urnPendingSignUp";
+
+/** The network of a session whose instant sign-up's recovery phrase was not yet
+ * confirmed (owner decision 10): the session is kept the moment the account is
+ * made, and until the person confirms the phrase this mark offers to show a new
+ * one (through regenerate). It holds the network's id, never the phrase. */
+export const PHRASE_UNCONFIRMED_KEY = "urPhraseUnconfirmed";
+
 /** What a session issued by the build's own default server carries, wherever the
  * build points it: the person never chose that server, so a build that moves its
  * default does not sign anybody out. */
@@ -85,7 +96,8 @@ export function writeSession(
 }
 
 /** Takes the stored session out, whatever it is: sign-out. The session goes
- * first, so no reader finds a record of its own. */
+ * first, so no reader finds a record of its own. A sign-up waiting to resume and
+ * the mark of a phrase not yet confirmed go with it. */
 export function clearSession(storage: StorageLike | null): void {
 	if (!storage) return;
 	try {
@@ -93,10 +105,47 @@ export function clearSession(storage: StorageLike | null): void {
 	} catch {
 		// storage that throws holds nothing we could use either
 	}
+	for (const key of [SESSION_SERVER_KEY, PENDING_SIGN_UP_KEY, PHRASE_UNCONFIRMED_KEY]) {
+		try {
+			storage.removeItem(key);
+		} catch {
+			// what belonged to a session that is gone means nothing
+		}
+	}
+}
+
+/** Marks the network `networkId` as one whose recovery phrase is not yet
+ * confirmed. False when the browser would not keep it. */
+export function markPhraseUnconfirmed(
+	storage: StorageLike | null,
+	networkId: string,
+): boolean {
+	if (!storage || !networkId) return false;
 	try {
-		storage.removeItem(SESSION_SERVER_KEY);
+		storage.setItem(PHRASE_UNCONFIRMED_KEY, networkId);
+		return true;
 	} catch {
-		// the record of a session that is gone means nothing
+		return false;
+	}
+}
+
+/** The network marked as one whose recovery phrase is not yet confirmed, or null. */
+export function readPhraseUnconfirmed(storage: StorageLike | null): string | null {
+	if (!storage) return null;
+	try {
+		return storage.getItem(PHRASE_UNCONFIRMED_KEY) || null;
+	} catch {
+		return null;
+	}
+}
+
+/** The phrase was confirmed, or a new one shown: the mark goes. */
+export function clearPhraseUnconfirmed(storage: StorageLike | null): void {
+	if (!storage) return;
+	try {
+		storage.removeItem(PHRASE_UNCONFIRMED_KEY);
+	} catch {
+		// a mark that cannot be removed cannot be read either
 	}
 }
 

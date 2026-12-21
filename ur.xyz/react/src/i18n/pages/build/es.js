@@ -12,7 +12,6 @@ export default {
         intro: 'Lanza productos nuevos o migra los existentes a la red de privacidad residencial de UR. Los operadores de red son dueños de la experiencia del cliente y aportan la demanda; UR aporta la infraestructura. UR (SN25) está llevando la coordinación y los incentivos de la red a Bittensor.',
         proof: {
             providers: 'proveedores',
-            countries: 'países',
             users: 'usuarios mensuales en URnetwork',
         },
         quiet: 'La red ya está en marcha. Su próximo producto quizá aún no exista.',
@@ -29,7 +28,6 @@ export default {
         },
         proofV11: {
             providers: 'PROVEEDORES DE RED',
-            countries: 'PAÍSES',
             live: 'INFRAESTRUCTURA',
             infrastructure: 'DE RED EN MARCHA',
         },
@@ -42,7 +40,7 @@ export default {
         provides: {
             label: 'LA SUBRED APORTA',
             title: 'Oferta, medición e incentivos',
-            body: 'Más de 100K proveedores residenciales en más de 100 países, validadores, UID de mineros y la liquidación de SN25.',
+            body: 'Más de 100K proveedores residenciales en una amplia selección de países, validadores, UID de mineros y la liquidación de SN25.',
         },
     },
 
@@ -218,7 +216,7 @@ export default {
         chain: [
             { label: 'PRODUCTO PARA EL CLIENTE', value: 'VPN de URnetwork' },
             { label: 'DEMANDA DE RED', value: 'Usuarios activos + datos transferidos' },
-            { label: 'OFERTA COMPARTIDA', value: 'Más de 100K proveedores en más de 100 países' },
+            { label: 'OFERTA COMPARTIDA', value: 'Más de 100K proveedores' },
         ],
         link: 'EXPLORA LA VPN DE URNETWORK ↗',
     },

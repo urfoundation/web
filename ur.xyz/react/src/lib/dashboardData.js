@@ -30,8 +30,7 @@ import { FINNEY_ARCHIVE, FINNEY_RPC, readEmissionAt, readReserve, readReserveAt 
 import { readConviction } from './conviction.js';
 import { readDeposits } from './deposits.js';
 import {
-    BLOCK_SECONDS, EPOCH_BLOCKS, EPOCH_ONE_START_BLOCK, EPOCH_ONE_START_MS, EPOCH_ZERO_START_BLOCK, EPOCH_ZERO_START_MS,
-    LATEST_ANCHOR_BLOCK, LATEST_ANCHOR_MS, epochStartBlock,
+    ANCHORS, BLOCK_SECONDS, EPOCH_BLOCKS, EPOCH_ZERO_START_BLOCK, EPOCH_ZERO_START_MS, epochStartBlock,
 } from './epoch.js';
 
 export const GRAFANA = 'https://grafana.bringyour.com';
@@ -130,7 +129,7 @@ export function providersEarned({ startAlpha, endAlpha, minerPerBlock, blocks = 
  * anchors and the kept starts), at 12 s a block past the last of them.
  */
 export function epochClock(starts = {}) {
-    const pts = [[EPOCH_ZERO_START_BLOCK, EPOCH_ZERO_START_MS], [EPOCH_ONE_START_BLOCK, EPOCH_ONE_START_MS], [LATEST_ANCHOR_BLOCK, LATEST_ANCHOR_MS],
+    const pts = [[EPOCH_ZERO_START_BLOCK, EPOCH_ZERO_START_MS], ...ANCHORS.map((a) => [a.block, a.ms]),
         ...Object.entries(starts).map(([n, t]) => [epochStartBlock(+n), t])].sort((a, b) => a[0] - b[0]);
     return (k) => {
         if (starts[k] != null) return starts[k];

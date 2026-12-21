@@ -266,6 +266,24 @@ test('the fairness answer claims only what the mixed draw guarantees, and names 
     }
 });
 
+test('the fine print under every page says the owner\'s funds disclaimer, its last sentence, exactly as the apps do', () => {
+    // localizations keys/bittensor_funds_disclaimer_funds_only.yaml (owner, 2026-11-03; on /ctf, owner 2026-12-21): the
+    // site keeps no key, so only the sentence on funds applies, as on ur.io's claim screen
+    const FUNDS_ONLY = {
+        en: 'URnetwork does not touch and is not responsible for any user funds.',
+        ru: 'URnetwork не прикасается ни к каким средствам пользователей и не несёт за них ответственности.',
+        ar: 'لا يلمس URnetwork أي أموال للمستخدمين ولا يتحمّل أي مسؤولية عنها.',
+        zh: 'URnetwork 不会触碰任何用户资金，也不对其承担任何责任。',
+        de: 'URnetwork rührt keine Gelder von Nutzern an und ist für keine davon verantwortlich.',
+        es: 'URnetwork no toca los fondos de los usuarios ni se hace responsable de ninguno de ellos.',
+    };
+    assert.equal(EN.fine.funds, FUNDS_ONLY.en);
+    for (const lang of LANGS) assert.equal(COPY[lang]?.fine.funds, FUNDS_ONLY[lang], lang);
+    // FinePrint (components/pages/Ctf.jsx), under the hub and every country page, says it after the disclosure
+    const page = fs.readFileSync(path.join(HERE, '../../../components/pages/Ctf.jsx'), 'utf8');
+    assert.match(page, /<p>\{t\.disclosure\}<\/p>\s*<p>\{t\.funds\}<\/p>/);
+});
+
 test('the countries\' names are CLDR\'s, complete, in each language\'s A–Z, with every form written', async () => {
     const codes = SNAPSHOT.countries.map((c) => c.code);
     const files = await namesFiles();

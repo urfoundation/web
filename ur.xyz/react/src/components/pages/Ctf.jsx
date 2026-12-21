@@ -165,6 +165,7 @@ export function FinePrint({ m, updated }) {
                 : <p>{rich(m.phase === 'unannounced' ? t.publishedUnannounced : t.published, { first: m.firstEpoch }, links)}</p>}
             <p id="chance-to-win">{rich(t.chance, { drawn: m.drawn && t.chanceDrawn })}</p>
             <p>{t.disclosure}</p>
+            <p>{t.funds}</p>
             <p>
                 {rich(t.operator, {}, links)}
                 {m.leftOut.length > 0 && f.count(t.leftOut, m.leftOut.length, { names: m.leftOut.map((o) => o.domain).join(all.ops.sep) })}

@@ -193,6 +193,9 @@ export default {
         chance: "Chance to win shows where all five of a role's slots at an operator were won last epoch. Its entries are last epoch's eligible units in that role at that operator plus you, and it is 5 ÷ entries, the exact odds of that operator's draw of five winners; with five entries or fewer, everyone wins.{drawn}",
         chanceDrawn: " Where an operator's slot went unclaimed, a new miner with that operator wins by default.",
         disclosure: "Rewards are paid in alpha, the token of Bittensor subnet 25, whose value changes and can fall. They depend on uptime, on how many others run in each country and on the network's emission. They are not wages, a salary, a guaranteed income or an investment, and you pay your own costs, such as power and data. Local law applies.",
+        // the last sentence of the owner's funds disclaimer, exactly as the apps write it (localizations
+        // bittensor_funds_disclaimer_funds_only): the site keeps no key, so only this sentence applies
+        funds: 'URnetwork does not touch and is not responsible for any user funds.',
         // <list> links the operator list (ur.xyz/operators.yml)
         operator: "Capture the flag is part of the SN25 protocol: every network operator runs a capture the flag pool beside its provider pool, with its own draw in every country, and this page combines every operator in <list>the operator list</list>. Its rules are public: the method in <method>CAPTURETHEFLAG.md</method>, and the code in <source>the subnet's repository</source>.",
         // an operator of the list whose data the import could not read; {names}: their domains; {count}: how many

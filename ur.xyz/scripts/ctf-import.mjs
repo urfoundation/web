@@ -66,14 +66,18 @@
 // no first epoch, no start and no draw time, and the pages say that it has
 // not started (model.js, phase `unannounced`). Set FIRST_EPOCH to its epoch
 // when it is announced: the aggregate then has its start, on the site's time
-// basis (lib/epoch.js), and the pages count down to it.
+// basis (lib/epoch.js), and the pages count down to it. That basis is the
+// newest block anchor (lib/block-anchors.js), so the import first reads the
+// chain's finalized head and refuses a start projected from an anchor more
+// than two minutes off it (refresh it: node scripts/block-anchors.mjs
+// --refresh); --offline skips that read.
 //
 // Usage (from ur.xyz):
 //   node scripts/ctf-import.mjs                          read each listed operator's GET <api_url>/sn/ctf
 //   node scripts/ctf-import.mjs --from <domain>=<answer.json> [--from …]   saved answers instead, one
 //        --from per operator (a bare <answer.json> when the list has one operator); a listed operator
 //        without one is left out
-//   node scripts/ctf-import.mjs --prelaunch --names <server>/model/iso_country_names.go [--now <iso>]
+//   node scripts/ctf-import.mjs --prelaunch --names <server>/model/iso_country_names.go [--now <iso>] [--offline]
 //   ... --operators <operators.yml>                      another operator list (default operators/operators.yml)
 //   ... --check                                          exit 1 if the files are not what the import writes
 // Then render the social card for the new snapshot (node scripts/generate-og.mjs --ctf) and rebuild.
@@ -794,6 +798,15 @@ async function main() {
         if (names.size !== COUNTRY_COUNT) throw new Error(`${namesFile} names ${names.size} countries, not ${COUNTRY_COUNT}`);
         const now = opt('--now') ? Date.parse(opt('--now')) : Date.now();
         const { epochBounds } = await import('../react/src/lib/epoch.js');
+        if (FIRST_EPOCH !== null && !args.includes('--check') && !args.includes('--offline')) {
+            // the start is projected from the newest anchor: not from one the chain has drifted away from
+            const { MAX_DRIFT_MS, driftMs, readHead } = await import('./block-anchors.mjs');
+            const head = await readHead();
+            const drift = driftMs(head.block, head.ms);
+            if (Math.abs(drift) > MAX_DRIFT_MS) {
+                throw new Error(`the site's block anchor projects the finalized head, block ${head.block}, ${Math.round(drift / 1000)} s off its time on chain: run node scripts/block-anchors.mjs --refresh first`);
+            }
+        }
         snapshot = prelaunch({ names, presence: presenceFrom(history, dayOf(iso(now))), now, bounds: FIRST_EPOCH === null ? null : epochBounds(FIRST_EPOCH), operators: list });
     } else {
         let from = null;

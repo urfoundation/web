@@ -571,8 +571,8 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
     // the modern provider gate of December 9, epoch 9's missed root of December 11, epoch 10's zero price of
     // December 14 and its make-up, scheduled on December 14 and executed on December 18, with the validator
     // release that reads amendment version 4, of December 15, between, epoch 10's root, epoch 11's price and deposit,
-    // and the egress hash scheme planned from epoch 12
-    assert.deepEqual(events.slice(-14).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'egress-hash-scheme-epoch-12']);
+    // the latency split of shared subnets, of December 21, and the egress hash scheme planned from epoch 12
+    assert.deepEqual(events.slice(-15).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'egress-hash-scheme-epoch-12']);
     // the signed entry is published in amendments.yml, at ur.xyz beside the price sheet and in the sn repo; epoch 9's
     // first block exists, and its source links it
     assert.deepEqual(pool.sources.map((s) => [s.label, s.ref]), [
@@ -913,7 +913,8 @@ test('extenders reached only over WebRTC: a milestone and a notice as the next s
 });
 
 test('the notices at the top run newest first, by the day each was posted', () => {
-    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): the validator upgrade by December 22 for
+    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): the latency split of shared subnets, of
+    // December 21, then the validator upgrade by December 22 for
     // settlement amendment version 4 from epoch 12, of December 15, then epoch 10 without pool weight, at zero
     // price as a bridge and made up, of December 14, then epoch 9's missed settlement root, of
     // December 11, then the epoch 8 late-binding window's validator release and a window device's pool share, of
@@ -928,6 +929,7 @@ test('the notices at the top run newest first, by the day each was posted', () =
     // other way round, so this order is the sort's. The notice of November 19, that a proxy slot showed no unit,
     // came off the top when it was withdrawn on November 21; its milestone keeps the record
     assert.deepEqual(mainnetNotices.map((n) => [n.id, n.date]), [
+        ['notice-subnet-latency-split', 'December 21, 2026'],
         ['notice-validator-upgrade-v4', 'December 15, 2026'],
         ['notice-epoch-10-zero-price', 'December 14, 2026'],
         ['notice-epoch-9-root-missed', 'December 11, 2026'],
@@ -1203,9 +1205,9 @@ test('proxy slots count like any other provider again: a milestone and a notice,
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-proxy-slots-count-again');
     assert.ok(notice, 'the notice is listed');
-    // posted the day of the milestone, below the notices of December 15, December 14, December 11, December 7, December
+    // posted the day of the milestone, below the notices of December 21, December 15, December 14, December 11, December 7, December
     // 5, December 1 and November 27, and the full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[7], notice);
+    assert.equal(mainnetNotices[8], notice);
     assert.equal(notice.date, 'November 21, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 21));
     assert.equal(notice.title, 'Proxy slots count like any other provider again.');
@@ -1291,9 +1293,10 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding');
     assert.ok(notice, 'the notice is listed');
-    // below the notices of December 15, December 14, December 11, December 7, December 5 and December 1: posted the day
+    // below the notices of December 21, December 15, December 14, December 11, December 7, December 5 and December 1:
+    // posted the day
     // the window opened, and the full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[6], notice);
+    assert.equal(mainnetNotices[7], notice);
     assert.equal(notice.date, 'November 27, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 27));
     assert.equal(notice.title, 'Top 200 bindings that land by November 29 count for epoch 8.');
@@ -1348,9 +1351,9 @@ test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridg
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-7-root-epoch-8-zero-price');
     assert.ok(notice, 'the notice is listed');
-    // under the notices of December 15, of December 14, of December 11, of December 7 and of December 5 on the payouts of
+    // under the notices of December 21, of December 15, of December 14, of December 11, of December 7 and of December 5 on the payouts of
     // epochs 7 to 9, dated the day it was posted; its full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[5], notice);
+    assert.equal(mainnetNotices[6], notice);
     assert.equal(notice.date, 'December 1, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 1));
     assert.equal(notice.title, "Epoch 7's root missed its window. It is paid with epoch 8's root, and epoch 8 is at zero price as a bridge.");
@@ -1538,7 +1541,7 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     // under the notices of December 14, December 11 and December 7, dated the day it was posted; its full text in the sn
     // repo is named by that day
     const notice = mainnetNotices.find((n) => n.id === 'notice-epochs-7-9-payouts');
-    assert.equal(mainnetNotices[4], notice);
+    assert.equal(mainnetNotices[5], notice);
     assert.equal(notice.date, 'December 5, 2026');
     assert.equal(notice.link.href, 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md');
     assert.equal(notice.title, "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.");
@@ -1667,7 +1670,7 @@ test('the notice of December 7: the epoch 8 late-binding window\'s validator rel
     // by that day
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md';
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding-release');
-    assert.equal(mainnetNotices[3], notice);
+    assert.equal(mainnetNotices[4], notice);
     assert.equal(notice.date, 'December 7, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 7));
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
@@ -1741,8 +1744,8 @@ test('the notice of December 11: epoch 9\'s settlement root missed its window, a
     const TEXT = "SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC. Epoch 9 is fully funded, and its payouts will be made with the epoch 10 root, about 7 days later than usual. Nothing is lost, and miners don't need to do anything. The cause was an over-strict consistency check in our settlement builder, triggered by a routine fleet member rotation. The fix ships well before the epoch 10 window.";
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-9-root-missed');
     assert.ok(notice, 'the notice is listed');
-    // under the notices of December 15 and December 14, dated the day it was posted
-    assert.equal(mainnetNotices[2], notice);
+    // under the notices of December 21, December 15 and December 14, dated the day it was posted
+    assert.equal(mainnetNotices[3], notice);
     assert.equal(notice.date, 'December 11, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 11));
     assert.equal(notice.title, 'SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC.');
@@ -1801,8 +1804,8 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-10-zero-price');
     assert.ok(notice, 'the notice is listed');
-    // under the notice of December 15, dated the day it was posted
-    assert.equal(mainnetNotices[1], notice);
+    // under the notices of December 21 and December 15, dated the day it was posted
+    assert.equal(mainnetNotices[2], notice);
     assert.equal(notice.date, 'December 14, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 14));
     assert.equal(notice.title, "SN25 settlement update, Dec 14: epoch 9's missed root left the provider pool without weight in epoch 10. Epoch 10 is now at zero price as a bridge, and the loss will be made up.");
@@ -1880,8 +1883,9 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf(milestone.id), ids.indexOf('epoch-9-root-missed') + 1);
     // then the make-up's two milestones, with the validator release of December 15 between them, epoch 10's root,
-    // epoch 11's price and deposit, and the egress hash scheme planned from epoch 12, last
-    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'egress-hash-scheme-epoch-12']);
+    // epoch 11's price and deposit, the latency split of shared subnets, and the egress hash scheme planned from
+    // epoch 12, last
+    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'egress-hash-scheme-epoch-12']);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${epoch8.number}`);
 
     // the page is public: no price of alpha, no internal name, host or id, and none of the words kept out of public text
@@ -1982,7 +1986,7 @@ test('the make-up for epoch 10: in the v2 vault and scheduled through the timelo
     // in date order, after epoch 10's zero price, with the validator release of December 15 between them and the
     // egress hash scheme planned from epoch 12 after them, in the group after epoch 8, and not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-8), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(-9), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'egress-hash-scheme-epoch-12']);
     for (const event of [scheduled, funding]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -2054,9 +2058,10 @@ test('epoch 10\'s root committed on December 18, epoch 11\'s price live and its 
         { label: 'The signed price sheet', kind: 'doc', ref: 'https://ur.xyz/price.yml' },
     ]);
 
-    // in order after the make-up's funding, before the egress hash scheme planned from epoch 12, not key
+    // in order after the make-up's funding, before the latency split of shared subnets and the egress hash scheme
+    // planned from epoch 12, not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(ids.indexOf('epoch-10-makeup-funding')), ['epoch-10-makeup-funding', root.id, price.id, deposit.id, 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(ids.indexOf('epoch-10-makeup-funding')), ['epoch-10-makeup-funding', root.id, price.id, deposit.id, 'subnet-latency-split', 'egress-hash-scheme-epoch-12']);
     assert.ok(Date.parse(ROOT.at) < Date.parse(LIVE) && Date.parse(LIVE) <= Date.parse(DEPOSIT.at));
     for (const event of [root, price, deposit]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
@@ -2102,8 +2107,8 @@ test('the notice of December 15: validators that run the sn validator upgrade by
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-validator-upgrade-v4');
     assert.ok(notice, 'the notice is listed');
-    // the newest notice, at the top, dated the day it was posted
-    assert.equal(mainnetNotices[0], notice);
+    // the newest notice until the latency split's of December 21, dated the day it was posted
+    assert.equal(mainnetNotices[1], notice);
     assert.equal(notice.date, 'December 15, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 15));
     assert.equal(notice.title, 'SN25 validator update, Dec 15: if you run the sn validator, please upgrade by Tuesday, December 22. We plan to sign settlement amendment version 4 from epoch 12.');
@@ -2146,7 +2151,7 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     assert.deepEqual(release.sources, [{ label: 'The commit on sn main', kind: 'doc', ref: `https://github.com/urfoundation/sn/commit/${COMMIT}` }]);
 
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-6), [release.id, 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', scheme.id]);
+    assert.deepEqual(ids.slice(-7), [release.id, 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', scheme.id]);
     for (const event of [release, scheme]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -2161,6 +2166,71 @@ test('the notice of December 15: validators that run the sn validator upgrade by
         assert.doesNotMatch(text, /\/releases\b|release notes|GitHub release/i, text);
         assert.doesNotMatch(text, /\$|USDC|\bUSD\b|\bUID\b|\bfarm|\babus|\bpump|\breply\b|\bOQ\d|tracker/i, text);
         assert.doesNotMatch(text, /taskworker|st_publish|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bnetwork_id\b|\bvault\b|verify\.yml|factury|[0-9a-f]{8}-[0-9a-f]{4}-/i, text);
+    }
+    assert.deepEqual([...words.join(' ').matchAll(/0x[0-9a-fA-F]+/g)], []);
+});
+
+test('the latency split of shared subnets: a milestone and a notice before the next server release carries it, half the shared subnets until December 23 at 18:00 UTC', () => {
+    // the network operator's server change of December 21 (server feat/subnet-latency-split-ab-1209, c742013fb;
+    // owner 2026-12-21, "Merge all changes. I approve all changes."): the reliability drain stores each treated
+    // subnet's latency shares (model/subnet_latency_split_ab.go), half the subnets by their hash's first bit until
+    // subnetLatencySplitEverySubnetFrom, 2026-12-23 18:00Z, then every one. Posted before the first server release
+    // that carries it, planned for the night of December 21 to 22: the note says the change is rolling out with
+    // that release, never that it is live
+    const SWITCH = '2026-12-23T18:00:00Z';
+    assert.equal(new Date(SWITCH).getUTCDay(), 3);
+    const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-21-subnet-latency-split.md';
+
+    const milestone = events.find((e) => e.id === 'subnet-latency-split');
+    assert.ok(milestone, 'the milestone is listed');
+    assert.deepEqual([milestone.date, milestone.status, milestone.title], ['2026-12-21', 'in_progress', 'Reliability within a shared subnet follows latency']);
+    assert.equal(milestone.approximate, undefined);
+    assert.equal(milestone.key, undefined);
+    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Mon Dec 21');
+    assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${mainnetEpochs.at(-1).number}`);
+    // in date order: after epoch 11's demand deposit, before the egress hash scheme planned from epoch 12
+    const ids = events.map((e) => e.id);
+    assert.deepEqual(ids.slice(-3), ['epoch-11-demand-deposit', milestone.id, 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
+    assert.ok(milestone.detail.startsWith("Rolling out with the network operator's next server release, planned for the night of December 21 to 22 UTC: when several devices provide from one subnet (the /29 of an IPv4 address, the /56 of an IPv6 address), the subnet's reliability, which weights how often clients are offered its devices, is shared between them by latency instead of evenly. "));
+    // the cutoff at 1.5 times the lowest latency (DefaultSubnetLatencySplitSettings CutoffRatio) and the cut of a
+    // device with no latency while another is measured
+    assert.match(milestone.detail, / A device at 1\.5 times or more of the subnet's lowest latency gets no share of it, and neither does a device with no latency measurement while another device there has one\. /);
+    // every subnet keeps exactly its 1 per block, and a subnet of one splits 1/1
+    assert.match(milestone.detail, / Each subnet keeps the same reliability in total, and a device alone on its subnet is not affected\. /);
+    assert.match(milestone.detail, / Until December 23 at 18:00 UTC half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison; from then on every shared subnet uses it\. /);
+    assert.match(milestone.detail, / Clients are still offered providers weighted by reliability, and SN25 pool rewards are still split by completed usage\.$/);
+
+    const notice = mainnetNotices.find((n) => n.id === 'notice-subnet-latency-split');
+    assert.ok(notice, 'the notice is listed');
+    // the newest notice, at the top, posted the day of the milestone
+    assert.equal(mainnetNotices[0], notice);
+    assert.equal(notice.date, 'December 21, 2026');
+    assert.equal(noticeDay(notice), Date.UTC(2026, 11, 21));
+    assert.equal(notice.title, "From the network operator's next server release, reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.");
+    assert.equal(notice.table, undefined);
+    assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
+    assert.equal(notice.paragraphs.length, 5);
+    const [rule, measure, shares, unchanged, rollout] = notice.paragraphs;
+    assert.ok(rule.startsWith("From the network operator's next server release, planned for the night of December 21 to 22 UTC, a subnet's reliability is shared between its devices by latency instead of evenly. "));
+    assert.match(rule, / It is counted in 60-second blocks, and each block of a subnet, the \/29 of an IPv4 address or the \/56 of an IPv6 address, is worth the same\.$/);
+    // the URL probe's tcp time, the median of the newest three successful runs within the hour, when two or more
+    // members have one (MinMeasuredMembers, UrlRunCount, UrlRunMaxAge), else the connect latency
+    assert.match(measure, /^The devices of a subnet are compared by one measurement: the median time each device's three newest successful network checks of the last hour took to open a connection to a website through it, or, where fewer than two devices have such a check, each device's connection latency to the platform\. /);
+    // the floor of 10 ms (LatencyFloorMillis) and the cap at half the measured throughput (CapacityFraction)
+    assert.ok(shares.startsWith('A device at 1.5 times or more of the lowest latency it is compared against, counted as at least 10 ms, gets no share of the block, '));
+    assert.match(shares, / each up to half the throughput measured on its connection\.$/);
+    assert.match(unchanged, /^Each subnet keeps exactly the reliability it has today, and a device alone on its subnet is not affected\. /);
+    assert.match(unchanged, / where devices of different networks share a subnet, earnings move between those networks\.$/);
+    assert.ok(rollout.startsWith('Until December 23 at 18:00 UTC, half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison. From then on every shared subnet uses it, with no further release. '));
+    assert.match(rollout, / There is nothing you need to do\.$/);
+
+    // rolling out, never live; no figure of a reward, a count of devices or networks, or a share of them; and the
+    // page is public: no internal name, path, host or id
+    const words = [milestone.title, milestone.detail, notice.title, ...notice.paragraphs];
+    for (const text of words) {
+        assert.doesNotMatch(text, /\blive\b|\bnow (?:in effect|takes? effect)\b|\bsince December\b|\d\s?%|\$\s?\d|\d\s?α|\balpha\b|\bUSDC\b/i, text);
+        assert.doesNotMatch(text, /taskworker|\bdrain\b|\bppb\b|latency_share|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bnetwork_id\b|factury|[0-9a-f]{8}-[0-9a-f]{4}-/i, text);
     }
     assert.deepEqual([...words.join(' ').matchAll(/0x[0-9a-fA-F]+/g)], []);
 });

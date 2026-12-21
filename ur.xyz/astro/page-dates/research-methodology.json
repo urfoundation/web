@@ -2,28 +2,28 @@
   "about": "The day each page of the ur.xyz page group research-methodology (react/src/i18n/pages/research-methodology/group.js), in every language, last changed, for the sitemap <lastmod>: a fingerprint of what the page says and the day it last changed. The build maintains this file (scripts/page-dates.mjs); commit it with the content it dates.",
   "pages": {
     "/ar/research/methodology": {
-      "fingerprint": "0fb7eb8b739c685c",
-      "lastmod": "2026-12-02"
+      "fingerprint": "e0e42a0e5fecdfc7",
+      "lastmod": "2026-12-21"
     },
     "/de/research/methodology": {
-      "fingerprint": "1cb722ffaca4a72c",
-      "lastmod": "2026-12-02"
+      "fingerprint": "7cf8d5f7b9df52d6",
+      "lastmod": "2026-12-21"
     },
     "/es/research/methodology": {
-      "fingerprint": "e5ccff8f3d136ab9",
-      "lastmod": "2026-12-02"
+      "fingerprint": "921c84da04e56c92",
+      "lastmod": "2026-12-21"
     },
     "/research/methodology": {
-      "fingerprint": "b84f1203defb76dd",
-      "lastmod": "2026-12-02"
+      "fingerprint": "d67e80cba0d5db5c",
+      "lastmod": "2026-12-21"
     },
     "/ru/research/methodology": {
-      "fingerprint": "8d7fd4ec2dc92221",
-      "lastmod": "2026-12-02"
+      "fingerprint": "c9d330abf7436fb1",
+      "lastmod": "2026-12-21"
     },
     "/zh/research/methodology": {
-      "fingerprint": "81e7594d978f3cfc",
-      "lastmod": "2026-12-02"
+      "fingerprint": "e0299cdafc5f02ea",
+      "lastmod": "2026-12-21"
     }
   }
 }

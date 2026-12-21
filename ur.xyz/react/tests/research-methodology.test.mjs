@@ -42,15 +42,18 @@ test('the lab figures are the report’s', () => {
     assert.match(M.publication.body, new RegExp(`${kinds.mixed} mixed and ${kinds.rejected} rejected`));
 });
 
-test('the competition figures are the competition card’s', () => {
+test('the competition figures are the competition card’s, and the ended competition links no way to enter', () => {
     const c = loop('competition');
     assert.equal(c.facts[0].v, String(APEX_COMPETITION.rounds));
-    assert.ok(c.links.some((l) => l.href === APEX_COMPETITION.url));
+    assert.equal(c.facts[0].date, APEX_COMPETITION.startsAt);
+    assert.equal(M.loops.find((l) => l.key === 'competition').cadence, 'ended');
+    for (const l of c.links) assert.doesNotMatch(l.href, /apex\.macrocosmos\.ai/, `${l.label}: the competition has ended`);
+    assert.doesNotMatch(JSON.stringify(M), /\bjoin\b|runs weekly/i);
 });
 
 test('evidence links only to public sources, and headline figures stay multiples or counts', () => {
     for (const l of M.sections.loops.flatMap((x) => x.links).filter((x) => x.external)) {
-        assert.match(l.href, /^https:\/\/(github\.com\/urnetwork\/(connect|server)\/|apex\.macrocosmos\.ai\/|ur\.io\/)/, l.href);
+        assert.match(l.href, /^https:\/\/(github\.com\/urnetwork\/(connect|server)\/|ur\.io\/)/, l.href);
     }
     for (const f of loop('lab').facts) assert.doesNotMatch(f.v, /[MGK]bps/i, `${f.v} is an absolute rate`);
 });

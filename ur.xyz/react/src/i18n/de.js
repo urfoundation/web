@@ -410,7 +410,7 @@ operators: {
         eyebrow: 'Forschung',
         title:   'Offene Algorithmen, offene Daten.',
         metaTitle: 'Offene Forschung | UR',
-        metaDescription: 'Offene UR-Forschung: Routing-, Zuordnungs-, Übertragungs- und Belohnungsalgorithmen mit Quellcode und anonymen Daten, der Apex-SN1-Wettbewerb und Audits.',
+        metaDescription: 'Offene UR-Forschung: Routing-, Zuordnungs-, Übertragungs- und Belohnungsalgorithmen mit Quellcode und anonymen Daten, Ergebnisse des Apex-SN1-Wettbewerbs und Audits.',
         minersLink: 'Einen UR-Miner auf SN25 betreiben: was er braucht und wie er bezahlt wird',
         intro:   'Das Protokoll ist ein dezentral-natives Multi-IP-, Multi-Transport-System, das auf Millionen von Minern pro Netzbetreiber skalieren soll. Jeder Algorithmenbereich unten ist mit seinem Quellcode und, wo zutreffend, mit anonymisierten Datensätzen für unabhängige Analyse veröffentlicht.',
         // the card for the security audit release (/research/audit), first under the intro
@@ -436,12 +436,12 @@ operators: {
             tag: 'Methodik',
             topic: 'Drei Forschungsschleifen',
             title: 'Selbstverbessernde Forschungsschleifen',
-            body: 'Wie das Labor, der offene Wettbewerb und die freiwilligen Feldknoten jeweils das Netzwerk verbessern und zugleich die Messung der nächsten Runde. Alle drei folgen einer Disziplin: eine eingefrorene Baseline, gemessenes Rauschen und jeder Versuch im Protokoll.',
+            body: 'Wie das Labor, der Wettbewerb auf Apex (inzwischen beendet) und die freiwilligen Feldknoten jeweils das Netzwerk verbessern und zugleich die Messung der nächsten Runde. Alle drei folgen einer Disziplin: eine eingefrorene Baseline, gemessenes Rauschen und jeder Versuch im Protokoll.',
             cta: 'Methodik lesen',
             ctaEnglish: 'Methodik lesen (auf Englisch)',
             loops: [
                 { name: 'Labor', detail: 'PERFVAR · bei jeder Änderung' },
-                { name: 'Wettbewerb', detail: 'Apex SN1 · wöchentlich' },
+                { name: 'Wettbewerb', detail: 'Apex SN1 · beendet' },
                 { name: 'Feld', detail: 'Friends · vierteljährlich' }
             ]
         },
@@ -529,20 +529,13 @@ operators: {
         ],
         competition: {
             title: 'Sim-Latenz-Algo-Wettbewerb',
-            eyebrow: 'Unterstützt von Apex (SN1)',
-            body: 'Optimiere das UR-Protokoll. Einreichungen werden gegen einen Branch {code} bewertet, und der Gewinner wird zur nächsten Baseline und erhält SN1α. Sechs Runden zu je einer Woche. Los geht’s!',
+            eyebrow: 'Ausgetragen auf Apex (SN1)',
+            body: 'Dieser Wettbewerb ist beendet. Er öffnete das UR-Protokoll für Optimierung von außen: Einreichungen wurden gegen einen Branch {code} bewertet, und ein freigegebener Gewinner wurde zur nächsten Baseline. Seine veröffentlichten Ergebnisse stehen unten.',
             codeLabel: 'des Codes',
-            cta: 'Am Wettbewerb teilnehmen',
-            statusUpcoming: 'Start in',
-            statusLive: 'Jetzt live',
             statusEnded: 'Beendet',
-            units: { days: 'Tage', hours: 'Stunden', minutes: 'Minuten', seconds: 'Sekunden' },
-            startDate: 'Donnerstag, 29. Oktober · 00:00 Uhr UTC',
             startedDate: 'Gestartet am Donnerstag, 29. Oktober · 00:00 Uhr UTC',
             imageAlt: 'Zwei Knoten, verbunden über Routen durch eine Barriere: der Apex-Sim-Latenz-Wettbewerb',
             results: {
-                progressLabel: 'Fortschritt des Wettbewerbs',
-                progress: '{done} von {total} Epochen abgeschlossen',
                 title: 'Nettoverbesserung',
                 comparison: 'Epochen 1 bis {epoch}: die Änderung jedes Gewinners, verkettet ab der Start-Baseline',
                 asOf: 'Stand: {date}',

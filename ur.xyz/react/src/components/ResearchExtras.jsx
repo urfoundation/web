@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import './ResearchExtras.css';
 import { openResearchArea, researchAreaId } from './research-areas.js';
-import { APEX_COMPETITION, competitionPhase, competitionResultsText, countdown, sentenceGap } from './research-competition.js';
+import { APEX_COMPETITION, competitionResultsText, sentenceGap } from './research-competition.js';
 import ResearchLoops, { ResearchLoopsKey } from './ResearchLoops';
 import { groupPageHref } from '../../../astro/src/lib/route-localization.js';
 
@@ -11,21 +11,18 @@ import { groupPageHref } from '../../../astro/src/lib/route-localization.js';
  *
  * Every component here is prop-driven (dict passed as `t`, or the
  * competition's own strings as `copy`), so the Astro build renders them per
- * language and the React SPA reuses them under its LanguageProvider. The
- * competition card is the one with state (its countdown runs on the
- * visitor's clock), so the Astro pages hydrate it with just its strings.
+ * language and the React SPA reuses them under its LanguageProvider. None of
+ * them has state: the competition card, which counted down to the start and
+ * then said it was live, now says only that the competition has ended, so it
+ * is static HTML like the rest.
  * The areas are native <details> — their content is in the HTML and works
  * with no JS; the one behavior (a /research#<id> deep link opens its area)
  * is a mount effect here and an inline script on the static pages
  * (research-areas.js), so they hydrate nothing.
  */
 
-// the competition and its schedule are in research-competition.js; the Astro
-// pages take the phase at build time from here
-export { APEX_COMPETITION, competitionPhase };
-export const APEX_COMPETITION_URL = APEX_COMPETITION.url;
 export const MASA_2025_AUDIT_URL = '/audits/masa-l2-2025.pdf';
-// the code the competition optimizes, linked from the card's body
+// the code the competition optimized, linked from the card's body
 export const UR_CODE_URL = 'https://github.com/urnetwork';
 // the published report of each audit, by the item id in research.audits
 // Cure53's 2026 report, hosted on this site (pages/ResearchAudit.jsx)
@@ -63,125 +60,31 @@ function competitionBody(body, codeLabel) {
     ]));
 }
 
-// Until the start the countdown turns every second; once the competition is
-// live only its end is left to come, so a minute will do; then it stops.
-const clockStep = (now) => ({ upcoming: 1000, live: 60_000 })[competitionPhase(now)] || 0;
-
-/**
- * The visitor's clock (ms), read just past each whole step of the device's
- * clock (so the countdown turns over with it) and again when a hidden tab
- * comes back (browsers slow a background tab's timers). Null in the server
- * render and the hydration render, so they match the HTML: a number before
- * the effect would be a guess.
- */
-function useClock(stepAt) {
-    const [now, setNow] = useState(null);
-    useEffect(() => {
-        let timer = 0;
-        const tick = () => {
-            clearTimeout(timer);
-            const time = Date.now();
-            setNow(time);
-            const step = stepAt(time);
-            if (step) timer = setTimeout(tick, step - (time % step) + 20);
-        };
-        const wake = () => { if (!document.hidden) tick(); };
-        tick();
-        document.addEventListener('visibilitychange', wake);
-        return () => {
-            clearTimeout(timer);
-            document.removeEventListener('visibilitychange', wake);
-        };
-    }, [stepAt]);
-    return now;
-}
-
-const CLOCK_UNITS = ['days', 'hours', 'minutes', 'seconds'];
-
 // the dot between the start's day and its time never begins a line
 const keepDot = (text) => String(text || '').replace(/ · /g, ' · ');
 
 /**
- * One value on the clock, two digits or more, each digit in a cell of its
- * own: a digit that changes is a new element, so it rolls in (CSS) while the
- * others stand still. Before the clock has a time, every cell holds a dash.
+ * The band under the card's art: the competition has ended (statusEnded),
+ * large, and when it started (startedDate) under that. Nothing here follows
+ * the clock: the competition is over whatever the date, so the band is the
+ * same in the build, in the SPA and on any later day.
  */
-function ClockValue({ value }) {
-    const text = value == null ? '--' : String(value).padStart(2, '0');
+function CompetitionBand({ c }) {
     return (
-        <span className="research-competition-value">
-            {[...text].map((digit, i) => (
-                // keyed from the right, so the ones keep their cell when the days drop below 100
-                <span className="research-competition-digit" key={text.length - i}>
-                    <span key={digit}>{digit}</span>
-                </span>
-            ))}
-        </span>
-    );
-}
-
-/**
- * The band under the card's art. Until the start: the status ("Starts in")
- * over a countdown of days, hours, minutes and seconds, with the start
- * written under it. From the start the status alone takes the clock's place
- * ("Live now", with a pulse), at the clock's height, so nothing under the
- * band moves when it turns. The status is a polite live region, so the turn
- * is announced once; the clock is a timer, which is never announced as it
- * ticks (a reader meets it in reading order).
- *
- * The band's text follows the clock, not an edit, so the sitemap's content
- * fingerprint skips it (data-volatile, astro/scripts/page-dates.mjs; it may
- * not nest a div of its own), and the visual parity test masks the ticking
- * digits (data-parity-ignore).
- */
-function CompetitionClock({ c, phase, now }) {
-    const upcoming = phase === 'upcoming';
-    const left = now == null ? null : countdown(now);
-    const lastMinute = upcoming && left && !left.days && !left.hours && !left.minutes;
-    const status = { upcoming: c.statusUpcoming, live: c.statusLive, ended: c.statusEnded }[phase];
-    return (
-        <div className="research-competition-clock" data-phase={phase} data-last-minute={lastMinute ? '' : undefined} data-volatile="">
-            <span className="research-competition-clock-status" role="status">
-                {phase === 'live' && <i className="research-competition-pulse" aria-hidden="true" />}
-                {status}
-            </span>
-            {upcoming && (
-                <span className="research-competition-countdown" role="timer" data-parity-ignore="">
-                    {CLOCK_UNITS.map((unit, i) => (
-                        <React.Fragment key={unit}>
-                            {i > 0 && <span className="research-competition-sep" aria-hidden="true">:</span>}
-                            <span className="research-competition-unit">
-                                <ClockValue value={left && left[unit]} />
-                                <span className="research-competition-unit-label">{c.units[unit]}</span>
-                            </span>
-                        </React.Fragment>
-                    ))}
-                </span>
-            )}
-            {/* both lines hold the one place; the other phase's is hidden (CSS) */}
-            <span className="research-competition-when">
-                <time dateTime={APEX_COMPETITION.startsAt} aria-hidden={!upcoming || undefined}>{keepDot(c.startDate)}</time>
-                <time dateTime={APEX_COMPETITION.startsAt} aria-hidden={upcoming || undefined}>{keepDot(c.startedDate)}</time>
-            </span>
+        <div className="research-competition-band">
+            <span className="research-competition-band-status">{c.statusEnded}</span>
+            <time className="research-competition-band-when" dateTime={APEX_COMPETITION.startsAt}>{keepDot(c.startedDate)}</time>
         </div>
     );
 }
 
-// names the progress bar; the card is on the page once
-const PROGRESS_LABEL_ID = 'research-competition-progress-label';
-
 /**
- * The competition's progress and results, under the card's text: how many of
- * its epochs are complete, as a bar of one segment per epoch, then the net
+ * The competition's published results, under the card's text: the net
  * improvement since the start in each dimension measured (every epoch's
- * change chained from the starting baseline) and what those figures are not. They come from APEX_RESULTS
- * (research-competition.js) and change by edit, not with the clock, so unlike
- * the band this block is in the sitemap's content fingerprint and in the
- * parity test's pixels. Figures and the day are in the page's language.
- *
- * The bar is a progressbar named by its label, with the count as its value
- * text; the same count is written beside the label for the eye and hidden
- * from assistive technology, which reads it from the bar.
+ * change chained from the starting baseline), what those figures are not, and
+ * the newest epoch's public result. They come from APEX_RESULTS
+ * (research-competition.js) and change by edit, not with the clock. Figures
+ * and the day are in the page's language.
  */
 function CompetitionResults({ copy, lang }) {
     if (!copy) return null;
@@ -189,23 +92,6 @@ function CompetitionResults({ copy, lang }) {
     const caveat = r.net ? r.net.caveat : '';
     return (
         <div className="research-competition-results">
-            <div className="research-competition-progress">
-                <span className="research-competition-label" id={PROGRESS_LABEL_ID}>{r.progressLabel}</span>
-                <span className="research-competition-progress-count" aria-hidden="true">{r.progress}</span>
-                <div
-                    className="research-competition-progress-bar"
-                    role="progressbar"
-                    aria-labelledby={PROGRESS_LABEL_ID}
-                    aria-valuemin={0}
-                    aria-valuemax={r.total}
-                    aria-valuenow={r.done}
-                    aria-valuetext={r.progress}
-                >
-                    {Array.from({ length: r.total }, (_, i) => (
-                        <span key={i} data-done={i < r.done ? '' : undefined} />
-                    ))}
-                </div>
-            </div>
             {r.net && (
                 <div className="research-competition-net">
                     <h3 className="research-competition-label">{r.net.title}</h3>
@@ -237,30 +123,21 @@ function CompetitionResults({ copy, lang }) {
 }
 
 /**
- * Gold competition card at the top of the research page: the art, the
- * countdown band, the eyebrow, the title, the body and the button, then the
- * competition's progress and results (CompetitionResults). The body carries a
- * link of its own, so the card is not one big link (anchors cannot nest): the
- * art, the title and the button each link to the competition. The title
- * renders once the dictionary has one (research.competition.title). `lang` is
- * the page's language, which the results' figures follow.
- *
- * The band follows the visitor's clock. Until the clock is read the phase is
- * `initialPhase` (the Astro page passes the phase at build time, so the
- * hydrating render matches the HTML) or, in the SPA, the phase now; from the
- * effect on it is the phase at the browser's time, and the band turns from
- * the countdown to live at the start without a reload.
+ * Gold competition card at the top of the research page: the art, the band
+ * that says the competition has ended, the eyebrow, the title and the body,
+ * then the competition's published results (CompetitionResults). The
+ * competition is over, so the card neither links to it nor asks anyone to
+ * join: its links are the code it optimized (in the body) and the newest
+ * epoch's public result. It reads no clock, so it says the same on any day and
+ * the Astro pages render it as static HTML. The title renders once the
+ * dictionary has one (research.competition.title). `lang` is the page's
+ * language, which the results' figures follow.
  */
-export function ResearchCompetition({ t, copy, initialPhase, lang = 'en' }) {
+export function ResearchCompetition({ t, copy, lang = 'en' }) {
     const c = copy || t.research.competition;
-    const now = useClock(clockStep);
-    const phase = now == null ? (initialPhase || competitionPhase(Date.now())) : competitionPhase(now);
-    // the art, the title and the button link to the competition page once it exists
-    const Hero = APEX_COMPETITION_URL ? 'a' : 'div';
-    const heroProps = APEX_COMPETITION_URL ? { href: APEX_COMPETITION_URL, ...external } : {};
     return (
         <div className="research-competition">
-            <Hero className="research-competition-hero" {...heroProps}>
+            <div className="research-competition-hero">
                 <picture>
                     <source
                         type="image/webp"
@@ -276,23 +153,12 @@ export function ResearchCompetition({ t, copy, initialPhase, lang = 'en' }) {
                         fetchpriority="high"
                     />
                 </picture>
-            </Hero>
-            <CompetitionClock c={c} phase={phase} now={now} />
+            </div>
+            <CompetitionBand c={c} />
             <div className="research-competition-row">
-                <div className="research-competition-copy">
-                    <span className="research-competition-eyebrow">{c.eyebrow}</span>
-                    {c.title && (
-                        <h2 className="research-competition-title">
-                            {APEX_COMPETITION_URL
-                                ? <a href={APEX_COMPETITION_URL} {...external}>{c.title}</a>
-                                : c.title}
-                        </h2>
-                    )}
-                    <p className="research-competition-body">{competitionBody(c.body, c.codeLabel)}</p>
-                </div>
-                {APEX_COMPETITION_URL
-                    ? <a className="research-competition-cta" href={APEX_COMPETITION_URL} {...external}>{c.cta}</a>
-                    : <span className="research-competition-cta research-competition-cta--pending" aria-disabled="true">{c.cta}</span>}
+                <span className="research-competition-eyebrow">{c.eyebrow}</span>
+                {c.title && <h2 className="research-competition-title">{c.title}</h2>}
+                <p className="research-competition-body">{competitionBody(c.body, c.codeLabel)}</p>
             </div>
             <CompetitionResults copy={c.results} lang={lang} />
         </div>

@@ -1,76 +1,47 @@
 // The research page's competition card (src/components/research-competition.js):
-// the countdown to the start, the phase the card shows at a given moment, and
-// the progress and results under its text. Run with
+// the competition, which has ended, and the results under the card's text. The
+// rendered card is tests/research-competition-card.test.mjs. Run with
 // `node --test tests/research-competition.test.mjs`.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-    APEX_COMPETITION,
-    APEX_RESULTS,
-    APEX_RESULT_METRICS,
-    competitionPhase,
-    competitionProgress,
-    competitionResultsText,
-    countdown,
-    netImprovement,
-} from '../src/components/research-competition.js';
+import * as competition from '../src/components/research-competition.js';
+
+const { APEX_COMPETITION, APEX_RESULTS, APEX_RESULT_METRICS, competitionResultsText, netImprovement } = competition;
 
 const LANGS = ['en', 'ar', 'de', 'es', 'ru', 'zh'];
 const dictionary = async (code) => (await import(`../src/i18n/${code}.js`)).default;
 
 const START = Date.UTC(2026, 9, 29); // Thursday 2026-10-29 00:00 UTC
-const WEEK = 7 * 86_400_000;
 
-test('the competition starts on Thursday, October 29 at 00:00 UTC and links its page', () => {
+test('the competition started on Thursday, October 29 at 00:00 UTC, six weekly rounds were planned, and nothing links its page', () => {
     assert.equal(Date.parse(APEX_COMPETITION.startsAt), START);
     assert.equal(new Date(START).getUTCDay(), 4);
-    assert.equal(APEX_COMPETITION.url, 'https://apex.macrocosmos.ai/competitions/15');
+    assert.equal(APEX_COMPETITION.rounds, 6);
+    assert.equal(APEX_COMPETITION.url, undefined);
+    assert.doesNotMatch(JSON.stringify({ APEX_COMPETITION, APEX_RESULTS }), /apex\.macrocosmos/);
 });
 
-test('it is upcoming until the start, live for six weeks, then ended', () => {
-    assert.equal(competitionPhase(Date.UTC(2026, 9, 26, 12)), 'upcoming');
-    assert.equal(competitionPhase(START - 1), 'upcoming');
-    assert.equal(competitionPhase(START), 'live');
-    assert.equal(competitionPhase(START + 6 * WEEK - 1), 'live');
-    assert.equal(competitionPhase(START + 6 * WEEK), 'ended');
+// The competition has ended: no phase that follows the clock, no countdown and
+// no progress toward the planned rounds is left to read.
+test('the module has no clock: no phase, countdown or progress', () => {
+    for (const name of ['competitionPhase', 'countdown', 'competitionProgress']) assert.equal(competition[name], undefined, name);
 });
 
-test('the countdown splits the time left into days, hours, minutes and seconds', () => {
-    assert.deepEqual(countdown(Date.UTC(2026, 9, 26, 12)), { days: 2, hours: 12, minutes: 0, seconds: 0 });
-    assert.deepEqual(countdown(START - (3 * 86_400 + 4 * 3_600 + 5 * 60 + 6) * 1000), { days: 3, hours: 4, minutes: 5, seconds: 6 });
-    // more than 99 days still counts whole days
-    assert.deepEqual(countdown(START - 120 * 86_400_000), { days: 120, hours: 0, minutes: 0, seconds: 0 });
-});
-
-test('a part second counts as a second, so the clock is never at zero before the start', () => {
-    assert.deepEqual(countdown(START - 1), { days: 0, hours: 0, minutes: 0, seconds: 1 });
-    assert.deepEqual(countdown(START - 59_001), { days: 0, hours: 0, minutes: 1, seconds: 0 });
-    // read 20ms past the second, as the card's clock is: the seconds the device's clock shows
-    assert.deepEqual(countdown(START - 10_000 + 20), { days: 0, hours: 0, minutes: 0, seconds: 10 });
-});
-
-test('from the start on the countdown stays at zero', () => {
-    const zero = { days: 0, hours: 0, minutes: 0, seconds: 0 };
-    assert.deepEqual(countdown(START), zero);
-    assert.deepEqual(countdown(START + WEEK), zero);
-});
-
-// The dictionaries write the start out in words; they must say the moment the clock counts to.
-test('every language writes the start the clock counts to', async () => {
+// The dictionaries write the start out in words; they must say the moment the competition started.
+test('every language writes the start, and has no countdown, live status, button or progress left', async () => {
     const start = new Date(APEX_COMPETITION.startsAt);
-    const day = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(start);
     const time = start.toISOString().slice(11, 16);
     for (const code of LANGS) {
         const c = (await dictionary(code)).research.competition;
-        if (code === 'en') assert.equal(c.startDate, `${day} · ${time} UTC`);
-        for (const key of ['startDate', 'startedDate']) {
-            assert.match(c[key], new RegExp(`(^|\\D)${start.getUTCDate()}(\\D|$)`), `${code} ${key}: the day`);
-            assert.ok(c[key].includes(`${time} `) && c[key].includes('UTC'), `${code} ${key}: the time, in UTC`);
-        }
+        assert.match(c.startedDate, new RegExp(`(^|\\D)${start.getUTCDate()}(\\D|$)`), `${code} startedDate: the day`);
+        assert.ok(c.startedDate.includes(`${time} `) && c.startedDate.includes('UTC'), `${code} startedDate: the time, in UTC`);
+        assert.ok(c.statusEnded, `${code}: statusEnded`);
+        for (const key of ['cta', 'statusUpcoming', 'statusLive', 'units', 'startDate']) assert.equal(c[key], undefined, `${code}: research.competition.${key}`);
+        for (const key of ['progressLabel', 'progress']) assert.equal(c.results[key], undefined, `${code}: research.competition.results.${key}`);
     }
 });
 
-// ── progress and results ─────────────────────────────────────────────────────
+// ── results ─────────────────────────────────────────────────────
 // The figures are the epoch summaries in the server repo
 // (connect/sim-latency/epoch-summary/EPOCH<n>.md, the results table), each
 // epoch against its own baseline, checked against the public results on
@@ -118,10 +89,6 @@ test('the results are well formed: epochs 1 to n in order, within the rounds, ea
     });
 });
 
-test('two of six epochs are complete', () => {
-    assert.deepEqual(competitionProgress(), { done: 2, total: 6 });
-});
-
 test('the net improvement chains each epoch from the starting baseline: p95 99.4% lower, throughput 103.5% higher through epoch 1', () => {
     const net = netImprovement();
     assert.equal(net.epoch, 2);
@@ -137,11 +104,10 @@ test('the net improvement chains each epoch from the starting baseline: p95 99.4
     assert.equal(net.ttfb, 'worse');
 });
 
-test('adding an epoch is one entry: the progress, the chained changes and the TTFB line follow', () => {
+test('adding an epoch is one entry: the chained changes and the TTFB line follow', () => {
     const [e1, e2] = APEX_RESULTS.epochs;
     // epoch 1 alone: both figures against the starting baseline
     const one = { ...APEX_RESULTS, epochs: [e1] };
-    assert.deepEqual(competitionProgress(one), { done: 1, total: 6 });
     assert.deepEqual(netImprovement(one).metrics.map((m) => [m.key, m.change, m.direction, m.improved]), [
         ['p95CompletionS', 63.9, 'lower', true],
         ['medianThroughputMbps', 103.5, 'higher', true],
@@ -164,21 +130,19 @@ test('adding an epoch is one entry: the progress, the chained changes and the TT
     assert.deepEqual([back.direction, back.improved], ['higher', false]);
     // an epoch with no approved winner is complete and leaves the net change as it was
     const none = { ...APEX_RESULTS, epochs: [e1, e2, { ...e3, winner: null }] };
-    assert.deepEqual(competitionProgress(none), { done: 3, total: 6 });
     assert.deepEqual(netImprovement(none), netImprovement());
     // no epoch measured TTFB: say what the completion time is not
     assert.equal(netImprovement({ ...APEX_RESULTS, epochs: [e2] }).ttfb, 'unreported');
-    // before the first epoch: none complete, no change and no results link
+    // with no epoch: no change and no results link
     const start = { ...APEX_RESULTS, epochs: [] };
-    assert.deepEqual(competitionProgress(start), { done: 0, total: 6 });
     assert.equal(netImprovement(start), null);
-    const text = competitionResultsText({ progress: '{done} of {total}' }, 'en', start);
-    assert.deepEqual([text.progress, text.net, text.link], ['0 of 6', null, null]);
+    const text = competitionResultsText({}, 'en', start);
+    assert.deepEqual([text.net, text.link], [null, null]);
 });
 
-test('the card says, in English, 2 of 6 epochs complete and the net figures with what they are not', async () => {
+test('the card says, in English, the net figures with what they are not, and no progress', async () => {
     const r = competitionResultsText((await dictionary('en')).research.competition.results, 'en');
-    assert.deepEqual([r.done, r.total, r.progressLabel, r.progress], [2, 6, 'Competition progress', '2 of 6 epochs complete']);
+    assert.deepEqual(Object.keys(r).sort(), ['link', 'net']);
     assert.equal(r.net.title, 'Net improvement');
     assert.equal(r.net.comparison, 'Epochs 1 to 2, every winner chained from the starting baseline');
     assert.deepEqual([r.net.asOf, r.net.asOfIso], ['As of November 20, 2026', '2026-11-20']);
@@ -193,20 +157,18 @@ test('the card says, in English, 2 of 6 epochs complete and the net figures with
 // each language's decimal mark (i18n/locale.js: Arabic keeps Western digits)
 const DECIMAL = { en: '.', ar: '.', de: ',', es: ',', ru: ',', zh: '.' };
 
-test('every language shows the count, the figure in its own number format, the caveat and the link', async () => {
+test('every language shows the figures in its own number format, the caveat and the link', async () => {
     for (const code of LANGS) {
         const copy = (await dictionary(code)).research.competition.results;
         assert.ok(copy, `${code}: research.competition.results`);
         for (const { key } of APEX_RESULT_METRICS) assert.ok(copy.metrics?.[key]?.name && copy.metrics[key].range, `${code}: the ${key} figure`);
         assert.ok(copy.ttfb && copy.notTtfb && copy.through, `${code}: both TTFB lines and the through label`);
         const r = competitionResultsText(copy, code);
-        const strings = [r.progressLabel, r.progress, r.net.title, r.net.comparison, r.net.asOf, ...r.net.metrics.flatMap((m) => [m.change, m.name, m.range, ...(m.through ? [m.through] : [])]), r.net.caveat, r.link.label];
+        const strings = [r.net.title, r.net.comparison, r.net.asOf, ...r.net.metrics.flatMap((m) => [m.change, m.name, m.range, ...(m.through ? [m.through] : [])]), r.net.caveat, r.link.label];
         for (const s of strings) {
             assert.ok(typeof s === 'string' && s.trim(), `${code}: a string is missing`);
             assert.doesNotMatch(s, /\{\w+\}/, `${code}: a placeholder is left in "${s}"`);
         }
-        assert.match(r.progress, /(^|\D)2(\D|$)/, `${code}: the epochs complete in "${r.progress}"`);
-        assert.match(r.progress, /(^|\D)6(\D|$)/, `${code}: the epochs in all in "${r.progress}"`);
         const d = DECIMAL[code];
         const [p95, throughput] = r.net.metrics;
         assert.ok(p95.change.includes(`99${d}4`) && throughput.change.includes(`103${d}5`), `${code}: ${p95.change}, ${throughput.change}`);

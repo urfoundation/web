@@ -2,8 +2,9 @@
  * The research methodology (/research/methodology): how UR's research works,
  * written from the research-loops abstract (October 30, 2026). The page itself
  * (components/pages/ResearchMethodology.jsx) only renders what is here. Edit
- * this file when a loop changes: a new instrument, the competition's next
- * season, the field nodes shipping.
+ * this file when a loop changes: a new instrument, the field nodes shipping.
+ * The competition on Apex has ended; its loop is told in the past tense and
+ * links no way to enter.
  *
  * The page follows the research report's rules: headline figures are
  * multiples, never absolute rates; evidence links go only to public sources
@@ -32,17 +33,17 @@ export const METHODOLOGY = Object.freeze({
     path: '/research/methodology',
     eyebrow: 'Research · Methodology',
     title: 'Self-improving research loops',
-    description: 'How UR’s research improves the network and its own measurements: three loops, the lab, an open competition and volunteer field nodes, sharing one discipline.',
+    description: 'How UR’s research improves the network and its own measurements: three loops, the lab, a competition (now ended) and volunteer field nodes, sharing one discipline.',
     figure: 'Three nested research loops: the lab innermost, the competition around it, the field outermost',
     published: '2026-10-30',
     metaNote: 'Lab figures are from the August–October 2026 research report.',
-    lede: 'UR improves its network through three nested research loops that share one discipline. The lab measures every change, an open competition runs weekly, and volunteer field nodes report every quarter. Each loop improves the network, and improves how the next round is measured.',
+    lede: 'UR improves its network through three nested research loops that share one discipline. The lab measures every change, the open competition on Apex has ended, and volunteer field nodes report every quarter. Each loop improves the network, and improves how the next round is measured.',
     reportHref: REPORT_HREF,
 
     // the three loops, innermost first: the index under the lede, the key, and the sections
     loops: [
         { key: 'lab', id: 'lab', name: 'Lab', instrument: 'PERFVAR', cadence: 'every change' },
-        { key: 'competition', id: 'competition', name: 'Competition', instrument: 'Apex SN1', cadence: 'weekly' },
+        { key: 'competition', id: 'competition', name: 'Competition', instrument: 'Apex SN1', cadence: 'ended' },
         { key: 'field', id: 'field', name: 'Field', instrument: 'Friends of the Network', cadence: 'quarterly' },
     ],
 
@@ -84,7 +85,7 @@ export const METHODOLOGY = Object.freeze({
         roles: [
             { name: 'Triage', body: 'A low-effort agent runs test campaigns and sorts their failures.' },
             { name: 'Root cause', body: 'A max-effort agent finds the cause, fixes it and adds deterministic coverage. Three focused passes, then one clean full run.' },
-            { name: 'Review', body: 'Two independent reviewer models must both approve a competition winner before it is promoted.' },
+            { name: 'Review', body: 'Two independent reviewer models had to both approve a competition winner before it was promoted.' },
         ],
     },
 
@@ -112,17 +113,16 @@ export const METHODOLOGY = Object.freeze({
             },
             {
                 key: 'competition',
-                tag: 'Loop 2 · The competition · weekly',
-                title: 'Weekly winners set baselines',
-                body: 'The Sim Latency Algo Competition on Apex (Bittensor SN1) opens routing and matching to outside researchers. A fixed simulator scores each submission on a deterministic fleet against a frozen nine-run control, and no submission can touch the scorer. An approved winner becomes the next epoch’s baseline, under a margin that never weakens.',
+                tag: 'Loop 2 · The competition · ended',
+                title: 'Winners became baselines',
+                body: 'The Sim Latency Algo Competition on Apex (Bittensor SN1) opened routing and matching to outside researchers, and it has ended. A fixed simulator scored each submission on a deterministic fleet against a frozen nine-run control, and no submission could touch the scorer. An approved winner became the next epoch’s baseline, under a margin that never weakened.',
                 facts: [
-                    { v: String(APEX_COMPETITION.rounds), l: 'weekly epochs from {date}', date: APEX_COMPETITION.startsAt },
+                    { v: String(APEX_COMPETITION.rounds), l: 'weekly epochs planned from {date}', date: APEX_COMPETITION.startsAt },
                     { v: '26.9%', l: 'margin, frozen in advance from calibration runs' },
-                    { v: 'p ≤ 0.05', l: 'a one-sided Welch test must agree' },
-                    { v: '2', l: 'independent reviewer models must both approve' },
+                    { v: 'p ≤ 0.05', l: 'a one-sided Welch test had to agree' },
+                    { v: '2', l: 'independent reviewer models both had to approve' },
                 ],
                 links: [
-                    { label: 'Join the competition on Apex', href: APEX_COMPETITION.url, external: true },
                     { label: 'How submissions are scored', href: SOURCES.simLatency, external: true },
                 ],
             },

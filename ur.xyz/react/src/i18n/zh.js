@@ -408,7 +408,7 @@ operators: {
         eyebrow: '研究',
         title:   '开放算法，开放数据。',
         metaTitle: '开放研究 | UR',
-        metaDescription: '公开的 UR 研究：路由、匹配、传输与奖励算法及其源代码和匿名数据，Apex SN1 延迟竞赛，以及审计。',
+        metaDescription: '公开的 UR 研究：路由、匹配、传输与奖励算法及其源代码和匿名数据，Apex SN1 延迟竞赛的结果，以及审计。',
         minersLink: '在 SN25 上运行 UR 矿工：需要什么，如何获得报酬',
         intro:   '协议是一个去中心化原生、多 IP、多传输的系统，旨在扩展到每个网络运营商数百万矿工的规模。下面的每个算法领域都发布了其源代码，以及（如适用）用于独立分析的匿名数据集。',
         // the card for the security audit release (/research/audit), first under the intro
@@ -434,12 +434,12 @@ operators: {
             tag: '方法论',
             topic: '三个研究循环',
             title: '自我改进的研究循环',
-            body: '实验室、公开竞赛和志愿者现场节点各自如何改进网络，并同时改进下一轮的测量方式。三者遵循同一套原则：冻结的基线、实测的噪声，以及记录在案的每一次尝试。',
+            body: '实验室、Apex 上的竞赛（现已结束）和志愿者现场节点各自如何改进网络，并同时改进下一轮的测量方式。三者遵循同一套原则：冻结的基线、实测的噪声，以及记录在案的每一次尝试。',
             cta: '阅读方法论',
             ctaEnglish: '阅读方法论（英文）',
             loops: [
                 { name: '实验室', detail: 'PERFVAR · 每次变更' },
-                { name: '竞赛', detail: 'Apex SN1 · 每周' },
+                { name: '竞赛', detail: 'Apex SN1 · 已结束' },
                 { name: '现场', detail: 'Friends · 每季度' }
             ]
         },
@@ -527,20 +527,13 @@ operators: {
         ],
         competition: {
             title: '模拟延迟算法竞赛',
-            eyebrow: '由 Apex (SN1) 提供支持',
-            body: '优化 UR 协议。提交的方案将与{code}的一个分支进行对比评估，胜出者将成为新的基线并赢得 SN1α。共六轮，每轮一周。一起来吧！',
+            eyebrow: '曾在 Apex (SN1) 上举办',
+            body: '本竞赛已结束。它向外部开放了 UR 协议的优化：提交的方案与{code}的一个分支进行对比评估，获批的胜出者成为新的基线。已公布的结果见下方。',
             codeLabel: '代码',
-            cta: '参加竞赛',
-            statusUpcoming: '距开赛还有',
-            statusLive: '正在进行',
             statusEnded: '已结束',
-            units: { days: '天', hours: '时', minutes: '分', seconds: '秒' },
-            startDate: '10月29日（星期四）00:00 UTC',
             startedDate: '已于10月29日（星期四）00:00 UTC 开赛',
             imageAlt: '两个节点经由穿过屏障的路由相连：Apex 模拟延迟竞赛',
             results: {
-                progressLabel: '竞赛进度',
-                progress: '共 {total} 个周期，已完成 {done} 个',
                 title: '净提升',
                 comparison: '第 1 至 {epoch} 周期：各胜出方案的变化自初始基线起连乘',
                 asOf: '截至 {date}',

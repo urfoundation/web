@@ -3,7 +3,7 @@ import './ResearchLoops.css';
 
 /**
  * ResearchLoops — UR's three research loops as nested rings, drawn as in the
- * research-loops abstract: the field outermost, the open competition around
+ * research-loops abstract: the field outermost, the competition (ended) around
  * the lab, the lab innermost. Each loop's arc and dot circle at its own pace
  * (lab 10 s, competition 30 s, field 90 s) in CSS alone, so the drawing needs
  * no script and the static page and the app render it the same. Under

@@ -185,7 +185,9 @@ const capacityLetter = {
     pdfHref: '/investors/ur-network-capacity-letter.pdf',
 };
 
-// The Apex (SN1) competition announcement.
+// The Apex (SN1) competition announcement, dated 28 October 2026. The
+// competition has ended, so the Centre no longer leads with it; it stays in
+// the dated updates, with its page and PDF, as published.
 const apexAnnouncement = {
     kind: 'Announcement',
     category: 'Network Update',
@@ -217,7 +219,7 @@ export const investorCentre = {
     // a page that reads `featured` gets retitled and re-pointed the next time
     // the card changes, which is how the letter page briefly offered the deck
     // PDF as its own download.
-    featured: apexAnnouncement,
+    featured: capacityLetter,
     deck,
     letter,
     convictionAnnouncement,

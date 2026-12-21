@@ -4,14 +4,14 @@
 export default {
     eyebrow: 'Investigación · Metodología',
     title: 'Ciclos de investigación que se mejoran a sí mismos',
-    description: 'Cómo la investigación de UR mejora la red y sus propias mediciones: tres ciclos (laboratorio, competencia abierta, nodos de campo voluntarios) y una disciplina.',
+    description: 'Cómo la investigación de UR mejora la red y sus propias mediciones: tres ciclos (laboratorio, competencia ya finalizada, nodos de campo voluntarios) y una disciplina.',
     figure: 'Tres ciclos de investigación anidados: el laboratorio en el centro, la competencia a su alrededor y el campo en el exterior',
     metaNote: 'Las cifras del laboratorio proceden del informe de investigación de agosto–octubre de 2026.',
-    lede: 'UR mejora su red mediante tres ciclos de investigación anidados que comparten una disciplina. El laboratorio mide cada cambio, una competencia abierta se celebra cada semana y los nodos de campo voluntarios informan cada trimestre. Cada ciclo mejora la red y, a la vez, la forma de medir la siguiente ronda.',
+    lede: 'UR mejora su red mediante tres ciclos de investigación anidados que comparten una disciplina. El laboratorio mide cada cambio, la competencia abierta en Apex ha finalizado y los nodos de campo voluntarios informan cada trimestre. Cada ciclo mejora la red y, a la vez, la forma de medir la siguiente ronda.',
     indexAria: 'Los tres ciclos',
     loops: {
         lab: { name: 'Laboratorio', instrument: 'PERFVAR', cadence: 'cada cambio' },
-        competition: { name: 'Competencia', instrument: 'Apex SN1', cadence: 'semanal' },
+        competition: { name: 'Competencia', instrument: 'Apex SN1', cadence: 'finalizada' },
         field: { name: 'Campo', instrument: 'Friends of the Network', cadence: 'trimestral' },
     },
     discipline: {
@@ -84,7 +84,7 @@ export default {
             },
             {
                 name: 'Revisión',
-                body: 'Dos modelos revisores independientes deben aprobar ambos a un ganador de la competencia antes de promoverlo.',
+                body: 'Dos modelos revisores independientes debían aprobar ambos a un ganador de la competencia antes de promoverlo.',
             },
         ],
     },
@@ -113,22 +113,19 @@ export default {
                 ],
             },
             competition: {
-                tag: 'Ciclo 2 · La competencia · semanal',
-                title: 'El ganador fija la base',
-                body: 'La Competencia de algoritmos de latencia simulada en Apex (Bittensor SN1) abre el enrutamiento y el emparejamiento a investigadores externos. Un simulador fijo puntúa cada envío en una flota determinista frente a un control congelado de nueve ejecuciones, y ningún envío puede tocar el evaluador. Un ganador aprobado se convierte en la línea base de la siguiente época, con un margen que nunca se relaja.',
+                tag: 'Ciclo 2 · La competencia · finalizada',
+                title: 'Los ganadores fijaron la base',
+                body: 'La Competencia de algoritmos de latencia simulada en Apex (Bittensor SN1) abrió el enrutamiento y el emparejamiento a investigadores externos, y ya ha finalizado. Un simulador fijo puntuó cada envío en una flota determinista frente a un control congelado de nueve ejecuciones, y ningún envío podía tocar el evaluador. Un ganador aprobado se convertía en la línea base de la siguiente época, con un margen que nunca se relajó.',
                 facts: [
-                    { v: '6', l: 'épocas semanales desde el {date}' },
+                    { v: '6', l: 'épocas semanales previstas desde el {date}' },
                     {
                         v: '26,9%',
                         l: 'de margen, congelado de antemano a partir de ejecuciones de calibración',
                     },
-                    { v: 'p ≤ 0,05', l: 'una prueba de Welch unilateral debe coincidir' },
-                    { v: '2', l: 'modelos revisores independientes deben aprobar ambos' },
+                    { v: 'p ≤ 0,05', l: 'una prueba de Welch unilateral debía coincidir' },
+                    { v: '2', l: 'modelos revisores independientes debían aprobar ambos' },
                 ],
-                links: [
-                    'Participar en la competencia en Apex',
-                    'Cómo se puntúan los envíos',
-                ],
+                links: ['Cómo se puntúan los envíos'],
             },
             field: {
                 tag: 'Ciclo 3 · El campo · trimestral',

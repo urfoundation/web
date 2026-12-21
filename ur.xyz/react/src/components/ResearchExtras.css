@@ -1,7 +1,8 @@
 /* ResearchExtras.css — competition card and audits. */
 
-/* --- Algo competition card (gold): the art on top; the art, the title
-       and the button each link to the competition --- */
+/* --- Algo competition card (gold): the art on top, then the band that says
+       the competition has ended, the text and the published results. The
+       competition is over, so the card is not a link and has no button. --- */
 .research-competition {
     display: block;
     margin: 0 0 42px;
@@ -15,16 +16,6 @@
     box-shadow:
         0 0 36px rgba(240, 195, 80, 0.10),
         inset 0 0 44px rgba(240, 195, 80, 0.05);
-    transition: box-shadow 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
-}
-
-.research-competition:hover,
-.research-competition:focus-within {
-    border-color: rgba(240, 195, 80, 0.7);
-    box-shadow:
-        0 0 44px rgba(240, 195, 80, 0.18),
-        inset 0 0 44px rgba(240, 195, 80, 0.05);
-    transform: translateY(-1px);
 }
 
 .research-competition a:focus-visible {
@@ -32,16 +23,11 @@
     outline-offset: 3px;
 }
 
-/* the preview art, drawn on the card's own ground (#101010), edge to edge;
-   the card clips its corners, so the focus ring sits inside */
+/* the preview art, drawn on the card's own ground (#101010), edge to edge */
 .research-competition-hero {
     display: block;
     border-bottom: 1px solid rgba(240, 195, 80, 0.25);
     background: var(--brand-bg);
-}
-
-.research-competition .research-competition-hero:focus-visible {
-    outline-offset: -3px;
 }
 
 .research-competition-hero picture {
@@ -55,35 +41,18 @@
 }
 
 .research-competition-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 32px 56px;
+    display: block;
     padding: 24px 28px;
 }
 
-.research-competition-copy {
-    display: block;
-}
-
-/* --- The countdown band under the art (CompetitionClock): the status over
-       the clock, and the start under it. The clock's digits are lit gold in
-       the site's pixel face, each on a tile of one width per digit, and a
-       digit rolls in as it changes. From the start the status alone fills the
-       clock's place, at its height, so the card does not move when it turns.
-       The sizes are variables so the live status can add the clock up. --- */
-.research-competition-clock {
-    --clock-digit: clamp(1.75rem, 10vw, 4.75rem);
-    --clock-status: 18px;
-    --clock-unit: 14px;
-    --clock-gap: 16px;
-    position: relative;
+/* --- The band under the art (CompetitionBand): "Ended", large and muted,
+       and when the competition started under it. Nothing here moves. --- */
+.research-competition-band {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--clock-gap);
+    gap: 16px;
     padding: 30px 12px 26px;
-    overflow: hidden;
     border-bottom: 1px solid rgba(240, 195, 80, 0.25);
     background:
         radial-gradient(ellipse 60% 100% at 50% 0%, rgba(240, 195, 80, 0.2), transparent 72%),
@@ -91,192 +60,16 @@
     text-align: center;
 }
 
-/* a slow sheen crosses the band */
-.research-competition-clock::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 38%, rgba(255, 224, 150, 0.09) 50%, transparent 62%);
-    transform: translateX(-100%);
-    animation: research-competition-sheen 7s ease-in-out infinite;
-    pointer-events: none;
-}
-
-@keyframes research-competition-sheen {
-    0%, 55% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-}
-
-.research-competition-clock-status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: #F0C350;
-    font-size: 0.72rem;
-    line-height: var(--clock-status);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    font-weight: 600;
-}
-
-/* fine rules either side of the status while it counts down */
-.research-competition-clock[data-phase="upcoming"] .research-competition-clock-status::before,
-.research-competition-clock[data-phase="upcoming"] .research-competition-clock-status::after {
-    content: '';
-    width: 32px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(240, 195, 80, 0.75));
-}
-
-.research-competition-clock[data-phase="upcoming"] .research-competition-clock-status::after {
-    transform: scaleX(-1);
-}
-
-.research-competition-countdown {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: clamp(6px, 1.2vw, 14px);
-}
-
-.research-competition-unit {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-
-/* a value's tile, split across the middle like a flip clock's; it reads
-   left to right on the Arabic page too. The pixel face's digits stand in the
-   top 0.7em of their line, so the tile pads the top alone to centre them. */
-.research-competition-value {
-    position: relative;
-    display: flex;
-    direction: ltr;
-    padding: 0.1em 0.16em 0;
-    border: 1px solid rgba(240, 195, 80, 0.42);
-    border-radius: 10px;
-    background: linear-gradient(180deg, rgba(240, 195, 80, 0.18), rgba(240, 195, 80, 0.07) 50%, rgba(240, 195, 80, 0.02) 50%, rgba(240, 195, 80, 0.06));
-    box-shadow:
-        0 0 28px rgba(240, 195, 80, 0.14),
-        inset 0 1px 0 rgba(255, 230, 160, 0.18);
-    color: #F5D06C;
-    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
-    font-weight: bold;
-    font-size: var(--clock-digit);
-    line-height: 1;
-    text-shadow: 0 0 18px rgba(240, 195, 80, 0.55);
-}
-
-.research-competition-value::after {
-    content: '';
-    position: absolute;
-    inset: 50% 0 auto;
-    height: 1px;
-    background: rgba(10, 8, 3, 0.55);
-}
-
-/* one width per digit (the face's digits are 0.39em), so a value never
-   changes width as it counts. A new digit drops in from above as it fades
-   in; nothing clips it, so its glow is never cut off at the cell. */
-.research-competition-digit {
-    display: block;
-    width: 0.44em;
-    text-align: center;
-}
-
-.research-competition-digit > span {
-    display: block;
-    animation: research-competition-drop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@keyframes research-competition-drop {
-    from { transform: translateY(-35%); opacity: 0; }
-}
-
-/* the colons blink with the seconds; the tile's padding and border, and
-   0.06em up (the face sets a colon a little under the digits' middle), so
-   they centre on the tiles */
-.research-competition-sep {
-    padding: 0.1em 0 0;
-    border: 1px solid transparent;
-    transform: translateY(-0.06em);
-    color: rgba(240, 195, 80, 0.6);
-    font-family: 'PPNeueBit', 'PPNeueBit Fallback', monospace;
-    font-weight: bold;
-    font-size: var(--clock-digit);
-    line-height: 1;
-    animation: research-competition-blink 1s steps(1, end) infinite;
-}
-
-@keyframes research-competition-blink {
-    50% { opacity: 0.25; }
-}
-
-/* a unit's name, centred under its tile; it may run wider than the tile
-   (into the colon's room) without widening it */
-.research-competition-unit-label {
-    display: flex;
-    justify-content: center;
-    width: 0;
-    color: rgba(240, 195, 80, 0.82);
-    font-size: 0.625rem;
-    line-height: var(--clock-unit);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* the last minute: the tiles flare with every second */
-.research-competition-clock[data-last-minute] .research-competition-value {
-    animation: research-competition-flare 1s ease-out infinite;
-}
-
-@keyframes research-competition-flare {
-    from {
-        box-shadow:
-            0 0 46px rgba(240, 195, 80, 0.5),
-            inset 0 1px 0 rgba(255, 230, 160, 0.18);
-    }
-}
-
-/* live or ended: the status alone, large, in the clock's place and at its
-   height (the status row, a gap, a tile and its unit) */
-.research-competition-clock:not([data-phase="upcoming"]) .research-competition-clock-status {
-    min-height: calc(var(--clock-status) + var(--clock-gap) + 1.1 * var(--clock-digit) + 2px + 10px + var(--clock-unit));
-    gap: 0.45em;
-    font-size: calc(0.7 * var(--clock-digit));
+.research-competition-band-status {
+    color: rgba(214, 230, 244, 0.7);
+    font-size: clamp(1.225rem, 7vw, 3.325rem);
     line-height: 1.1;
     letter-spacing: 0.1em;
+    text-transform: uppercase;
     font-weight: 500;
-    text-shadow: 0 0 24px rgba(240, 195, 80, 0.45);
 }
 
-/* it lights up when the countdown reaches the start */
-.research-competition-clock[data-phase="live"] .research-competition-clock-status {
-    animation: research-competition-ignite 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@keyframes research-competition-ignite {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
-        text-shadow: 0 0 60px rgba(240, 195, 80, 0.95);
-    }
-}
-
-.research-competition-clock[data-phase="ended"] .research-competition-clock-status {
-    color: rgba(214, 230, 244, 0.7);
-    text-shadow: none;
-}
-
-/* the start, written for the countdown and for after it: both lines are laid
-   out in one place and the phase's shows, so the band keeps its height when
-   it turns however either wraps */
-.research-competition-when {
-    display: grid;
+.research-competition-band-when {
     color: rgba(248, 248, 248, 0.78);
     font-size: 0.85rem;
     line-height: 1.4;
@@ -284,54 +77,9 @@
     text-wrap: balance;
 }
 
-.research-competition-when > time {
-    grid-area: 1 / 1;
-    align-self: center;
-}
-
-.research-competition-when > [aria-hidden] {
-    visibility: hidden;
-}
-
 /* letter spacing would pull the Arabic letters apart */
-.research-competition-clock:lang(ar) * {
+.research-competition-band:lang(ar) * {
     letter-spacing: 0;
-}
-
-/* the live status's dot, sized with its words */
-.research-competition-pulse {
-    flex: none;
-    width: 0.32em;
-    height: 0.32em;
-    border-radius: 50%;
-    background: #F0C350;
-    position: relative;
-}
-
-/* a ring that grows 0.35em past the dot's 0.32em; transform and opacity only */
-.research-competition-pulse::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: rgba(240, 195, 80, 0.6);
-    animation: research-competition-pulse 1.8s ease-out infinite;
-}
-
-@keyframes research-competition-pulse {
-    0% { transform: scale(1); opacity: 1; }
-    70%, 100% { transform: scale(3.19); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .research-competition-pulse::after,
-    .research-competition-clock::before,
-    .research-competition-digit > span,
-    .research-competition-sep,
-    .research-competition-clock[data-last-minute] .research-competition-value,
-    .research-competition-clock[data-phase="live"] .research-competition-clock-status {
-        animation: none;
-    }
 }
 
 .research-competition-eyebrow {
@@ -354,17 +102,6 @@
     letter-spacing: 0.01em;
 }
 
-.research-competition-title a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.research-competition-title a:hover {
-    text-decoration: underline;
-    text-decoration-color: rgba(240, 195, 80, 0.7);
-    text-underline-offset: 5px;
-}
-
 .research-competition-code {
     color: #F0C350;
     text-decoration: underline;
@@ -385,66 +122,30 @@
     max-width: 690px;
 }
 
-.research-competition-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 22px;
-    border-radius: 999px;
-    background: linear-gradient(120deg, #F5D06C, #D89B2E);
-    color: #1d1504;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 0 20px rgba(240, 195, 80, 0.30);
-    transition: box-shadow 0.2s ease, transform 0.15s ease;
-}
-
-.research-competition:hover a.research-competition-cta {
-    box-shadow: 0 0 30px rgba(240, 195, 80, 0.55);
-    transform: translateY(-1px);
-}
-
-/* until the competition page exists the button is a label, not a link */
-.research-competition-cta--pending {
-    cursor: default;
-    opacity: 0.85;
-}
-
 .section-body .research-competition-title + .research-competition-body {
     margin-top: 12px;
 }
 
 @media (max-width: 640px) {
     .research-competition-row {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
         padding: 20px;
-    }
-
-    .research-competition-cta {
-        justify-self: start;
     }
 }
 
-/* --- The progress and results under the card's text (CompetitionResults):
-       the epochs complete as one segment each, then the net change from the
-       starting baseline to the current best, set as the research pages' key
-       figures (.rm-facts, .rr-kpi) in the card's gold, and what the figures
-       are not. They change by edit, not with the clock, so nothing here
-       moves: no animation, nothing for reduced motion to stop. The card
-       draws its own dark ground, so the colours hold whatever the system's
-       theme; in forced colours the segments take system colours. Sides are
-       logical, so the bar fills from the right on the Arabic page. --- */
+/* --- The published results under the card's text (CompetitionResults):
+       the net change from the starting baseline to the last approved winner,
+       set as the research pages' key figures (.rm-facts, .rr-kpi) in the
+       card's gold, and what the figures are not. They change by edit, not
+       with the clock, so nothing here moves: no animation, nothing for
+       reduced motion to stop. The card draws its own dark ground, so the
+       colours hold whatever the system's theme. Sides are logical, for the
+       Arabic page. --- */
 .research-competition-results {
     padding: 22px 28px 26px;
     border-top: 1px solid rgba(240, 195, 80, 0.25);
 }
 
-/* the card's eyebrow face, for the bar's label and the results' heading */
+/* the card's eyebrow face, for the results' heading */
 .research-competition-label {
     display: block;
     margin: 0;
@@ -454,46 +155,6 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     font-weight: 600;
-}
-
-/* the label and the count share a line while they fit; on a narrow screen
-   the count goes under the label rather than breaking it */
-.research-competition-progress {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 16px;
-}
-
-.research-competition-progress-count {
-    color: var(--brand-white);
-    font-size: 0.85rem;
-    line-height: 1.35;
-}
-
-.research-competition-progress-bar {
-    display: flex;
-    flex: 1 0 100%;
-    gap: 6px;
-    margin-top: 8px;
-}
-
-.research-competition-progress-bar > span {
-    flex: 1 1 0;
-    height: 8px;
-    border-radius: 4px;
-    background: rgba(240, 195, 80, 0.1);
-    box-shadow: inset 0 0 0 1px rgba(240, 195, 80, 0.45);
-}
-
-.research-competition-progress-bar > [data-done] {
-    background: linear-gradient(90deg, #F5D06C, #D89B2E);
-    box-shadow: 0 0 14px rgba(240, 195, 80, 0.4);
-}
-
-.research-competition-net {
-    margin-top: 26px;
 }
 
 .section-body .research-competition-net-meta {
@@ -588,17 +249,6 @@
 
     .research-competition-stat + .research-competition-stat {
         border-top: 1px solid rgba(240, 195, 80, 0.2);
-    }
-}
-
-@media (forced-colors: active) {
-    .research-competition-progress-bar > span {
-        border: 1px solid CanvasText;
-    }
-
-    .research-competition-progress-bar > [data-done] {
-        forced-color-adjust: none;
-        background: Highlight;
     }
 }
 
@@ -864,18 +514,6 @@
 .research-audit-link:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
-}
-
-@media (max-width: 700px) {
-    .research-competition {
-        grid-template-columns: 1fr;
-        gap: 22px;
-        padding: 24px 22px;
-    }
-
-    .research-competition-cta {
-        justify-self: start;
-    }
 }
 
 /* --- The research report's card (ResearchReportCard), under the intro: one

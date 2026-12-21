@@ -12,7 +12,7 @@ import MinerGlobeIntro from '@react/components/MinerGlobeIntro.jsx';
 import ValidatorSim from '@react/components/ValidatorSim.jsx';
 import RoleGuide, { roleGuideBlock } from '@react/components/RoleGuide.jsx';
 import OperatorsDirectoryIsland from '../islands/OperatorsDirectoryIsland.jsx';
-import { ResearchCompetition, ResearchAuditCard, ResearchReportCard, ResearchMethodologyCard, ResearchAreas, ResearchNotes, ResearchFoot, competitionPhase } from '@react/components/ResearchExtras.jsx';
+import { ResearchCompetition, ResearchAuditCard, ResearchReportCard, ResearchMethodologyCard, ResearchAreas, ResearchNotes, ResearchFoot } from '@react/components/ResearchExtras.jsx';
 import { RESEARCH_DEEP_LINK_SCRIPT, researchCollectionJsonLd } from '@react/components/research-areas.js';
 import en from '@react/i18n/en.js';
 import { sentenceClamp } from '../lib/meta.js';
@@ -54,10 +54,8 @@ const jsonLd = section === 'research'
 
         <main class="section-page">
             <Section id={section} eyebrow={sectionData.eyebrow} title={sectionData.title} headingLevel="h1">
-                {/* hydrated for its countdown, which runs on the visitor's clock; the
-                    server render (and the first client render) show the build's phase
-                    and no numbers */}
-                {section === 'research' && <ResearchCompetition client:load copy={t.research.competition} lang="en" initialPhase={competitionPhase(Date.now())} />}
+                {/* the competition has ended: the card reads no clock, so it is static HTML */}
+                {section === 'research' && <ResearchCompetition copy={t.research.competition} lang="en" />}
                 {section === 'miners' && <MinerGlobeIntro client:load alt={sectionData.globeAlt} labels={sectionData.globeLabels} />}
                 <p>{sectionData.intro}</p>
                 {section === 'research' && sectionData.minersLink && <p><a href={'/miners'}>{sectionData.minersLink}</a></p>}

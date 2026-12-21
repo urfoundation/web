@@ -4,14 +4,14 @@
 export default {
     eyebrow: 'Forschung · Methodik',
     title: 'Selbstverbessernde Forschungsschleifen',
-    description: 'Wie URs Forschung das Netzwerk und ihre eigenen Messungen verbessert: drei Schleifen – Labor, offener Wettbewerb, freiwillige Feldknoten – mit einer Disziplin.',
+    description: 'Wie URs Forschung das Netzwerk und ihre eigenen Messungen verbessert: drei Schleifen – Labor, Wettbewerb (inzwischen beendet), freiwillige Feldknoten – mit einer Disziplin.',
     figure: 'Drei verschachtelte Forschungsschleifen: das Labor innen, der Wettbewerb darum, das Feld ganz außen',
     metaNote: 'Die Laborzahlen stammen aus dem Forschungsbericht August–Oktober 2026.',
-    lede: 'UR verbessert sein Netzwerk mit drei verschachtelten Forschungsschleifen, die eine Disziplin teilen. Das Labor misst jede Änderung, ein offener Wettbewerb läuft wöchentlich, und freiwillige Feldknoten berichten jedes Quartal. Jede Schleife verbessert das Netzwerk und zugleich, wie die nächste Runde gemessen wird.',
+    lede: 'UR verbessert sein Netzwerk mit drei verschachtelten Forschungsschleifen, die eine Disziplin teilen. Das Labor misst jede Änderung, der offene Wettbewerb auf Apex ist beendet, und freiwillige Feldknoten berichten jedes Quartal. Jede Schleife verbessert das Netzwerk und zugleich, wie die nächste Runde gemessen wird.',
     indexAria: 'Die drei Schleifen',
     loops: {
         lab: { name: 'Labor', instrument: 'PERFVAR', cadence: 'bei jeder Änderung' },
-        competition: { name: 'Wettbewerb', instrument: 'Apex SN1', cadence: 'wöchentlich' },
+        competition: { name: 'Wettbewerb', instrument: 'Apex SN1', cadence: 'beendet' },
         field: { name: 'Feld', instrument: 'Friends of the Network', cadence: 'vierteljährlich' },
     },
     discipline: {
@@ -84,7 +84,7 @@ export default {
             },
             {
                 name: 'Review',
-                body: 'Zwei unabhängige Reviewer-Modelle müssen beide einen Gewinner des Wettbewerbs freigeben, bevor er übernommen wird.',
+                body: 'Zwei unabhängige Reviewer-Modelle mussten beide einen Gewinner des Wettbewerbs freigeben, bevor er übernommen wurde.',
             },
         ],
     },
@@ -105,19 +105,16 @@ export default {
                 links: ['Den Bericht August–Oktober 2026 lesen', 'PERFVAR', 'LOWBAR', 'MEMSTEADY'],
             },
             competition: {
-                tag: 'Schleife 2 · Der Wettbewerb · wöchentlich',
-                title: 'Wochengewinner setzen die Baseline',
-                body: 'Der Sim-Latenz-Algo-Wettbewerb auf Apex (Bittensor SN1) öffnet Routing und Matching für externe Forschende. Ein fester Simulator bewertet jede Einreichung auf einer deterministischen Flotte gegen eine eingefrorene Kontrolle aus neun Läufen, und keine Einreichung kann den Bewerter verändern. Ein freigegebener Gewinner wird zur Baseline der nächsten Epoche, unter einer Marge, die nie schwächer wird.',
+                tag: 'Schleife 2 · Der Wettbewerb · beendet',
+                title: 'Gewinner wurden zur Baseline',
+                body: 'Der Sim-Latenz-Algo-Wettbewerb auf Apex (Bittensor SN1) öffnete Routing und Matching für externe Forschende; er ist beendet. Ein fester Simulator bewertete jede Einreichung auf einer deterministischen Flotte gegen eine eingefrorene Kontrolle aus neun Läufen, und keine Einreichung konnte den Bewerter verändern. Ein freigegebener Gewinner wurde zur Baseline der nächsten Epoche, unter einer Marge, die nie schwächer wurde.',
                 facts: [
-                    { v: '6', l: 'wöchentliche Epochen ab dem {date}' },
+                    { v: '6', l: 'wöchentliche Epochen, geplant ab dem {date}' },
                     { v: '26,9%', l: 'Marge, vorab aus Kalibrierungsläufen eingefroren' },
-                    { v: 'p ≤ 0,05', l: 'ein einseitiger Welch-Test muss zustimmen' },
-                    { v: '2', l: 'unabhängige Reviewer-Modelle müssen beide zustimmen' },
+                    { v: 'p ≤ 0,05', l: 'ein einseitiger Welch-Test musste zustimmen' },
+                    { v: '2', l: 'unabhängige Reviewer-Modelle mussten beide zustimmen' },
                 ],
-                links: [
-                    'Am Wettbewerb auf Apex teilnehmen',
-                    'Wie Einreichungen bewertet werden',
-                ],
+                links: ['Wie Einreichungen bewertet werden'],
             },
             field: {
                 tag: 'Schleife 3 · Das Feld · vierteljährlich',

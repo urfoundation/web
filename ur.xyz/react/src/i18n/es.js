@@ -410,7 +410,7 @@ operators: {
         eyebrow: 'Investigación',
         title:   'Algoritmos abiertos, datos abiertos.',
         metaTitle: 'Investigación abierta | UR',
-        metaDescription: 'Investigación abierta de UR: algoritmos de enrutamiento, matching, transferencia y recompensas con código y datos anónimos, el concurso Apex SN1 y auditorías.',
+        metaDescription: 'Investigación abierta de UR: algoritmos de enrutamiento, matching, transferencia y recompensas con código y datos anónimos, resultados del concurso Apex SN1 y auditorías.',
         minersLink: 'Ejecuta un minero de UR en SN25: qué necesita y cómo se le paga',
         intro:   'El protocolo es un sistema nativo descentralizado, multi-IP y multi-transporte diseñado para escalar a millones de mineros por operador de red. Cada área algorítmica a continuación se publica con su código fuente y, cuando corresponde, conjuntos de datos anonimizados para análisis independiente.',
         // the card for the security audit release (/research/audit), first under the intro
@@ -436,12 +436,12 @@ operators: {
             tag: 'Metodología',
             topic: 'Tres ciclos de investigación',
             title: 'Ciclos de investigación que se mejoran a sí mismos',
-            body: 'Cómo el laboratorio, la competencia abierta y los nodos de campo voluntarios mejoran cada uno la red y, a la vez, la forma de medir la siguiente ronda. Los tres comparten una disciplina: una línea base congelada, el ruido medido y cada intento en el registro.',
+            body: 'Cómo el laboratorio, la competencia en Apex (ya finalizada) y los nodos de campo voluntarios mejoran cada uno la red y, a la vez, la forma de medir la siguiente ronda. Los tres comparten una disciplina: una línea base congelada, el ruido medido y cada intento en el registro.',
             cta: 'Leer la metodología',
             ctaEnglish: 'Leer la metodología (en inglés)',
             loops: [
                 { name: 'Laboratorio', detail: 'PERFVAR · cada cambio' },
-                { name: 'Competencia', detail: 'Apex SN1 · semanal' },
+                { name: 'Competencia', detail: 'Apex SN1 · finalizada' },
                 { name: 'Campo', detail: 'Friends · trimestral' }
             ]
         },
@@ -529,20 +529,13 @@ operators: {
         ],
         competition: {
             title: 'Competencia de algoritmos de latencia simulada',
-            eyebrow: 'Impulsada por Apex (SN1)',
-            body: 'Optimiza el protocolo UR. Las propuestas se evalúan frente a una rama {code} y la ganadora se convierte en la nueva línea base y gana SN1α. Seis rondas de una semana cada una. ¡Vamos!',
+            eyebrow: 'Celebrada en Apex (SN1)',
+            body: 'Esta competencia ha finalizado. Abrió el protocolo UR a la optimización externa: las propuestas se evaluaron frente a una rama {code} y cada ganadora aprobada pasó a ser la nueva línea base. Sus resultados publicados están abajo.',
             codeLabel: 'del código',
-            cta: 'Únete a la competencia',
-            statusUpcoming: 'Comienza en',
-            statusLive: 'En vivo',
             statusEnded: 'Finalizada',
-            units: { days: 'Días', hours: 'Horas', minutes: 'Minutos', seconds: 'Segundos' },
-            startDate: 'Jueves 29 de octubre · 00:00 UTC',
             startedDate: 'Comenzó el jueves 29 de octubre · 00:00 UTC',
             imageAlt: 'Dos nodos unidos por rutas a través de una barrera: la competencia de latencia simulada de Apex',
             results: {
-                progressLabel: 'Progreso de la competencia',
-                progress: '{done} de {total} épocas completadas',
                 title: 'Mejora neta',
                 comparison: 'Épocas 1 a {epoch}: el cambio de cada ganadora, encadenado desde la línea base inicial',
                 asOf: 'Datos al {date}',

@@ -16,7 +16,7 @@ const sitePath = (href, lang) => (hasLocalizedVersion(href) ? localizedPathFor(h
 
 /**
  * ResearchMethodologyPage — /research/methodology: how UR's research works.
- * Three nested loops (the lab, the open competition, the volunteer field
+ * Three nested loops (the lab, the competition (ended), the volunteer field
  * nodes) share one discipline, and each improves the network and the way the
  * next change is measured. Linked from the methodology's card on /research,
  * whose hero is the same rings (ResearchLoops.jsx).

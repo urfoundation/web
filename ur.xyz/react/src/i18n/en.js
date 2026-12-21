@@ -437,7 +437,7 @@ operators: {
         eyebrow: 'Research',
         title:   'Open algorithms, open data.',
         metaTitle: 'Open Research | UR',
-        metaDescription: 'UR research in the open: routing, matching, transfer and reward algorithms with source and anonymized data, the Apex SN1 latency competition, and audits.',
+        metaDescription: 'UR research in the open: routing, matching, transfer and reward algorithms with source and anonymized data, results of the Apex SN1 latency competition, and audits.',
         // a link after the intro, to /miners
         minersLink: 'Run a UR miner on SN25: what it needs and how it is paid',
         intro:   'The protocol is a decentralized-native, multi-IP, multi-transport system designed to scale to millions of miners per network operator. Each algorithm area below is published with its source and, where applicable, anonymized data sets for independent analysis.',
@@ -464,12 +464,12 @@ operators: {
             tag: 'Methodology',
             topic: 'Three research loops',
             title: 'Self-improving research loops',
-            body: 'How the lab, the open competition and the volunteer field nodes each improve the network, and improve how the next round is measured. All three share one discipline: a frozen baseline, measured noise, and every attempt on the record.',
+            body: 'How the lab, the competition on Apex (now ended) and the volunteer field nodes each improve the network, and improve how the next round is measured. All three share one discipline: a frozen baseline, measured noise, and every attempt on the record.',
             cta: 'Read the methodology',
             ctaEnglish: 'Read the methodology (in English)',
             loops: [
                 { name: 'Lab', detail: 'PERFVAR · every change' },
-                { name: 'Competition', detail: 'Apex SN1 · weekly' },
+                { name: 'Competition', detail: 'Apex SN1 · ended' },
                 { name: 'Field', detail: 'Friends · quarterly' }
             ]
         },
@@ -560,32 +560,26 @@ operators: {
         ],
         competition: {
             title: 'Sim Latency Algo Competition',
-            eyebrow: 'Powered by Apex (SN1)',
-            // {code} renders as a link (to the urnetwork GitHub) worded codeLabel
-            body: 'Optimize the UR protocol. Submissions evaluate against a branch of {code} and the winner becomes the next baseline and earns SN1α. Spanning six rounds, one week each. Let\'s go!',
+            eyebrow: 'Ran on Apex (SN1)',
+            // the competition has ended: the card says so, keeps its published
+            // results and invites no entries. {code} renders as a link (to the
+            // urnetwork GitHub) worded codeLabel
+            body: 'This competition has ended. It opened the UR protocol to outside optimization: submissions were evaluated against a branch of {code}, and an approved winner became the next baseline. Its published results are below.',
             codeLabel: 'the code',
-            cta: 'Join the Competition',
-            // the countdown band under the art: its status, the clock's units,
-            // and the start (research-competition.js) written under the clock,
-            // then under the live status
-            statusUpcoming: 'Starts in',
-            statusLive: 'Live now',
+            // the band under the art: its status, then the start
+            // (research-competition.js) written under it
             statusEnded: 'Ended',
-            units: { days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds' },
-            startDate: 'Thursday, October 29 · 00:00 UTC',
             startedDate: 'Started Thursday, October 29 · 00:00 UTC',
             imageAlt: 'Two nodes joined by routes through a barrier: the Apex sim-latency competition',
-            // the progress and results under the text, from APEX_RESULTS in
-            // research-competition.js: {done} and {total} count epochs; {epoch}
-            // is an epoch's number, {date} the day of the figures, {value} a
-            // change in percent and {before} and {after} a figure's values, all
+            // the published results under the text, from APEX_RESULTS in
+            // research-competition.js: {epoch} is an epoch's number, {date} the
+            // day of the figures, {value} a change in percent and {before} and
+            // {after} a figure's values, all
             // written in the page's language. lower or higher words a change by
             // its sign; ttfb follows caveat while time to first byte is no better,
             // notTtfb instead when no epoch measured time to first byte; through
             // marks a figure the newer epochs did not measure
             results: {
-                progressLabel: 'Competition progress',
-                progress: '{done} of {total} epochs complete',
                 title: 'Net improvement',
                 comparison: 'Epochs 1 to {epoch}, every winner chained from the starting baseline',
                 asOf: 'As of {date}',

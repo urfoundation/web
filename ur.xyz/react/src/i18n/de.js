@@ -530,7 +530,7 @@ operators: {
         competition: {
             title: 'Sim-Latenz-Algo-Wettbewerb',
             eyebrow: 'Ausgetragen auf Apex (SN1)',
-            body: 'Dieser Wettbewerb ist beendet. Er öffnete das UR-Protokoll für Optimierung von außen: Einreichungen wurden gegen einen Branch {code} bewertet, und ein freigegebener Gewinner wurde zur nächsten Baseline. Seine veröffentlichten Ergebnisse stehen unten.',
+            body: 'Dieser Wettbewerb endete nach seiner dritten Epoche. Er öffnete das UR-Protokoll für Optimierung von außen: Einreichungen wurden gegen einen Branch {code} bewertet, und ein freigegebener Gewinner wurde zur nächsten Baseline. Seine veröffentlichten Ergebnisse stehen unten.',
             codeLabel: 'des Codes',
             statusEnded: 'Beendet',
             startedDate: 'Gestartet am Donnerstag, 29. Oktober · 00:00 Uhr UTC',

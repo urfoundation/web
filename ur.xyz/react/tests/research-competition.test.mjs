@@ -42,16 +42,19 @@ test('every language writes the start, and has no countdown, live status, button
 });
 
 // ── results ─────────────────────────────────────────────────────
-// The figures are the epoch summaries in the server repo
+// The figures of epochs 1 and 2 are the epoch summaries in the server repo
 // (connect/sim-latency/epoch-summary/EPOCH<n>.md, the results table), each
-// epoch against its own baseline, checked against the public results on
-// November 20, 2026. EPOCH2.md reports completion time only: no throughput
-// (bytes received is not throughput) and no time to first byte.
+// epoch against its own baseline. The competition ended after epoch 3, which
+// has no summary: its figures are its public result's own (the seal's
+// baseline_raw_score and the approved winner's raw_score, the figures
+// EPOCH2.md's table reports too). All three were checked against the public
+// results on December 21, 2026. Epochs 2 and 3 report completion time only:
+// no throughput (bytes received is not throughput) and no time to first byte.
 
-test('the results are epochs 1 and 2, each against its own baseline, as of November 20, 2026', () => {
-    assert.equal(APEX_RESULTS.asOf, '2026-11-20');
-    assert.equal(APEX_RESULTS.epochs.length, 2);
-    const [e1, e2] = APEX_RESULTS.epochs;
+test('the results are epochs 1 to 3, each against its own baseline, as of December 21, 2026', () => {
+    assert.equal(APEX_RESULTS.asOf, '2026-12-21');
+    assert.equal(APEX_RESULTS.epochs.length, 3);
+    const [e1, e2, e3] = APEX_RESULTS.epochs;
     assert.equal(e1.epoch, 1);
     assert.equal(e1.sealed, '2026-11-07'); // the result's seal.sealed_at
     assert.equal(e1.result, 'https://api.bringyour.com/competition/v2/rounds/01a1855d-49bd-0250-90db-d0c0885f0e46/result');
@@ -63,6 +66,12 @@ test('the results are epochs 1 and 2, each against its own baseline, as of Novem
     // seal.baseline_raw_score 6958.769 ms; the winner's raw_score 117.002 ms
     assert.deepEqual({ ...e2.baseline }, { p95CompletionS: 6.958769 });
     assert.deepEqual({ ...e2.winner }, { p95CompletionS: 0.117002 });
+    assert.equal(e3.epoch, 3);
+    assert.equal(e3.sealed, '2026-11-26'); // seal.sealed_at 2026-11-26T21:13:19Z
+    assert.equal(e3.result, 'https://api.bringyour.com/competition/v2/rounds/01a1f4d0-47c9-ac2d-ce45-55ef159a9b41/result');
+    // seal.baseline_raw_score 131.543 ms; the approved winner's raw_score 49.153 ms
+    assert.deepEqual({ ...e3.baseline }, { p95CompletionS: 0.131543 });
+    assert.deepEqual({ ...e3.winner }, { p95CompletionS: 0.049153 });
 });
 
 const KNOWN = ['p95CompletionS', 'medianThroughputMbps', 'medianTtfbMs', 'p95TtfbMs'];
@@ -89,16 +98,16 @@ test('the results are well formed: epochs 1 to n in order, within the rounds, ea
     });
 });
 
-test('the net improvement chains each epoch from the starting baseline: p95 99.4% lower, throughput 103.5% higher through epoch 1', () => {
+test('the net improvement chains each epoch from the starting baseline: p95 99.8% lower, throughput 103.5% higher through epoch 1', () => {
     const net = netImprovement();
-    assert.equal(net.epoch, 2);
+    assert.equal(net.epoch, 3);
     const [p95, throughput] = net.metrics;
-    // (7.062 / 19.556) × (0.117002 / 6.958769), applied to 19.556 s
-    const factor = (7.062 / 19.556) * (0.117002 / 6.958769);
+    // (7.062 / 19.556) × (0.117002 / 6.958769) × (0.049153 / 0.131543), applied to 19.556 s
+    const factor = (7.062 / 19.556) * (0.117002 / 6.958769) * (0.049153 / 0.131543);
     assert.equal(p95.before, 19.556);
     assert.ok(Math.abs(p95.after - 19.556 * factor) < 1e-12);
-    assert.deepEqual([p95.change, p95.direction, p95.improved, p95.through, p95.digits], [99.4, 'lower', true, 2, 3]);
-    // epoch 2 did not measure throughput: epoch 1's change stands, through epoch 1
+    assert.deepEqual([p95.change, p95.direction, p95.improved, p95.through, p95.digits], [99.8, 'lower', true, 3, 3]);
+    // epochs 2 and 3 did not measure throughput: epoch 1's change stands, through epoch 1
     assert.deepEqual([throughput.before, throughput.after, throughput.change, throughput.direction, throughput.through], [4.987, 10.15, 103.5, 'higher', 1]);
     // TTFB was measured only in epoch 1, where it got worse
     assert.equal(net.ttfb, 'worse');
@@ -130,7 +139,7 @@ test('adding an epoch is one entry: the chained changes and the TTFB line follow
     assert.deepEqual([back.direction, back.improved], ['higher', false]);
     // an epoch with no approved winner is complete and leaves the net change as it was
     const none = { ...APEX_RESULTS, epochs: [e1, e2, { ...e3, winner: null }] };
-    assert.deepEqual(netImprovement(none), netImprovement());
+    assert.deepEqual(netImprovement(none), netImprovement({ ...APEX_RESULTS, epochs: [e1, e2] }));
     // no epoch measured TTFB: say what the completion time is not
     assert.equal(netImprovement({ ...APEX_RESULTS, epochs: [e2] }).ttfb, 'unreported');
     // with no epoch: no change and no results link
@@ -144,14 +153,23 @@ test('the card says, in English, the net figures with what they are not, and no 
     const r = competitionResultsText((await dictionary('en')).research.competition.results, 'en');
     assert.deepEqual(Object.keys(r).sort(), ['link', 'net']);
     assert.equal(r.net.title, 'Net improvement');
-    assert.equal(r.net.comparison, 'Epochs 1 to 2, every winner chained from the starting baseline');
-    assert.deepEqual([r.net.asOf, r.net.asOfIso], ['As of November 20, 2026', '2026-11-20']);
+    assert.equal(r.net.comparison, 'Epochs 1 to 3, every winner chained from the starting baseline');
+    assert.deepEqual([r.net.asOf, r.net.asOfIso], ['As of December 21, 2026', '2026-12-21']);
     assert.deepEqual(r.net.metrics.map((m) => [m.change, m.name, m.range, m.through]), [
-        ['99.4% lower', 'p95 full-request completion time', '19.556 s to 0.119 s', null],
+        ['99.8% lower', 'p95 full-request completion time', '19.556 s to 0.044 s', null],
         ['103.5% higher', 'Median transfer throughput', '4.99 to 10.15 Mbps', 'through epoch 1'],
     ]);
     assert.equal(r.net.caveat, 'These are benchmark evaluation results, not deployed product gains. Each epoch is measured against its own baseline; the net change multiplies those changes together. Time to first byte did not improve.');
-    assert.deepEqual(r.link, { href: APEX_RESULTS.epochs[1].result, label: 'Epoch 2 results (JSON)' });
+    assert.deepEqual(r.link, { href: APEX_RESULTS.epochs[2].result, label: 'Epoch 3 results (JSON)' });
+});
+
+// The competition stopped after epoch 3: every language's card says so.
+test('every language says the competition ended after its third epoch', async () => {
+    const THIRD = { en: /ended after its third epoch/, ar: /بعد حقبتها الثالثة/, de: /nach seiner dritten Epoche/, es: /tras su tercera época/, ru: /после третьей эпохи/, zh: /第三个周期后结束/ };
+    for (const code of LANGS) {
+        const c = (await dictionary(code)).research.competition;
+        assert.match(c.body, THIRD[code], `${code}: research.competition.body`);
+    }
 });
 
 // each language's decimal mark (i18n/locale.js: Arabic keeps Western digits)
@@ -171,23 +189,23 @@ test('every language shows the figures in its own number format, the caveat and 
         }
         const d = DECIMAL[code];
         const [p95, throughput] = r.net.metrics;
-        assert.ok(p95.change.includes(`99${d}4`) && throughput.change.includes(`103${d}5`), `${code}: ${p95.change}, ${throughput.change}`);
+        assert.ok(p95.change.includes(`99${d}8`) && throughput.change.includes(`103${d}5`), `${code}: ${p95.change}, ${throughput.change}`);
         assert.notEqual(copy.lower, copy.higher, `${code}: lower and higher`);
-        for (const [m, before, after] of [[p95, `19${d}556`, `0${d}119`], [throughput, `4${d}99`, `10${d}15`]]) {
+        for (const [m, before, after] of [[p95, `19${d}556`, `0${d}044`], [throughput, `4${d}99`, `10${d}15`]]) {
             const from = m.range.indexOf(before);
             const to = m.range.indexOf(after);
             assert.ok(from !== -1 && to > from, `${code}: "${m.range}" reads ${before} first, then ${after}`);
         }
         assert.equal(p95.through, null, `${code}: p95 runs through the latest epoch`);
         assert.match(throughput.through, /(^|\D)1(\D|$)/, `${code}: throughput runs through epoch 1`);
-        assert.ok(r.net.asOf.includes('2026') && /(^|\D)20(\D|$)/.test(r.net.asOf), `${code}: the day in "${r.net.asOf}"`);
-        assert.match(r.net.comparison, /(^|\D)2(\D|$)/, `${code}: the latest epoch`);
+        assert.ok(r.net.asOf.includes('2026') && /(^|\D)21(\D|$)/.test(r.net.asOf), `${code}: the day in "${r.net.asOf}"`);
+        assert.match(r.net.comparison, /(^|\D)3(\D|$)/, `${code}: the latest epoch`);
         // the caveat, then the TTFB line: a space between them, none after a full-width stop
         assert.equal(r.net.caveat, copy.caveat + (code === 'zh' ? '' : ' ') + copy.ttfb, code);
         // with no TTFB measured at all, the not-TTFB line instead
         const e2only = competitionResultsText(copy, code, { ...APEX_RESULTS, epochs: [APEX_RESULTS.epochs[1]] });
         assert.equal(e2only.net.caveat, copy.caveat + (code === 'zh' ? '' : ' ') + copy.notTtfb, `${code}: no TTFB`);
-        assert.match(r.link.label, /(^|\D)2(\D|$)/, `${code}: the link names epoch 2`);
+        assert.match(r.link.label, /(^|\D)3(\D|$)/, `${code}: the link names epoch 3`);
         assert.match(r.link.label, /JSON/, `${code}: the link says it is data`);
     }
 });

@@ -530,7 +530,7 @@ operators: {
         competition: {
             title: 'Competencia de algoritmos de latencia simulada',
             eyebrow: 'Celebrada en Apex (SN1)',
-            body: 'Esta competencia ha finalizado. Abrió el protocolo UR a la optimización externa: las propuestas se evaluaron frente a una rama {code} y cada ganadora aprobada pasó a ser la nueva línea base. Sus resultados publicados están abajo.',
+            body: 'Esta competencia finalizó tras su tercera época. Abrió el protocolo UR a la optimización externa: las propuestas se evaluaron frente a una rama {code} y cada ganadora aprobada pasó a ser la nueva línea base. Sus resultados publicados están abajo.',
             codeLabel: 'del código',
             statusEnded: 'Finalizada',
             startedDate: 'Comenzó el jueves 29 de octubre · 00:00 UTC',

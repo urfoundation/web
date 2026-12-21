@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { METHODOLOGY as M } from '../src/data/research-methodology.js';
-import { APEX_COMPETITION } from '../src/components/research-competition.js';
+import { APEX_COMPETITION, APEX_RESULTS } from '../src/components/research-competition.js';
 import { RESEARCH_REPORT_SLUGS, buildPath, isTranslatedRoute, parseRoute } from '../src/router.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -44,8 +44,12 @@ test('the lab figures are the report’s', () => {
 
 test('the competition figures are the competition card’s, and the ended competition links no way to enter', () => {
     const c = loop('competition');
-    assert.equal(c.facts[0].v, String(APEX_COMPETITION.rounds));
+    // the epochs that ran (the card's results, epochs 1 to 3), of the six planned
+    assert.equal(c.facts[0].v, String(APEX_RESULTS.epochs.length));
+    assert.equal(c.facts[0].v, '3');
+    assert.match(c.facts[0].l, new RegExp(`\\bof ${APEX_COMPETITION.rounds} planned\\b`));
     assert.equal(c.facts[0].date, APEX_COMPETITION.startsAt);
+    assert.match(c.body, /ended after its third epoch/);
     assert.equal(M.loops.find((l) => l.key === 'competition').cadence, 'ended');
     for (const l of c.links) assert.doesNotMatch(l.href, /apex\.macrocosmos\.ai/, `${l.label}: the competition has ended`);
     assert.doesNotMatch(JSON.stringify(M), /\bjoin\b|runs weekly/i);

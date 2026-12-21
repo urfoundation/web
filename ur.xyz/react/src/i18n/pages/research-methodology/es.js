@@ -115,9 +115,9 @@ export default {
             competition: {
                 tag: 'Ciclo 2 · La competencia · finalizada',
                 title: 'Los ganadores fijaron la base',
-                body: 'La Competencia de algoritmos de latencia simulada en Apex (Bittensor SN1) abrió el enrutamiento y el emparejamiento a investigadores externos, y ya ha finalizado. Un simulador fijo puntuó cada envío en una flota determinista frente a un control congelado de nueve ejecuciones, y ningún envío podía tocar el evaluador. Un ganador aprobado se convertía en la línea base de la siguiente época, con un margen que nunca se relajó.',
+                body: 'La Competencia de algoritmos de latencia simulada en Apex (Bittensor SN1) abrió el enrutamiento y el emparejamiento a investigadores externos, y finalizó tras su tercera época. Un simulador fijo puntuó cada envío en una flota determinista frente a un control congelado de nueve ejecuciones, y ningún envío podía tocar el evaluador. Un ganador aprobado se convertía en la línea base de la siguiente época, con un margen que nunca se relajó, y las tres épocas tuvieron uno.',
                 facts: [
-                    { v: '6', l: 'épocas semanales previstas desde el {date}' },
+                    { v: '3', l: 'épocas semanales celebradas desde el {date}, de 6 previstas' },
                     {
                         v: '26,9%',
                         l: 'de margen, congelado de antemano a partir de ejecuciones de calibración',

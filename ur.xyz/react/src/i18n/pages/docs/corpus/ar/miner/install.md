@@ -59,7 +59,7 @@ curl -fsSL https://raw.githubusercontent.com/urnetwork/connect/main/scripts/Prov
 curl -fsSL https://raw.githubusercontent.com/urnetwork/connect/main/scripts/Provider_Install_macOS.sh | sh
 ```
 
-ثم افتح نافذة Terminal جديدة. يحتاج إلى macOS 12 أو أحدث ولا شيء آخر، ويعمل على أجهزة Mac بمعالج Apple silicon وIntel (حتى من طرفية Rosetta، إذ يختار البناء الأصلي). وهو:
+ثم افتح نافذة Terminal جديدة. يحتاج إلى macOS 13 أو أحدث ولا شيء آخر، ويعمل على أجهزة Mac بمعالج Apple silicon وIntel (حتى من طرفية Rosetta، إذ يختار البناء الأصلي). وهو:
 
 - يثبّت `urnetwork` و`urnet-tools` في `~/.local/share/urnetwork-provider/bin` ويضيف ذلك المجلد إلى `PATH` في `~/.zshrc` (وفي `~/.bash_profile` إن كنت تستخدم bash). مرّر `-B` لتركهما دون تغيير؛
 - يشغّل المُعدِّن كوكيل launchd يبدأ عند تسجيل دخولك ويعيد تشغيل المُعدِّن إن تعطّل. قد يعرض macOS إشعار "Background Items Added"؛ وهذا متوقع. يظهر باسم `urnet-tools` ضمن System Settings → General → Login Items؛

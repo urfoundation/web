@@ -65,7 +65,7 @@ your Bittensor coldkey (α, $UR)
 
 SN25 mining needs no GPU. A UR miner does not compute anything for a model: it carries internet traffic. The miner shares your connection as an exit for a network operator, validators check that it really carries traffic, and the subnet pays for that work in its α token, branded $UR. So what counts is a connection that stays up, not processing power.
 
-**On a computer.** A computer that stays online is enough: a home PC, a server or a Raspberry Pi 2 or newer all work. Every release carries the miner for Linux on 64-bit and 32-bit Intel, AMD and ARM (not a Pi Zero or Pi 1), for macOS on Apple silicon and Intel (the installer needs macOS 12 or later), and for Windows on 64-bit Intel or AMD and on ARM64. Each miner also needs:
+**On a computer.** A computer that stays online is enough: a home PC, a server or a Raspberry Pi 2 or newer all work. Every release carries the miner for Linux on 64-bit and 32-bit Intel, AMD and ARM (not a Pi Zero or Pi 1), for macOS on Apple silicon and Intel (it needs macOS 13 or later), and for Windows on 64-bit Intel or AMD and on ARM64. Each miner also needs:
 
 - one stable public internet address;
 - incoming TCP port 443 for its extender, with UDP ports 443 and 4053 recommended ([Run an extender](/docs/miner/extender));
@@ -74,9 +74,9 @@ SN25 mining needs no GPU. A UR miner does not compute anything for a model: it c
 
 The miner takes a soft memory target with `--max-memory`, and picks one from the computer's memory if you don't set it.
 
-**On a phone or laptop.** A URnetwork app can mine in the background instead, with URnetwork as its operator. Install one from [ur.io/install](https://ur.io/install) and turn providing on. There is no program to install, no port to open and no Bittensor registration of your own. It is paid the same way, in SN25 α, to the wallet you set under Earnings in the app.
+**On a phone or laptop.** A URnetwork app can mine in the background instead, with URnetwork as its operator. Install one from [ur.io/install](https://ur.io/install) and set Provide mode to Always. To mine, an iPhone needs iOS 18 or later and a Mac needs macOS 15 or later. There is no port to open and no Bittensor registration of your own. It is paid the same way, in SN25 α, to the wallet you set under Earnings in the app.
 
-**How it pays.** Most miners join an operator's pool, so no registration of your own is needed: the pool's rewards are paid to the coldkey you choose. A device's share follows the traffic it completed and how reliably validators measured it, and paid and free traffic of the same size earn the same credit. There is no fixed price for your bandwidth. See [Get paid](/docs/miner/rewards).
+**How it pays.** Most miners join an operator's pool, so no registration of your own is needed: the pool's rewards are paid to the coldkey you choose. A device's share follows the traffic it completed, and paid and free traffic of the same size earn the same credit. There is no fixed price for your bandwidth. See [Get paid](/docs/miner/rewards).
 
 ## Quick start
 

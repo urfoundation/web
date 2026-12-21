@@ -3,8 +3,11 @@
   "schema": "ur.xyz/ctf-epoch/v2",
   "source": "https://ur.xyz/operators.yml",
   "as_of": "2026-11-11T00:00:00Z",
-  "first_epoch": null,
-  "prelaunch": {},
+  "first_epoch": 14,
+  "prelaunch": {
+    "start_block": 9902428,
+    "starts_at": "2027-01-08T18:25:24Z"
+  },
   "operators": [
     {
       "domain": "bringyour.com",
@@ -18,7 +21,12 @@
       "slot": null
     }
   ],
-  "current_epoch": null,
+  "current_epoch": {
+    "epoch": 14,
+    "start_block": 9902428,
+    "end_block": 9952827,
+    "draw_at": "2027-01-15T18:25:24Z"
+  },
   "last_epoch": null,
   "pending_draw": null,
   "totals": {

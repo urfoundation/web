@@ -205,7 +205,7 @@ test('the pre-launch import reads the server\'s country table and the dashboard\
     const bounds = { startBlock: 9_600_028, endBlock: 9_650_428, startMs: Date.UTC(2026, 10, 27, 18, 25, 24), endMs: Date.UTC(2026, 11, 4, 18, 25, 24) };
     const now = Date.UTC(2026, 10, 11);
     // its first epoch is not announced: an import writes no first epoch, no start and no draw, and a re-import keeps it
-    const open = prelaunch({ names, presence, now, operators: [OP, OP2] });
+    const open = prelaunch({ names, presence, now, operators: [OP, OP2], firstEpoch: null });
     assert.deepEqual([open.first_epoch, open.prelaunch, open.current_epoch], [null, {}, null]);
     // once it is announced, with its start on the site's time basis
     const s = prelaunch({ names, presence, now, bounds, operators: [OP, OP2], firstEpoch: 8 });

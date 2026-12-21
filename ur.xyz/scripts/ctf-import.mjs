@@ -112,7 +112,7 @@ export const UNINHABITED = Object.freeze(['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'u
 export const AWARD_CAP_RAO = 5_000_000_000;
 // CTF's first epoch, null until it is announced: then its bounds are on the
 // site's time basis (lib/epoch.js)
-export const FIRST_EPOCH = null;
+export const FIRST_EPOCH = 14;
 const PRESENCE_DAYS = 90;
 // the weeks before the presence day that a country's weekly counts go back
 const WEEKS = 8;

@@ -3,6 +3,26 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/timeline --accept de <key> ...` from react/.
 export default {
     events: {
+        'capture-the-flag-pool-registered': {
+            title: 'Pool von Capture the Flag registriert',
+            detail: 'Über den 72-Stunden-Timelock des Governance-Safe wird der v2-Abrechnungsvertrag aktualisiert und der Pool von Capture the Flag des Netzbetreibers, Pool 4.294.967.297, ab Epoche 14 registriert. Danach wird der Carry-Vertrag erstellt, der die Töpfe beim Pool hält, und der Subnet-Eigentümer signiert den Amendment-Eintrag Version 3, der Capture the Flag mit Epoche 14 startet: Seine Zufallsauswahl mischt die drand-Runde mit dem eigenen Geheimwert des Betreibers, und jede Belohnung beträgt höchstens 5 α.',
+            sources: [
+                'Upgrade und Registrierung über den Timelock',
+                'Carry-Vertrag',
+                'Carry-Vertrag erstellt',
+                'Signierter Amendment-Eintrag',
+                'Die vollständige Mitteilung im sn-Repo',
+            ],
+        },
+        'capture-the-flag-starts': {
+            title: 'Capture the Flag startet',
+            detail: 'Capture the Flag startet mit Epoche 14, in Block 9.902.428. Jeder Netzbetreiber hat in jeder Epoche in jedem der 249 Länder nach ISO 3166-1 fünf Provider-Slots und fünf Extender-Slots. Die Zufallsauswahl von Epoche 14 folgt ihrem Ende, etwa am 15. Januar um 18:40 UTC, und ihre Claims öffnen mit den Pool-Claims der Epoche.',
+            sources: [
+                'Capture the Flag auf ur.xyz',
+                'Das Design, CAPTURETHEFLAG.md',
+                'Erster Block von Epoche 14, 9.902.428',
+            ],
+        },
         'extender-webrtc-relay-share': {
             title: 'Extender, die nur über WebRTC erreichbar sind, verdienen ihren Anteil nur an Verträgen, die sie weiterleiten',
             detail: 'Die Einführung erfolgt mit dem ersten Server-Release des Netzbetreibers nach dem 16. November: Ein Extender, der nur über WebRTC erreichbar ist, zählt nur dann als Hop eines Vertrags und verdient seinen Anteil an dessen Nutzung, wenn das Gerät des Vertrags auch eine Verbindung zur Plattform hält, die nicht über diesen Extender führt. Ein Gerät erreicht einen solchen Extender nur, indem es ihn über seine eigene Verbindung zur Plattform signalisiert. Daher hält jedes Gerät, dessen Verkehr er weiterleitet, eine solche Verbindung, während ein Gerät hinter demselben Router oder Carrier-Grade-NAT sich direkt von der mit dem Extender geteilten Adresse aus verbindet und keine solche Verbindung hält. Diese Geräte machen den Extender nicht länger zu einem Hop, sodass ihren Providern die gesamte Nutzung ihrer Verträge angerechnet wird, während zuvor dem Extender ein Teil davon angerechnet wurde. Am 16. November war ein solcher Extender ein Hop in jedem Vertrag von 84 Geräten aus zwei anderen Netzwerken hinter seiner Adresse. Extender, die über TCP, QUIC oder DNS erreichbar sind, werden wie bisher beurteilt, vor dem Release erstellte Verträge behalten ihre Hops, und SN25-Pool-Belohnungen werden weiterhin nach abgeschlossener Nutzung aufgeteilt.',

@@ -3,6 +3,26 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/timeline --accept es <key> ...` from react/.
 export default {
     events: {
+        'capture-the-flag-pool-registered': {
+            title: 'Pool de Captura la bandera registrado',
+            detail: 'A través del timelock de 72 horas del Safe de gobernanza, se actualiza el contrato de liquidación v2 y se registra el pool de Captura la bandera del operador de red, el pool 4.294.967.297, desde la época 14. Después se crea el contrato de traslado que mantiene los fondos acumulados con el pool, y el propietario de la subred firma la entrada de enmienda, versión 3, que inicia Captura la bandera con la época 14: su selección aleatoria combina la ronda de drand con el secreto propio del operador, y cada recompensa es como máximo de 5 α.',
+            sources: [
+                'Actualización y registro a través del timelock',
+                'Contrato de traslado',
+                'Creación del contrato de traslado',
+                'Entrada de enmienda firmada',
+                'El aviso completo en el repositorio sn',
+            ],
+        },
+        'capture-the-flag-starts': {
+            title: 'Captura la bandera empieza',
+            detail: 'Captura la bandera empieza con la época 14, en el bloque 9.902.428. Cada operador de red tiene cinco slots de proveedores y cinco de extensores en cada uno de los 249 países de la ISO 3166-1 en cada época. La selección aleatoria de la época 14 llega tras su final, hacia las 18:40 UTC del 15 de enero, y sus reclamaciones se abren con las del pool de esa época.',
+            sources: [
+                'Captura la bandera en ur.xyz',
+                'El diseño, CAPTURETHEFLAG.md',
+                'Primer bloque de la época 14, 9.902.428',
+            ],
+        },
         'extender-webrtc-relay-share': {
             title: 'Los extensores accesibles solo por WebRTC ganan su parte únicamente de los contratos que retransmiten',
             detail: 'Se está implementando con el primer lanzamiento de servidores del operador de red posterior al 16 de noviembre: un extensor accesible solo por WebRTC cuenta como uno de los saltos de un contrato y gana su parte de su uso únicamente si el dispositivo del contrato también mantiene una conexión con la plataforma que no pasa por ese extensor. Un dispositivo solo llega a uno de estos extensores señalizándolo a través de su propia conexión con la plataforma, por lo que cada dispositivo cuyo tráfico retransmite mantiene esa conexión, mientras que uno detrás del mismo router o NAT de operador se conecta directamente desde la dirección que comparte con el extensor y no la mantiene. Esos dispositivos ya no hacen que el extensor sea un salto, así que a sus proveedores se les acredita todo el uso de sus contratos, cuando antes se le acreditaba una parte al extensor. El 16 de noviembre, uno de estos extensores era un salto de cada contrato de 84 dispositivos de otras dos redes detrás de su dirección. Los extensores accesibles por TCP, QUIC o DNS se evalúan como antes, los contratos creados antes del lanzamiento conservan sus saltos y las recompensas del pool de SN25 se siguen repartiendo según el uso completado.',

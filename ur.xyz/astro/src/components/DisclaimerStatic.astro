@@ -1,16 +1,15 @@
 ---
 import en from '@react/i18n/en.js';
-import { getDisclaimerCopy } from '@react/i18n/disclaimer.js';
+import { DISCLAIMER_HREF, getDisclaimerCopy } from '@react/i18n/disclaimer.js';
 import '@react/components/Disclaimer.css';
 
 interface Props { t?: any; }
 const { t = en } = Astro.props;
 const copy = getDisclaimerCopy(t.disclaimer);
 ---
+{/* the whole bar is one link, as on ur.io (react Disclaimer.jsx, Disclaimer.css) */}
 <div class="disclaimer" id="disclaimer-bar">
-    <p class="disclaimer-copy">
-        <span>{copy.protocol}</span><a href="https://ur.io" target="_blank" rel="noopener noreferrer">{copy.products}</a>
-    </p>
+    <a class="disclaimer-link" href={DISCLAIMER_HREF} target="_blank" rel="noopener noreferrer"><p class="disclaimer-copy">{copy.text}</p></a>
 </div>
 
 <script>

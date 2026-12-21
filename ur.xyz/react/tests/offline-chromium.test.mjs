@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { OFFLINE_CHROMIUM_ARGS } from "./offline-chromium.mjs";
 
-const SCRIPTS = ["network-privacy.mjs", "visual-parity.mjs", "interactive-wiring.mjs", "responsive-shell.mjs", "static-affordances.mjs"];
+const SCRIPTS = ["network-privacy.mjs", "visual-parity.mjs", "interactive-wiring.mjs", "responsive-shell.mjs", "static-affordances.mjs", "disclaimer-bar.mjs"];
 const source = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 
 test("the browser connects directly and resolves only the local servers", () => {

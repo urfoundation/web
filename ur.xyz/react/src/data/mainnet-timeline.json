@@ -747,6 +747,32 @@
         { "label": "Amendment version 4 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/SETTLEMENT-AMENDMENTS.md" },
         { "label": "Epoch 12's first block, 9,801,628", "kind": "evm_block", "ref": "" }
       ]
+    },
+    {
+      "id": "capture-the-flag-pool-registered",
+      "date": "2026-12-31",
+      "status": "done",
+      "title": "Capture the flag pool registered",
+      "detail": "Through the governance Safe's 72-hour timelock, the settlement v2 contract is upgraded and the network operator's capture the flag pool, pool 4,294,967,297, is registered from epoch 13. The carry contract that keeps the pots with the pool is created after it, and the subnet owner signs the amendment entry, version 3, that starts capture the flag with epoch 13: its draw mixes the drand round with the operator's own secret, and each award is at most 5 α.",
+      "sources": [
+        { "label": "Upgrade and registration through the timelock", "kind": "evm_tx", "ref": "" },
+        { "label": "Carry contract", "kind": "evm_address", "ref": "" },
+        { "label": "Carry contract created", "kind": "evm_tx", "ref": "" },
+        { "label": "Signed amendment entry", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-31-capture-the-flag-starts-epoch-13.md" }
+      ]
+    },
+    {
+      "id": "capture-the-flag-starts",
+      "date": "2027-01-01T18:40Z",
+      "status": "scheduled",
+      "title": "Capture the flag starts",
+      "detail": "Capture the flag starts with epoch 13, at block 9,852,028. Each network operator has five provider slots and five extender slots in each of the 249 ISO 3166-1 countries each epoch. Epoch 13's draw follows its end, about January 8 at 18:40 UTC, and its claims open with the epoch's pool claims.",
+      "sources": [
+        { "label": "Capture the flag on ur.xyz", "kind": "doc", "ref": "https://ur.xyz/ctf" },
+        { "label": "The design, CAPTURETHEFLAG.md", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/CAPTURETHEFLAG.md" },
+        { "label": "Epoch 13's first block, 9,852,028", "kind": "evm_block", "ref": "" }
+      ]
     }
   ]
 }

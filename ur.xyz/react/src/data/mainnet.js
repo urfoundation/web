@@ -20,9 +20,8 @@
  * stayed on version 1, and its funding is recovered: see its notice below).
  * `captureTheFlag: true` marks an epoch in which capture the flag pays beside
  * the provider pool, and the page flags it in the epoch's row and over its
- * milestones. No epoch carries it yet: capture the flag does not start with
- * epoch 8 or 9, and its first epoch will be announced once its pool is
- * registered on chain (the capture the flag notice below).
+ * milestones. No epoch listed carries it: capture the flag starts with epoch
+ * 13, after the last epoch listed (the notice of December 31, 2026, below).
  *
  * Plain data with no imports: the page, the SPA and the node test
  * (tests/mainnet-timeline.test.mjs) all read it. Its one rule is the order of
@@ -143,7 +142,8 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that validators that run the sn
+// posted, the later first. So it shows that capture the flag starts with epoch
+// 13, of December 31, 2026, then that validators that run the sn
 // validator should upgrade by December 22, before settlement amendment version
 // 4 is signed from epoch 12, of December 15, then that epoch 9's missed root left the
 // provider pool without weight in epoch 10, which is at zero price as a bridge
@@ -166,8 +166,9 @@ export const mainnetActions = {
 // November 16, then the providers without UDP or IPv6, offered for the traffic
 // they carry as the next releases roll out, of November 13, then the extender
 // pool, which starts with epoch 9, and the extenders' share on the contracts
-// they can relay, both of November 12, then capture the flag, whose start is
-// postponed, and Pro data on each network's own cycle, both of November 11, then
+// they can relay, both of November 12, then capture the flag, whose start was
+// postponed, with its update of December 31, 2026 on the start, and Pro data
+// on each network's own cycle, both of November 11, then
 // epoch 3's delayed payout and its recovery, with the updates that followed,
 // which the milestones and the box point to as "the epoch 3 notice at the
 // top". Their dates are the
@@ -223,6 +224,7 @@ const NOTICES = [
         date: 'November 11, 2026',
         title: 'Capture the flag: ten slots in every country, beside the provider pool. Its start is postponed.',
         paragraphs: [
+            "Update, December 31: capture the flag starts with epoch 13, at block 9,852,028, about January 1 at 18:40 UTC (the notice of December 31). Its draw mixes the drand round with each operator's own secret, and each award is at most 5 α.",
             'Update, December 3: capture the flag does not start with epoch 8, as earlier notices said, or with epoch 9. Its first epoch will be announced once its pool is registered on chain. The dates below no longer hold.',
             "From epoch 8, which starts at block 9,600,028 around November 27, 18:25 UTC, each network operator gets a second SN25 pool beside its provider pool: capture the flag. The provider pool pays for usage, and capture the flag pays for being present in a country. Each of the 249 ISO 3166-1 countries has ten slots each epoch (one week), five for providers and five for extenders, and every slot is worth the same: the pool's new funding for the epoch divided by 2,490.",
             "A provider or extender enters its country's draw when it was online, passing its network operator's checks and in that country for at least half of the epoch, and is active at its end. Each operator commits its list of entries on chain, and a drand round published after it draws up to five winners per country and role. Miners in one /29 IPv4 or /48 IPv6 block share one entry. With five entries or fewer, each wins a slot; with more, each entry's chance is 5 in the number of entries.",
@@ -504,6 +506,23 @@ const NOTICES = [
             'We sign the version 4 line only once every validator that reads the amendments file can read it. Otherwise it starts from a later epoch.',
         ],
         link: { label: 'See the milestone', href: '#egress-hash-scheme-epoch-12' },
+    },
+    {
+        // capture the flag starts with epoch 13: its pool registered through the timelock, its carry created and the
+        // subnet owner's version 3 entry signed (sn CAPTURETHEFLAG.md §11.2, CAPTURETHEFLAG-DRAW-MIX.md), so its draw
+        // mixes the operator's secret with drand's round and each award is at most 5 α. Its transactions are its
+        // milestones' sources (capture-the-flag-pool-registered)
+        id: 'notice-capture-the-flag-starts',
+        date: 'December 31, 2026',
+        title: 'Capture the flag starts with epoch 13, about January 1 at 18:40 UTC: ten slots in every country each epoch, beside the provider pool.',
+        paragraphs: [
+            'Capture the flag starts with SN25 settlement epoch 13, which starts at block 9,852,028, about January 1, 2027 at 18:40 UTC. Its pool, pool 4,294,967,297, is registered on chain, the carry contract that keeps its pots with the pool is created, and the subnet owner has signed the settlement amendment entry, version 3, that starts capture the flag with epoch 13, published at ur.xyz/amendments.yml. The milestones below link each step on chain.',
+            "Each network operator runs a capture the flag pool beside its provider pool. Each of the 249 ISO 3166-1 countries has ten slots each epoch (one week), five for providers and five for extenders, and every slot is worth the same: the pool's new funding for the epoch divided by 2,490. A provider or extender enters its country's draw when it was online, passing its network operator's checks and in that country for at least half of the epoch, and is active at its end. Miners in one /29 IPv4 or /48 IPv6 block share one entry.",
+            "When the epoch ends, each operator commits its list of entries on chain, and with it a secret of its own. A drand round published after that commitment, mixed with that secret, then picks up to five winners per country and role; with five entries or fewer, each wins a slot. The operator publishes the secret with the epoch's payout root, so anyone can check every draw. A slot with no winner carries forward into its country's pot for that role, and each winner takes its own slot and a fifth of that pot, at most 5 α from one draw; what the cap holds back stays in the pot.",
+            "From epoch 13, capture the flag gets 1/10 of the providers' share of SN25 emission, the provider pools 4/10 and the top-level miners 5/10, instead of 7/10 and 3/10. While no top-level miner is weighted, the provider pools also get the top-level miners' share, so 9/10 instead of all of it. At epoch 4's scale that is about 119.58 α an epoch for capture the flag, and a slot is worth about 0.048 α. These figures are not a forecast. Rewards are paid in alpha, whose value changes and can fall, and what a miner receives depends on its uptime, on how many others are eligible in its country and on the network's emission.",
+            "Winners are paid to the payout wallet the provider pool already uses, so there is nothing new to sign. Epoch 13 ends about January 8 at 18:40 UTC. Its draw follows, and its capture the flag claims open with its pool claims, in the same claim flow, once the validator has approved its root and the 14,400-block challenge period has passed, around January 10. Claims never expire. URnetwork does not touch and is not responsible for any user funds. ur.xyz/ctf shows every country's slots and counts down to the start. There is nothing you need to do.",
+        ],
+        link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-31-capture-the-flag-starts-epoch-13.md' },
     },
 ];
 

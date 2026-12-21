@@ -10,27 +10,33 @@
  * An epoch ends at a block, not at a clock time. This module keeps no React
  * and reads no chain (only /reserve contacts one), so the unit tests can
  * import it and the page stays on its first-party feeds. It turns blocks
- * into time from one anchor: block 9,247,228, where epoch 1 starts, has the
- * timestamp 2026-10-09 18:09:00 UTC on Finney, and each later block counts
- * 12 seconds. From the anchor to block 9,286,515 (2026-10-15 05:06:36 UTC)
- * blocks averaged 12.0003 seconds, but by finalized block 9,354,702
- * (2026-10-24 16:40:12 UTC) the chain ran 16 minutes behind that projection.
- * So from block 9,354,702 on, times are projected from it instead, the basis
- * of the sn repo's timeline update (mainnet/TIMELINE-UPDATE.md): epoch 4
- * starts at about 18:25 UTC on October 30, not 18:09. An operator feed that reports its epoch takes
- * precedence (feedEpoch): its bounds come from the chain.
+ * into time from anchors, finalized blocks whose timestamps were read from
+ * Finney (lib/block-anchors.js): a block's time is projected from the latest
+ * anchor at or before it, at 12 seconds a block. The chain runs slower than
+ * that now and then (by finalized block 9,354,702, on 2026-10-24, it was 16
+ * minutes behind the projection from epoch 1's first block, the basis of the
+ * sn repo's timeline update, mainnet/TIMELINE-UPDATE.md, and by epoch 11's
+ * first block, on 2026-12-18, 14 more), so the anchors are refreshed from the
+ * chain (scripts/block-anchors.mjs --refresh, which pins the newest epoch's
+ * first block) rather than kept by hand. An anchor added later never moves a
+ * time projected for an earlier block. An operator feed that reports its
+ * epoch takes precedence (feedEpoch): its bounds come from the chain.
  */
+import { BLOCK_ANCHORS } from './block-anchors.js';
+
 export const EPOCH_ZERO_START_BLOCK = 9_240_028;
 export const EPOCH_ONE_START_BLOCK = 9_247_228;
 export const EPOCH_BLOCKS = 50_400;
 export const BLOCK_SECONDS = 12;
 /** Block 9,240,028's timestamp: epoch 0 starts. */
 export const EPOCH_ZERO_START_MS = Date.UTC(2026, 9, 8, 18, 8, 12);
-/** Block 9,247,228's timestamp: epoch 1 starts. The anchor. */
-export const EPOCH_ONE_START_MS = Date.UTC(2026, 9, 9, 18, 9, 0);
-/** A later finalized block and its timestamp: the anchor from this block on. */
-export const LATEST_ANCHOR_BLOCK = 9_354_702;
-export const LATEST_ANCHOR_MS = Date.UTC(2026, 9, 24, 16, 40, 12);
+
+/** The anchors, oldest first: { block, ms }. */
+export const ANCHORS = Object.freeze(BLOCK_ANCHORS.map((a) => Object.freeze({ block: a.block, ms: Date.parse(a.time) })));
+/** Block 9,247,228's timestamp: epoch 1 starts. The first anchor. */
+export const EPOCH_ONE_START_MS = ANCHORS[0].ms;
+/** The newest anchor's block: blocks from it on are projected from it. */
+export const LATEST_ANCHOR_BLOCK = ANCHORS[ANCHORS.length - 1].block;
 
 const BLOCK_MS = BLOCK_SECONDS * 1000;
 const EPOCH_MS = EPOCH_BLOCKS * BLOCK_MS;
@@ -43,16 +49,24 @@ export function epochEndBlock(n) {
     return n === 0 ? EPOCH_ONE_START_BLOCK : epochStartBlock(n) + EPOCH_BLOCKS;
 }
 
-/** When the chain reaches `block`, projected from the latest anchor at or before it, at 12 s a block. */
+/** When the chain reaches `block`, projected from the latest anchor at or before it (the first before them all), at 12 s a block. */
 export function blockTimeMs(block) {
-    if (block >= LATEST_ANCHOR_BLOCK) return LATEST_ANCHOR_MS + (block - LATEST_ANCHOR_BLOCK) * BLOCK_MS;
-    return EPOCH_ONE_START_MS + (block - EPOCH_ONE_START_BLOCK) * BLOCK_MS;
+    let a = ANCHORS[0];
+    for (const anchor of ANCHORS) if (anchor.block <= block) a = anchor;
+    return a.ms + (block - a.block) * BLOCK_MS;
 }
 
-/** The block the chain is at, by the same anchors: the inverse of blockTimeMs. */
+/**
+ * The block the chain is at, by the same anchors: the inverse of blockTimeMs.
+ * Where the chain ran slower than the projection, the blocks up to the next
+ * anchor wait at the block before it until the anchor's time.
+ */
 function blockAt(nowMs) {
-    if (nowMs >= LATEST_ANCHOR_MS) return LATEST_ANCHOR_BLOCK + Math.floor((nowMs - LATEST_ANCHOR_MS) / BLOCK_MS);
-    return Math.min(LATEST_ANCHOR_BLOCK - 1, EPOCH_ONE_START_BLOCK + Math.floor((nowMs - EPOCH_ONE_START_MS) / BLOCK_MS));
+    let i = 0;
+    while (i + 1 < ANCHORS.length && ANCHORS[i + 1].ms <= nowMs) i++;
+    const a = ANCHORS[i];
+    const projected = a.block + Math.floor((nowMs - a.ms) / BLOCK_MS);
+    return i + 1 < ANCHORS.length ? Math.min(ANCHORS[i + 1].block - 1, projected) : projected;
 }
 
 /** Epoch n: { number, startBlock, endBlock, startMs, endMs }. */

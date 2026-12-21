@@ -73,7 +73,7 @@ test('the note is there only before the start, with the snapshot\'s block and ti
     }
     // the English as the owner asked for it: the epoch, the block, and the day and time, about (the committed snapshot's
     // first epoch, 13, on the site's time basis)
-    assert.equal(startNote(buildModel(PRELAUNCH)).note, `Capture the flag starts with epoch 13, at block 9,852,028, about January 1, 18:25 UTC.`);
+    assert.equal(startNote(buildModel(PRELAUNCH)).note, `Capture the flag starts with epoch 13, at block 9,852,028, about January 1, 18:40 UTC.`);
     // a snapshot whose first epoch is not announced has no countdown note, and one from after the start neither
     for (const lang of LANGS) {
         const m = localModel(buildModel({ ...PRELAUNCH, first_epoch: null, prelaunch: {}, current_epoch: null }), lang);

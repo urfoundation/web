@@ -6,7 +6,7 @@
   "first_epoch": 13,
   "prelaunch": {
     "start_block": 9852028,
-    "starts_at": "2027-01-01T18:25:24Z"
+    "starts_at": "2027-01-01T18:39:48Z"
   },
   "operators": [
     {
@@ -25,7 +25,7 @@
     "epoch": 13,
     "start_block": 9852028,
     "end_block": 9902427,
-    "draw_at": "2027-01-08T18:25:24Z"
+    "draw_at": "2027-01-08T18:39:48Z"
   },
   "last_epoch": null,
   "pending_draw": null,

@@ -107,9 +107,9 @@ export default {
             competition: {
                 tag: 'Schleife 2 · Der Wettbewerb · beendet',
                 title: 'Gewinner wurden zur Baseline',
-                body: 'Der Sim-Latenz-Algo-Wettbewerb auf Apex (Bittensor SN1) öffnete Routing und Matching für externe Forschende; er ist beendet. Ein fester Simulator bewertete jede Einreichung auf einer deterministischen Flotte gegen eine eingefrorene Kontrolle aus neun Läufen, und keine Einreichung konnte den Bewerter verändern. Ein freigegebener Gewinner wurde zur Baseline der nächsten Epoche, unter einer Marge, die nie schwächer wurde.',
+                body: 'Der Sim-Latenz-Algo-Wettbewerb auf Apex (Bittensor SN1) öffnete Routing und Matching für externe Forschende; er endete nach seiner dritten Epoche. Ein fester Simulator bewertete jede Einreichung auf einer deterministischen Flotte gegen eine eingefrorene Kontrolle aus neun Läufen, und keine Einreichung konnte den Bewerter verändern. Ein freigegebener Gewinner wurde zur Baseline der nächsten Epoche, unter einer Marge, die nie schwächer wurde, und alle drei Epochen hatten einen.',
                 facts: [
-                    { v: '6', l: 'wöchentliche Epochen, geplant ab dem {date}' },
+                    { v: '3', l: 'wöchentliche Epochen ab dem {date} ausgetragen, von 6 geplanten' },
                     { v: '26,9%', l: 'Marge, vorab aus Kalibrierungsläufen eingefroren' },
                     { v: 'p ≤ 0,05', l: 'ein einseitiger Welch-Test musste zustimmen' },
                     { v: '2', l: 'unabhängige Reviewer-Modelle mussten beide zustimmen' },

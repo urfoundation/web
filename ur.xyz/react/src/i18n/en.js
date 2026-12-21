@@ -564,7 +564,7 @@ operators: {
             // the competition has ended: the card says so, keeps its published
             // results and invites no entries. {code} renders as a link (to the
             // urnetwork GitHub) worded codeLabel
-            body: 'This competition has ended. It opened the UR protocol to outside optimization: submissions were evaluated against a branch of {code}, and an approved winner became the next baseline. Its published results are below.',
+            body: 'This competition ended after its third epoch. It opened the UR protocol to outside optimization: submissions were evaluated against a branch of {code}, and an approved winner became the next baseline. Its published results are below.',
             codeLabel: 'the code',
             // the band under the art: its status, then the start
             // (research-competition.js) written under it

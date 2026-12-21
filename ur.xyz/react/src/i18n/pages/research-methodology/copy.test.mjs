@@ -51,6 +51,18 @@ test('the lab’s headline figures are the report’s, in each language', async 
     }
 });
 
+// The competition ended after its third epoch, of the six planned: every
+// translation counts the epochs that ran and says how many were planned.
+test('the competition’s epochs that ran, of those planned, in each language', () => {
+    const en = english.sections.loops.competition.facts[0];
+    const planned = en.l.match(/\bof (\d+) planned\b/)[1];
+    for (const lang of present) {
+        const fact = translations[lang].sections.loops.competition.facts[0];
+        assert.equal(fact.v, en.v, `${lang}: the epochs that ran`);
+        assert.match(fact.l, new RegExp(`(^|\\D)${planned}(\\D|$)`), `${lang}: "${fact.l}" names the ${planned} planned epochs`);
+    }
+});
+
 test('each translation has its own title and description within the SEO audit limits', () => {
     const graphemes = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
     for (const lang of present) {

@@ -3,8 +3,8 @@
  * written from the research-loops abstract (October 30, 2026). The page itself
  * (components/pages/ResearchMethodology.jsx) only renders what is here. Edit
  * this file when a loop changes: a new instrument, the field nodes shipping.
- * The competition on Apex has ended; its loop is told in the past tense and
- * links no way to enter.
+ * The competition on Apex has ended, after its third epoch; its loop is told
+ * in the past tense and links no way to enter.
  *
  * The page follows the research report's rules: headline figures are
  * multiples, never absolute rates; evidence links go only to public sources
@@ -18,7 +18,7 @@
  * formats the dates in its own language (`published`, and the competition's
  * start, a fact's `date`, filling its {date}).
  */
-import { APEX_COMPETITION } from '../components/research-competition.js';
+import { APEX_COMPETITION, APEX_RESULTS } from '../components/research-competition.js';
 
 const REPORT_HREF = '/research/2026-q3-report';
 const SOURCES = {
@@ -115,9 +115,9 @@ export const METHODOLOGY = Object.freeze({
                 key: 'competition',
                 tag: 'Loop 2 · The competition · ended',
                 title: 'Winners became baselines',
-                body: 'The Sim Latency Algo Competition on Apex (Bittensor SN1) opened routing and matching to outside researchers, and it has ended. A fixed simulator scored each submission on a deterministic fleet against a frozen nine-run control, and no submission could touch the scorer. An approved winner became the next epoch’s baseline, under a margin that never weakened.',
+                body: 'The Sim Latency Algo Competition on Apex (Bittensor SN1) opened routing and matching to outside researchers, and it ended after its third epoch. A fixed simulator scored each submission on a deterministic fleet against a frozen nine-run control, and no submission could touch the scorer. An approved winner became the next epoch’s baseline, under a margin that never weakened, and all three epochs had one.',
                 facts: [
-                    { v: String(APEX_COMPETITION.rounds), l: 'weekly epochs planned from {date}', date: APEX_COMPETITION.startsAt },
+                    { v: String(APEX_RESULTS.epochs.length), l: `weekly epochs ran from {date}, of ${APEX_COMPETITION.rounds} planned`, date: APEX_COMPETITION.startsAt },
                     { v: '26.9%', l: 'margin, frozen in advance from calibration runs' },
                     { v: 'p ≤ 0.05', l: 'a one-sided Welch test had to agree' },
                     { v: '2', l: 'independent reviewer models both had to approve' },

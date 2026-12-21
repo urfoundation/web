@@ -5,7 +5,8 @@
  * tests/research-competition-card.test.mjs the card. No React in here.
  *
  * The competition ran on Apex (Bittensor SN1) from Thursday 2026-10-29
- * 00:00 UTC, in weekly rounds (six were planned), and it has ended. The card
+ * 00:00 UTC, in weekly rounds (six were planned), and it ended after its
+ * third epoch, each of the three with an approved winner. The card
  * says so whatever the date: nothing here or in the card reads the clock, and
  * the card neither links to the competition nor invites entries. It keeps the
  * published results, as history.
@@ -21,7 +22,11 @@
  * An epoch's entry in `epochs` is its number, the day it was sealed, its
  * public result, and its baseline and approved winner's figures from its
  * summary in the server repo (connect/sim-latency/epoch-summary/EPOCH<n>.md,
- * the results table), or `winner: null` if no submission was approved, which
+ * the results table) or, for an epoch with no summary (epoch 3), from its
+ * public result itself: the seal's baseline_raw_score and the approved
+ * winner's score.raw_score, the official p95 completion time in milliseconds
+ * (the same figures EPOCH2.md's table reports); or `winner: null` if no
+ * submission was approved, which
  * leaves the net change as it was; `asOf` is the day the figures were checked
  * (the tests refuse an `asOf` before the newest seal). Record only the figures
  * the summary reports as such, on both sides: never record bytes received as
@@ -45,7 +50,7 @@ export const APEX_COMPETITION = Object.freeze({
  */
 export const APEX_RESULTS = Object.freeze({
     // the day the figures were last checked against the public results
-    asOf: '2026-11-20',
+    asOf: '2026-12-21',
     // the completed epochs, in order
     epochs: Object.freeze([
         Object.freeze({
@@ -76,6 +81,19 @@ export const APEX_RESULTS = Object.freeze({
             baseline: Object.freeze({ p95CompletionS: 6.958769 }),
             // EPOCH2.md, "Approved winner" (job 01a1e7b9-0b4e-cec4-3fad-526342ab01ac)
             winner: Object.freeze({ p95CompletionS: 0.117002 }),
+        }),
+        Object.freeze({
+            epoch: 3,
+            sealed: '2026-11-26',
+            result: 'https://api.bringyour.com/competition/v2/rounds/01a1f4d0-47c9-ac2d-ce45-55ef159a9b41/result',
+            // The last epoch; no EPOCH3.md was written, so the figures are its
+            // public result's: seal.baseline_raw_score, 131.543 ms. Like epoch 2,
+            // it reports no throughput or TTFB, so neither is recorded.
+            baseline: Object.freeze({ p95CompletionS: 0.131543 }),
+            // the elected winner's score.raw_score, 49.153 ms (job
+            // 01a21712-aef2-fb67-3198-1cec20eef34a; its integrity review approved
+            // the reward)
+            winner: Object.freeze({ p95CompletionS: 0.049153 }),
         }),
     ]),
 });

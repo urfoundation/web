@@ -737,6 +737,16 @@
       ]
     },
     {
+      "id": "subnet-latency-split",
+      "date": "2026-12-21",
+      "status": "in_progress",
+      "title": "Reliability within a shared subnet follows latency",
+      "detail": "Rolling out with the network operator's next server release, planned for the night of December 21 to 22 UTC: when several devices provide from one subnet (the /29 of an IPv4 address, the /56 of an IPv6 address), the subnet's reliability, which weights how often clients are offered its devices, is shared between them by latency instead of evenly. A device at 1.5 times or more of the subnet's lowest latency gets no share of it, and neither does a device with no latency measurement while another device there has one. Each subnet keeps the same reliability in total, and a device alone on its subnet is not affected. Until December 23 at 18:00 UTC half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison; from then on every shared subnet uses it. Clients are still offered providers weighted by reliability, and SN25 pool rewards are still split by completed usage.",
+      "sources": [
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-21-subnet-latency-split.md" }
+      ]
+    },
+    {
       "id": "egress-hash-scheme-epoch-12",
       "date": "2026-12-25T18:38Z",
       "status": "planned",

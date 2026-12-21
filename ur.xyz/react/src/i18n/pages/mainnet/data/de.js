@@ -3,6 +3,17 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept de <key> ...` from react/.
 export default {
     notices: {
+        'notice-subnet-latency-split': {
+            title: 'Ab dem nächsten Server-Release des Netzbetreibers folgt die Zuverlässigkeit innerhalb eines geteilten Subnetzes der Latenz. Ein Gerät, das weit hinter der niedrigsten Latenz seines Subnetzes liegt, erhält keinen Anteil daran.',
+            paragraphs: [
+                'Ab dem nächsten Server-Release des Netzbetreibers, geplant für die Nacht vom 21. auf den 22. Dezember UTC, wird die Zuverlässigkeit eines Subnetzes nach Latenz statt gleichmäßig unter seinen Geräten aufgeteilt. Die Zuverlässigkeit eines Providers bestimmt, wie oft er Clients angeboten wird, und damit den Verkehr, den er überträgt. Sie wird in 60-Sekunden-Blöcken gezählt, und jeder Block eines Subnetzes, des /29 einer IPv4-Adresse oder des /56 einer IPv6-Adresse, ist gleich viel wert.',
+                'Die Geräte eines Subnetzes werden nach einer einzigen Messung verglichen: dem Median der Zeit, die die drei neuesten erfolgreichen Netzwerkprüfungen jedes Geräts aus der letzten Stunde brauchten, um über das Gerät eine Verbindung zu einer Website aufzubauen, oder, wo weniger als zwei Geräte eine solche Prüfung haben, der Verbindungslatenz jedes Geräts zur Plattform. Ein Gerät ohne diese Messung wird nach der anderen verglichen.',
+                'Ein Gerät mit dem 1,5-Fachen oder mehr der niedrigsten Latenz, mit der es verglichen wird, die dabei mit mindestens 10 ms zählt, erhält keinen Anteil am Block, ebenso wenig ein Gerät ganz ohne Latenzmessung, solange ein anderes Gerät dort eine hat. Die übrigen teilen sich den ganzen Block, umso mehr, je näher sie an der niedrigsten Latenz liegen, jedes bis zur Hälfte des auf seiner Verbindung gemessenen Durchsatzes.',
+                'Jedes Subnetz behält genau die Zuverlässigkeit, die es heute hat, und ein Gerät, das allein in seinem Subnetz ist, ist nicht betroffen. Clients werden Provider weiterhin nach Zuverlässigkeit gewichtet angeboten, und SN25-Pool-Belohnungen werden weiterhin nach abgeschlossener Nutzung aufgeteilt. In einem geteilten Subnetz verlagern sich daher der Verkehr und mit ihm die abgeschlossene Nutzung und die Belohnungen zu den Geräten mit der niedrigsten Latenz, und wo Geräte verschiedener Netzwerke ein Subnetz teilen, verlagern sich die Einnahmen zwischen diesen Netzwerken.',
+                'Bis zum 23. Dezember um 18:00 UTC verwendet die Hälfte der geteilten Subnetze, ausgewählt über einen festen Hash des Subnetzes, die neue Aufteilung, und die andere Hälfte behält zum Vergleich die gleichmäßige. Ab dann verwendet sie jedes geteilte Subnetz, ohne weiteres Release. Der Netzbetreiber vergleicht Zustellung, Latenz und Geräteauslastung zwischen den beiden Hälften und kann die Änderung mit einem Server-Release stoppen. Du musst nichts tun.',
+            ],
+            link: 'Die vollständige Mitteilung lesen',
+        },
         'notice-validator-upgrade-v4': {
             title: 'SN25-Validator-Update, 15. Dezember: Wenn du den sn-Validator betreibst, aktualisiere ihn bitte bis Dienstag, 22. Dezember. Wir planen, das Settlement-Amendment Version 4 ab Epoche 12 zu signieren.',
             paragraphs: [

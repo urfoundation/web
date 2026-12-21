@@ -509,6 +509,13 @@ export default {
                 'La hoja de precios firmada',
             ],
         },
+        'subnet-latency-split': {
+            title: 'La confiabilidad dentro de una subred compartida sigue a la latencia',
+            detail: 'Se está implementando con el próximo lanzamiento de servidores del operador de red, previsto para la noche del 21 al 22 de diciembre UTC: cuando varios dispositivos proveen desde una misma subred (el /29 de una dirección IPv4, el /56 de una dirección IPv6), la confiabilidad de la subred, que pondera con qué frecuencia se ofrecen sus dispositivos a los clientes, se reparte entre ellos según la latencia en lugar de a partes iguales. Un dispositivo con 1,5 veces o más la latencia más baja de la subred no recibe ninguna parte, y tampoco un dispositivo sin medición de latencia mientras otro dispositivo de la subred tenga una. Cada subred conserva la misma confiabilidad en total, y un dispositivo solo en su subred no se ve afectado. Hasta el 23 de diciembre a las 18:00 UTC, la mitad de las subredes compartidas, elegida mediante un hash fijo de la subred, usa el nuevo reparto y la otra mitad conserva el reparto a partes iguales, para comparar; a partir de entonces lo usan todas las subredes compartidas. A los clientes se les siguen ofreciendo proveedores ponderados por confiabilidad, y las recompensas del pool de SN25 se siguen repartiendo según el uso completado.',
+            sources: [
+                'El aviso completo en el repositorio sn',
+            ],
+        },
         'egress-hash-scheme-epoch-12': {
             title: 'Claves de salida por época',
             detail: 'Planeamos firmar la enmienda de liquidación versión 4, el esquema de hash de salida, desde la época 12, que empieza en el bloque 9.801.628. Desde entonces, el operador de red calcula los hashes de prefijos de salida de cada época de liquidación con una clave aleatoria propia de esa época y borra la clave un día después de la época, así que nadie puede comprobar una dirección contra los hashes de una época anterior. No cambia ningún valor de la liquidación ni ninguna puntuación o ajuste de los validadores. Solo la firmamos cuando todos los validadores que leen el archivo de enmiendas puedan leerla; si no, empieza desde una época posterior.',

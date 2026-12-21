@@ -509,6 +509,13 @@ export default {
                 'Das signierte Preisblatt',
             ],
         },
+        'subnet-latency-split': {
+            title: 'Zuverlässigkeit innerhalb eines geteilten Subnetzes folgt der Latenz',
+            detail: 'Die Einführung erfolgt mit dem nächsten Server-Release des Netzbetreibers, geplant für die Nacht vom 21. auf den 22. Dezember UTC: Wenn mehrere Geräte aus einem Subnetz anbieten (dem /29 einer IPv4-Adresse, dem /56 einer IPv6-Adresse), wird die Zuverlässigkeit des Subnetzes, die bestimmt, wie oft seine Geräte Clients angeboten werden, nach Latenz statt gleichmäßig unter ihnen aufgeteilt. Ein Gerät mit dem 1,5-Fachen oder mehr der niedrigsten Latenz des Subnetzes erhält keinen Anteil daran, ebenso wenig ein Gerät ohne Latenzmessung, solange ein anderes Gerät dort eine hat. Jedes Subnetz behält insgesamt dieselbe Zuverlässigkeit, und ein Gerät, das allein in seinem Subnetz ist, ist nicht betroffen. Bis zum 23. Dezember um 18:00 UTC verwendet die Hälfte der geteilten Subnetze, ausgewählt über einen festen Hash des Subnetzes, die neue Aufteilung, und die andere Hälfte behält zum Vergleich die gleichmäßige; ab dann verwendet sie jedes geteilte Subnetz. Clients werden Provider weiterhin nach Zuverlässigkeit gewichtet angeboten, und SN25-Pool-Belohnungen werden weiterhin nach abgeschlossener Nutzung aufgeteilt.',
+            sources: [
+                'Die vollständige Mitteilung im sn-Repo',
+            ],
+        },
         'egress-hash-scheme-epoch-12': {
             title: 'Egress-Schlüssel pro Epoche',
             detail: 'Wir planen, das Settlement-Amendment Version 4, das Egress-Hash-Schema, ab Epoche 12 zu signieren, die in Block 9.801.628 beginnt. Ab dann bildet der Netzbetreiber die Egress-Präfix-Hashes jeder Settlement-Epoche mit einem zufälligen Schlüssel, der nur dieser Epoche gehört, und löscht den Schlüssel einen Tag nach der Epoche, sodass niemand eine Adresse gegen die Hashes einer früheren Epoche prüfen kann. Es ändert keinen Settlement-Wert und weder den Score noch die Einstellungen eines Validators. Wir signieren es erst, wenn jeder Validator, der die Amendment-Datei liest, es lesen kann; andernfalls beginnt es mit einer späteren Epoche.',

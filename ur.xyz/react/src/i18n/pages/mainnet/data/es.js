@@ -3,6 +3,17 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-subnet-latency-split': {
+            title: 'Desde el próximo lanzamiento de servidores del operador de red, la confiabilidad dentro de una subred compartida sigue a la latencia. Un dispositivo muy por detrás de la latencia más baja de su subred no recibe ninguna parte de ella.',
+            paragraphs: [
+                'Desde el próximo lanzamiento de servidores del operador de red, previsto para la noche del 21 al 22 de diciembre UTC, la confiabilidad de una subred se reparte entre sus dispositivos según la latencia en lugar de a partes iguales. La confiabilidad de un proveedor pondera con qué frecuencia se ofrece a los clientes y, con ello, el tráfico que transporta. Se cuenta en bloques de 60 segundos, y cada bloque de una subred, el /29 de una dirección IPv4 o el /56 de una dirección IPv6, vale lo mismo.',
+                'Los dispositivos de una subred se comparan con una sola medición: la mediana del tiempo que tardaron las tres comprobaciones de red correctas más recientes de cada dispositivo en la última hora en abrir una conexión con un sitio web a través de él, o, donde menos de dos dispositivos tengan esa comprobación, la latencia de conexión de cada dispositivo con la plataforma. Un dispositivo sin esa medición se compara con la otra.',
+                'Un dispositivo con 1,5 veces o más la latencia más baja con la que se compara, contada como al menos 10 ms, no recibe ninguna parte del bloque, y tampoco un dispositivo sin ninguna medición de latencia mientras otro dispositivo de la subred tenga una. Los demás se reparten el bloque entero, más cuanto más cerca estén de la latencia más baja, cada uno hasta la mitad del rendimiento medido en su conexión.',
+                'Cada subred conserva exactamente la confiabilidad que tiene hoy, y un dispositivo solo en su subred no se ve afectado. A los clientes se les siguen ofreciendo proveedores ponderados por confiabilidad, y las recompensas del pool de SN25 se siguen repartiendo según el uso completado. Así, en una subred compartida, el tráfico, y con él el uso completado y las recompensas, se desplaza hacia los dispositivos con la latencia más baja, y donde dispositivos de redes distintas comparten una subred, las ganancias se desplazan entre esas redes.',
+                'Hasta el 23 de diciembre a las 18:00 UTC, la mitad de las subredes compartidas, elegida mediante un hash fijo de la subred, usa el nuevo reparto y la otra mitad conserva el reparto a partes iguales, para comparar. A partir de entonces lo usan todas las subredes compartidas, sin otro lanzamiento. El operador de red compara la entrega, la latencia y la carga de los dispositivos entre las dos mitades y puede detener el cambio con un lanzamiento de servidores. No tienes que hacer nada.',
+            ],
+            link: 'Leer el aviso completo',
+        },
         'notice-validator-upgrade-v4': {
             title: 'Actualización de validadores de SN25, 15 dic: si ejecutas el validador sn, actualízalo a más tardar el martes 22 de diciembre. Planeamos firmar la enmienda de liquidación versión 4 desde la época 12.',
             paragraphs: [

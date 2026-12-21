@@ -505,6 +505,24 @@ const NOTICES = [
         ],
         link: { label: 'See the milestone', href: '#egress-hash-scheme-epoch-12' },
     },
+    {
+        // the latency split of a shared subnet's reliability (server feat/subnet-latency-split-ab-1209, c742013fb;
+        // owner 2026-12-21, "Merge all changes. I approve all changes."), which moves traffic and so completed usage
+        // within shared subnets: posted before the first server release that carries it, planned for the night of
+        // December 21 to 22, so it says the change is planned, never that it is live. Half of the shared subnets
+        // until the date written in the code, 2026-12-23 18:00Z, then every one. Its full text is in the sn repo
+        id: 'notice-subnet-latency-split',
+        date: 'December 21, 2026',
+        title: "From the network operator's next server release, reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.",
+        paragraphs: [
+            "From the network operator's next server release, planned for the night of December 21 to 22 UTC, a subnet's reliability is shared between its devices by latency instead of evenly. A provider's reliability weights how often clients are offered it, and with that, the traffic it carries. It is counted in 60-second blocks, and each block of a subnet, the /29 of an IPv4 address or the /56 of an IPv6 address, is worth the same.",
+            "The devices of a subnet are compared by one measurement: the median time each device's three newest successful network checks of the last hour took to open a connection to a website through it, or, where fewer than two devices have such a check, each device's connection latency to the platform. A device without that measurement is compared by the other one.",
+            'A device at 1.5 times or more of the lowest latency it is compared against, counted as at least 10 ms, gets no share of the block, and neither does a device with no latency measurement while another device there has one. The others share the whole block, more of it the closer they are to the lowest latency, each up to half the throughput measured on its connection.',
+            "Each subnet keeps exactly the reliability it has today, and a device alone on its subnet is not affected. Clients are still offered providers weighted by reliability, and SN25 pool rewards are still split by completed usage. So on a shared subnet, traffic, and with it completed usage and rewards, moves toward the devices with the lowest latency, and where devices of different networks share a subnet, earnings move between those networks.",
+            'Until December 23 at 18:00 UTC, half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison. From then on every shared subnet uses it, with no further release. The network operator compares delivery, latency and device load between the two halves and can stop the change with a server release. There is nothing you need to do.',
+        ],
+        link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-21-subnet-latency-split.md' },
+    },
 ];
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

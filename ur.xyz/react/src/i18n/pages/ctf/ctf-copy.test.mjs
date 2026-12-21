@@ -247,6 +247,25 @@ test('before a draw no sentence in any language claims a default win or shows a 
     }
 });
 
+// The mixed draw (sn CAPTURETHEFLAG-DRAW-MIX.md §3) keeps the winners from
+// anyone who could predict drand's rounds but lacks the operator's secret, and
+// from the operator while drand's rounds cannot be predicted; it does not
+// cover an operator that could also predict them. The fairness answer says so
+// and claims no more: drand three times in every language (its round, whoever
+// could predict it, and the operator that also could), and never that nobody,
+// the operator included, could choose the winners even by predicting drand.
+test('the fairness answer claims only what the mixed draw guarantees, and names the case it does not cover', () => {
+    const fair = EN.hubFaq.fairA;
+    assert.doesNotMatch(fair, /not even someone who could predict drand/);
+    assert.match(fair, /Someone who could predict drand's rounds still cannot choose the winners without the secret/);
+    assert.match(fair, /the operator cannot choose them either, because it fixed its list and its secret before the round existed/);
+    assert.match(fair, /The one case this does not cover is an operator that could also predict drand's rounds\./);
+    for (const lang of ['en', ...present]) {
+        const said = (lang === 'en' ? EN : COPY[lang]).hubFaq.fairA;
+        assert.equal(said.match(/drand/g).length, 3, `${lang}: ${said}`);
+    }
+});
+
 test('the countries\' names are CLDR\'s, complete, in each language\'s A–Z, with every form written', async () => {
     const codes = SNAPSHOT.countries.map((c) => c.code);
     const files = await namesFiles();

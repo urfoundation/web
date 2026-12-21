@@ -935,15 +935,16 @@ test('the seo-audit holds the built pages to the decision, and reads the figures
     assert.match(problems[0], /^\/ctf\/ad, \/ctf\/ae, \/ctf\/af and \d+ more: read the same but for the country's name, though the figures they print differ \(a page leaves out its own figures\)$/);
 });
 
-test('the litepaper: the provider pool has no slot to win, and capture the flag\'s pool beside it is not started', () => {
+test('the litepaper: the provider pool has no slot to win, and capture the flag\'s pool beside it from epoch 14', () => {
     const litepaper = fs.readFileSync(path.join(ROOT, 'docs/litepaper.md'), 'utf8');
-    assert.match(litepaper, /\. There is no slot to win and nothing to burn\. It is where a miner starts and earns a baseline reward\.\n\nBeside the pool, in the same tier, each operator will also have a capture the flag pool, with ten reward slots in every country: five for providers and five for extenders\. Capture the flag's first epoch will be announced once its pool is registered on chain\. /);
+    assert.match(litepaper, /\. There is no slot to win and nothing to burn\. It is where a miner starts and earns a baseline reward\.\n\nBeside the pool, in the same tier, each operator also has a capture the flag pool from epoch 14, with ten reward slots in every country: five for providers and five for extenders\. The operator's miners enter it /);
     const flag = litepaper.split('\n').find((line) => line.startsWith('Beside the pool, in the same tier,'));
     assert.match(flag, / The operator's miners enter it with the pool's registration and burn nothing\. /);
     assert.match(flag, / online, passing the operator's checks and in the country for at least half of the epoch, and active at its end; /);
     assert.match(flag, / Capture the flag takes a tenth of the providers' share\.$/);
-    // no date, epoch or block for its start, and no earnings promises (sn design/ctf/SEO.md §2.3)
-    assert.doesNotMatch(flag, /epoch [89]|\b20\d\d\b/i);
+    // its first epoch and no other, no date or block, and no earnings promises (sn design/ctf/SEO.md §2.3)
+    assert.deepEqual([...flag.matchAll(/epoch \d+/gi)].map((x) => x[0]), ['epoch 14']);
+    assert.doesNotMatch(flag, /\b20\d\d\b/i);
     assert.doesNotMatch(flag, /guarantee|risk-free|\breturns?\b|\byield|\bAPY\b|lottery|jackpot|\bbet\b|invest|passive income|get rich|easy money|financial freedom|quit your job|\bjobs?\b|hiring|salary|wage|\$\s?\d/i);
 });
 

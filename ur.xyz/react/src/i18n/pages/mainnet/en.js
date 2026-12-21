@@ -36,7 +36,7 @@ export default {
             "SN25 pays providers by payout epoch. These are UR's settlement epochs, not the chain's 72-minute tempo: epoch 0 lasted one day, and each later epoch lasts 7 days (50,400 blocks).",
             'Version 1 launched on October 8 and settles epochs 1 to 3. It pays only the providers the validator has measured, and that measurement is capped at about 1,500 providers an epoch, so most miners receive no version 1 share.',
             'Settlement v2 pays by usage and removes that cap. It was planned to take over from epoch 3, but its pool was not registered before epoch 3 began on October 23, so version 1 settles epoch 3 too. Its pool was registered on October 29, and settlement v2 has paid every epoch since epoch 4, which began around October 30 at 18:25 UTC. The first v2 epoch finished around November 6, and its claims opened on November 8, after its root was committed and its challenge period ended.',
-            "Capture the flag, a second pool beside each network operator's provider pool, does not start with epoch 8 or 9. Its first epoch will be announced once its pool is registered on chain. The provider pool pays for usage, and capture the flag will pay for being present in a country, with ten slots in every country each epoch.",
+            "Capture the flag, a second pool beside each network operator's provider pool, starts with epoch 14, at block 9,902,428, about January 8, 2027. The provider pool pays for usage, and capture the flag pays for being present in a country, with ten slots in every country each epoch.",
         ],
         // the list of the epochs
         epochsAria: 'Payout epochs',

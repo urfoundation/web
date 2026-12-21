@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './Disclaimer.css';
 import { useLanguage } from '../i18n';
-import { getDisclaimerCopy } from '../i18n/disclaimer.js';
+import { DISCLAIMER_HREF, getDisclaimerCopy } from '../i18n/disclaimer.js';
 
 /**
  * Hook that tracks whether the disclaimer bar should be visible (i.e.
@@ -34,9 +34,11 @@ export function useDisclaimerVisible() {
 /**
  * Disclaimer
  *
- * A slim bar above the navigation that links to https://ur.io. Visibility
- * is controlled by the parent via the `visible` prop so the Nav can
- * stay in sync with the disclaimer's position.
+ * A slim bar above the navigation that links to https://ur.io. The whole bar
+ * is the link, as on ur.io (Disclaimer.css); the static pages render the same
+ * markup (astro DisclaimerStatic.astro). Visibility is controlled by the
+ * parent via the `visible` prop so the Nav can stay in sync with the
+ * disclaimer's position.
  */
 export default function Disclaimer({ visible }) {
     const { t } = useLanguage();
@@ -44,10 +46,9 @@ export default function Disclaimer({ visible }) {
 
     return (
         <div className={`disclaimer ${visible ? '' : 'disclaimer-hidden'}`}>
-            <p className="disclaimer-copy">
-                <span>{copy.protocol}</span>
-                <a href="https://ur.io" target="_blank" rel="noopener noreferrer">{copy.products}</a>
-            </p>
+            <a className="disclaimer-link" href={DISCLAIMER_HREF} target="_blank" rel="noopener noreferrer">
+                <p className="disclaimer-copy">{copy.text}</p>
+            </a>
         </div>
     );
 }

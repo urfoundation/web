@@ -112,6 +112,8 @@ gates: install-playwright-browser
 	node ../react/tests/web-vitals.mjs build/$(UR_ENV_DIR)
 	node ../react/tests/network-privacy.mjs
 	node ../react/tests/static-affordances.mjs
+	# the disclaimer bar: ur.io's design, the whole bar one link (every language, phone to desktop)
+	node ../react/tests/disclaimer-bar.mjs
 	# the site's nginx server block over the build, in Chromium: no redirect
 	# loop, on real and missing pages, with any language stored (needs nginx)
 	node ../react/tests/redirect-loops.mjs build/$(UR_ENV_DIR)

@@ -105,6 +105,11 @@ export const SLOTS_PER_ROLE = 5;
 export const TOTAL_SLOTS = 2 * SLOTS_PER_ROLE * COUNTRY_COUNT;
 // the seven territories without a permanent population (CAPTURETHEFLAG.md §4.1)
 export const UNINHABITED = Object.freeze(['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um']);
+// the award cap of the version 3 entry capture the flag starts under, in rao:
+// the most one winner takes from one draw (sn CAPTURETHEFLAG-DRAW-MIX.md §4;
+// the pages' AWARD_CAP_RAO). An answer's win_estimate is a slot plus a fifth
+// of the pot, as operator.yml defines it, or that at most the cap.
+export const AWARD_CAP_RAO = 5_000_000_000;
 // CTF's first epoch, null until it is announced: then its bounds are on the
 // site's time basis (lib/epoch.js)
 export const FIRST_EPOCH = null;
@@ -338,7 +343,8 @@ export function apiProblems(api) {
             pots += pot || 0;
             roleAwards += got || 0;
             const est = amount(r.win_estimate, `${where}.win_estimate`, { nullable: true });
-            if (le === null ? r.win_estimate !== null || pot !== 0 : est !== slot + Math.floor((pot || 0) / 5)) bad(`${where}: win_estimate is not slot + floor(pot / 5)`);
+            const full = le === null ? null : slot + Math.floor((pot || 0) / 5);
+            if (le === null ? r.win_estimate !== null || pot !== 0 : est !== full && est !== Math.min(full, AWARD_CAP_RAO)) bad(`${where}: win_estimate is not slot + floor(pot / 5), nor that at most the award cap`);
             const figures = [r.slots, r.units, r.near_misses, r.entries, r.chance_to_win];
             if (!drawn) {
                 if (figures.some((v) => v !== null)) bad(`${where}: draw figures without a draw last epoch`);

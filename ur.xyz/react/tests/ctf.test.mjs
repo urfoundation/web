@@ -32,8 +32,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { COUNTRY_COUNT, OPERATOR_DIR, OPERATORS_FILE, UNINHABITED, aggregate, apiProblems, normalize, parseNames, parseOperatorList, prelaunch, presenceFrom, sentenceName, serialize, snapshotProblems } from '../../scripts/ctf-import.mjs';
+import { AWARD_CAP_RAO as IMPORT_AWARD_CAP_RAO, COUNTRY_COUNT, OPERATOR_DIR, OPERATORS_FILE, UNINHABITED, aggregate, apiProblems, normalize, parseNames, parseOperatorList, prelaunch, presenceFrom, sentenceName, serialize, snapshotProblems } from '../../scripts/ctf-import.mjs';
 import {
+    AWARD_CAP_RAO,
     HUB_TITLE,
     buildModel,
     byName,
@@ -277,6 +278,45 @@ test('the chance to win is the draw\'s exact odds: 100% at five entries or fewer
     assert.equal(pct(chanceOf(99)), '5.0%');
     assert.equal(pct(chanceOf(30630)), '0.016%');
     assert.equal(winEstimate(SLOT, 230_523_168), SLOT + 46_104_633);
+});
+
+// A drawn answer whose provider pot in one open country is `potRao`, with the
+// sums that pot enters kept (available, carried), and the win estimate the
+// operator's API gives for it: `est(full)` of the uncapped slot + pot / 5.
+function bigPotAnswer(potRao, est = (full) => full) {
+    const answer = drawnAnswer();
+    const c = answer.countries.find((row) => row.providers.slots.won < 5 && row.extenders.slots.won < 5);
+    const r = c.providers;
+    const grew = potRao - r.pot.rao;
+    r.pot = amount(potRao);
+    r.win_estimate = amount(est(SLOT + Math.floor(potRao / 5)));
+    c.available = amount(c.available.rao + grew);
+    answer.last_epoch.amounts.carried = amount(answer.last_epoch.amounts.carried.rao + grew);
+    return { answer, code: c.code };
+}
+
+test('a winner\'s estimate is at most the award cap of 5 α, the version 3 entry\'s, however big the pot', () => {
+    assert.equal(AWARD_CAP_RAO, 5_000_000_000);
+    assert.equal(IMPORT_AWARD_CAP_RAO, AWARD_CAP_RAO, 'the import and the pages hold the same cap');
+    // below the cap, a slot and a fifth of the pot
+    assert.equal(winEstimate(SLOT, 0), SLOT);
+    assert.equal(winEstimate(SLOT, 5 * (AWARD_CAP_RAO - SLOT)), AWARD_CAP_RAO);
+    // above it, the cap: the pot share is cut first, and a slot above the cap is cut too
+    assert.equal(winEstimate(SLOT, 100_000_000_000), AWARD_CAP_RAO);
+    assert.equal(winEstimate(SLOT, 5 * (AWARD_CAP_RAO - SLOT) + 5), AWARD_CAP_RAO);
+    assert.equal(winEstimate(6_000_000_000, 0), AWARD_CAP_RAO);
+    // a page states the cap for a pot of 100 α, whether or not the operator's API capped its own estimate
+    for (const [what, est] of [['uncapped', (full) => full], ['capped', (full) => Math.min(full, AWARD_CAP_RAO)]]) {
+        const { answer, code } = bigPotAnswer(100_000_000_000, est);
+        assert.deepEqual(apiProblems(answer), [], `the import refused an answer with its estimate ${what}`);
+        const m = buildModel(combined(answer));
+        const c = m.byCode.get(code);
+        assert.equal(c.p.est, AWARD_CAP_RAO, what);
+        assert.equal(nextStep(m, c).take, 'about 5.00 α this epoch', what);
+    }
+    // any other estimate is refused
+    const { answer } = bigPotAnswer(100_000_000_000, () => AWARD_CAP_RAO + 1);
+    assert.ok(apiProblems(answer).length > 0, 'the import accepted an estimate that is neither the API\'s arithmetic nor that capped');
 });
 
 test('without a draw last epoch the pages claim no default win and show no chance', () => {

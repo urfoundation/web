@@ -16,17 +16,20 @@
 //   negative count; the time in words changes at most once a minute, in the
 //   language's own units (Intl), and the figures are the language's
 //   (Western digits in Arabic).
+// - The countdown to epoch 13 ends within two minutes of the start the chain
+//   projects from its finalized head (the site's block anchors,
+//   lib/block-anchors.js), and the note gives it to the nearest minute.
 //
 // Usage (from react/): node --test src/i18n/pages/ctf/ctf-countdown.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { normalize } from '../../../../../scripts/ctf-import.mjs';
-import { SNAPSHOT, drawnAnswer, firstAnswer } from '../../../../tests/ctf-fixtures.mjs';
+import { normalize, parseNames, prelaunch } from '../../../../../scripts/ctf-import.mjs';
+import { OP, SNAPSHOT, drawnAnswer, firstAnswer } from '../../../../tests/ctf-fixtures.mjs';
 import { buildModel, localModel, startNote } from '../../../components/pages/ctf/model.js';
 import { BLOCK_MS, HOIST_EPOCHS, blockFigure, clockFigure, startClock, timeLeftWords } from '../../../components/pages/ctf/clock.js';
 import { ctfCopy, formats } from '../../../components/pages/ctf/i18n.js';
-import { EPOCH_BLOCKS } from '../../../lib/epoch.js';
+import { EPOCH_BLOCKS, epochBounds, epochStartBlock } from '../../../lib/epoch.js';
 import { formatNumber, interpolate } from '../../format.js';
 
 const LANGS = ['en', 'ru', 'ar', 'zh', 'de', 'es'];
@@ -201,4 +204,38 @@ test('the countdown\'s figures are the language\'s: two digits at least, Western
     assert.equal(blockFigure(108_723, 'de'), '108.723');
     assert.equal(blockFigure(108_723, 'ar'), '108,723');
     assert.match(blockFigure(108_723, 'ru'), /^108\s723$/u);
+});
+
+// Finney's finalized head on 2026-12-21, read through the public entrypoint node (chain_getFinalizedHead, then
+// Timestamp.Now at that hash): block 9,769,987 at 09:11:36.001 UTC. A later block's time projected from it, at 12 s
+// a block, is the chain's own projection: epoch 13's first block, 9,852,028, about 18:39:48 UTC on January 1, 2027.
+const CHAIN_HEAD = { block: 9_769_987, ms: Date.parse('2026-12-21T09:11:36.001Z') };
+const chainProjected = (block) => CHAIN_HEAD.ms + (block - CHAIN_HEAD.block) * BLOCK_MS;
+
+test('the countdown to epoch 13 ends within two minutes of the start the chain projects', () => {
+    // the snapshot the pre-launch import writes for a first epoch of 13 (its start on the site's time basis,
+    // lib/epoch.js), and the countdown to it at the head's time, as the island shows it
+    const names = parseNames('var isoCountryNames = map[string]string{\n\t"ad": "Andorra",\n}\n');
+    const s = prelaunch({ names, presence: null, now: CHAIN_HEAD.ms, bounds: epochBounds(13), operators: [OP], firstEpoch: 13 });
+    const m = buildModel({ ...PRELAUNCH, first_epoch: s.first_epoch, prelaunch: s.prelaunch, current_epoch: s.current_epoch });
+    const note = startNote(m);
+    assert.equal(note.first, 13);
+    assert.equal(s.prelaunch.start_block, epochStartBlock(13));
+    const clock = startClock(CHAIN_HEAD.ms, note.startsAt);
+    const left = (((clock.days * 24 + clock.hours) * 60 + clock.minutes) * 60 + clock.seconds) * SECOND;
+    const projected = chainProjected(9_852_028);
+    // the site's anchor of 2026-10-24 counted down to 18:25:24 UTC, 14 minutes before the chain's projection
+    assert.ok(Math.abs(CHAIN_HEAD.ms + left - projected) <= 2 * MINUTE,
+        `the countdown ends ${new Date(CHAIN_HEAD.ms + left).toISOString()}, the chain projects ${new Date(projected).toISOString()}`);
+    assert.ok(Math.abs(clock.blocks - (9_852_028 - CHAIN_HEAD.block)) <= 10, `${clock.blocks} blocks left`);
+    // the note gives the time to the nearest minute, about 18:40 UTC, as the /mainnet notice and the sn notice do
+    assert.equal(note.note, 'Capture the flag starts with epoch 13, at block 9,852,028, about January 1, 18:40 UTC.');
+    assert.equal(formats('en').utcClock('2027-01-01T18:39:48Z'), '18:40 UTC');
+    assert.equal(formats('en').utcClock('2027-01-01T18:39:29Z'), '18:39 UTC');
+    // the committed snapshot, once its first epoch is announced, counts down to its start the same way
+    if (SNAPSHOT.prelaunch?.starts_at) {
+        const start = Date.parse(SNAPSHOT.prelaunch.starts_at);
+        assert.ok(Math.abs(start - chainProjected(SNAPSHOT.prelaunch.start_block)) <= 2 * MINUTE,
+            `epoch ${SNAPSHOT.first_epoch}: the snapshot starts ${SNAPSHOT.prelaunch.starts_at}, the chain projects ${new Date(chainProjected(SNAPSHOT.prelaunch.start_block)).toISOString()}`);
+    }
 });

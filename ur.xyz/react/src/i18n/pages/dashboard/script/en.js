@@ -253,8 +253,11 @@ export default {
         // the column of links to each deposit's transaction on Bittensor, and the link's accessible name ({n} the epoch)
         tx: 'Transaction',
         txAria: 'Epoch {n}’s deposit transaction on Bittensor',
-        // the link's tooltip when two epochs' deposits went in one transfer ({value} is "6,000 α")
-        txShared: 'One transfer of {value} paid epochs 7 and 8',
+        // the link's tooltip when two epochs' deposits went to providers in one transfer ({value} is "6,000 α")
+        txShared: 'One transfer of {value} for epochs 7 and 8, paid to providers',
+        // the link's tooltip when an epoch's deposit went to providers in a larger transfer, with the pool rewards they missed ({value} is "4,443 α"); then a deposit's that went into the contract
+        txPartOf: 'Paid to providers in one transfer of {value}: this deposit, plus the pool rewards providers missed',
+        txLocked: 'Locked in the contract',
         // under the table: the first epoch with deposits
         started: 'Deposits started with epoch {n}.',
         // under the all-time total ({value} is "3,000 α", in bold)
@@ -265,14 +268,19 @@ export default {
         lockContract: 'contract',
         // that link's accessible name
         lockedAria: 'The contract’s α on Taostats',
-        // under the all-time total: the two epochs whose deposits went to providers ({from} 7, {to} 8, {value} "6,000 α")
-        toProviders: 'Epochs {from} and {to} ({value}) went to providers instead of the contract, due to an error on our side.',
+        // under the all-time total: the epochs whose deposits went to providers ({epochs} "7, 8 and 10", {value} "9,000 α")
+        // the toggle that opens the note on the epochs paid to providers
+        moreInfo: 'More info',
+        toProviders: 'Epochs {epochs} ({value}) went to providers instead of the contract, due to an error on our side.',
+        // before each group's links, when there is more than one group ({epochs} "7 and 8", or "10")
+        groupMany: 'Epochs {epochs}:',
+        groupOne: 'Epoch {epochs}:',
         // links after it: the transfer, and the payout to providers, each on Bittensor
         transfer: 'Transfer',
         payout: 'Payout',
-        // their accessible names
-        transferAria: 'The transfer for epochs {from} and {to} on Bittensor',
-        payoutAria: 'The payout to providers on Bittensor',
+        // their accessible names, after the group's label ("Epoch 10:")
+        transferAria: 'the transfer on Bittensor',
+        payoutAria: 'the payout to providers on Bittensor',
     },
 
     conviction: {

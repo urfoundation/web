@@ -379,8 +379,12 @@ UR.part(()=>{const ok=EP.n!=null;need($('#d-tot'),ok);if(!need($('#d-tbl'),ok))r
     // elsewhere on the page; an epoch paid in more than one transaction lists each
     TXS=D.tx||{},short=h=>`${h.slice(0,6)}…${h.slice(-4)}`,
     hashes=n=>TXS[n]?[TXS[n]]:[...new Set(chainDeposits(n).map(d=>d.tx))].filter(h=>/^0x[0-9a-f]{64}$/i.test(h)),
-    link=n=>{const hs=hashes(n);if(!hs.length)return'<span class="muted">—</span>';const sh=(D.shared||{})[n];
-      return hs.map(h=>`<a class="dtx" href="${esc(D.explorer+h)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(UR.f(TX.deposits.txAria,{n}))}"${sh?` title="${esc(UR.f(TX.deposits.txShared,{value:v(sh)}))}"`:''}>${esc(short(h))} ↗</a>`).join('<br>')},
+    // each link's tooltip (and the end of its accessible name) says where the deposit went: paid to providers in one
+    // transfer with another epoch's (shared) or with the pool rewards providers missed (partOf), or locked in the contract
+    toProv=new Set(((D.toProviders||{}).groups||[]).flatMap(g=>g.epochs||[])),
+    link=n=>{const hs=hashes(n);if(!hs.length)return'<span class="muted">—</span>';const sh=(D.shared||{})[n],po=(D.partOf||{})[n],
+        tip=sh?UR.f(TX.deposits.txShared,{value:v(sh)}):po?UR.f(TX.deposits.txPartOf,{value:v(po)}):toProv.has(n)?'':TX.deposits.txLocked;
+      return hs.map(h=>`<a class="dtx" href="${esc(D.explorer+h)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(UR.f(TX.deposits.txAria,{n})+(tip?'. '+tip:''))}"${tip?` title="${esc(tip)}"`:''}>${esc(short(h))} ↗</a>`).join('<br>')},
     row=n=>`<tr${n===EP.n?' class="cur"':''}><td class="l">${n}</td><td class="l">${esc(UR.f(TX.time.days,{from:fmtD(start(n)),to:n===EP.n?TX.epoch.now:fmtD(end(n))}))}</td><td>${v(by[n])}</td><td>${link(n)}</td></tr>`;
   html('#d-tbl',`<thead><tr><th class="l">${esc(TX.epoch.tableEpoch)}</th><th class="l">${esc(TX.epoch.tableDates)}</th><th>${esc(TX.deposits.deposit)}</th><th>${esc(TX.deposits.tx)}</th></tr></thead><tbody>${ns.map(row).join('')}</tbody>`);
   html('#d-n',D.from!=null?esc(UR.f(TX.deposits.started,{n:D.from})):'');
@@ -389,14 +393,24 @@ UR.part(()=>{const ok=EP.n!=null;need($('#d-tot'),ok);if(!need($('#d-tbl'),ok))r
   const tot=ns.reduce((s,n)=>s+by[n],0),cur=by[EP.n];
   set('#d-tot',nf(Math.round(tot)));
   // under it: this epoch's deposit, the contract deposits are locked in (linked, with no figure: what it holds grows past
-  // the deposits), and the epochs whose deposits went to providers instead, with their transactions
+  // the deposits), and the epochs whose deposits went to providers instead, with each group's transfer and payout
   const ext=(href,aria,text)=>`<a class="dtx" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${text} ↗</a>`,
-    TP=D.toProviders,tp=TP&&TP.epochs&&TP.epochs.length===2?{from:TP.epochs[0],to:TP.epochs[1]}:null;
+    TP=D.toProviders,TG=(TP&&TP.groups||[]).filter(g=>g.epochs&&g.epochs.length&&g.transfer&&g.payout),
+    tpAll=TG.flatMap(g=>g.epochs),
+    // each group's links, after its epochs when there is more than one group; the links' names always name the epochs
+    tpLinks=TG.map(g=>{const lab=UR.f(g.epochs.length>1?TX.deposits.groupMany:TX.deposits.groupOne,{epochs:UR.list(g.epochs)});
+      return(TG.length>1?esc(lab)+' ':'')
+        +`${ext(D.explorer+g.transfer,lab+' '+TX.deposits.transferAria,esc(TX.deposits.transfer))} · ${ext(D.explorer+g.payout,lab+' '+TX.deposits.payoutAria,esc(TX.deposits.payout))}`});
+  // whether the reader has More info open, read from the element itself (its toggle event comes a task later)
+  const was=$('#d-split details.d-more');if(was)UR.dMoreOpen=was.open;
   html('#d-split',[cur>=.5?UR.h(TX.deposits.thisEpoch,{value:`<b>${v(cur)}</b>`}):'',
     D.lock?UR.h(TX.deposits.locked,{contract:ext(D.lock,TX.deposits.lockedAria,esc(TX.deposits.lockContract))}):'']
     .filter(Boolean).map(x=>`<span>${x}</span>`).join('')
-    // epochs 7 and 8: a footnote at the foot of the card, not a headline line
-    +(tp?`<span class="d-note">${esc(UR.f(TX.deposits.toProviders,{...tp,value:v(TP.alpha)}))} ${ext(D.explorer+TP.transfer,UR.f(TX.deposits.transferAria,tp),esc(TX.deposits.transfer))} · ${ext(D.explorer+TP.payout,TX.deposits.payoutAria,esc(TX.deposits.payout))}</span>`:''))});
+    // the epochs paid to providers: behind "More info" at the foot of the card (closed by default, Lemz 2026-12-21), each
+    // group's links on a line; the page draws the card again on every refresh, so it keeps whether the reader opened it, and the summary's id lets the
+    // engine give its focus back
+    +(tpAll.length?`<details class="tbl d-more"${UR.dMoreOpen?' open':''}><summary id="d-more">${esc(TX.deposits.moreInfo)}</summary><span class="d-note">${esc(UR.f(TX.deposits.toProviders,{epochs:UR.list(tpAll),value:v(TP.alpha)}))}${TG.length>1?'<br>':' '}${tpLinks.join('<br>')}</span></details>`:''));
+  const sp=$('#d-split');if(!sp._more){sp._more=true;sp.addEventListener('toggle',e=>{if(e.target.matches('details.d-more'))UR.dMoreOpen=e.target.open},true)}});
 // reserve balance: its own period (7D / 30D / All); the reserve is daily and SN25 has no page-wide period
 {let RP=30;
   const rd=()=>{const r=UR.D.reserve,n=r.length,i0=r.findIndex(x=>x!=null),a=r[n-1],bi=RP?n-1-RP:-1,b=bi>=i0&&i0>=0?r[bi]:null;html('#r-d',a==null||i0<0?'':b!=null?`<b class="up">+${nf(Math.round(a-b))} α</b>${esc(UR.f(UR.pl(TX.reserve.inLastDays,RP),{count:RP}))}`:`<b class="up">+${nf(Math.round(a-r[i0]))} α</b>${esc(UR.f(TX.change.since,{date:fmtD(UR.dayT[i0])}))}`)};

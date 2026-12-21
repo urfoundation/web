@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { CHAIN_READS, DEPOSITS, assembleLive, buildHistory, buildLive, epochClock, grafana, liveReads, providersEarned } from '../src/lib/dashboardData.js';
+import { CHAIN_READS, DEPOSITS, PAYOUTS, assembleLive, buildHistory, buildLive, epochClock, grafana, liveReads, providersEarned } from '../src/lib/dashboardData.js';
 import { EPOCH_ZERO_START_MS } from '../src/lib/epoch.js';
 import { COORDINATOR, CONVICTION_TOPIC, DEPOSIT_TOPIC, LOCK_ACCOUNT, decodeDepositLog, readDeposits } from '../src/lib/deposits.js';
 import { COUNTRIES, grafanaPanel, grafanaStats } from './dashboard-fixture.mjs';
@@ -314,11 +314,28 @@ test('deposits on chain: a read that fails keeps what was found, and the page ge
     assert.deepEqual(S.EXTRA.chainDeposits, [{ epoch: 9, alpha: 3000, tx: '0x' + 'aa'.repeat(32) }]);
 });
 
-test("epochs 7 and 8: their proof links are transactions, and the lock's link opens the contract's account", () => {
-    const P = DEPOSITS.toProviders;
-    assert.deepEqual(P.epochs, [7, 8]);
-    assert.equal(P.alpha, P.epochs.reduce((s, n) => s + DEPOSITS.epochs[n], 0));
-    for (const h of [P.transfer, P.payout]) assert.match(h, /^0x[0-9a-f]{64}$/);
-    assert.equal(P.transfer, DEPOSITS.tx[7]);
+test("the epochs paid to providers (7, 8 and 10): their proof links are transactions, and the lock's link opens the contract's account", () => {
+    const P = DEPOSITS.toProviders, all = P.groups.flatMap((g) => g.epochs);
+    assert.deepEqual(all, [7, 8, 10]);
+    assert.equal(P.alpha, all.reduce((s, n) => s + DEPOSITS.epochs[n], 0));
+    for (const g of P.groups) {
+        for (const h of [g.transfer, g.payout]) assert.match(h, /^0x[0-9a-f]{64}$/);
+        // each epoch's row links its group's transfer
+        for (const n of g.epochs) assert.equal(DEPOSITS.tx[n], g.transfer, `epoch ${n}'s row links its transfer`);
+    }
+    // a deposit that went in a larger transfer: the transfer is its own, and carried more than the deposit
+    for (const [n, total] of Object.entries(DEPOSITS.partOf || {})) {
+        assert.ok(DEPOSITS.epochs[n] > 0 && total > DEPOSITS.epochs[n], `epoch ${n}'s transfer carried more than its deposit`);
+        assert.ok(!(n in (DEPOSITS.shared || {})), `epoch ${n} is marked both shared and part of a transfer`);
+    }
     assert.ok(DEPOSITS.lock.endsWith(`/account/${LOCK_ACCOUNT}`));
+});
+
+test('provider payouts: an epoch is marked paid only up to what it earned through the pool, and never for testing', () => {
+    for (const [n, p] of Object.entries(PAYOUTS.epochs)) {
+        if (p.paid == null) continue;
+        assert.ok(!p.testing, `epoch ${n} was testing`);
+        assert.ok(Number.isFinite(p.paid) && p.paid > 0, `epoch ${n}'s paid is an α amount`);
+        if (p.pool != null) assert.ok(p.paid <= p.pool + 1e-9, `epoch ${n}: paid past its pool part`);
+    }
 });

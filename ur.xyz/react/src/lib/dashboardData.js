@@ -68,46 +68,80 @@ const CAPTURE_MS = 2 * H;
  *            kept here so the page shows it before the daily history has it
  *   paid     α of the pool's part confirmed paid; until then the page shows it as pending (claims can
  *            be delayed or paused, so nothing is marked paid from the schedule alone)
- * No pool payout has been confirmed yet. The schedule lives on ur.xyz/mainnet.
+ * Paid (checked on chain 2026-12-21, the v2 vault's roots(1, i) and fundedThrough): every pool payout through epoch 10
+ * is in a finalised root, so its claims are open, and 27,217.76 of the 27,409.90 α finalised had been claimed.
+ *   epoch 4  1,195.84 α in root 0 (finalised block 9,463,438, 8 Nov); the other 499.31 α, the v1 pool's capture
+ *            early in epoch 4, stayed in the vault as surplus and went into epoch 8's funding (root 3)
+ *   5, 6     roots 1 and 2 (blocks 9,513,759 and 9,564,411; 15 and 22 Nov)
+ *   2, 3     the v1 pool's 4,132.72 α, recovered into the v2 vault and paid in epoch 8's funding (root 3)
+ *   7, 8     root 3 (block 9,664,853, 6 Dec), which paid epochs 7 and 8 together
+ *   9, 10    root 4 (block 9,765,778, 20 Dec), which paid epochs 9 and 10 together
+ * Each paid epoch also carries its pool part (the vault's fundedThrough step), so a paid figure isn't lost when the
+ * daily history can't be read.
+ * The schedule lives on ur.xyz/mainnet.
  */
 export const PAYOUTS = {
     epochs: {
         0: { testing: true },
         1: { testing: true },
-        2: { poolAll: true, pool: 2066.36, total: 2066.36 },
-        3: { poolAll: true, pool: 2066.36, total: 2066.36 },
-        4: { pool: 1695.145671488, total: 2055.80 },
-        5: { pool: 1627.003062563, total: 2063.44 },
-        6: { total: 2064.99 },
+        2: { poolAll: true, pool: 2066.36, total: 2066.36, paid: 2066.36 },
+        3: { poolAll: true, pool: 2066.36, total: 2066.36, paid: 2066.36 },
+        4: { pool: 1695.145671488, total: 2055.80, paid: 1695.145671488 },
+        5: { pool: 1627.003062563, total: 2063.44, paid: 1627.003062563 },
+        6: { pool: 1467.94534378, total: 2064.99, paid: 1467.94534378 },
+        7: { pool: 175.654600781, paid: 175.654600781 },
+        8: { pool: 750.654709516, paid: 750.654709516 },
+        9: { pool: 1511.727638541, paid: 1511.727638541 },
+        10: { pool: 831.618333668, paid: 831.618333668 },
     },
 };
 
 /**
- * Operator demand deposits by epoch, in α (2026-12-06). Demand deposits start with epoch 7 (ur.xyz/mainnet).
- * Epochs 7 and 8 were paid late, on 30 Nov, so the stats feed and the history don't show them; they are set here from
- * the sn notice of 5 Dec 2026. Later epochs take the stats feed's demand_deposits_alpha.
+ * Operator demand deposits by epoch, in α (2026-12-06; epoch 10 added 2026-12-21). Demand deposits start with epoch 7
+ * (ur.xyz/mainnet). Epochs 7 and 8 were paid late, on 30 Nov, so the stats feed and the history don't show them; they
+ * are set here from the sn notice of 5 Dec 2026. Epoch 10 ran at zero price (its deposit couldn't be priced once epoch
+ * 9's root missed its window), and the operator paid its deposit, 3,000 α, to providers instead, in the make-up of
+ * 14 Dec (/mainnet, notice of 14 Dec and its updates); the feed and the history read 0 for it. Later epochs take the
+ * stats feed's demand_deposits_alpha.
  * tx: each epoch's deposit transaction on Bittensor EVM (from the notice, checked on chain 2026-12-06). Epochs 7 and 8
  * went in one transfer of 6,000 α to the settlement vault, outside the coordinator; from epoch 9 the daily history
  * reads each deposit on the coordinator and its transaction from the chain (deposits.js), and a hash set here wins.
  */
 export const DEPOSITS = {
     from: 7,
-    epochs: { 7: 3000, 8: 3000 },
+    epochs: { 7: 3000, 8: 3000, 10: 3000 },
     tx: {
         7: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22',
         8: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22',
         9: '0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf',
+        // the make-up's move into the payout vault (block 9,723,976, 14 Dec, checked on chain 2026-12-16)
+        10: '0x3cd15a5733f65b6c88e9c488d0f241ff652e5dce2aff3658bb4539ae63c35f4b',
     },
     // epochs whose deposits share one transaction: the link's tooltip says so
     shared: { 7: 6000, 8: 6000 },
+    // epochs whose deposit went in a larger transfer, with that transfer's α: epoch 10's 3,000 α moved with the pool
+    // shares providers missed (epoch 10's 725.60 α and epoch 8's 717.29 α) and 0.1 α for rounding
+    partOf: { 10: 4442.99 },
     // the contract deposits are locked in (deposits.js LOCK), linked where its α can be seen
     lock: 'https://taostats.io/account/5GLxFKwdQ5oSMA1UVJFPtNHXQyJFqnqiEsX6mF8JRaKUoMJe',
-    // epochs 7 and 8 went to providers instead of the contract (an error on our side, Lemz 2026-12-07): the 6,000 α
-    // transfer to the payout vault, and the epoch 8 root that paid it out (block 9,650,447, checked on chain 2026-12-06)
+    // epochs whose deposits went to providers instead of the contract (an error on our side, Lemz 2026-12-07; epoch 10
+    // added 2026-12-21), each group with its transfer to the payout vault and the root that paid it out: epochs 7 and 8,
+    // 6,000 α in one transfer, paid by epoch 8's root (block 9,650,447, checked on chain 2026-12-06); epoch 10, paid by
+    // epoch 10's root (block 9,751,372, checked on chain 2026-12-21)
     toProviders: {
-        epochs: [7, 8], alpha: 6000,
-        transfer: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22',
-        payout: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380',
+        alpha: 9000,
+        groups: [
+            {
+                epochs: [7, 8],
+                transfer: '0xf8279936071a3f48acb24de42df24ad2790672415d0ccec292eaab5b34019e22',
+                payout: '0x7e4bb5fb8f8b2cefd3458af3f97ed753841caf530e62a21915342778ea867380',
+            },
+            {
+                epochs: [10],
+                transfer: '0x3cd15a5733f65b6c88e9c488d0f241ff652e5dce2aff3658bb4539ae63c35f4b',
+                payout: '0x9be8fd217ce7e2b544c11a11818acef64d05cb29bebf3ac60e79b72b6e4f8915',
+            },
+        ],
     },
     explorer: 'https://taostats.io/evm/tx/',
 };

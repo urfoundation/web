@@ -64,16 +64,11 @@ Cada dispositivo que deba ganar necesita su propia wallet firmada; varios dispos
 
 ## Cómo se cuentan las recompensas
 
-Las recompensas del pool dependen del tráfico que tu minero completó y de lo confiable que resultó al medirlo. El operador anota el trabajo completado a nombre de tu dispositivo y paga a la wallet firmada para esa época. **El tráfico de pago y el gratuito del mismo tamaño ganan el mismo crédito.** Los saldos de cuenta, las reservas, los pagos de suscripciones y los contratos sin terminar no son prueba de trabajo.
+Las recompensas del pool dependen del tráfico que tu minero completó. El operador anota el trabajo completado a nombre de tu dispositivo y paga a la wallet firmada para esa época. **El tráfico de pago y el gratuito del mismo tamaño ganan el mismo crédito.** Los saldos de cuenta, las reservas, los pagos de suscripciones y los contratos sin terminar no son prueba de trabajo.
 
-La parte de cada dispositivo en el pool es proporcional a:
+La parte de cada dispositivo en el pool es proporcional a sus bytes de uso completado.
 
-```text
-completed usage bytes × reliability
-reliability = confirmations / max(assignments, reliability_a_min)
-```
-
-Para cobrar por una época, un dispositivo necesita un uso completado mayor que cero, al menos el número requerido de comprobaciones de verificación, al menos una confirmación, una wallet firmada para esa época y ninguna vinculación activa al nivel superior. Los dispositivos que pagan a la misma coldkey se suman en un solo pago. Desde la época de cambio de la liquidación v2, el pool se reparte solo por uso completado, sin factor de confiabilidad ni mínimo, en una cuenta por cada coldkey de pago que nunca caduca (consulta el [litepaper](/docs/litepaper)).
+Para cobrar por una época, un dispositivo necesita un uso completado mayor que cero, una wallet firmada para esa época y ninguna vinculación activa al nivel superior. Los dispositivos que pagan a la misma coldkey se suman en un solo pago. El pool se paga en una cuenta por cada coldkey de pago que nunca caduca (consulta el [litepaper](/docs/litepaper)).
 
 Los validadores miden la calidad del enrutamiento por su cuenta y ponderan los pools de los operadores y las flotas del nivel superior. A los mineros se les paga **momentum**: la parte de la emisión de la subred para mineros que se usa ahora para impulsar la red, repartida entre el nivel de pools y el nivel superior según una política. El momentum es del 10 %; la política publicada por tu operador indica el valor actual. La [Network Capacity Reserve](/reserve), la cuenta `ur-reserve`, recibe el resto: emisión de los mineros × (1 − momentum). Su parte no es fija; se reduce a medida que crece el momentum. El momentum es una parte de la emisión, no un precio fijo por byte; la política publicada por tu operador y los archivos de pago muestran las ganancias reales. La reserva es independiente de la garantía de reclamaciones de la bóveda de liquidación.
 

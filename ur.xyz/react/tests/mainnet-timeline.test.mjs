@@ -2247,6 +2247,9 @@ test('the validator outage of December 21 to 22: the Top 200 fleets unpaid, the 
     assert.ok(Math.abs(hours / 1.2 - (payouts - 1)) < 0.05, `${payouts} payouts in ${hours} hours`);
     assert.ok(Number(alpha) > 0);
     assert.match(milestone.detail, / The provider pool received that share, and epoch 11's root pays it out\. /);
+    // 17 payouts of 4.416 α, the fleets' mean of the five payouts before; block 9,779,842 paid them 3.811 α
+    assert.ok(Math.abs(Number(alpha) / payouts - 4.416) < 0.001, `${alpha} α in ${payouts} payouts`);
+    assert.match(milestone.detail, / The fleets have been paid again since December 22, 18:02 UTC, about 14% less than usual in the first payout\. /);
     // whether the fleets are paid for it is not decided: the page says nothing of it, and nothing of what the error was
     assert.doesNotMatch(milestone.detail, /make-up|made up|compensat|refund|client key/i);
     assert.deepEqual(milestone.sources.map((s) => s.kind), ['substrate_block', 'substrate_block', 'substrate_block']);

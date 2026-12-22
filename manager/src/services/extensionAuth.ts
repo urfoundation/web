@@ -1,14 +1,20 @@
 import { z } from 'zod';
 
 /**
- * Verified extension IDs (Chrome Web Store / Firefox Add-ons IDs).
- * Populate this list once the extensions are published.
- *
- * When the browser delivers the auth code via chrome.identity.launchWebAuthFlow,
- * the extension ID is proven by the browser runtime, so this list becomes a
- * allowlist for UI decoration only (e.g. "Verified extension" badge).
+ * The addresses at which the browsers hand an answer to our own published
+ * extension (identity.getRedirectURL). A browser gives an address of this kind
+ * to the one extension it is made for, so it says who receives the code. The
+ * extension_id parameter says nothing: whoever opens the page writes it.
  */
-export const VERIFIED_EXTENSION_IDS: string[] = [];
+export const VERIFIED_REDIRECT_ORIGINS: readonly string[] = [
+  // Chrome Web Store: https://<store id>.chromiumapp.org (Brave installs from it too)
+  'https://kpnklgbgjkihebbieiggfeokkddjbkfb.chromiumapp.org',
+  // Microsoft Edge Add-ons: the same, with the id of its own listing
+  'https://jegjndonglfogpmldpmokincfecdombi.chromiumapp.org',
+  // Firefox Add-ons: https://<SHA-1 of the add-on's id>.extensions.allizom.org
+  // (urnetwork@bringyour.com)
+  'https://741e8705f20f99b8f51f0e4996a78eedd7b9b88c.extensions.allizom.org',
+];
 
 export const extensionParamsSchema = z.object({
   extension_id: z.string().optional(),
@@ -20,21 +26,23 @@ export const extensionParamsSchema = z.object({
 
 export type ExtensionParams = z.infer<typeof extensionParamsSchema>;
 
-export type VerifiedReason = 'verified-id' | 'unverified';
+export type VerifiedReason = 'verified-address' | 'unverified';
 
 export type ExtensionValidationResult =
   | { success: true; data: ExtensionParams; isVerified: boolean; verifiedReason: VerifiedReason }
   | { success: false; error: string };
 
 /**
- * Checks whether an extension ID is on the verified allowlist.
- *
- * With chrome.identity.launchWebAuthFlow the browser has already proven that
- * the code is going to the extension with this ID, but the allowlist lets us
- * show a "Verified extension" badge for known official builds.
+ * Whether the code goes to our own published extension, by the address the
+ * browser gave it. A Chromium build that is not from a store has an address of
+ * its own, and is unverified.
  */
-export function isVerifiedExtension(extensionId?: string): boolean {
-  return Boolean(extensionId && VERIFIED_EXTENSION_IDS.includes(extensionId));
+export function isVerifiedExtension(redirectUri: string): boolean {
+  try {
+    return VERIFIED_REDIRECT_ORIGINS.includes(new URL(redirectUri).origin);
+  } catch {
+    return false;
+  }
 }
 
 const CHROME_IDENTITY_HOST_SUFFIX = '.chromiumapp.org';
@@ -83,8 +91,8 @@ export function validateExtensionParams(
     return { success: false, error: 'Invalid extension redirect URI' };
   }
 
-  const isVerified = isVerifiedExtension(result.data.extension_id);
-  const verifiedReason: VerifiedReason = isVerified ? 'verified-id' : 'unverified';
+  const isVerified = isVerifiedExtension(result.data.redirect_uri);
+  const verifiedReason: VerifiedReason = isVerified ? 'verified-address' : 'unverified';
 
   return { success: true, data: result.data, isVerified, verifiedReason };
 }

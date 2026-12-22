@@ -28,6 +28,7 @@ function fakeJwt(claims) {
 const ALPHA = fakeJwt({ network_id: "network-alpha", network_name: "alpha" });
 const ALPHA_OLDER = fakeJwt({ network_id: "network-alpha", network_name: "alpha", create_time: "older" });
 const BETA = fakeJwt({ network_id: "network-beta", network_name: "beta" });
+const GAMMA = fakeJwt({ network_id: "network-gamma", network_name: "gamma" });
 
 test("the code is taken out of the query and the rest is kept as written", () => {
 	assert.equal(AUTH_CODE_PARAM, "auth_code");
@@ -77,7 +78,9 @@ test("a code for another network is never applied unasked", () => {
 const sameDeps = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-function mountAutoLogin({ search, hash = "", token = null, codeLogin }) {
+// `stored` is what the browser keeps, which `otherTab` changes as a second tab
+// does; `keeps: false` is a browser that keeps nothing
+function mountAutoLogin({ search, hash = "", token = null, stored = token, keeps = true, codeLogin }) {
 	const ts = require("typescript");
 	const source = fs.readFileSync(new URL("../src/hooks/useAutoLogin.ts", import.meta.url), "utf8");
 	const { outputText } = ts.transpileModule(source, {
@@ -93,8 +96,17 @@ function mountAutoLogin({ search, hash = "", token = null, codeLogin }) {
 		return codeLogin(code);
 	};
 	const commit = (jwt, message) => events.push({ commit: jwt, message });
+	let kept = stored;
 	const auth = {
 		token,
+		storedToken: () => (keeps ? kept : null),
+		// as the auth context's: the page takes the session and stores it
+		setToken: (jwt) => {
+			events.push({ follow: jwt });
+			auth.token = jwt;
+			auth.isAuthenticated = !!jwt;
+			kept = jwt;
+		},
 		isAuthenticated: !!token,
 		isLoading: false,
 		setIsAutoLoginAttempted: (value) => events.push({ attempted: value }),
@@ -115,6 +127,11 @@ function mountAutoLogin({ search, hash = "", token = null, codeLogin }) {
 				if (slots[i] && deps && sameDeps(slots[i].deps, deps)) return;
 				slots[i] = { deps };
 				effects.push(fn);
+			},
+			useCallback(fn, deps) {
+				const i = cursor++;
+				if (!slots[i] || !sameDeps(slots[i].deps, deps)) slots[i] = { deps, fn };
+				return slots[i].fn;
 			},
 			useRef(initial) { const i = cursor++; return (slots[i] ??= { current: initial }); },
 			useState(initial) {
@@ -151,7 +168,8 @@ function mountAutoLogin({ search, hash = "", token = null, codeLogin }) {
 		for (const effect of run) effect();
 		return result;
 	};
-	return { render, events, location };
+	const otherTab = (jwt) => { kept = jwt; };
+	return { render, events, location, otherTab };
 }
 
 async function settled(mounted) {
@@ -222,6 +240,105 @@ test("a code for the signed-in network changes nothing but the url", async () =>
 	const result = await settled(mounted);
 	assert.deepEqual(kinds(mounted.events), ["navigate", "exchange"]);
 	assert.equal(result.pendingSwitch, null);
+});
+
+// ----- another tab signs in while the link's code, or its question, waits -----
+
+test("Sign in, after another tab signed in to another network: asks to switch, and signs in only on that answer", async () => {
+	const mounted = mountAutoLogin({ search: `?auth_code=${CODE}`, codeLogin: () => ({ by_jwt: ALPHA }) });
+	await settled(mounted);
+	mounted.otherTab(BETA);
+	mounted.render().confirmSignIn();
+
+	const result = mounted.render();
+	assert.equal(mounted.events.some((e) => e.commit), false, "beta is not replaced without a question");
+	assert.equal(result.pendingSignIn, null);
+	assert.deepEqual({ ...result.pendingSwitch }, { currentNetwork: "beta", linkNetwork: "alpha" });
+	assert.deepEqual(mounted.events.filter((e) => e.follow), [{ follow: BETA }], "the page shows who is signed in");
+
+	result.confirmSwitch();
+	assert.equal(mounted.render().pendingSwitch, null);
+	assert.deepEqual(mounted.events.filter((e) => e.commit), [{ commit: ALPHA, message: "Switched accounts" }]);
+});
+
+test("Sign in, after another tab signed in to the link's own network: that sign-in is kept", async () => {
+	const mounted = mountAutoLogin({ search: `?auth_code=${CODE}`, codeLogin: () => ({ by_jwt: ALPHA }) });
+	await settled(mounted);
+	mounted.otherTab(ALPHA_OLDER);
+	mounted.render().confirmSignIn();
+
+	const result = mounted.render();
+	assert.equal(result.pendingSignIn, null);
+	assert.equal(result.pendingSwitch, null);
+	assert.equal(mounted.events.some((e) => e.commit), false);
+	assert.deepEqual(mounted.events.filter((e) => e.follow), [{ follow: ALPHA_OLDER }]);
+});
+
+test("Cancel, after another tab signed in: the page goes on with that sign-in, and the link's is dropped", async () => {
+	const mounted = mountAutoLogin({ search: `?auth_code=${CODE}`, codeLogin: () => ({ by_jwt: ALPHA }) });
+	await settled(mounted);
+	mounted.otherTab(BETA);
+	mounted.render().cancelSignIn();
+
+	const result = mounted.render();
+	assert.equal(result.pendingSignIn, null);
+	assert.equal(result.pendingSwitch, null);
+	assert.deepEqual(mounted.events.filter((e) => e.follow), [{ follow: BETA }]);
+	result.confirmSwitch();
+	assert.equal(mounted.events.some((e) => e.commit), false);
+});
+
+test("Switch, after another tab moved to a third network: asks again, naming that one", async () => {
+	const mounted = mountAutoLogin({ search: `?auth_code=${CODE}`, token: BETA, codeLogin: () => ({ by_jwt: ALPHA }) });
+	await settled(mounted);
+	mounted.otherTab(GAMMA);
+	mounted.render().confirmSwitch();
+
+	const result = mounted.render();
+	assert.equal(mounted.events.some((e) => e.commit), false);
+	assert.deepEqual({ ...result.pendingSwitch }, { currentNetwork: "gamma", linkNetwork: "alpha" });
+	result.confirmSwitch();
+	assert.deepEqual(mounted.events.filter((e) => e.commit), [{ commit: ALPHA, message: "Switched accounts" }]);
+});
+
+test("another tab signs in while the code is exchanged: the question is about that sign-in", async () => {
+	let mounted;
+	const codeLogin = () => {
+		mounted.otherTab(BETA);
+		return { by_jwt: ALPHA };
+	};
+	mounted = mountAutoLogin({ search: `?auth_code=${CODE}`, codeLogin });
+	const result = await settled(mounted);
+	assert.equal(result.pendingSignIn, null);
+	assert.deepEqual({ ...result.pendingSwitch }, { currentNetwork: "beta", linkNetwork: "alpha" });
+	assert.equal(mounted.events.some((e) => e.commit), false);
+});
+
+test("an expired or used code changes nothing, whoever is signed in and in whichever tab", async () => {
+	for (const [token, other] of [[null, null], [null, BETA], [BETA, BETA], [BETA, GAMMA]]) {
+		let mounted;
+		const codeLogin = () => {
+			mounted.otherTab(other);
+			return { error: { message: "Invalid auth code." } };
+		};
+		mounted = mountAutoLogin({ search: `?auth_code=${CODE}`, token, codeLogin });
+		const result = await settled(mounted);
+		assert.deepEqual(kinds(mounted.events), ["navigate", "exchange", "toastError"]);
+		assert.equal(result.pendingSignIn, null);
+		assert.equal(result.pendingSwitch, null);
+	}
+});
+
+test("a browser that keeps no sign-in: the page's own counts", async () => {
+	const signedOut = mountAutoLogin({ search: `?auth_code=${CODE}`, keeps: false, codeLogin: () => ({ by_jwt: ALPHA }) });
+	(await settled(signedOut)).confirmSignIn();
+	assert.deepEqual(signedOut.events.filter((e) => e.commit), [{ commit: ALPHA, message: "Login successful" }]);
+
+	const signedIn = mountAutoLogin({ search: `?auth_code=${CODE}`, token: BETA, keeps: false, codeLogin: () => ({ by_jwt: ALPHA }) });
+	const result = await settled(signedIn);
+	assert.deepEqual({ ...result.pendingSwitch }, { currentNetwork: "beta", linkNetwork: "alpha" });
+	result.confirmSwitch();
+	assert.deepEqual(signedIn.events.filter((e) => e.commit), [{ commit: ALPHA, message: "Switched accounts" }]);
 });
 
 test("a url without a code is left alone", async () => {

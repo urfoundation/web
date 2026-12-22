@@ -37,6 +37,8 @@ interface AuthContextType {
 	setIsAutoLoginAttempted: (value: boolean) => void;
 	/** null signs out without the logout animation; a jwt signs in at once, as issued by the server the browser is set to now */
 	setToken: (token: string | null) => void;
+	/** the jwt this browser holds now for the server it is set to, null for none: another tab may have changed it since this one read it */
+	storedToken: () => string | null;
 	login: (code: string) => Promise<AuthResponse | null>;
 	/** POST /auth/code-login without signing in: the caller decides */
 	exchangeAuthCode: (code: string) => Promise<AuthResponse>;
@@ -59,6 +61,7 @@ interface AuthContextType {
 export const AuthContext = createContext<AuthContextType>({
 	token: null,
 	setToken: () => {},
+	storedToken: () => null,
 	logout: () => {},
 	login: async () => null,
 	exchangeAuthCode: async () => ({}),
@@ -162,6 +165,11 @@ export const AuthContextProvider: FC<PropsWithChildren> = ({ children }) => {
 			writeSession(storage(), next, server);
 		},
 		[hold, release],
+	);
+
+	const storedToken = useCallback(
+		() => readSession(storage(), currentServer())?.token ?? null,
+		[],
 	);
 
 	// The browser can be pointed at another server from any tab. When it has been, the session
@@ -332,6 +340,7 @@ export const AuthContextProvider: FC<PropsWithChildren> = ({ children }) => {
 			value={{
 				token,
 				setToken: setSession,
+				storedToken,
 				login,
 				exchangeAuthCode,
 				commitToken,

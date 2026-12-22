@@ -950,6 +950,31 @@ run(
 );
 
 run(
+	"storedToken is the session the browser holds now, whichever tab made it, for the server it is set to",
+	async () => {
+		await withProvider({ stored: { byToken: "T" } }, async (provider) => {
+			const { storedToken } = provider.value();
+			assert.equal(storedToken(), "T");
+			// another tab signs in, then out: this tab's own session is as it was
+			provider.data.set("byToken", "OTHERS");
+			assert.equal(storedToken(), "OTHERS");
+			provider.data.delete("byToken");
+			assert.equal(storedToken(), null);
+			provider.render();
+			assert.equal(sessionOf(provider), "T");
+			assert.equal(provider.value().storedToken, storedToken, "one function on every render");
+			// a session of another server is none here
+			provider.data.set("byToken", "OTHERS");
+			provider.data.set("byTokenServer", BETA);
+			assert.equal(storedToken(), null);
+			provider.setServer(BETA);
+			assert.equal(storedToken(), "OTHERS");
+			assert.deepEqual(provider.events, [], "reading stores nothing");
+		});
+	},
+);
+
+run(
 	"logout clears the session and its record after the animation, and a change of server afterwards ends nothing",
 	async () => {
 		await withProvider(
@@ -1031,13 +1056,17 @@ test("the provider reaches storage through the helpers only, and every session i
 		/localStorage\.(get|set|remove)Item|localStorage\[/,
 	);
 	assert.doesNotMatch(context, /"byToken"|'byToken'/);
-	// the one place a session is written, and the one place it is read
+	// the places a session is written, and the places it is read
 	assert.equal(
 		context.split("writeSession(storage(),").length - 1,
 		2,
 		"keepSession and setSession",
 	);
-	assert.equal(context.split("readSession(storage(),").length - 1, 1);
+	assert.equal(
+		context.split("readSession(storage(),").length - 1,
+		2,
+		"the tab's start, and storedToken",
+	);
 	assert.equal(
 		context.split("clearSession(storage())").length - 1,
 		1,

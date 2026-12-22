@@ -516,6 +516,15 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
+        'validator-outage-2026-12-21': {
+            title: 'Interrupción del validador: 17 pagos sin las flotas del Top 200',
+            detail: 'Nuestro validador de SN25 no fijó pesos propios desde el 21 de diciembre a las 18:05 UTC hasta el 22 de diciembre a las 16:50 UTC. Primero lo detuvo un error del propio validador; después, el runtime 601 de Bittensor, en vigor desde el 21 de diciembre a las 22:12 UTC, exigió una nueva versión del validador. Mientras tanto rigieron sus pesos de respaldo. Cubren el pool de proveedores y los dos UID ur-reserve, pero no las flotas del Top 200, así que las flotas no ganaron nada en 17 pagos, desde el 21 de diciembre a las 21:38 UTC hasta el 22 de diciembre a las 16:50 UTC: 75,07 α en total. El pool de proveedores recibió esa parte, y la raíz de la época 11 la paga. El depósito de demanda de la época 11 ya había llegado, ninguna flota perdió su UID y los mineros no necesitan hacer nada.',
+            sources: [
+                'Pesos de respaldo fijados, bloque 9.773.112',
+                'Runtime 601 en vigor, bloque 9.773.892',
+                'Primer pago de nuevo con las flotas, bloque 9.779.842',
+            ],
+        },
         'egress-hash-scheme-epoch-12': {
             title: 'Claves de salida por época',
             detail: 'Planeamos firmar la enmienda de liquidación versión 4, el esquema de hash de salida, desde la época 12, que empieza en el bloque 9.801.628. Desde entonces, el operador de red calcula los hashes de prefijos de salida de cada época de liquidación con una clave aleatoria propia de esa época y borra la clave un día después de la época, así que nadie puede comprobar una dirección contra los hashes de una época anterior. No cambia ningún valor de la liquidación ni ninguna puntuación o ajuste de los validadores. Solo la firmamos cuando todos los validadores que leen el archivo de enmiendas puedan leerla; si no, empieza desde una época posterior.',

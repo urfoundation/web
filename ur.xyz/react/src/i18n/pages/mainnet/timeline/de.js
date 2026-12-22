@@ -516,6 +516,15 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
+        'validator-outage-2026-12-21': {
+            title: 'Validator-Ausfall: 17 Auszahlungen ohne die Flotten der Top 200',
+            detail: 'Unser SN25-Validator hat vom 21. Dezember, 18:05 UTC, bis zum 22. Dezember, 16:50 UTC, keine eigenen Gewichte gesetzt. Zuerst stoppte ihn ein Fehler im Validator selbst; dann erforderte Bittensors Runtime 601, die am 21. Dezember um 22:12 UTC in Kraft trat, ein neues Validator-Release. In dieser Zeit galten seine Ersatzgewichte. Sie decken den Provider-Pool und die beiden ur-reserve-UIDs ab, nicht aber die Flotten der Top 200. Deshalb verdienten die Flotten in 17 Auszahlungen nichts, vom 21. Dezember, 21:38 UTC, bis zum 22. Dezember, 16:50 UTC: insgesamt 75,07 α. Diesen Anteil erhielt der Provider-Pool, und der Root von Epoche 11 zahlt ihn aus. Die Nachfrage-Einlage für Epoche 11 war bereits eingegangen, keine Flotte hat ihre UID verloren, und Miner müssen nichts tun.',
+            sources: [
+                'Ersatzgewichte gesetzt, Block 9.773.112',
+                'Runtime 601 in Kraft, Block 9.773.892',
+                'Erste Auszahlung wieder mit den Flotten, Block 9.779.842',
+            ],
+        },
         'egress-hash-scheme-epoch-12': {
             title: 'Egress-Schlüssel pro Epoche',
             detail: 'Wir planen, das Settlement-Amendment Version 4, das Egress-Hash-Schema, ab Epoche 12 zu signieren, die in Block 9.801.628 beginnt. Ab dann bildet der Netzbetreiber die Egress-Präfix-Hashes jeder Settlement-Epoche mit einem zufälligen Schlüssel, der nur dieser Epoche gehört, und löscht den Schlüssel einen Tag nach der Epoche, sodass niemand eine Adresse gegen die Hashes einer früheren Epoche prüfen kann. Es ändert keinen Settlement-Wert und weder den Score noch die Einstellungen eines Validators. Wir signieren es erst, wenn jeder Validator, der die Amendment-Datei liest, es lesen kann; andernfalls beginnt es mit einer späteren Epoche.',

@@ -1,5 +1,5 @@
 
-# Keep the miner up to date
+# Update the miner
 
 New miner releases fix problems and keep your miner compatible with the network, so it's best to run the latest one. If you used an [installer](https://ur.xyz/docs/miner/install#the-installers), or let `provider setup` install the background service, there's nothing to do: the miner is updated automatically.
 
@@ -22,7 +22,7 @@ urnet-tools version
 urnet-tools update
 ```
 
-### Change or turn off automatic updates
+### Change automatic updates
 
 Automatic updates are on by default, and we recommend leaving them on. To see whether they're on, and how often they check:
 
@@ -57,7 +57,7 @@ Then turn automatic updates off with `urnet-tools auto-update off`, or the next 
 
 ## Automatic updates (provider service)
 
-> **These updates haven't installed any release since 2026.10.22.** Once the first release after November 11, 2026 is out, update by hand once, as the notice at the top of [How to run a miner](https://ur.xyz/docs/miner) explains. From then on they work as described here.
+> **These updates haven't installed any release since 2026.10.22.** Once the first release after November 11, 2026 is out, update by hand once, as the notice at the top of [Run a miner](https://ur.xyz/docs/miner) explains. From then on they work as described here.
 
 The [background service](https://ur.xyz/docs/miner/run#with-provider-service) that `provider setup` or `provider service install` sets up also keeps the miner up to date. It checks the [build releases page](https://github.com/urnetwork/build/releases) every 6 hours: on Linux from 15 minutes after the computer starts, plus up to an hour of random delay; on macOS from when you log in; on Windows from 15 minutes after you sign in, plus up to an hour of random delay. After a release, each miner waits its own random share of 16 hours, so every miner has it within a day without all of them restarting at once.
 
@@ -71,7 +71,7 @@ provider update --status   # automatic update settings and the last check
 
 The program's folder has to be writable by the service's user; `provider doctor` checks this. A miner an installer set up keeps updating through `urnet-tools`, and `provider update` runs it for you.
 
-### Turn off the miner's own updates
+### Disable the miner's updates
 
 Automatic updates are on by default, and we recommend leaving them on. To turn them off, and back on:
 

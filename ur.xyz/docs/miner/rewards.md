@@ -64,16 +64,11 @@ Every device that should earn needs its own signed wallet; several devices can u
 
 ## How rewards are counted
 
-Pool rewards depend on the traffic your miner completed and how reliably it was measured doing so. The operator records completed work against your device and pays the wallet signed for that epoch. **Paid and free traffic of the same size earn the same credit.** Account balances, reservations, subscription payments and unfinished contracts are not proof of work.
+Pool rewards depend on the traffic your miner completed. The operator records completed work against your device and pays the wallet signed for that epoch. **Paid and free traffic of the same size earn the same credit.** Account balances, reservations, subscription payments and unfinished contracts are not proof of work.
 
-Each device's share of the pool is proportional to:
+Each device's share of the pool is proportional to its completed usage bytes.
 
-```text
-completed usage bytes × reliability
-reliability = confirmations / max(assignments, reliability_a_min)
-```
-
-To be paid for an epoch, a device needs completed usage above zero, at least the required number of verification checks, at least one confirmation, a signed wallet for that epoch and no active head-tier binding. Devices paying the same coldkey are added together into one payout. From settlement v2's switch epoch, the pool is split by completed usage alone, with no reliability factor or minimum, into one account per payout coldkey that never expires (see the [litepaper](/docs/litepaper)).
+To be paid for an epoch, a device needs completed usage above zero, a signed wallet for that epoch and no active head-tier binding. Devices paying the same coldkey are added together into one payout. The pool is paid into one account per payout coldkey that never expires (see the [litepaper](/docs/litepaper)).
 
 Validators measure routing quality on their own and weight the operator pools and head fleets. Miners are paid **momentum**: the share of the subnet's miner emission used now to power the network, split between the pool and head tiers by policy. Momentum is 10%; your operator's published policy gives the current value. The [Network Capacity Reserve](/reserve), the `ur-reserve` account, receives the rest: miner emissions × (1 − momentum). Its share isn't fixed; it gets smaller as momentum grows. Momentum is a share of emission, not a fixed price per byte; your operator's published policy and payout files show actual earnings. The reserve is separate from the settlement vault's claim collateral.
 

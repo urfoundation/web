@@ -13,7 +13,7 @@ The easiest way is the payout step of [`provider setup`](https://ur.xyz/docs/min
 
 Set the wallet **after** the device's first start (`provider setup`, or the first `provider start`), because the statement names the device that start registers. Before that, `wallet challenge` and `wallet set` fail with `claim/wallet credential not ready at …/.provider.jwt`.
 
-### Sign in your wallet app (recommended)
+### Wallet app signing (recommended)
 
 This keeps your coldkey's secret off the miner. First, ask for the statement:
 
@@ -37,7 +37,7 @@ What the signature has to be:
 
 The printed command keeps the operator and device you're using, so copy it rather than typing your own.
 
-### Sign with a seed file on the miner
+### Seed file signing
 
 If you deliberately keep the coldkey's seed on the miner's computer, the miner can fetch and sign the statement itself:
 
@@ -50,26 +50,21 @@ The file must already exist, belong to you, be private (for example mode `0600`)
 
 You can also set the wallet as the miner starts: `provider provide --wallet='<coldkey_ss58>' --coldkey_seed_file=/absolute/private/coldkey.seed`. If that fails, the miner logs the failure and keeps running, so check the log before you rely on it.
 
-### When the wallet starts earning
+### When earning starts
 
 Rewards are counted in **epochs**. A new wallet setting starts at the **next** epoch and lasts for 65,536 epochs, so set it before the epoch you want to earn in, and renew it before it runs out. It never changes where earlier rewards go. To choose an exact range instead, pass both `--wallet-from-epoch=<epoch>` and `--wallet-through-epoch=<epoch>` to `wallet challenge` and `wallet set`; the operator still decides the earliest epoch it accepts.
 
 The miner keeps every signed statement in `.provider.jwt.wallet-consent/history.json` in `~/.urnetwork`. Keep it with your [backup](https://ur.xyz/docs/miner/run#back-up-your-miner). If sending a statement is interrupted, running the same command again sends the same signed statement, even if the seed is no longer on the computer.
 
-Every device that should earn needs its own signed wallet; several devices can use the same coldkey. For extra exits on one host, select each with `--provider-jwt`: see [Several exits on one host](https://ur.xyz/docs/miner/advanced#several-exits-on-one-host). To sign once for every listed operator, see [Sign once for every listed operator](https://ur.xyz/docs/miner/advanced#sign-once-for-every-listed-operator).
+Every device that should earn needs its own signed wallet; several devices can use the same coldkey. For extra exits on one host, select each with `--provider-jwt`: see [Multiple exits per host](https://ur.xyz/docs/miner/advanced#several-exits-on-one-host). To sign once for every listed operator, see [Sign for all operators](https://ur.xyz/docs/miner/advanced#sign-once-for-every-listed-operator).
 
 ## How rewards are counted
 
-Pool rewards depend on the traffic your miner completed and how reliably it was measured doing so. The operator records completed work against your device and pays the wallet signed for that epoch. **Paid and free traffic of the same size earn the same credit.** Account balances, reservations, subscription payments and unfinished contracts are not proof of work.
+Pool rewards depend on the traffic your miner completed. The operator records completed work against your device and pays the wallet signed for that epoch. **Paid and free traffic of the same size earn the same credit.** Account balances, reservations, subscription payments and unfinished contracts are not proof of work.
 
-Each device's share of the pool is proportional to:
+Each device's share of the pool is proportional to its completed usage bytes.
 
-```text
-completed usage bytes × reliability
-reliability = confirmations / max(assignments, reliability_a_min)
-```
-
-To be paid for an epoch, a device needs completed usage above zero, at least the required number of verification checks, at least one confirmation, a signed wallet for that epoch and no active head-tier binding. Devices paying the same coldkey are added together into one payout. From settlement v2's switch epoch, the pool is split by completed usage alone, with no reliability factor or minimum, into one account per payout coldkey that never expires (see the [litepaper](https://ur.xyz/docs/litepaper)).
+To be paid for an epoch, a device needs completed usage above zero, a signed wallet for that epoch and no active head-tier binding. Devices paying the same coldkey are added together into one payout. The pool is paid into one account per payout coldkey that never expires (see the [litepaper](https://ur.xyz/docs/litepaper)).
 
 Validators measure routing quality on their own and weight the operator pools and head fleets. Miners are paid **momentum**: the share of the subnet's miner emission used now to power the network, split between the pool and head tiers by policy. Momentum is 10%; your operator's published policy gives the current value. The [Network Capacity Reserve](https://ur.xyz/reserve), the `ur-reserve` account, receives the rest: miner emissions × (1 − momentum). Its share isn't fixed; it gets smaller as momentum grows. Momentum is a share of emission, not a fixed price per byte; your operator's published policy and payout files show actual earnings. The reserve is separate from the settlement vault's claim collateral.
 

@@ -64,16 +64,11 @@ Jedes Gerät, das verdienen soll, braucht seine eigene signierte Wallet; mehrere
 
 ## Wie Belohnungen gezählt werden
 
-Pool-Belohnungen hängen vom Verkehr ab, den dein Miner vollständig abgewickelt hat, und davon, wie zuverlässig er dabei gemessen wurde. Der Betreiber verbucht die erledigte Arbeit auf dein Gerät und zahlt an die für diese Epoche signierte Wallet. **Bezahlter und kostenloser Verkehr gleicher Größe bringen dieselbe Gutschrift.** Kontostände, Reservierungen, Abo-Zahlungen und unvollendete Verträge sind kein Arbeitsnachweis.
+Pool-Belohnungen hängen vom Verkehr ab, den dein Miner vollständig abgewickelt hat. Der Betreiber verbucht die erledigte Arbeit auf dein Gerät und zahlt an die für diese Epoche signierte Wallet. **Bezahlter und kostenloser Verkehr gleicher Größe bringen dieselbe Gutschrift.** Kontostände, Reservierungen, Abo-Zahlungen und unvollendete Verträge sind kein Arbeitsnachweis.
 
-Der Anteil jedes Geräts am Pool ist proportional zu:
+Der Anteil jedes Geräts am Pool ist proportional zu seinen Bytes abgeschlossener Nutzung.
 
-```text
-completed usage bytes × reliability
-reliability = confirmations / max(assignments, reliability_a_min)
-```
-
-Um für eine Epoche bezahlt zu werden, braucht ein Gerät eine abgeschlossene Nutzung über null, mindestens die geforderte Anzahl an Verifizierungsprüfungen, mindestens eine Bestätigung, eine signierte Wallet für diese Epoche und keine aktive Bindung an die Spitzenstufe. Geräte, die an denselben Coldkey zahlen, werden zu einer Auszahlung zusammengefasst. Ab der Umstellungsepoche von Settlement v2 wird der Pool allein nach abgeschlossener Nutzung aufgeteilt, ohne Zuverlässigkeitsfaktor oder Minimum, auf ein Konto pro Auszahlungs-Coldkey, das nie verfällt (siehe das [Litepaper](/docs/litepaper)).
+Um für eine Epoche bezahlt zu werden, braucht ein Gerät eine abgeschlossene Nutzung über null, eine signierte Wallet für diese Epoche und keine aktive Bindung an die Spitzenstufe. Geräte, die an denselben Coldkey zahlen, werden zu einer Auszahlung zusammengefasst. Der Pool wird auf ein Konto pro Auszahlungs-Coldkey ausgezahlt, das nie verfällt (siehe das [Litepaper](/docs/litepaper)).
 
 Validatoren messen die Routing-Qualität selbst und gewichten die Pools der Betreiber und die Flotten der Spitzenstufe. Miner werden mit **Momentum** bezahlt: dem Anteil der Miner-Emission des Subnets, der jetzt eingesetzt wird, um das Netzwerk zu betreiben, aufgeteilt zwischen der Pool-Stufe und der Spitzenstufe nach einer Richtlinie. Momentum beträgt 10 %; die veröffentlichte Richtlinie deines Betreibers nennt den aktuellen Wert. Die [Network Capacity Reserve](/reserve), das Konto `ur-reserve`, erhält den Rest: Miner-Emission × (1 − Momentum). Ihr Anteil ist nicht fest; er wird kleiner, wenn Momentum wächst. Momentum ist ein Anteil an der Emission, kein fester Preis pro Byte; die veröffentlichte Richtlinie deines Betreibers und die Auszahlungsdateien zeigen die tatsächlichen Einnahmen. Die Reserve ist von der Claim-Sicherheit des Settlement-Tresors getrennt.
 

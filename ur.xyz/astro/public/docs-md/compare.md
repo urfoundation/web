@@ -5,7 +5,7 @@ Facts checked 2026-11-18.
 
 This page sets a UR miner (Bittensor SN25) beside other networks that pay people for sharing a connection or running a node. It compares mechanisms only. It gives no earnings figures, projections, yields or token prices for any network, UR included. Each row comes from the project's own site, documentation, terms or repository, linked on its page. Where a project's own pages don't say something, the table says "not documented".
 
-For UR, every fact comes from [How to run a miner](https://ur.xyz/docs/miner), [Get paid for mining](https://ur.xyz/docs/miner/rewards) and [Research methodology](https://ur.xyz/research/methodology). The [UR miners page](https://ur.xyz/miners) explains the UR role in one place.
+For UR, every fact comes from [Run a miner](https://ur.xyz/docs/miner), [Get paid for mining](https://ur.xyz/docs/miner/rewards) and [Research methodology](https://ur.xyz/research/methodology). The [UR miners page](https://ur.xyz/miners) explains the UR role in one place.
 
 ## At a glance
 
@@ -33,7 +33,7 @@ For UR, every fact comes from [How to run a miner](https://ur.xyz/docs/miner), [
 
 Honeygain and Pawns.app have no page of their own here. Their facts come from [Honeygain's terms](https://www.honeygain.com/terms-of-use/) and [privacy policy](https://www.honeygain.com/privacy-policy/), and from [Pawns.app's terms](https://pawns.app/terms-of-use/) and [privacy policy](https://pawns.app/privacy-policy/).
 
-## What you give up with UR
+## What you give up
 
 - **Setup is a command-line job.** You install a program, open ports and sign a statement with a Bittensor wallet. App-first networks ask for less.
 - **You need a Bittensor coldkey, and claims take steps.** Rewards are counted per epoch, about a week on mainnet, and are claimed after the epoch closes, with a relayer key that holds a little TAO for gas.

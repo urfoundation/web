@@ -4,14 +4,14 @@
 export default {
     meta: {
         title: 'Auf UR entwickeln | UR',
-        description: 'Entwickle als Netzbetreiber Produkte auf UR: mit gemeinsam genutzter Kapazität aus Privatanschlüssen, gemessener Dienstqualität und der Anreizschicht von SN25.',
+        description: 'Entwickle als Netzbetreiber Produkte auf UR: mit gemeinsam genutzter Provider-Kapazität, gemessener Dienstqualität und der Anreizschicht von SN25.',
         breadcrumb: 'Auf UR entwickeln',
     },
 
     hero: {
         title: 'Auf UR entwickeln',
         eyebrow: 'Entwickeln',
-        intro: 'Starte neue Produkte auf dem Datenschutznetzwerk von UR, das über Privatanschlüsse läuft, oder migriere bestehende dorthin. Netzbetreiber verantworten das Kundenerlebnis und bringen die Nachfrage mit; UR stellt die Infrastruktur bereit. UR (SN25) dehnt die Koordination des Netzwerks und seine Anreize auf Bittensor aus.',
+        intro: 'Starte neue Produkte auf dem Datenschutznetzwerk von UR oder migriere bestehende dorthin. Netzbetreiber verantworten das Kundenerlebnis und bringen die Nachfrage mit; UR stellt die Infrastruktur bereit. UR (SN25) dehnt die Koordination des Netzwerks und seine Anreize auf Bittensor aus.',
         proof: {
             providers: 'Provider',
             users: 'monatliche Nutzer von URnetwork',
@@ -21,12 +21,12 @@ export default {
         v10: {
             eyebrow: 'Die Chance',
             heading: ['Bring das Produkt mit.', 'Entwickle auf dem Subnet.'],
-            intro: 'Ein Netzbetreiber macht aus Kundennachfrage ein Produkt, das auf UR läuft. Der Betreiber verantwortet das Erlebnis und die Geschäftsbeziehung; SN25 liefert darunter gemessenes Routing über Privatanschlüsse und den Anreizmarkt.',
+            intro: 'Ein Netzbetreiber macht aus Kundennachfrage ein Produkt, das auf UR läuft. Der Betreiber verantwortet das Erlebnis und die Geschäftsbeziehung; SN25 liefert darunter gemessenes Routing und den Anreizmarkt.',
         },
         v11: {
             eyebrow: 'Für Entwickler',
             heading: ['Bring das Produkt mit.', 'Entwickle auf dem Netzwerk.'],
-            intro: 'Entwickle ein Kundenprodukt auf dem gemeinsam genutzten Netzwerk von UR, das über Privatanschlüsse läuft. Erlebnis, Nutzer und Geschäftsmodell gehören dir; SN25 koordiniert darunter den Zugang, die Messung der Dienstqualität und die Anreize.',
+            intro: 'Entwickle ein Kundenprodukt auf dem gemeinsam genutzten Provider-Netzwerk von UR. Erlebnis, Nutzer und Geschäftsmodell gehören dir; SN25 koordiniert darunter den Zugang, die Messung der Dienstqualität und die Anreize.',
         },
         // rendered as "100K+ NETZWERK-PROVIDER", "LIVE NETZWERKINFRASTRUKTUR"
         proofV11: {
@@ -43,7 +43,7 @@ export default {
         provides: {
             label: 'DAS SUBNET LIEFERT',
             title: 'Angebot, Messung und Anreize',
-            body: '100K+ Provider mit Privatanschluss in einer großen Auswahl an Ländern, Validatoren, Miner-UIDs und die Abrechnung über SN25.',
+            body: '100K+ Provider in einer großen Auswahl an Ländern, Validatoren, Miner-UIDs und die Abrechnung über SN25.',
         },
     },
 
@@ -51,9 +51,9 @@ export default {
         v12: { number: 'Netzbetreiber-Modell', title: 'Sieh das Netzwerk darunter.', copy: 'Wähle eines von sechs Beispielprodukten und lege dann das Provider-Netzwerk und das Fundament des Subnets unter seiner Oberfläche frei. Jedes zeigt eine Möglichkeit, wie Entwickler dieselbe gemeinsame Infrastruktur nutzen könnten.', meta: 'UR / EIN PRODUKT · ZWEI GEMEINSAME EBENEN' },
         v11: { number: 'Sechs Ausgangspunkte', title: 'Was könnte auf UR laufen?', copy: 'Wähle ein Beispiel, um eine beispielhafte Produktoberfläche über demselben Provider-Netzwerk und demselben SN25-Fundament zu sehen. Die sechs sind Anregungen für Entwickler, keine Grenze dessen, was die Infrastruktur tragen kann.', meta: 'UR / AUF GEMEINSAMER INFRASTRUKTUR ENTWICKELN' },
         models: {
-            chassis: { number: '05 / Chassis des Austauschknotens', title: 'Öffne den Netzbetreiber.', copy: 'Das Chassis macht aus der Architektur eine zusammenhängende Maschine. Öffne es, um das Kundenprodukt vom Betreiber, vom Subnet-Zugang, von der Validierung, vom Miner-Markt und vom Angebot aus Privatanschlüssen zu trennen.', meta: 'UR / AUSTAUSCHKNOTEN FÜR NETZBETREIBER' },
-            spine: { number: '06 / Transit-Rückgrat', title: 'Folge der Nachfrage durch das Subnet.', copy: 'Das Transit-Rückgrat liest sich von links nach rechts: Kundennachfrage tritt bei einem Betreiber ein, durchquert SN25 und seine Validierungsbrücke, wird über Miner-UIDs aufgelöst und verlässt das Netzwerk über das Angebot aus Privatanschlüssen.', meta: 'UR / TRANSIT-RÜCKGRAT DER NACHFRAGE' },
-            tower: { number: '07 / Subnet-Turm', title: 'Baue von SN25 aus nach oben.', copy: 'Der Turm setzt die Hierarchie wörtlich um. Das Angebot aus Privatanschlüssen und der Miner-Markt tragen SN25; Validatoren vermessen es; Betreiber und Kundenprodukt belegen die Stockwerke darüber.', meta: 'UR / TURM AUF DEM SUBNET-FUNDAMENT' },
+            chassis: { number: '05 / Chassis des Austauschknotens', title: 'Öffne den Netzbetreiber.', copy: 'Das Chassis macht aus der Architektur eine zusammenhängende Maschine. Öffne es, um das Kundenprodukt vom Betreiber, vom Subnet-Zugang, von der Validierung, vom Miner-Markt und vom Angebot der Provider zu trennen.', meta: 'UR / AUSTAUSCHKNOTEN FÜR NETZBETREIBER' },
+            spine: { number: '06 / Transit-Rückgrat', title: 'Folge der Nachfrage durch das Subnet.', copy: 'Das Transit-Rückgrat liest sich von links nach rechts: Kundennachfrage tritt bei einem Betreiber ein, durchquert SN25 und seine Validierungsbrücke, wird über Miner-UIDs aufgelöst und verlässt das Netzwerk über das Angebot der Provider.', meta: 'UR / TRANSIT-RÜCKGRAT DER NACHFRAGE' },
+            tower: { number: '07 / Subnet-Turm', title: 'Baue von SN25 aus nach oben.', copy: 'Der Turm setzt die Hierarchie wörtlich um. Das Angebot der Provider und der Miner-Markt tragen SN25; Validatoren vermessen es; Betreiber und Kundenprodukt belegen die Stockwerke darüber.', meta: 'UR / TURM AUF DEM SUBNET-FUNDAMENT' },
             foundation: { number: '08 / Betreiber-Gateway', title: 'Wechsle das Produkt. Behalte das Fundament.', copy: 'Das Gateway ist ein zusammenhängendes System: Die gewählte Chance wird zum Produktmodul, der Netzbetreiber bleibt die Steuerungsebene, und SN25 liegt darunter als gemeinsames Fundament für Routing, Messung und Anreize.', meta: 'UR / NETZBETREIBER-GATEWAY' },
             terminal: { number: '09 / Betreiber-Terminal', title: 'Sieh das Produkt. Dann öffne das System.', copy: 'Das Terminal beginnt als das kundenseitige Produkt, das ein Netzbetreiber auf den Markt bringt. Zieh es auseinander, um zu sehen, wie Betreiberdienste und die gemeinsame SN25-Architektur dieses Produkt von unten antreiben.', meta: 'UR / NETZBETREIBER-TERMINAL' },
             terminal3: { number: '10 / Drei-Ebenen-Terminal', title: 'Ein Betreiberprodukt. Zwei gemeinsame Ebenen darunter.', copy: 'Produkt und Netzbetreiber bilden jetzt ein wechselndes Modul. Öffne das Terminal, um das gemeinsame Netzwerk aus Providern und Validatoren freizulegen, das auf dem Protokoll- und Wirtschaftsfundament von SN25 aufsitzt.', meta: 'UR / BETREIBER-TERMINAL MIT DREI EBENEN' },
@@ -115,7 +115,7 @@ export default {
         modes: {
             point: { idle: 'PUNKT-ZU-PUNKT · EINE SITZUNG VERFOLGEN', start: '01A / SITZUNG TRITT INS NETZWERK EIN', messages: ['01B / BLAUER INGRESS-PROVIDER VERBUNDEN', '01C / MINER-UIDS ROUTEN DIE SITZUNG', '01D / BLAUER EGRESS-PROVIDER ERREICHT', '01E / ZIELENDPUNKT ERREICHT'] },
             roundtrip: { idle: 'ANFRAGE + ANTWORT · EINE SITZUNG VERFOLGEN', start: '01A / PRODUKTANFRAGE TRITT INS NETZWERK EIN', messages: ['01B / BLAUER INGRESS-PROVIDER VERBUNDEN', '01C / MINER-UIDS ROUTEN DIE ANFRAGE', '01D / BLAUER EGRESS-PROVIDER ERREICHT DAS ZIEL', '01E / ANTWORT KEHRT ZUM PRODUKT ZURÜCK'] },
-            fanout: { idle: 'AUFFÄCHERN + SAMMELN · EINEN DURCHLAUF VERFOLGEN', start: '01A / PRODUKTANFRAGE TRITT INS NETZWERK EIN', messages: ['01B / BLAUER INGRESS-PROVIDER VERBUNDEN', '01C / ANFRAGE FÄCHERT SICH ÜBER MINER-UIDS AUF', '01D / BEOBACHTUNGEN AUS PRIVATANSCHLÜSSEN GESAMMELT', '01E / BELEGE KEHREN ZUM PRODUKT ZURÜCK'] },
+            fanout: { idle: 'AUFFÄCHERN + SAMMELN · EINEN DURCHLAUF VERFOLGEN', start: '01A / PRODUKTANFRAGE TRITT INS NETZWERK EIN', messages: ['01B / BLAUER INGRESS-PROVIDER VERBUNDEN', '01C / ANFRAGE FÄCHERT SICH ÜBER MINER-UIDS AUF', '01D / REGIONALE BEOBACHTUNGEN GESAMMELT', '01E / BELEGE KEHREN ZUM PRODUKT ZURÜCK'] },
         },
     },
 
@@ -233,7 +233,7 @@ export default {
         eyebrow: 'Das gemeinsame Fundament in drei Pfaden',
         title: 'Ein Signal, drei Antworten',
         cards: [
-            { label: '01 / VERKEHR', title: 'Nachfrage wird gerouteter Dienst', body: 'Der Betreiber authentifiziert und wendet die Produktrichtlinien an. SN25 koordiniert einen gemessenen Pfad durch Miner-Kapazität und Ingress oder Egress über Privatanschlüsse.', path: 'Produkt → Betreiber → Miner-Pfad → Provider-Exit' },
+            { label: '01 / VERKEHR', title: 'Nachfrage wird gerouteter Dienst', body: 'Der Betreiber authentifiziert und wendet die Produktrichtlinien an. SN25 koordiniert einen gemessenen Pfad durch Miner-Kapazität und den Ingress oder Egress der Provider.', path: 'Produkt → Betreiber → Miner-Pfad → Provider-Exit' },
             { label: '02 / QUALITÄT', title: 'Validatoren testen den Pfad', body: 'Validatoren durchlaufen vom Betreiber zugewiesene Ketten und messen Verfügbarkeit, Übertragung und Transit-Nachweis. Dieses Qualitätssignal fließt in den Konsens ein.', path: 'Validator-Prüfungen → gemessene Qualität → UID-Bewertung' },
             { label: '03 / ÖKONOMIE', title: 'Nachfrage und Belohnungen getrennt', body: 'Einlagen der Betreiber fließen in die Reserve des Subnets. Die Bittensor-Emission belohnt Miner und Validatoren für gemessenen, nützlichen Dienst; Einlagen werden nicht als Miner-Auszahlungen durchgereicht.', path: 'Betreiber-Einlage → Reserve · Emission → gemessenes Angebot' },
         ],
@@ -255,8 +255,8 @@ export default {
             labelV11: 'UR / SN25 KOORDINIERT',
             title: 'Zugang zur Netzwerkinfrastruktur',
             titleV11: 'Zugang zu gemeinsamer Netzwerkinfrastruktur',
-            body: 'Verteilte Netzwerk-Provider mit Privatanschluss, verschlüsselte Bandbreite und ein Anreizsystem, das ein verlässliches Angebot stützt.',
-            bodyV11: 'Reichweite über Provider mit Privatanschluss, Miner-UIDs, unabhängige Messung der Dienstqualität und das Anreizsystem, das ein nützliches Angebot stützt.',
+            body: 'Verteilte Netzwerk-Provider, verschlüsselte Bandbreite und ein Anreizsystem, das ein verlässliches Angebot stützt.',
+            bodyV11: 'Reichweite der Provider, Miner-UIDs, unabhängige Messung der Dienstqualität und das Anreizsystem, das ein nützliches Angebot stützt.',
         },
     },
 

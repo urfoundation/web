@@ -13,7 +13,7 @@ export default {
         // the page's <title>: at most 60 characters
         title: 'Build on UR | UR',
         // the meta description: at most 175 characters
-        description: 'Build products on UR as a Network Operator using shared residential capacity, measured service quality, and the SN25 incentive layer.',
+        description: 'Build products on UR as a Network Operator using shared provider capacity, measured service quality, and the SN25 incentive layer.',
         // the page's name in the breadcrumb trail
         breadcrumb: 'Build on UR',
     },
@@ -23,7 +23,7 @@ export default {
         title: 'Build on UR',
         // version 12
         eyebrow: 'Build',
-        intro: 'Launch or migrate existing products onto UR’s residential privacy network. Network Operators own the customer experience and bring demand; UR provides the infrastructure. UR (SN25) is extending network coordination and incentives to Bittensor.',
+        intro: 'Launch or migrate existing products onto UR’s privacy network. Network Operators own the customer experience and bring demand; UR provides the infrastructure. UR (SN25) is extending network coordination and incentives to Bittensor.',
         // two figures, each a number (kept) and the words after it
         proof: {
             providers: 'providers',
@@ -35,12 +35,12 @@ export default {
         v10: {
             eyebrow: 'The opportunity',
             heading: ['Bring the product.', 'Build on the subnet.'],
-            intro: 'A Network Operator turns customer demand into a product powered by UR. The operator owns the experience and commercial relationship; SN25 supplies measured residential routing and the incentive market beneath it.',
+            intro: 'A Network Operator turns customer demand into a product powered by UR. The operator owns the experience and commercial relationship; SN25 supplies measured routing and the incentive market beneath it.',
         },
         v11: {
             eyebrow: 'For builders',
             heading: ['Bring the product.', 'Build on the network.'],
-            intro: 'Build a customer product on top of UR’s shared residential network. You own the experience, users and commercial model; SN25 coordinates access, service measurement and incentives underneath.',
+            intro: 'Build a customer product on top of UR’s shared provider network. You own the experience, users and commercial model; SN25 coordinates access, service measurement and incentives underneath.',
         },
         // version 10 and 11's two figures: "100K+ NETWORK PROVIDERS", "LIVE NETWORK INFRASTRUCTURE"
         proofV11: {
@@ -59,7 +59,7 @@ export default {
         provides: {
             label: 'THE SUBNET PROVIDES',
             title: 'Supply, measurement and incentives',
-            body: '100K+ residential providers across a large selection of countries, validators, miner UIDs and SN25 settlement.',
+            body: '100K+ providers across a large selection of countries, validators, miner UIDs and SN25 settlement.',
         },
     },
 
@@ -70,9 +70,9 @@ export default {
         v11: { number: 'Six starting points', title: 'What could run on UR?', copy: 'Choose an example to see an illustrative product surface above the same provider network and SN25 foundation. The six are prompts for builders, not a limit on what the infrastructure can support.', meta: 'UR / BUILD ON SHARED INFRASTRUCTURE' },
         // version 10, by model
         models: {
-            chassis: { number: '05 / Exchange chassis', title: 'Open the network operator.', copy: 'The chassis turns the architecture into one coherent machine. Open it to separate the customer product from the operator, subnet access, validation, miner market and residential supply.', meta: 'UR / NETWORK OPERATOR EXCHANGE' },
-            spine: { number: '06 / Transit spine', title: 'Follow demand through the subnet.', copy: 'The transit spine reads left to right: customer demand enters an operator, crosses SN25 and its validation bridge, resolves through miner UIDs and exits through residential supply.', meta: 'UR / DEMAND TRANSIT SPINE' },
-            tower: { number: '07 / Subnet tower', title: 'Build upward from SN25.', copy: 'The tower makes the hierarchy literal. Residential supply and the miner market support SN25; validators measure it; the operator and customer product occupy the floors above.', meta: 'UR / SUBNET FOUNDATION TOWER' },
+            chassis: { number: '05 / Exchange chassis', title: 'Open the network operator.', copy: 'The chassis turns the architecture into one coherent machine. Open it to separate the customer product from the operator, subnet access, validation, miner market and provider supply.', meta: 'UR / NETWORK OPERATOR EXCHANGE' },
+            spine: { number: '06 / Transit spine', title: 'Follow demand through the subnet.', copy: 'The transit spine reads left to right: customer demand enters an operator, crosses SN25 and its validation bridge, resolves through miner UIDs and exits through provider supply.', meta: 'UR / DEMAND TRANSIT SPINE' },
+            tower: { number: '07 / Subnet tower', title: 'Build upward from SN25.', copy: 'The tower makes the hierarchy literal. Provider supply and the miner market support SN25; validators measure it; the operator and customer product occupy the floors above.', meta: 'UR / SUBNET FOUNDATION TOWER' },
             foundation: { number: '08 / Operator gateway', title: 'Change the product. Keep the foundation.', copy: 'The gateway is one coherent system: the selected opportunity becomes the product module, the Network Operator remains the control plane, and SN25 stays underneath as the shared foundation for routing, measurement and incentives.', meta: 'UR / NETWORK OPERATOR GATEWAY' },
             terminal: { number: '09 / Operator terminal', title: 'See the product. Then open the system.', copy: 'The terminal begins as the customer-facing product a Network Operator brings to market. Drag it apart to see how operator services and the shared SN25 architecture power that product underneath.', meta: 'UR / NETWORK OPERATOR TERMINAL' },
             terminal3: { number: '10 / Three-plane terminal', title: 'One operator product. Two shared planes underneath.', copy: 'The product and Network Operator now form one changing module. Open the terminal to reveal the shared provider-and-validator network seated on the SN25 protocol and economic foundation.', meta: 'UR / THREE-PLANE OPERATOR TERMINAL' },
@@ -149,7 +149,7 @@ export default {
         modes: {
             point: { idle: 'POINT-TO-POINT · TRACE ONE SESSION', start: '01A / SESSION ENTERS THE NETWORK', messages: ['01B / BLUE INGRESS PROVIDER CONNECTED', '01C / MINER UIDS ROUTE THE SESSION', '01D / BLUE EGRESS PROVIDER REACHED', '01E / DESTINATION ENDPOINT REACHED'] },
             roundtrip: { idle: 'REQUEST + RESPONSE · TRACE ONE SESSION', start: '01A / PRODUCT REQUEST ENTERS THE NETWORK', messages: ['01B / BLUE INGRESS PROVIDER CONNECTED', '01C / MINER UIDS ROUTE THE REQUEST', '01D / BLUE EGRESS PROVIDER REACHES THE TARGET', '01E / RESPONSE RETURNS TO THE PRODUCT'] },
-            fanout: { idle: 'FAN-OUT + COLLECT · TRACE ONE RUN', start: '01A / PRODUCT REQUEST ENTERS THE NETWORK', messages: ['01B / BLUE INGRESS PROVIDER CONNECTED', '01C / REQUEST FANS ACROSS MINER UIDS', '01D / RESIDENTIAL OBSERVATIONS COLLECTED', '01E / EVIDENCE RETURNS TO THE PRODUCT'] },
+            fanout: { idle: 'FAN-OUT + COLLECT · TRACE ONE RUN', start: '01A / PRODUCT REQUEST ENTERS THE NETWORK', messages: ['01B / BLUE INGRESS PROVIDER CONNECTED', '01C / REQUEST FANS ACROSS MINER UIDS', '01D / REGIONAL OBSERVATIONS COLLECTED', '01E / EVIDENCE RETURNS TO THE PRODUCT'] },
         },
     },
 
@@ -283,7 +283,7 @@ export default {
         title: 'One signal, three responses',
         // each: a label in capitals, a title, a paragraph and the path in short
         cards: [
-            { label: '01 / TRAFFIC', title: 'Demand becomes routed service', body: 'The operator authenticates and applies product policy. SN25 coordinates a measured path through miner capacity and residential ingress or egress.', path: 'Product → operator → miner path → provider exit' },
+            { label: '01 / TRAFFIC', title: 'Demand becomes routed service', body: 'The operator authenticates and applies product policy. SN25 coordinates a measured path through miner capacity and provider ingress or egress.', path: 'Product → operator → miner path → provider exit' },
             { label: '02 / QUALITY', title: 'Validators test the path', body: 'Validators walk operator-assigned chains and measure uptime, transfer and proof-of-transit. That quality signal informs consensus.', path: 'Validator probes → measured quality → UID scoring' },
             { label: '03 / ECONOMICS', title: 'Demand and rewards separate', body: 'Operator deposits enter the subnet reserve. Bittensor emission rewards miners and validators for measured useful service; deposits are not passed through as miner payouts.', path: 'Operator deposit → reserve · emission → measured supply' },
         ],
@@ -306,8 +306,8 @@ export default {
             labelV11: 'UR / SN25 COORDINATES',
             title: 'Access to network infrastructure',
             titleV11: 'Access to shared network infrastructure',
-            body: 'Distributed residential network providers, encrypted bandwidth, and an incentive system supporting reliable supply.',
-            bodyV11: 'Residential provider reach, miner UIDs, independent service measurement and the incentive system supporting useful supply.',
+            body: 'Distributed network providers, encrypted bandwidth, and an incentive system supporting reliable supply.',
+            bodyV11: 'Provider reach, miner UIDs, independent service measurement and the incentive system supporting useful supply.',
         },
     },
 

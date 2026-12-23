@@ -19,14 +19,14 @@ export default {
             kicker: 'WHITE-LABEL VPN',
             // the screen's headline, two lines
             heading: ['Private access.', 'Your product.'],
-            body: 'A branded connection experience drawing on measured residential routes.',
+            body: 'A branded connection experience drawing on measured provider routes.',
             action: 'CONNECTED · US',
             // labels drawn on the route map: the user, a miner (UID 081) and the exit country
             mapYou: 'YOU',
             mapUid: 'UID 081',
             mapExit: 'UNITED STATES',
             routeKind: '2-HOP ROUTE',
-            exitKind: 'RESIDENTIAL EXIT',
+            exitKind: 'PROVIDER EXIT',
         },
         comms: {
             topbar: 'COMMUNICATIONS / OPERATOR TERMINAL',
@@ -66,7 +66,7 @@ export default {
             live: '36 MARKETS',
             kicker: 'AI VISIBILITY',
             heading: ['Answers across', 'place and time.'],
-            body: 'Compare the same public prompt through residential vantage points in each market.',
+            body: 'Compare the same public prompt through provider vantage points in each market.',
             action: '1,248 OBSERVATIONS',
             samePrompt: 'SAME PROMPT',
             variation: 'ANSWER VARIATION',
@@ -92,7 +92,7 @@ export default {
             regionLabel: 'REGION',
             region: 'BERLIN, DE',
             originLabel: 'ORIGIN',
-            origin: 'RESIDENTIAL',
+            origin: 'PROVIDER',
             timeLabel: 'TIME',
             returned: '✓ SAMPLE RETURNED',
         },
@@ -119,7 +119,7 @@ export default {
         aria: {
             subnet: 'SN25 shared foundation',
             miners: 'Miner UID market',
-            providers: 'Residential provider fleet',
+            providers: 'Community provider fleet',
             operator: 'Network Operator',
             validators: 'Independent validators',
             product: 'Selected opportunity product',
@@ -131,7 +131,7 @@ export default {
         subnetName: 'ACCESS · RESERVE · SETTLEMENT',
         minersLabel: '05 / MINER UID SWITCH',
         minersName: '~200 top UIDs + pools',
-        providersLabel: '06 / RESIDENTIAL SUPPLY',
+        providersLabel: '06 / PROVIDER SUPPLY',
         providersCore: '100K+ PROVIDERS',
         providersName: 'Shared provider dock',
         operatorLabel: '02 / NETWORK OPERATOR',
@@ -146,7 +146,7 @@ export default {
             subnet: ['03 / ACCESSES', 'SN25 + reserve'],
             validators: ['04 / MEASURES', 'Validators'],
             miners: ['05 / ORGANISES', 'Miner UIDs + pools'],
-            providers: ['06 / ROUTES', 'Residential fleet'],
+            providers: ['06 / ROUTES', 'Provider fleet'],
             emission: ['07 / REWARDS', 'Emission + settlement'],
         },
     },
@@ -170,7 +170,7 @@ export default {
             subnet: ['03 / MARKET', 'SN25 access'],
             validators: ['04 / PROBE', 'Verify transit'],
             miners: ['05 / SWITCH', 'Miner UIDs'],
-            providers: ['06 / EXIT', 'Residential supply'],
+            providers: ['06 / EXIT', 'Provider supply'],
             emission: ['07 / REWARD', 'Separate token rail'],
         },
     },
@@ -206,7 +206,7 @@ export default {
     gateway: {
         aria: {
             subnet: 'SN25 shared foundation',
-            providers: 'Residential provider fleet',
+            providers: 'Community provider fleet',
             miners: 'Miner UID market',
             emission: 'Emission and settlement',
             operator: 'Network Operator control plane',
@@ -219,7 +219,7 @@ export default {
         subnetName: 'SN25 · SHARED FOUNDATION',
         // written down the product module's edge (vertical text: keep it short)
         productChanges: 'THIS MODULE CHANGES',
-        providersLabel: '06 / RESIDENTIAL SUPPLY',
+        providersLabel: '06 / PROVIDER SUPPLY',
         providersName: '100K+ providers',
         minersLabel: '05 / MINER UID ROUTER',
         minersName: '~200 top UIDs + operator pools',
@@ -234,7 +234,7 @@ export default {
             subnet: ['03 / FOUNDATION', 'SN25 remains shared'],
             validators: ['04 / MEASURES', 'Validators test paths'],
             miners: ['05 / ORGANISES', 'Miner UIDs + pools'],
-            providers: ['06 / ROUTES', 'Residential fleet'],
+            providers: ['06 / ROUTES', 'Provider fleet'],
             emission: ['07 / REWARDS', 'Separate economics rail'],
         },
     },
@@ -243,7 +243,7 @@ export default {
     terminal: {
         aria: {
             subnet: 'SN25 shared terminal foundation',
-            providers: 'Residential provider network interface',
+            providers: 'Provider network interface',
             miners: 'Miner UID switching fabric',
             emission: 'Emission and settlement rail',
             operator: 'Network Operator services',
@@ -256,7 +256,7 @@ export default {
         subnetName: 'UR / SN25 · SHARED TERMINAL FOUNDATION',
         // on the validators' scan plane
         validatorsLabel: '04 / VALIDATOR SCAN PLANE',
-        providersLabel: '06 / RESIDENTIAL NETWORK INTERFACE',
+        providersLabel: '06 / PROVIDER NETWORK INTERFACE',
         providersName: '100K+ providers',
         minersLabel: '05 / MINER UID SWITCHING FABRIC',
         minersName: '~200 top UIDs + operator pools',
@@ -270,7 +270,7 @@ export default {
             subnet: ['03 / FOUNDATION', 'SN25 remains shared'],
             validators: ['04 / MEASURES', 'Validators test paths'],
             miners: ['05 / ORGANISES', 'Miner UIDs + pools'],
-            providers: ['06 / ROUTES', 'Residential fleet'],
+            providers: ['06 / ROUTES', 'Provider fleet'],
             emission: ['07 / REWARDS', 'Separate economics rail'],
         },
     },
@@ -279,7 +279,7 @@ export default {
     terminal3: {
         aria: {
             subnetbase: 'SN25 protocol and economic foundation',
-            network: 'Distributed miner UID mesh with attached residential providers and a separate validation checker',
+            network: 'Distributed miner UID mesh with attached providers and a separate validation checker',
             operatorproduct: 'Illustrative Network Operator product UI',
         },
         baseLabel: '03 / SN25 SHARED FOUNDATION',
@@ -317,7 +317,7 @@ export default {
         meshTransit: 'TRANSIT',
         // the key under the mesh
         keyUid: 'MINER UID',
-        keyProvider: 'RESIDENTIAL PROVIDER',
+        keyProvider: 'PROVIDER',
         keyValidator: 'VALIDATION CHECKER',
         productBand: '01 / ILLUSTRATIVE PRODUCT UI',
         productOwns: 'BRAND · USERS · POLICY · BILLING · PRODUCT LOGIC',
@@ -344,17 +344,17 @@ export default {
     planes: {
         v10: [
             { verb: 'CHANGES', name: 'Network Operator product', short: 'The product, audience and commercial relationship change.', detail: 'The Network Operator brings the customer-facing product, app or API, brand, users, policy, billing and product logic. Selecting another opportunity changes this entire top module.' },
-            { verb: 'ROUTES + MEASURES', name: 'Miner UID + provider network', short: 'Provider supply attaches to miner UIDs; validators check it separately.', detail: 'Every miner is represented by a UID, with residential providers attached to those UIDs. Some miners participate through a pooled arrangement. Customer traffic traverses selected miner UIDs and provider routes; validators independently test the service but are not traffic hops.' },
+            { verb: 'ROUTES + MEASURES', name: 'Miner UID + provider network', short: 'Provider supply attaches to miner UIDs; validators check it separately.', detail: 'Every miner is represented by a UID, with providers attached to those UIDs. Some miners participate through a pooled arrangement. Customer traffic traverses selected miner UIDs and provider routes; validators independently test the service but are not traffic hops.' },
             { verb: 'COORDINATES', name: 'SN25 protocol + economic backplane', short: 'Coordinates access, UIDs, measurement, reserve and settlement.', detail: 'SN25 is the shared substrate beneath every Network Operator. It coordinates network access and the UID registry, accepts independent measurement, and keeps operator demand into the reserve separate from chain emission paid to measured miners and validators.' },
         ],
         v11: [
             { verb: 'CHANGES', name: 'Illustrative operator product', short: 'The product and customer relationship change.', detail: 'The Network Operator brings the customer-facing product, audience, brand, policy, billing and product logic. Selecting another example changes this top plane.' },
-            { verb: 'CONNECTS', name: 'Provider network + validation', short: 'Shared routes beneath every product.', detail: 'Residential providers connect through miner UIDs to form distributed supply. Validators check service quality separately; they are not traffic hops.' },
+            { verb: 'CONNECTS', name: 'Provider network + validation', short: 'Shared routes beneath every product.', detail: 'Providers connect through miner UIDs to form distributed supply. Validators check service quality separately; they are not traffic hops.' },
             { verb: 'COORDINATES', name: 'SN25 shared foundation', short: 'The common coordination and incentive layer.', detail: 'SN25 coordinates access to the provider network, service measurement and the incentive system supporting useful supply.' },
         ],
         v12: [
             { verb: 'CHANGES', name: 'Network Operator product', short: 'The product, audience and customer relationship change.', mobileDetail: 'Owns the product experience, users, policy, billing and support. This plane changes with each opportunity.', detail: 'The operator owns the customer experience, users, identity, policy, billing, support and the reason for network demand to exist. This plane changes with every opportunity.' },
-            { verb: 'ROUTES + MEASURES', name: 'Residential routing network', short: 'Miner UIDs organise supply; validators measure separately.', mobileDetail: 'Miner UIDs organise residential routes while validators measure uptime, transfer and proof-of-transit separately.', detail: 'Residential providers participate as miners, directly or through pools, supplying routable capacity under miner UIDs. Encrypted traffic moves through those paths while validators measure uptime, transfer and proof-of-transit separately.' },
+            { verb: 'ROUTES + MEASURES', name: 'Provider routing network', short: 'Miner UIDs organise supply; validators measure separately.', mobileDetail: 'Miner UIDs organise provider routes while validators measure uptime, transfer and proof-of-transit separately.', detail: 'Providers participate as miners, directly or through pools, supplying routable capacity under miner UIDs. Encrypted traffic moves through those paths while validators measure uptime, transfer and proof-of-transit separately.' },
             { verb: 'COORDINATES', name: 'UR Subnet (SN25)', short: 'Access, measurement, incentives and settlement.', mobileDetail: 'Coordinates operator demand, measurement, miner incentives and settlement beneath every operator product.', detail: 'SN25 coordinates operator demand, validator measurement, miner incentives and settlement. It is shared infrastructure beneath every Network Operator, not the customer product above it.' },
         ],
     },

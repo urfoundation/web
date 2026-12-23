@@ -2,14 +2,14 @@
 export default {
     meta: {
         title: 'Construye sobre UR | UR',
-        description: 'Crea productos en UR como operador de red con capacidad residencial compartida, calidad de servicio medida y la capa de incentivos de SN25.',
+        description: 'Crea productos en UR como operador de red con capacidad compartida de proveedores, calidad de servicio medida y la capa de incentivos de SN25.',
         breadcrumb: 'Construye sobre UR',
     },
 
     hero: {
         title: 'Construye sobre UR',
         eyebrow: 'Construir',
-        intro: 'Lanza productos nuevos o migra los existentes a la red de privacidad residencial de UR. Los operadores de red son dueños de la experiencia del cliente y aportan la demanda; UR aporta la infraestructura. UR (SN25) está llevando la coordinación y los incentivos de la red a Bittensor.',
+        intro: 'Lanza productos nuevos o migra los existentes a la red de privacidad de UR. Los operadores de red son dueños de la experiencia del cliente y aportan la demanda; UR aporta la infraestructura. UR (SN25) está llevando la coordinación y los incentivos de la red a Bittensor.',
         proof: {
             providers: 'proveedores',
             users: 'usuarios mensuales en URnetwork',
@@ -19,12 +19,12 @@ export default {
         v10: {
             eyebrow: 'La oportunidad',
             heading: ['Trae el producto.', 'Construye sobre la subred.'],
-            intro: 'Un operador de red convierte la demanda de los clientes en un producto impulsado por UR. El operador es dueño de la experiencia y de la relación comercial; SN25 aporta el enrutamiento residencial medido y el mercado de incentivos que hay debajo.',
+            intro: 'Un operador de red convierte la demanda de los clientes en un producto impulsado por UR. El operador es dueño de la experiencia y de la relación comercial; SN25 aporta el enrutamiento medido y el mercado de incentivos que hay debajo.',
         },
         v11: {
             eyebrow: 'Para desarrolladores',
             heading: ['Trae el producto.', 'Construye sobre la red.'],
-            intro: 'Crea un producto para clientes sobre la red residencial compartida de UR. Tú eres dueño de la experiencia, los usuarios y el modelo comercial; SN25 coordina por debajo el acceso, la medición del servicio y los incentivos.',
+            intro: 'Crea un producto para clientes sobre la red compartida de proveedores de UR. Tú eres dueño de la experiencia, los usuarios y el modelo comercial; SN25 coordina por debajo el acceso, la medición del servicio y los incentivos.',
         },
         proofV11: {
             providers: 'PROVEEDORES DE RED',
@@ -40,7 +40,7 @@ export default {
         provides: {
             label: 'LA SUBRED APORTA',
             title: 'Oferta, medición e incentivos',
-            body: 'Más de 100K proveedores residenciales en una amplia selección de países, validadores, UID de mineros y la liquidación de SN25.',
+            body: 'Más de 100K proveedores en una amplia selección de países, validadores, UID de mineros y la liquidación de SN25.',
         },
     },
 
@@ -48,9 +48,9 @@ export default {
         v12: { number: 'Modelo de operador de red', title: 'Mira la red debajo.', copy: 'Elige uno de los seis productos de ejemplo y descubre la red de proveedores y la base de la subred que hay bajo su interfaz. Cada uno muestra una forma en que los desarrolladores podrían usar la misma infraestructura compartida.', meta: 'UR / UN PRODUCTO · DOS PLANOS COMPARTIDOS' },
         v11: { number: 'Seis puntos de partida', title: '¿Qué podría funcionar sobre UR?', copy: 'Elige un ejemplo para ver una superficie de producto ilustrativa sobre la misma red de proveedores y la misma base de SN25. Los seis son ideas para desarrolladores, no un límite de lo que la infraestructura puede soportar.', meta: 'UR / CONSTRUYE SOBRE INFRAESTRUCTURA COMPARTIDA' },
         models: {
-            chassis: { number: '05 / Chasis de intercambio', title: 'Abre el operador de red.', copy: 'El chasis convierte la arquitectura en una sola máquina coherente. Ábrelo para ver por separado el producto para el cliente, el operador, el acceso a la subred, la validación, el mercado de mineros y la oferta residencial.', meta: 'UR / INTERCAMBIO DEL OPERADOR DE RED' },
-            spine: { number: '06 / Columna de tránsito', title: 'Sigue la demanda a través de la subred.', copy: 'La columna de tránsito se lee de izquierda a derecha: la demanda del cliente entra en un operador, cruza SN25 y su puente de validación, se resuelve a través de los UID de mineros y sale por la oferta residencial.', meta: 'UR / COLUMNA DE TRÁNSITO DE LA DEMANDA' },
-            tower: { number: '07 / Torre de la subred', title: 'Construye hacia arriba desde SN25.', copy: 'La torre vuelve literal la jerarquía. La oferta residencial y el mercado de mineros sostienen SN25; los validadores la miden; el operador y el producto del cliente ocupan los pisos superiores.', meta: 'UR / TORRE SOBRE LA BASE DE LA SUBRED' },
+            chassis: { number: '05 / Chasis de intercambio', title: 'Abre el operador de red.', copy: 'El chasis convierte la arquitectura en una sola máquina coherente. Ábrelo para ver por separado el producto para el cliente, el operador, el acceso a la subred, la validación, el mercado de mineros y la oferta de proveedores.', meta: 'UR / INTERCAMBIO DEL OPERADOR DE RED' },
+            spine: { number: '06 / Columna de tránsito', title: 'Sigue la demanda a través de la subred.', copy: 'La columna de tránsito se lee de izquierda a derecha: la demanda del cliente entra en un operador, cruza SN25 y su puente de validación, se resuelve a través de los UID de mineros y sale por la oferta de proveedores.', meta: 'UR / COLUMNA DE TRÁNSITO DE LA DEMANDA' },
+            tower: { number: '07 / Torre de la subred', title: 'Construye hacia arriba desde SN25.', copy: 'La torre vuelve literal la jerarquía. La oferta de proveedores y el mercado de mineros sostienen SN25; los validadores la miden; el operador y el producto del cliente ocupan los pisos superiores.', meta: 'UR / TORRE SOBRE LA BASE DE LA SUBRED' },
             foundation: { number: '08 / Pasarela del operador', title: 'Cambia el producto. Conserva la base.', copy: 'La pasarela es un solo sistema coherente: la oportunidad elegida se convierte en el módulo de producto, el operador de red sigue siendo el plano de control y SN25 permanece debajo como base compartida para el enrutamiento, la medición y los incentivos.', meta: 'UR / PASARELA DEL OPERADOR DE RED' },
             terminal: { number: '09 / Terminal del operador', title: 'Mira el producto. Luego abre el sistema.', copy: 'La terminal empieza como el producto que un operador de red lleva al mercado para sus clientes. Sepárala para ver cómo los servicios del operador y la arquitectura compartida de SN25 impulsan ese producto por debajo.', meta: 'UR / TERMINAL DEL OPERADOR DE RED' },
             terminal3: { number: '10 / Terminal de tres planos', title: 'Un producto del operador. Dos planos compartidos debajo.', copy: 'El producto y el operador de red forman ahora un solo módulo que cambia. Abre la terminal para descubrir la red compartida de proveedores y validadores, asentada sobre la base de protocolo y economía de SN25.', meta: 'UR / TERMINAL DE OPERADOR DE TRES PLANOS' },
@@ -111,7 +111,7 @@ export default {
         modes: {
             point: { idle: 'PUNTO A PUNTO · TRAZA UNA SESIÓN', start: '01A / LA SESIÓN ENTRA EN LA RED', messages: ['01B / PROVEEDOR AZUL DE ENTRADA CONECTADO', '01C / LOS UID DE MINEROS ENRUTAN LA SESIÓN', '01D / SE ALCANZA EL PROVEEDOR AZUL DE SALIDA', '01E / SE ALCANZA EL DESTINO'] },
             roundtrip: { idle: 'SOLICITUD + RESPUESTA · TRAZA UNA SESIÓN', start: '01A / LA SOLICITUD DEL PRODUCTO ENTRA EN LA RED', messages: ['01B / PROVEEDOR AZUL DE ENTRADA CONECTADO', '01C / LOS UID DE MINEROS ENRUTAN LA SOLICITUD', '01D / EL PROVEEDOR AZUL DE SALIDA ALCANZA EL OBJETIVO', '01E / LA RESPUESTA VUELVE AL PRODUCTO'] },
-            fanout: { idle: 'DISTRIBUIR + RECOPILAR · TRAZA UNA EJECUCIÓN', start: '01A / LA SOLICITUD DEL PRODUCTO ENTRA EN LA RED', messages: ['01B / PROVEEDOR AZUL DE ENTRADA CONECTADO', '01C / LA SOLICITUD SE REPARTE ENTRE LOS UID DE MINEROS', '01D / OBSERVACIONES RESIDENCIALES RECOPILADAS', '01E / LA EVIDENCIA VUELVE AL PRODUCTO'] },
+            fanout: { idle: 'DISTRIBUIR + RECOPILAR · TRAZA UNA EJECUCIÓN', start: '01A / LA SOLICITUD DEL PRODUCTO ENTRA EN LA RED', messages: ['01B / PROVEEDOR AZUL DE ENTRADA CONECTADO', '01C / LA SOLICITUD SE REPARTE ENTRE LOS UID DE MINEROS', '01D / OBSERVACIONES REGIONALES RECOPILADAS', '01E / LA EVIDENCIA VUELVE AL PRODUCTO'] },
         },
     },
 
@@ -225,7 +225,7 @@ export default {
         eyebrow: 'La base compartida en tres caminos',
         title: 'Una señal, tres respuestas',
         cards: [
-            { label: '01 / TRÁFICO', title: 'La demanda se vuelve servicio', body: 'El operador autentica y aplica la política del producto. SN25 coordina una ruta medida a través de la capacidad de los mineros y de la entrada o salida residencial.', path: 'Producto → operador → ruta de mineros → salida del proveedor' },
+            { label: '01 / TRÁFICO', title: 'La demanda se vuelve servicio', body: 'El operador autentica y aplica la política del producto. SN25 coordina una ruta medida a través de la capacidad de los mineros y de la entrada o salida de los proveedores.', path: 'Producto → operador → ruta de mineros → salida del proveedor' },
             { label: '02 / CALIDAD', title: 'Los validadores prueban la ruta', body: 'Los validadores recorren las cadenas asignadas por el operador y miden disponibilidad, transferencia y prueba de tránsito. Esa señal de calidad alimenta el consenso.', path: 'Sondeos de validadores → calidad medida → puntuación de UID' },
             { label: '03 / ECONOMÍA', title: 'Demanda y recompensas separadas', body: 'Los depósitos de los operadores entran en la reserva de la subred. La emisión de Bittensor recompensa a mineros y validadores por un servicio útil medido; los depósitos no se trasladan como pagos a los mineros.', path: 'Depósito del operador → reserva · emisión → oferta medida' },
         ],
@@ -247,8 +247,8 @@ export default {
             labelV11: 'UR / SN25 COORDINA',
             title: 'Acceso a la infraestructura de red',
             titleV11: 'Acceso a infraestructura de red compartida',
-            body: 'Proveedores de red residenciales distribuidos, ancho de banda cifrado y un sistema de incentivos que sostiene una oferta confiable.',
-            bodyV11: 'El alcance de los proveedores residenciales, los UID de mineros, la medición independiente del servicio y el sistema de incentivos que sostiene una oferta útil.',
+            body: 'Proveedores de red distribuidos, ancho de banda cifrado y un sistema de incentivos que sostiene una oferta confiable.',
+            bodyV11: 'El alcance de los proveedores, los UID de mineros, la medición independiente del servicio y el sistema de incentivos que sostiene una oferta útil.',
         },
     },
 

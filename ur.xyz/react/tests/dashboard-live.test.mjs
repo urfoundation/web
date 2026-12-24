@@ -142,10 +142,14 @@ test("epoch bounds: the chain's own start where the feed reported it, else inter
     assert.equal(at(0), EPOCH_ZERO_START_MS);
     assert.equal(at(1), Date.UTC(2026, 9, 9, 18, 9));
     assert.equal(at(6), Date.UTC(2026, 10, 13, 18, 28));
-    // epoch 5 lies between the latest anchor (24 Oct) and epoch 6's reported start: within a few minutes of 6 Nov 18:27
+    // epoch 5 lies between the anchor of 24 Oct and epoch 6's reported start: within a few minutes of 6 Nov 18:27
     assert.ok(Math.abs(at(5) - Date.UTC(2026, 10, 6, 18, 27)) < 10 * 60_000, new Date(at(5)).toISOString());
-    // past the last known start, 12 s a block
-    assert.equal(at(7) - at(6), 50_400 * 12_000);
+    // epoch 11's first block is the newest anchor, at its time on chain: epochs 7 to 10 lie between it and epoch 6's
+    // reported start
+    assert.equal(at(11), Date.UTC(2026, 11, 18, 18, 39, 48));
+    assert.ok(at(6) < at(7) && at(7) < at(10) && at(10) < at(11));
+    // past the last known time, 12 s a block
+    assert.equal(at(12) - at(11), 50_400 * 12_000);
 });
 
 test("what providers earned goes to the epoch that earned it: the feed's figure now is the epoch just finished's, its previous the one before", async () => {

@@ -57,8 +57,9 @@ export function formats(lang = DEFAULT_LANG) {
         if (v >= 0.1) return en ? `${v.toFixed(1)}%` : percent(Number(v.toFixed(1)) / 100, 1);
         return en ? `${v.toFixed(3)}%` : percent(Number(v.toFixed(3)) / 100, 3);
     };
+    // a time the pages give is a projection at 12 s a block, "about", so it reads to the nearest minute
     const parts = (date) => {
-        const d = new Date(date);
+        const d = new Date(Math.round(new Date(date).getTime() / 60_000) * 60_000);
         return {
             d: d.getUTCDate(),
             mon: d.getUTCMonth() + 1,

@@ -1,17 +1,33 @@
 // The landing page's settlement-epoch clock and the operator feed it reads
-// (src/lib/epoch.js). The chain facts below were read from Finney through
-// snow's archive on 2026-10-15: the v1 coordinator's epochStartBlock and
-// epochEndBlock for epochs 0 to 5, and the timestamps of blocks 9,240,028,
-// 9,247,228 and 9,286,515.
+// (src/lib/epoch.js), and its block anchors (src/lib/block-anchors.js, kept by
+// scripts/block-anchors.mjs). The chain facts below were read from Finney
+// through snow's archive on 2026-10-15: the v1 coordinator's epochStartBlock
+// and epochEndBlock for epochs 0 to 5, and the timestamps of blocks 9,240,028,
+// 9,247,228 and 9,286,515; and through the public entrypoint node on
+// 2026-12-21: the finalized head below (CHAIN_HEAD).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
-    BLOCK_SECONDS, EPOCH_BLOCKS, EPOCH_ONE_START_BLOCK, EPOCH_ONE_START_MS, EPOCH_ZERO_START_BLOCK, EPOCH_ZERO_START_MS,
-    FEED_EPOCH_SLACK_MS, blockTimeMs, displayEpoch, epochAt, epochEndBlock, epochProgress, epochStartBlock,
-    feedEpoch, fillDate, formatEpochEnd, parseFeed, sumFeeds,
+    ANCHORS, BLOCK_SECONDS, EPOCH_BLOCKS, EPOCH_ONE_START_BLOCK, EPOCH_ONE_START_MS, EPOCH_ZERO_START_BLOCK, EPOCH_ZERO_START_MS,
+    FEED_EPOCH_SLACK_MS, LATEST_ANCHOR_BLOCK, blockTimeMs, displayEpoch, epochAt, epochBounds, epochEndBlock, epochProgress,
+    epochStartBlock, feedEpoch, fillDate, formatEpochEnd, parseFeed, sumFeeds,
 } from '../src/lib/epoch.js';
+import { BLOCK_ANCHORS } from '../src/lib/block-anchors.js';
+import {
+    ANCHORS_FILE, MAX_DRIFT_MS, anchorOf, currentNotes, decodeMoment, driftMs, newestEpochStart, renderAnchors, withAnchor,
+} from '../../scripts/block-anchors.mjs';
 
 const utc = (...args) => Date.UTC(...args);
+const MINUTE = 60_000;
+
+// Finney's finalized head on 2026-12-21, read through the public entrypoint node
+// (chain_getFinalizedHead, then Timestamp.Now at that hash): block 9,769,987
+// (0x925db7ec482bb7f8d205a5368fbd6fab746713729a1404573ba2f03b6a5e047c) at
+// 09:11:36.001 UTC. A later block's time projected from it, at 12 s a block,
+// is the chain's own projection, independent of the site's anchors.
+const CHAIN_HEAD = { block: 9_769_987, ms: Date.parse('2026-12-21T09:11:36.001Z') };
+const chainProjected = (block) => CHAIN_HEAD.ms + (block - CHAIN_HEAD.block) * BLOCK_SECONDS * 1000;
 
 // grafana.bringyour.com/stats.json on 2026-10-15 04:54 UTC: the older form,
 // whose "block" counts the site's former Sunday weeks
@@ -47,6 +63,55 @@ test('the anchor is the chain\'s timestamps', () => {
     assert.equal(EPOCH_ONE_START_MS, 1_791_569_340_000, 'block 9,247,228: 2026-10-09 18:09:00 UTC');
     // block 9,286,515 was at 05:06:36.001 UTC; the 12-second projection is within 13 seconds of it
     assert.ok(Math.abs(blockTimeMs(9_286_515) - utc(2026, 9, 15, 5, 6, 36)) < 13_000);
+});
+
+test('the newest anchor is a recent finalized block: epoch 11\'s first block, at its time on chain', () => {
+    assert.deepEqual(ANCHORS.map((a) => a.block), BLOCK_ANCHORS.map((a) => a.block));
+    assert.equal(ANCHORS[0].block, EPOCH_ONE_START_BLOCK);
+    assert.equal(LATEST_ANCHOR_BLOCK, epochStartBlock(11));
+    assert.equal(blockTimeMs(9_751_228), utc(2026, 11, 18, 18, 39, 48), 'block 9,751,228: 2026-12-18 18:39:48 UTC');
+    // oldest first, each with the block's hash
+    for (let i = 1; i < BLOCK_ANCHORS.length; i++) assert.ok(BLOCK_ANCHORS[i].block > BLOCK_ANCHORS[i - 1].block);
+    for (const a of BLOCK_ANCHORS) assert.match(a.hash, /^0x[0-9a-f]{64}$/);
+    // an anchor added later never moves an earlier block's time: epoch 4 still starts about 18:25 UTC on October 30
+    // (sn mainnet/TIMELINE-UPDATE.md), projected from block 9,354,702
+    assert.equal(epochBounds(4).startMs, utc(2026, 9, 30, 18, 25, 24));
+    assert.equal(blockTimeMs(9_751_227), utc(2026, 11, 18, 18, 25, 12));
+});
+
+test('epoch 13 starts within two minutes of the chain\'s own projection, and so does every epoch the anchor projects', () => {
+    // the anchor of 2026-10-24 projected 18:25:24 UTC on January 1, 14 minutes before the chain did
+    const start = epochBounds(13);
+    assert.equal(start.startBlock, 9_852_028);
+    assert.ok(Math.abs(start.startMs - chainProjected(9_852_028)) <= 2 * MINUTE,
+        `epoch 13: ${new Date(start.startMs).toISOString()}, the chain projects ${new Date(chainProjected(9_852_028)).toISOString()}`);
+    for (let n = 12; n <= 16; n++) {
+        const e = epochBounds(n);
+        assert.ok(Math.abs(e.startMs - chainProjected(e.startBlock)) <= 2 * MINUTE, `epoch ${n}`);
+    }
+    // and the clock agrees: at the head's time it is epoch 11, the head's own block
+    const now = epochAt(CHAIN_HEAD.ms);
+    assert.equal(now.number, 11);
+    assert.ok(Math.abs(blockTimeMs(CHAIN_HEAD.block) - CHAIN_HEAD.ms) <= 2 * MINUTE);
+    assert.ok(Math.abs(driftMs(CHAIN_HEAD.block, CHAIN_HEAD.ms)) <= MAX_DRIFT_MS);
+});
+
+test('the anchors are read from the chain and only ever added to', () => {
+    // Timestamp.Now is a SCALE u64 of milliseconds; the file keeps the block's time to the second
+    assert.equal(decodeMoment('0x41e1de97a2010000'), 1_797_844_296_001);
+    assert.throws(() => decodeMoment('0x01'));
+    assert.deepEqual(anchorOf(9_769_987, `0x${'0'.repeat(64)}`, 1_797_844_296_001), { block: 9_769_987, hash: `0x${'0'.repeat(64)}`, time: '2026-12-21T09:11:36Z' });
+    // --refresh pins the first block of the newest epoch that has started
+    assert.equal(newestEpochStart(CHAIN_HEAD.block), 9_751_228);
+    assert.equal(newestEpochStart(9_801_627), 9_751_228);
+    assert.equal(newestEpochStart(9_801_628), 9_801_628);
+    assert.equal(newestEpochStart(EPOCH_ONE_START_BLOCK - 1), null);
+    // after the newest anchor only, so no time projected for an earlier block moves
+    const later = anchorOf(9_801_628, `0x${'1'.repeat(64)}`, utc(2026, 11, 25, 18, 40, 0));
+    assert.deepEqual(withAnchor(BLOCK_ANCHORS, later).at(-1), later);
+    assert.throws(() => withAnchor(BLOCK_ANCHORS, anchorOf(9_751_228, `0x${'1'.repeat(64)}`, 0)), /not after the newest anchor/);
+    // the file is as the script writes it
+    assert.equal(renderAnchors(BLOCK_ANCHORS, currentNotes()), fs.readFileSync(ANCHORS_FILE, 'utf8'));
 });
 
 test('on 2026-10-15 it is epoch 1, which ends at block 9,297,628, about 18:09 UTC on Oct 16', () => {

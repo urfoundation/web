@@ -92,8 +92,14 @@ export function chanceOf(units) {
 /** A chance as the page writes it: "100%", "83%", "2.6%", "0.015%". */
 export const pct = (p) => EN.pct(p);
 
-/** What a newcomer who wins a slot takes: a slot and a fifth of the pot, to the rao. */
-export const winEstimate = (slot, pot) => slot + Math.floor(pot / 5);
+// The most one winner takes from one draw, its slot and its pot share together:
+// the award cap of the version 3 amendment entry capture the flag starts under
+// ("award cap 5 alpha", sn CAPTURETHEFLAG-DRAW-MIX.md §4). What the cap holds
+// back stays in the winner's pot and carries.
+export const AWARD_CAP_RAO = 5 * RAO;
+
+/** What a newcomer who wins a slot takes: a slot and a fifth of the pot, to the rao, at most the award cap. */
+export const winEstimate = (slot, pot) => Math.min(slot + Math.floor(pot / 5), AWARD_CAP_RAO);
 
 /** "2026-11-27T18:25:24Z" → "Nov 27, 18:25 UTC". */
 export const utcTime = (iso) => EN.utcTime(iso);

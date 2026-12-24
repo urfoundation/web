@@ -109,7 +109,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Then `docker exec urnetwork bringyour-provider --version` prints the version it runs. Scripts and compose files written for the old image don't need to change: the image takes the same commands (`auth`, `provide`, `auth-provide`, `proxy`) and the same state directory. Tools that recreate containers when their tag moves, such as Watchtower, update a container that follows `latest` by themselves. To stay on one version instead, use its tag, such as `bringyour/community-provider:2026.11.19-1103608200`, and change the tag to update.
+Then `docker exec urnetwork bringyour-provider --version` prints the version it runs. Scripts and compose files written for the old image don't need to change: the image takes the same commands (`auth`, `provide`, `auth-provide`, `proxy`) and the same state directory. Tools that recreate containers when their tag moves, such as Watchtower, update a container that follows `latest` by themselves. To stay on one version instead, use its tag, such as `bringyour/community-provider:2026.12.22-1131888770`, and change the tag to update.
 
 ## Without automatic updates
 

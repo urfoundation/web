@@ -31,7 +31,7 @@ UR 验证者运行在 **Bittensor SN25，netuid 25** 上。当前的 [`sn/valida
 验证者以 `urnetwork-validator-<version>.tar.gz` 的形式发布在 [build 版本发布页面](https://github.com/urnetwork/build/releases)上。该压缩包为每个平台包含一个二进制文件，位于 `<os>/<arch>/validator`，适用于 Linux 和 macOS。主网验证者运行 Linux 二进制文件，即 `linux/amd64` 或 `linux/arm64`（请参阅[开始之前](#what-do-you-need-before-you-start)）：
 
 ```bash
-VERSION=2026.10.6-1065506180   # the latest tag on the releases page, without the leading v
+VERSION=2026.12.22-1131888770   # the latest tag on the releases page, without the leading v
 curl -fSsL -o urnetwork-validator.tar.gz \
   "https://github.com/urnetwork/build/releases/download/v${VERSION}/urnetwork-validator-${VERSION}.tar.gz"
 tar -xzf urnetwork-validator.tar.gz

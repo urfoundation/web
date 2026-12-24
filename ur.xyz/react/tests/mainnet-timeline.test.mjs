@@ -2157,7 +2157,7 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     const release = events.find((e) => e.id === 'validator-release-v4');
     assert.ok(release, 'the release is listed');
     assert.deepEqual([release.date, release.status, release.title], ['2026-12-15', 'done', 'Validator reads version 4']);
-    assert.equal(release.detail, `Our validator runs the SN25 validator release tagged ${TAG}, commit ${COMMIT.slice(0, 8)} on sn's main branch. It reads settlement amendment versions 4 and 5. The build to run now is in our notice of December 25.`);
+    assert.equal(release.detail, `On December 15, our validator moved to the SN25 validator release tagged ${TAG}, commit ${COMMIT.slice(0, 8)} on sn's main branch, which reads settlement amendment versions 4 and 5. The build to run now is in our notice of December 25.`);
     assert.deepEqual(release.sources, [{ label: 'The commit on sn main', kind: 'doc', ref: `https://github.com/urfoundation/sn/commit/${COMMIT}` }]);
 
     const ids = events.map((e) => e.id);

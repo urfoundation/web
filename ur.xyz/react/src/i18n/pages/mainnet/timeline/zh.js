@@ -471,7 +471,7 @@ export default {
         },
         'validator-release-v4': {
             title: '验证者读取第 4 版',
-            detail: '我们的验证者运行标签为 validator-v2026.12.15 的 SN25 验证者版本，即 sn 的 main 分支上的提交 1ab10c7b。它读取结算修正案第 4 版和第 5 版。现在应运行的构建见我们 12月25日的通知。',
+            detail: '12月15日，我们的验证者改用标签为 validator-v2026.12.15 的 SN25 验证者版本，即 sn 的 main 分支上的提交 1ab10c7b，它读取结算修正案第 4 版和第 5 版。现在应运行的构建见我们 12月25日的通知。',
             sources: [
                 'sn main 上的提交',
             ],

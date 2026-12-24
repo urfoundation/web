@@ -11,3 +11,5 @@ sn: 25
 signed_amendments:
   - line: "UR settlement amendment v1: chain 964, sn 25, no 1, from epoch 9, intra-platform and intra-network extenders, units egress prefix, free and paid, zeta 1, half by unit half by relay bytes"
     signature: "0x39aebae53b8aeecd94645728c304987ce156c8d2d3cd88df337a8b9443c13d1a167ee22e0aed94f5963d06e9edc065df69d327fcd41333f2fd99af6dfe81d7721b"
+  - line: "UR settlement amendment v5: chain 964, sn 25, no 1, from epoch 12, cap safe harbor, deposit exactly the epoch cap, compliant while the source root is not committed or once its statement verifies, pool weight from last verified usage within 8 epochs"
+    signature: "0x66359d94f32f26fce04f96fadf8b3410d8054d5032fe73633d15922d0cb3a92b527c36428d1494fac4d2518d246921bbeaef54ab8fcf90a77a0a57c19fff97611b"

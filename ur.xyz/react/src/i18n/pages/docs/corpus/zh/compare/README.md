@@ -16,7 +16,7 @@ published: 2026-11-18
 
 | 网络 | 你运行什么 | 奖励如何确定 | 支付 | 开源客户端 |
 | --- | --- | --- | --- | --- |
-| [UR 矿工](/docs/miner) | 在 Linux、macOS 或 Windows 上运行 `provider` 程序，需要一个公网地址和一个开放端口 | 按已完成流量和测得的可靠性，分得子网矿工发行的一部分 | α ($UR)，发放到你签名确认的 Bittensor coldkey | 指南中附有源代码链接 |
+| [UR 矿工](/docs/miner) | 在 Linux、macOS 或 Windows 上运行 `provider` 程序，需要一个公网地址和一个开放端口 | 按已完成流量的比例，分得子网矿工发行的一部分 | α ($UR)，发放到你签名确认的 Bittensor coldkey | 指南中附有源代码链接 |
 | [Mysterium 节点](/docs/compare/mysterium) | 通过脚本、Docker 或应用安装的节点软件（WireGuard） | 共享的带宽、在线时间和所在位置 | MYST | 是，GPL-3.0 |
 | [Grass](/docs/compare/grass) | Grass 的客户端；所查页面未说明运行要求 | 在线时间、质量、位置和使用量；先发放积分 | Grass 代币或 USDC，由 Grass 自行决定 | 未见文档说明 |
 | [Sentinel dVPN 节点](/docs/compare/sentinel) | 在有公网 IP 的 Linux 服务器上以 Docker 运行 dvpnx 节点 | dVPN 用户按你设定的价格按 GB 或按小时付费，或通过订阅计划付费 | P2P，每小时支付 | 公开代码仓库；许可证未确认 |

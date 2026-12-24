@@ -14,16 +14,16 @@
       "lastmod": "2026-12-24"
     },
     "/ar/operators": {
-      "fingerprint": "baad42e1520f994b",
-      "lastmod": "2026-12-02"
+      "fingerprint": "dc6e72a2788f674d",
+      "lastmod": "2026-12-24"
     },
     "/ar/research": {
       "fingerprint": "3ffcddfb8f71c842",
       "lastmod": "2026-12-21"
     },
     "/ar/validators": {
-      "fingerprint": "61c2d6e818cf150c",
-      "lastmod": "2026-12-02"
+      "fingerprint": "76734260234e2530",
+      "lastmod": "2026-12-24"
     },
     "/audits/masa-l2-2025.pdf": {
       "fingerprint": "4f992398684c330c",
@@ -38,16 +38,16 @@
       "lastmod": "2026-12-24"
     },
     "/de/operators": {
-      "fingerprint": "385d5d33f32eb996",
-      "lastmod": "2026-12-02"
+      "fingerprint": "63dc3618932f8eb3",
+      "lastmod": "2026-12-24"
     },
     "/de/research": {
       "fingerprint": "b6050f0541f5ab88",
       "lastmod": "2026-12-21"
     },
     "/de/validators": {
-      "fingerprint": "7a341c5d682e91d2",
-      "lastmod": "2026-12-02"
+      "fingerprint": "afb0c3687a5fc2a7",
+      "lastmod": "2026-12-24"
     },
     "/es": {
       "fingerprint": "22e0847c28a09cb7",
@@ -58,24 +58,24 @@
       "lastmod": "2026-12-24"
     },
     "/es/operators": {
-      "fingerprint": "c27b7a0ee97b27aa",
-      "lastmod": "2026-12-02"
+      "fingerprint": "30fe6414fae8731f",
+      "lastmod": "2026-12-24"
     },
     "/es/research": {
       "fingerprint": "4fffc32916c92396",
       "lastmod": "2026-12-21"
     },
     "/es/validators": {
-      "fingerprint": "43341f4afd306ebd",
-      "lastmod": "2026-12-02"
+      "fingerprint": "64a8cde89eb4e265",
+      "lastmod": "2026-12-24"
     },
     "/miners": {
       "fingerprint": "bb1acd5d1028196b",
       "lastmod": "2026-12-24"
     },
     "/operators": {
-      "fingerprint": "d8834b51c8c73ae9",
-      "lastmod": "2026-12-02"
+      "fingerprint": "a16a055dd1a62b8b",
+      "lastmod": "2026-12-24"
     },
     "/research": {
       "fingerprint": "a08771754b3bd5cd",
@@ -90,20 +90,20 @@
       "lastmod": "2026-12-24"
     },
     "/ru/operators": {
-      "fingerprint": "20f289241ebf7750",
-      "lastmod": "2026-12-02"
+      "fingerprint": "9eb82fe3b76f909c",
+      "lastmod": "2026-12-24"
     },
     "/ru/research": {
       "fingerprint": "a02b293186e1d97e",
       "lastmod": "2026-12-21"
     },
     "/ru/validators": {
-      "fingerprint": "8cf70f2e58962c80",
-      "lastmod": "2026-12-02"
+      "fingerprint": "7bd0490c29afb821",
+      "lastmod": "2026-12-24"
     },
     "/validators": {
-      "fingerprint": "0561355d43b5842d",
-      "lastmod": "2026-12-02"
+      "fingerprint": "ad12598f8536d312",
+      "lastmod": "2026-12-24"
     },
     "/zh": {
       "fingerprint": "a798a77b85a7d024",
@@ -114,16 +114,16 @@
       "lastmod": "2026-12-24"
     },
     "/zh/operators": {
-      "fingerprint": "9b0d6b52e7d859f7",
-      "lastmod": "2026-12-02"
+      "fingerprint": "3ccdc9ed750ca418",
+      "lastmod": "2026-12-24"
     },
     "/zh/research": {
       "fingerprint": "f33b24fdfeff8504",
       "lastmod": "2026-12-21"
     },
     "/zh/validators": {
-      "fingerprint": "aff1eeab51145bbf",
-      "lastmod": "2026-12-02"
+      "fingerprint": "1474e0a765793bec",
+      "lastmod": "2026-12-24"
     }
   }
 }

@@ -11,7 +11,7 @@ This page compares mechanisms only: no earnings figures, projections or token pr
 | --- | --- | --- |
 | What you run | The `provider` program on a Linux, macOS or Windows computer that stays online, with one stable public address and incoming TCP port 443 for its extender | Node software using WireGuard, by script on Debian, Ubuntu or Raspbian, by Docker, or by the MystNodes apps |
 | Other requirements | An account with a network operator and a Bittensor coldkey | A registration fee on Polygon, which can be paid in MYST |
-| How rewards are set | A share of the subnet's miner emission, in proportion to completed traffic times measured reliability; paid and free traffic earn the same | Bandwidth shared, how consistently the node stays online, and location |
+| How rewards are set | A share of the subnet's miner emission, in proportion to completed traffic; paid and free traffic earn the same | Bandwidth shared, how consistently the node stays online, and location |
 | Payout asset | α ($UR), as native α stake on your coldkey | MYST |
 | Wallet or KYC | A Bittensor coldkey you prove with a signed statement; the cited pages describe no identity check | Not documented in the pages checked |
 | Open-source client | The guide follows the `sn/miner` source on GitHub | Yes, GPL-3.0 |
@@ -21,7 +21,7 @@ This page compares mechanisms only: no earnings figures, projections or token pr
 
 ## How rewards differ
 
-A UR miner in an operator's pool earns a share of the pool: completed usage bytes times reliability, where reliability is confirmations over assignments. Validators measure that work; there is no per-byte price. Rewards are counted per epoch, about a week on mainnet, and claimed afterwards.
+A UR miner in an operator's pool earns a share of the pool in proportion to its completed usage bytes. Validators measure that work; there is no per-byte price. Rewards are counted per epoch, about a week on mainnet, and claimed afterwards.
 
 MystNodes says rewards follow how much bandwidth a node shares, how consistently it stays online, and its location. Testing traffic doesn't qualify for payment.
 

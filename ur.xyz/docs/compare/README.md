@@ -16,7 +16,7 @@ For UR, every fact comes from [Run a miner](/docs/miner), [Get paid for mining](
 
 | Network | What you run | How rewards are set | Payout | Open-source client |
 | --- | --- | --- | --- | --- |
-| [UR miner](/docs/miner) | The `provider` program on Linux, macOS or Windows, with a public address and an open port | A share of the subnet's miner emission, by completed traffic and measured reliability | α ($UR) to a Bittensor coldkey you sign for | Source linked from the guide |
+| [UR miner](/docs/miner) | The `provider` program on Linux, macOS or Windows, with a public address and an open port | A share of the subnet's miner emission, in proportion to completed traffic | α ($UR) to a Bittensor coldkey you sign for | Source linked from the guide |
 | [Mysterium node](/docs/compare/mysterium) | Node software (WireGuard) by script, Docker or apps | Bandwidth shared, uptime and location | MYST | Yes, GPL-3.0 |
 | [Grass](/docs/compare/grass) | Grass's client; requirements not documented in the pages checked | Uptime, quality, location and usage; points first | Grass tokens or USDC, at Grass's discretion | Not documented |
 | [Sentinel dVPN node](/docs/compare/sentinel) | The dvpnx node in Docker on a Linux server with a public IP | dVPN users pay per GB or per hour at your prices, or by subscription plans | P2P, hourly | Public repository; license not confirmed |

@@ -266,7 +266,7 @@ operators: {
                 },
                 {
                     title: 'Where does the money come from?',
-                    body: 'An operator brings its own users and products and deposits alpha as a revenue-backed signal of real demand; no deposit is due while the published rate is 0. Each epoch it commits the payout list that splits its pool among its miners, who claim from the settlement vault directly: the operator never holds anyone else\'s alpha. The ur.io apps are one operator\'s products.',
+                    body: 'An operator brings its own users and products and deposits alpha as a revenue-backed signal of real demand, at the published rate. Each epoch it commits the payout list that splits its pool among its miners, who claim from the settlement vault directly: the operator never holds anyone else\'s alpha. The ur.io apps are one operator\'s products.',
                     link: {
                         label: 'See the ur.io apps',
                         href: 'https://ur.io/products'
@@ -282,7 +282,7 @@ operators: {
             { tag: '01', title: 'Run the servers',    body: 'Operators run the privacy servers and the /verify endpoint that co-signs each measured path, the coordination layer between users and the miners that carry the traffic.' },
             { tag: '02', title: 'Signal real demand',  body: 'Operators are billed in alpha sized to their real usage. Every deposit goes into a reserve and pays for the audited usage that validators weight when they score the pools.' },
             { tag: '03', title: 'Commit the payouts',  body: 'Each settlement period an operator commits a Merkle payout list that splits its pool among its miners; from settlement v2 the split follows verified usage alone and pays only after the validator approves it. It never takes custody: every miner claims its share directly from the contract.' },
-            { tag: '04', title: 'Get started',         body: 'Register a network-operator key and run the /verify server to begin; no deposit is due while the published rate is 0. Operator admission is owner-gated during the launch phase.', href: '/docs/operator', linkLabel: 'Operator guide' }
+            { tag: '04', title: 'Get started',         body: 'Register a network-operator key and run the /verify server to begin. Deposits are due at the published rate. Operator admission is owner-gated during the launch phase.', href: '/docs/operator', linkLabel: 'Operator guide' }
         ],
         directoryTitle: 'Network operators',
         directoryNote:  'Ranked by total networks. Stats are read live from each operator\'s public feed; the icons link to the operator\'s app on each store.',
@@ -409,7 +409,7 @@ operators: {
                 },
                 {
                     title: 'Pools and fleets',
-                    body: 'Each cycle a validator scores every operator\'s pool by demand and measured quality, and ranks the top fleets by how many distinct, routable exit IPs they serve rather than by traffic volume. While the published rate is 0, every pool is given equal demand, so measured quality alone steers the pool channel.'
+                    body: 'Each cycle a validator scores every operator\'s pool by demand and measured quality, and ranks the top fleets by how many distinct, routable exit IPs they serve rather than by traffic volume.'
                 },
                 {
                     title: 'Copying earns nothing',

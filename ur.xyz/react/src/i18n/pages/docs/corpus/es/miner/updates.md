@@ -61,7 +61,21 @@ Luego desactiva las actualizaciones automáticas con `urnet-tools auto-update of
 
 ## Actualizaciones automáticas (servicio de provider)
 
-> **Estas actualizaciones no han instalado ninguna versión desde la 2026.10.22.** Cuando salga la primera versión posterior al 11 de noviembre de 2026, actualiza a mano una vez, como explica el aviso al principio de [Ejecutar un minero](/docs/miner). A partir de entonces funcionan como se describe aquí.
+> **Si `provider setup` o `provider service install` configuraron el servicio en segundo plano de tu minero, actualízalo a mano una vez.** Desde la versión 2026.10.22, estos mineros no se han actualizado solos, ni en Linux, ni en macOS, ni en Windows. El actualizador del minero aceptaba versiones escritas como `2026.10.27-1083160450`, pero las versiones publicadas llevan el sello `2026.10.27+1083160450`, así que cada versión se tomaba a sí misma por una compilación de desarrollo:
+>
+> - `provider status` dice «development build, never updates itself».
+> - `provider update`, y las actualizaciones automáticas, se niegan con «this is a development build … which never replaces itself with a release».
+> - Nunca llegó a ejecutarse la comprobación de 10 minutos que revierte una versión nueva que no vuelve conectada.
+>
+> La corrección está en todas las versiones actuales, pero tu minero no puede instalarla por sí solo. Descarga la versión actual y descomprímela como en [Descarga manual](/docs/miner/install#manual-download) y, en lugar de instalarla, ejecuta su actualización: `./linux/amd64/provider update` con tu carpeta de la tabla (con `sudo` delante para un servicio del sistema), o en Windows `& "$env:TEMP\windows\$Arch\provider.exe" update`. Escribir solo `provider update` ejecuta el minero que tienes, que sigue negándose. La actualización reemplaza el minero que ejecuta tu servicio y lo reinicia.
+>
+> Después de eso, las actualizaciones vuelven a ser automáticas: repartidas a lo largo de unas 16 horas tras cada versión, con la comprobación de conexión de 10 minutos, una reversión y una omisión de 7 días de la versión que no la supere. `provider status` muestra entonces que las actualizaciones son automáticas, o que estás al día.
+>
+> Si ejecutas el minero tú mismo, sin ese servicio, `provider update` también se niega: instala la nueva versión como en [Descarga manual](/docs/miner/install#manual-download) y reinicia el minero.
+>
+> **La imagen de Docker `bringyour/community-provider` tampoco se actualizó.** Un contenedor nunca se actualiza solo, y la imagen no se reconstruyó desde julio hasta el 22 de noviembre de 2026, así que todas sus etiquetas se quedaron en la versión 2026.7.2. Ahora lleva la versión actual: descárgala de nuevo y vuelve a crear tus contenedores, como en [Actualizaciones](/docs/miner/updates#docker).
+>
+> No están afectados: las apps y los mineros configurados por un instalador, que se actualizan mediante `urnet-tools`.
 
 El [servicio en segundo plano](/docs/miner/run#with-provider-service) que configura `provider setup` o `provider service install` también mantiene el minero actualizado. Comprueba la [página de versiones de build](https://github.com/urnetwork/build/releases) cada 6 horas: en Linux a partir de 15 minutos después de que arranque la computadora, más un retraso aleatorio de hasta una hora; en macOS desde que inicias sesión; en Windows a partir de 15 minutos después de que inicies sesión, más un retraso aleatorio de hasta una hora. Tras una versión, cada minero espera su propia fracción aleatoria de 16 horas, de modo que todos la tienen en un día sin que se reinicien todos a la vez.
 

@@ -16,7 +16,7 @@ Diese Seite vergleicht nur Mechanismen: keine Verdienstzahlen, Prognosen oder To
 | --- | --- | --- |
 | Was du betreibst | Das Programm `provider` auf einem Linux-, macOS- oder Windows-Computer, der online bleibt, mit einer stabilen öffentlichen Adresse und eingehendem TCP-Port 443 für seinen Extender | Ein Provider-Server, im Ethereum-Verzeichnis von Orchid gelistet; Hardwareanforderungen nicht dokumentiert |
 | Weitere Voraussetzungen | Ein Konto bei einem Netzwerkbetreiber und ein Bittensor-Coldkey | Im Verzeichnis gestaktes OXT |
-| Wie Belohnungen festgelegt werden | Ein Anteil an der Miner-Emission des Subnetzes, proportional zu abgeschlossenem Verkehr mal gemessener Zuverlässigkeit; bezahlter und kostenloser Verkehr bringen gleich viel | Nutzer bezahlen Provider mit probabilistischen Nanozahlungen; Provider werden zufällig ausgewählt, gewichtet nach Stake |
+| Wie Belohnungen festgelegt werden | Ein Anteil an der Miner-Emission des Subnetzes, proportional zu abgeschlossenem Verkehr; bezahlter und kostenloser Verkehr bringen gleich viel | Nutzer bezahlen Provider mit probabilistischen Nanozahlungen; Provider werden zufällig ausgewählt, gewichtet nach Stake |
 | Auszahlungswert | α ($UR), als nativer α-Stake auf deinem Coldkey | Über die Nanozahlungen hinaus nicht dokumentiert |
 | Wallet oder KYC | Ein Bittensor-Coldkey, den du mit einer signierten Erklärung nachweist; die zitierten Seiten beschreiben keine Identitätsprüfung | Ein Ethereum-Konto; keine Identitätsprüfung dokumentiert |
 | Open-Source-Client | Der Leitfaden folgt dem Quellcode `sn/miner` auf GitHub | Ja, AGPL-3.0 |
@@ -26,7 +26,7 @@ Diese Seite vergleicht nur Mechanismen: keine Verdienstzahlen, Prognosen oder To
 
 ## Wie sich die Belohnungen unterscheiden
 
-Ein UR-Miner im Pool eines Betreibers verdient einen Anteil am Pool: abgeschlossene Nutzungsbytes mal Zuverlässigkeit, wobei Zuverlässigkeit Bestätigungen geteilt durch Zuweisungen ist. Validatoren messen diese Arbeit; es gibt keinen Preis pro Byte. Belohnungen werden pro Epoche gezählt, im Mainnet etwa eine Woche, und danach beansprucht.
+Ein UR-Miner im Pool eines Betreibers verdient einen Anteil am Pool, proportional zu seinen abgeschlossenen Nutzungsbytes. Validatoren messen diese Arbeit; es gibt keinen Preis pro Byte. Belohnungen werden pro Epoche gezählt, im Mainnet etwa eine Woche, und danach beansprucht.
 
 Orchid ist ein Marktplatz von VPN-Providern, keine App zum Teilen privater Anschlüsse. Provider staken OXT und konkurrieren um Anfragen durch stake-gewichtete Zufallsauswahl. Nutzer zahlen mit Off-Chain-Tickets nach Lotterieart, die der Provider vor dem Bedienen prüft.
 

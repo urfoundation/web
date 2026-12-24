@@ -16,7 +16,7 @@ Diese Seite vergleicht nur Mechanismen: keine Verdienstzahlen, Prognosen oder To
 | --- | --- | --- |
 | Was du betreibst | Das Programm `provider` auf einem Linux-, macOS- oder Windows-Computer, der online bleibt, mit einer stabilen öffentlichen Adresse und eingehendem TCP-Port 443 für seinen Extender | Knotensoftware mit WireGuard, per Skript unter Debian, Ubuntu oder Raspbian, per Docker oder über die MystNodes-Apps |
 | Weitere Voraussetzungen | Ein Konto bei einem Netzwerkbetreiber und ein Bittensor-Coldkey | Eine Registrierungsgebühr auf Polygon, die in MYST bezahlt werden kann |
-| Wie Belohnungen festgelegt werden | Ein Anteil an der Miner-Emission des Subnetzes, proportional zu abgeschlossenem Verkehr mal gemessener Zuverlässigkeit; bezahlter und kostenloser Verkehr bringen gleich viel | Geteilte Bandbreite, wie beständig der Knoten online bleibt, und Standort |
+| Wie Belohnungen festgelegt werden | Ein Anteil an der Miner-Emission des Subnetzes, proportional zu abgeschlossenem Verkehr; bezahlter und kostenloser Verkehr bringen gleich viel | Geteilte Bandbreite, wie beständig der Knoten online bleibt, und Standort |
 | Auszahlungswert | α ($UR), als nativer α-Stake auf deinem Coldkey | MYST |
 | Wallet oder KYC | Ein Bittensor-Coldkey, den du mit einer signierten Erklärung nachweist; die zitierten Seiten beschreiben keine Identitätsprüfung | In den geprüften Seiten nicht dokumentiert |
 | Open-Source-Client | Der Leitfaden folgt dem Quellcode `sn/miner` auf GitHub | Ja, GPL-3.0 |
@@ -26,7 +26,7 @@ Diese Seite vergleicht nur Mechanismen: keine Verdienstzahlen, Prognosen oder To
 
 ## Wie sich die Belohnungen unterscheiden
 
-Ein UR-Miner im Pool eines Betreibers verdient einen Anteil am Pool: abgeschlossene Nutzungsbytes mal Zuverlässigkeit, wobei Zuverlässigkeit Bestätigungen geteilt durch Zuweisungen ist. Validatoren messen diese Arbeit; es gibt keinen Preis pro Byte. Belohnungen werden pro Epoche gezählt, im Mainnet etwa eine Woche, und danach beansprucht.
+Ein UR-Miner im Pool eines Betreibers verdient einen Anteil am Pool, proportional zu seinen abgeschlossenen Nutzungsbytes. Validatoren messen diese Arbeit; es gibt keinen Preis pro Byte. Belohnungen werden pro Epoche gezählt, im Mainnet etwa eine Woche, und danach beansprucht.
 
 MystNodes sagt, Belohnungen richten sich danach, wie viel Bandbreite ein Knoten teilt, wie beständig er online bleibt und wo er steht. Testverkehr berechtigt nicht zur Zahlung.
 

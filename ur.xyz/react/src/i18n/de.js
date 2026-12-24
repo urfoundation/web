@@ -239,7 +239,7 @@ operators: {
                 },
                 {
                     title: 'Woher kommt das Geld?',
-                    body: 'Ein Betreiber bringt eigene Nutzer und Produkte mit und hinterlegt Alpha als umsatzgedecktes Signal echter Nachfrage; solange der veröffentlichte Satz 0 ist, ist keine Einzahlung fällig. In jeder Epoche legt er die Auszahlungsliste fest, die seinen Pool auf seine Miner aufteilt, und die Miner rufen direkt aus dem Settlement-Vault ab: Der Betreiber hält nie das Alpha anderer. Die Apps von ur.io sind die Produkte eines Betreibers.',
+                    body: 'Ein Betreiber bringt eigene Nutzer und Produkte mit und hinterlegt Alpha zum veröffentlichten Satz, als umsatzgedecktes Signal echter Nachfrage. In jeder Epoche legt er die Auszahlungsliste fest, die seinen Pool auf seine Miner aufteilt, und die Miner rufen direkt aus dem Settlement-Vault ab: Der Betreiber hält nie das Alpha anderer. Die Apps von ur.io sind die Produkte eines Betreibers.',
                     link: {
                         label: 'Die Apps von ur.io ansehen',
                         href: 'https://ur.io/products'
@@ -255,7 +255,7 @@ operators: {
             { tag: '01', title: 'Die Server betreiben',    body: 'Betreiber betreiben die Datenschutzserver und den /verify-Endpunkt, der jeden gemessenen Pfad mitsigniert — die Koordinationsschicht zwischen Nutzern und den Minern, die den Verkehr tragen.' },
             { tag: '02', title: 'Echte Nachfrage signalisieren',  body: 'Betreibern wird Alpha in Höhe ihrer tatsächlichen Nutzung berechnet. Jede Einzahlung fließt in eine Reserve und bezahlt die geprüfte Nutzung, die Validatoren gewichten, wenn sie die Pools bewerten.' },
             { tag: '03', title: 'Die Auszahlungen festlegen',  body: 'In jedem Abrechnungszeitraum legt ein Betreiber eine Merkle-Auszahlungsliste fest, die seinen Pool auf seine Miner aufteilt; ab Settlement v2 folgt die Aufteilung allein der verifizierten Nutzung und zahlt erst aus, nachdem der Validator sie freigegeben hat. Er nimmt niemals etwas in Verwahrung — jeder Miner beansprucht seinen Anteil direkt vom Vertrag.' },
-            { tag: '04', title: 'Erste Schritte',         body: 'Registriere einen Netzbetreiber-Schlüssel und betreibe den /verify-Server, um zu beginnen; solange der veröffentlichte Satz 0 ist, ist keine Einzahlung fällig. Die Zulassung von Betreibern erfolgt während der Startphase durch den Eigentümer.', href: '/docs/operator', linkLabel: 'Betreiber-Leitfaden' }
+            { tag: '04', title: 'Erste Schritte',         body: 'Registriere einen Netzbetreiber-Schlüssel und betreibe den /verify-Server, um zu beginnen. Einzahlungen sind zum veröffentlichten Satz fällig. Die Zulassung von Betreibern erfolgt während der Startphase durch den Eigentümer.', href: '/docs/operator', linkLabel: 'Betreiber-Leitfaden' }
         ],
         directoryTitle: 'Netzbetreiber',
         directoryNote:  'Sortiert nach Netzwerken gesamt. Die Statistiken werden live aus dem öffentlichen Feed jedes Betreibers gelesen; die Icons führen zur App des Betreibers im jeweiligen Store.',
@@ -382,7 +382,7 @@ operators: {
                 },
                 {
                     title: 'Pools und Flotten',
-                    body: 'In jedem Zyklus bewertet ein Validator den Pool jedes Betreibers nach Nachfrage und gemessener Qualität und reiht die Top-Flotten danach, wie viele verschiedene, routbare Exit-IPs sie bedienen, nicht nach Verkehrsmenge. Solange der veröffentlichte Satz 0 ist, erhält jeder Pool die gleiche Nachfrage, sodass allein die gemessene Qualität den Pool-Kanal steuert.'
+                    body: 'In jedem Zyklus bewertet ein Validator den Pool jedes Betreibers nach Nachfrage und gemessener Qualität und reiht die Top-Flotten danach, wie viele verschiedene, routbare Exit-IPs sie bedienen, nicht nach Verkehrsmenge.'
                 },
                 {
                     title: 'Kopieren bringt nichts',

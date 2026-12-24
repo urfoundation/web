@@ -239,7 +239,7 @@ operators: {
                 },
                 {
                     title: '¿De dónde viene el dinero?',
-                    body: 'Un operador aporta sus propios usuarios y productos y deposita alpha como señal de demanda real respaldada por ingresos; no se debe ningún depósito mientras la tarifa publicada sea 0. En cada época confirma la lista de pagos que reparte su pool entre sus mineros, que reclaman directamente del vault de liquidación: el operador nunca guarda el alpha de nadie más. Las apps de ur.io son los productos de un operador.',
+                    body: 'Un operador aporta sus propios usuarios y productos y deposita alpha como señal de demanda real respaldada por ingresos, a la tarifa publicada. En cada época confirma la lista de pagos que reparte su pool entre sus mineros, que reclaman directamente del vault de liquidación: el operador nunca guarda el alpha de nadie más. Las apps de ur.io son los productos de un operador.',
                     link: {
                         label: 'Mira las apps de ur.io',
                         href: 'https://ur.io/products'
@@ -255,7 +255,7 @@ operators: {
             { tag: '01', title: 'Ejecutar los servidores', body: 'Los operadores ejecutan los servidores de privacidad y el punto /verify que co-firma cada ruta medida: la capa de coordinación entre los usuarios y los mineros que transportan el tráfico.' },
             { tag: '02', title: 'Señalar demanda real',    body: 'A los operadores se les factura en alpha en proporción a su uso real. Cada depósito pasa a una reserva y paga el uso auditado que los validadores ponderan cuando puntúan los pools.' },
             { tag: '03', title: 'Registrar los pagos',        body: 'En cada período de liquidación, un operador registra una lista de pagos Merkle que reparte su pool entre sus mineros; desde la liquidación v2, el reparto sigue únicamente el uso verificado y solo paga después de que el validador lo apruebe. Nunca toma custodia: cada minero reclama su parte directamente del contrato.' },
-            { tag: '04', title: 'Comenzar',                 body: 'Registra una clave de operador de red y ejecuta el servidor /verify para empezar; no se debe ningún depósito mientras la tarifa publicada sea 0. La admisión de operadores está controlada por el propietario durante la fase de lanzamiento.', href: '/docs/operator', linkLabel: 'Guía del operador' }
+            { tag: '04', title: 'Comenzar',                 body: 'Registra una clave de operador de red y ejecuta el servidor /verify para empezar. Los depósitos se deben a la tarifa publicada. La admisión de operadores está controlada por el propietario durante la fase de lanzamiento.', href: '/docs/operator', linkLabel: 'Guía del operador' }
         ],
         directoryTitle: 'Operadores de red',
         directoryNote:  'Ordenados por redes totales. Las estadísticas se leen en vivo del feed público de cada operador; los iconos enlazan a la app del operador en cada tienda.',
@@ -382,7 +382,7 @@ operators: {
                 },
                 {
                     title: 'Pools y flotas',
-                    body: 'En cada ciclo, un validador puntúa el pool de cada operador por demanda y calidad medida, y ordena las flotas principales por cuántas IP de salida distintas y enrutables sirven, no por volumen de tráfico. Mientras la tarifa publicada sea 0, cada pool recibe la misma demanda, así que solo la calidad medida dirige el canal de pools.'
+                    body: 'En cada ciclo, un validador puntúa el pool de cada operador por demanda y calidad medida, y ordena las flotas principales por cuántas IP de salida distintas y enrutables sirven, no por volumen de tráfico.'
                 },
                 {
                     title: 'Copiar no da nada',

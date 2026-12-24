@@ -4,22 +4,6 @@ description: Starte das Mining auf UR in wenigen Schritten. Was ein Miner tut, w
 
 # Einen Miner betreiben
 
-> **Wenn `provider setup` oder `provider service install` den Hintergrunddienst deines Miners eingerichtet hat, aktualisiere ihn einmal von Hand.** Seit Release 2026.10.22 haben sich diese Miner nicht selbst aktualisiert, weder unter Linux noch unter macOS oder Windows. Das Update-Programm des Miners akzeptierte Versionen in der Form `2026.10.27-1083160450`, Releases sind aber als `2026.10.27+1083160450` gestempelt, sodass sich jedes Release für einen Entwicklungs-Build hielt:
->
-> - `provider status` meldet „development build, never updates itself“.
-> - `provider update` und die automatischen Updates brechen mit „this is a development build … which never replaces itself with a release“ ab.
-> - Die 10-Minuten-Prüfung, die eine neue Version zurückrollt, wenn sie nicht wieder verbunden hochkommt, lief nie.
->
-> Die Korrektur steckt im ersten Release nach dem 11. November 2026, und dein Miner kann es nicht selbst installieren. Sobald dieses Release erschienen ist, lade es herunter und entpacke es wie unter [Manueller Download](/docs/miner/install#manual-download), und statt es zu installieren, führe sein Update aus: `./linux/amd64/provider update` mit deinem Ordner aus der Tabelle (mit `sudo` davor bei einem Systemdienst) oder unter Windows `& "$env:TEMP\windows\$Arch\provider.exe" update`. Tippst du nur `provider update`, führst du den Miner aus, den du hast, und der bricht weiterhin ab. Das Update ersetzt den Miner, den dein Dienst betreibt, und startet ihn neu.
->
-> Danach sind Updates wieder automatisch: verteilt über etwa 16 Stunden nach jedem Release, mit der 10-Minuten-Verbindungsprüfung, einem Rollback und einer 7-tägigen Sperre für ein Release, das sie nicht besteht. `provider status` zeigt dann, dass Updates automatisch sind oder dass du auf dem neuesten Stand bist.
->
-> Wenn du den Miner selbst betreibst, ohne diesen Dienst, bricht `provider update` ebenfalls ab: Installiere das neue Release wie unter [Manueller Download](/docs/miner/install#manual-download) und starte den Miner neu.
->
-> **Auch das Docker-Image `bringyour/community-provider` hat sich nicht aktualisiert.** Ein Container aktualisiert sich nie selbst, und das Image wurde von Juli bis zum 22. November 2026 nicht neu gebaut, sodass jeder seiner Tags auf Version 2026.7.2 blieb. Jetzt enthält es das aktuelle Release: Ziehe es neu und erstelle deine Container neu, wie unter [Updates](/docs/miner/updates#docker) beschrieben.
->
-> Nicht betroffen: die Apps und Miner, die ein Installer eingerichtet hat und die sich über `urnet-tools` aktualisieren.
-
 Ein UR-Miner teilt deine Internetverbindung als Exit für einen Netzbetreiber. Validatoren prüfen, dass er wirklich Verkehr trägt, und Bittensor SN25 (netuid 25) zahlt für diese Arbeit Belohnungen im α-Token des Subnets, der als $UR auftritt. Die ganze Rolle auf einer Seite, von den Voraussetzungen bis zu den Belohnungen, zeigt [Bittensor SN25 mit UR minen](/miners).
 
 Lieber eine App? Die [Apps von URnetwork](https://ur.io/products) sind eine einfache Alternative, um vom Smartphone oder Computer aus zu minen: Installiere eine von der [Download-Seite auf ur.io](https://ur.io/install), dann mint sie im Hintergrund, mit URnetwork als Betreiber. Dieser Leitfaden behandelt das Miner-Programm, das unter Linux, macOS und Windows läuft und für jeden Betreiber minen kann.

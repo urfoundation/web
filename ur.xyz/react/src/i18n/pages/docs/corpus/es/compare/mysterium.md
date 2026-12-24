@@ -16,7 +16,7 @@ Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones n
 | --- | --- | --- |
 | Qué ejecutas | El programa `provider` en una computadora con Linux, macOS o Windows que permanece en línea, con una dirección pública estable y el puerto TCP 443 entrante para su extender | Software de nodo que usa WireGuard, mediante script en Debian, Ubuntu o Raspbian, mediante Docker o mediante las apps de MystNodes |
 | Otros requisitos | Una cuenta con un operador de red y una coldkey de Bittensor | Una tarifa de registro en Polygon, que se puede pagar en MYST |
-| Cómo se fijan las recompensas | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado multiplicado por la confiabilidad medida; el tráfico de pago y el gratuito ganan lo mismo | El ancho de banda compartido, la constancia con que el nodo permanece en línea y la ubicación |
+| Cómo se fijan las recompensas | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado; el tráfico de pago y el gratuito ganan lo mismo | El ancho de banda compartido, la constancia con que el nodo permanece en línea y la ubicación |
 | Activo de pago | α ($UR), como stake nativo de α en tu coldkey | MYST |
 | Wallet o KYC | Una coldkey de Bittensor que demuestras con una declaración firmada; las páginas citadas no describen ninguna verificación de identidad | No documentado en las páginas revisadas |
 | Cliente de código abierto | La guía sigue el código fuente de `sn/miner` en GitHub | Sí, GPL-3.0 |
@@ -26,7 +26,7 @@ Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones n
 
 ## En qué se diferencian las recompensas
 
-Un minero de UR en el pool de un operador gana una parte del pool: los bytes de uso completados multiplicados por la confiabilidad, donde la confiabilidad es confirmaciones entre asignaciones. Los validadores miden ese trabajo; no hay precio por byte. Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después.
+Un minero de UR en el pool de un operador gana una parte del pool en proporción a sus bytes de uso completados. Los validadores miden ese trabajo; no hay precio por byte. Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después.
 
 MystNodes dice que las recompensas dependen de cuánto ancho de banda comparte un nodo, de la constancia con que permanece en línea y de su ubicación. El tráfico de prueba no da derecho a pago.
 

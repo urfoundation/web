@@ -61,7 +61,21 @@ urnet-tools reinstall -t <version>
 
 ## 自动更新（provider 服务）
 
-> **自 2026.10.22 以来，这些更新没有安装过任何版本。** 2026年11月11日之后的第一个版本发布后，请按照[运行矿工](/docs/miner)顶部的通知手动更新一次。从那以后，它们会按此处描述的方式工作。
+> **如果你的矿工后台服务是由 `provider setup` 或 `provider service install` 设置的，请手动更新一次。** 自 2026.10.22 版本以来，这些矿工在 Linux、macOS 和 Windows 上都没有自行更新。矿工的更新程序接受的版本写法类似 `2026.10.27-1083160450`，但发布版本的标记是 `2026.10.27+1083160450`，因此每个发布版本都把自己当成了开发版本：
+>
+> - `provider status` 显示 “development build, never updates itself”。
+> - `provider update` 以及自动更新都会拒绝，并提示 “this is a development build … which never replaces itself with a release”。
+> - 那个会在新版本未能重新连接时将其回滚的 10 分钟检查从未运行过。
+>
+> 修复包含在每个当前版本中，但你的矿工无法自行安装它。请按[手动下载](/docs/miner/install#manual-download)中的说明下载并解压当前版本，但不要安装，而是运行它的更新：使用表中你的文件夹运行 `./linux/amd64/provider update`（如果是系统服务，在前面加上 `sudo`），或在 Windows 上运行 `& "$env:TEMP\windows\$Arch\provider.exe" update`。只输入 `provider update` 会运行你现有的矿工，而它仍会拒绝。该更新会替换你的服务所运行的矿工并将其重启。
+>
+> 此后，更新会再次自动进行：在每次发布后分散在大约 16 小时内，带有 10 分钟的连接检查、回滚，并会把未通过检查的版本跳过 7 天。之后 `provider status` 会显示更新是自动的，或者你已是最新版本。
+>
+> 如果你自己运行矿工、没有使用该服务，`provider update` 也会拒绝：请按[手动下载](/docs/miner/install#manual-download)中的说明安装新版本，然后重启矿工。
+>
+> **Docker 镜像 `bringyour/community-provider` 也没有更新。** 容器从不自行更新，而该镜像从 7 月到 2026 年 11 月 22 日一直没有重新构建，因此它的每个标签都停留在版本 2026.7.2。现在它包含当前版本：请重新拉取它并重新创建你的容器，方法见[更新](/docs/miner/updates#docker)。
+>
+> 不受影响的有：各个应用，以及由安装程序设置、通过 `urnet-tools` 更新的矿工。
 
 由 `provider setup` 或 `provider service install` 设置的[后台服务](/docs/miner/run#with-provider-service)也会让矿工保持最新。它每 6 小时检查一次 [build 版本发布页面](https://github.com/urnetwork/build/releases)：在 Linux 上从电脑启动 15 分钟后开始，外加最多一小时的随机延迟；在 macOS 上从你登录时开始；在 Windows 上从你登录 15 分钟后开始，外加最多一小时的随机延迟。新版本发布后，每个矿工会在 16 小时内随机等待属于自己的一段时间，因此每个矿工都会在一天之内获得新版本，而不会全部同时重启。
 

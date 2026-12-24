@@ -18,7 +18,7 @@ Each settlement period an operator commits a Merkle payout list that splits its 
 
 ## Get started
 
-Register a network-operator key and run the /verify server to begin; no deposit is due while the published rate is 0. Operator admission is owner-gated during the launch phase. [Operator guide](https://ur.xyz/docs/operator)
+Register a network-operator key and run the /verify server to begin. Deposits are due at the published rate. Operator admission is owner-gated during the launch phase. [Operator guide](https://ur.xyz/docs/operator)
 
 ## What operators run
 
@@ -32,7 +32,7 @@ A Linux host and your own domain, PostgreSQL, Redis and local durable artifact s
 
 ### Where does the money come from?
 
-An operator brings its own users and products and deposits alpha as a revenue-backed signal of real demand; no deposit is due while the published rate is 0. Each epoch it commits the payout list that splits its pool among its miners, who claim from the settlement vault directly: the operator never holds anyone else's alpha. The ur.io apps are one operator's products. [See the ur.io apps](https://ur.io/products)
+An operator brings its own users and products and deposits alpha as a revenue-backed signal of real demand, at the published rate. Each epoch it commits the payout list that splits its pool among its miners, who claim from the settlement vault directly: the operator never holds anyone else's alpha. The ur.io apps are one operator's products. [See the ur.io apps](https://ur.io/products)
 
 ### How do you start?
 

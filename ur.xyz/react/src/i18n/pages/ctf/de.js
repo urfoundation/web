@@ -25,9 +25,9 @@ export default {
     meta: {
         hubTitle: 'Mit deinem Internet verdienen | UR',
         countryTitle: {
-            full: 'Krypto verdienen {in} | UR',
-            plain: 'Krypto verdienen {in} | UR',
-            short: 'Krypto verdienen {inShort} | UR',
+            full: 'SN25 {in} minen | UR',
+            plain: 'SN25 {in} minen | UR',
+            short: 'SN25 {inShort} minen | UR',
         },
         hubLead: 'Je fünf Belohnungs-Slots für Provider und Extender in jedem Land, jede Woche.',
         hubLeadMany: {
@@ -73,10 +73,6 @@ export default {
             other: 'Am {day} waren dort {count} Provider online.',
         },
         seenNone: 'Am {day} war dort kein Provider online.',
-        seenRank: {
-            one: 'Am {day} war dort {count} Provider online, Platz {rank} von {of} Ländern.',
-            other: 'Am {day} waren dort {count} Provider online, Platz {rank} von {of} Ländern.',
-        },
     },
 
     hub: {
@@ -504,7 +500,7 @@ export default {
 
     country: {
         crumbs: 'Brotkrumennavigation',
-        h1: 'Krypto verdienen {in}',
+        h1: 'SN25 {in} minen',
         mission: 'Fünf Provider- und fünf Extender-Slots {in} in jeder Epoche (eine Woche)',
         missionMany: {
             one: '{count} Provider- und {count} Extender-Slot {in} in jeder Epoche (eine Woche)',
@@ -524,7 +520,7 @@ export default {
 
     network: {
         title: 'Netzwerkstatus',
-        rank: 'Zum Ende des {day} zählte das Dashboard des Netzwerks {in} {providers} online: <b>Platz {rank} von {of}</b> unter den Ländern, in denen es welche zählte, die zusammen {total} hatten.',
+        counted: 'Zum Ende des {day} zählte das Dashboard des Netzwerks {in} {providers} online.',
         change: 'Eine Woche zuvor zählte es dort {week}, vier Wochen zuvor {month}.',
         changeWeek: 'Eine Woche zuvor zählte es dort {week}.',
         window: {
@@ -543,9 +539,8 @@ export default {
         earnDrawn: 'Ja, in kleinen Beträgen. {worth}, und die übertragenen Töpfe {in} betragen <b>{p} α</b> für Provider und <b>{x} α</b> für Extender. Jeder Gewinner erhält seinen Slot und ein Fünftel des Topfes seiner Rolle. Letzte Epoche: {pe}, {xe}{took}. Belohnungen werden in Alpha ausgezahlt, dessen Wert sich ändert, und nichts ist garantiert.',
         took: ', und ausgezahlt wurden {amount} α',
         earnUndrawn: 'Ja, in kleinen Beträgen. In Epoche {epoch} gab es keine Zufallsauswahl, also wurde jeder Slot übertragen: Die Töpfe {in} betragen jetzt <b>{p} α</b> für Provider und <b>{x} α</b> für Extender. {worth}, und jeder Gewinner erhält seinen Slot und ein Fünftel des Topfes seiner Rolle. Belohnungen werden in Alpha ausgezahlt, dessen Wert sich ändert, und nichts ist garantiert.',
+        earnNotStarted: 'Noch nicht über Capture the Flag: Es hat noch nicht begonnen. Sobald es beginnt, hat jeder Netzbetreiber {in} jede Epoche fünf Provider-Slots und fünf Extender-Slots, und ein Slot, den niemand gewinnt, wandert in den Topf des Landes bei seinem Betreiber. Belohnungen werden in Alpha ausgezahlt, dessen Wert sich ändert, und nichts ist garantiert.',
         earnSoon: 'Ja, in kleinen Beträgen, {when}. Jeder Netzbetreiber hat {in} jede Epoche fünf Provider-Slots und fünf Extender-Slots. {worth}. Ein Slot, den niemand gewinnt, wandert in den Topf des Landes bei seinem Betreiber, und jeder Gewinner erhält seinen Slot und ein Fünftel des Topfes seiner Rolle. Belohnungen werden in Alpha ausgezahlt, dessen Wert sich ändert, und nichts ist garantiert.',
-        whenPrelaunch: 'sobald Capture the Flag mit Epoche {first} beginnt, am {day} gegen {clock}',
-        whenUnannounced: 'sobald Capture the Flag beginnt',
         whenFirst: 'ab Epoche {epoch}, der ersten von Capture the Flag, deren Gewinner etwa am {draw} zufällig ausgewählt werden',
         whenDrawing: 'ab Epoche {first}, der ersten von Capture the Flag, deren Zufallsauswahl läuft',
         pNone: 'keine Provider-Teilnehmer',

@@ -25,9 +25,9 @@ export default {
     meta: {
         hubTitle: 'Gana compartiendo internet | UR',
         countryTitle: {
-            full: 'Gana cripto {in} | UR',
-            plain: 'Gana cripto {in} | UR',
-            short: 'Gana cripto {inShort} | UR',
+            full: 'Mina SN25 {in} | UR',
+            plain: 'Mina SN25 {in} | UR',
+            short: 'Mina SN25 {inShort} | UR',
         },
         hubLead: 'Cinco slots de proveedor y cinco de extensor en cada país, cada semana.',
         hubLeadMany: {
@@ -80,11 +80,6 @@ export default {
             other: 'El {day} había {count} proveedores en línea allí.',
         },
         seenNone: 'El {day} no había ningún proveedor en línea allí.',
-        seenRank: {
-            one: 'El {day} había {count} proveedor en línea allí, el n.º {rank} de {of} países.',
-            many: 'El {day} había {count} proveedores en línea allí, el n.º {rank} de {of} países.',
-            other: 'El {day} había {count} proveedores en línea allí, el n.º {rank} de {of} países.',
-        },
     },
 
     hub: {
@@ -541,7 +536,7 @@ export default {
 
     country: {
         crumbs: 'Ruta de navegación',
-        h1: 'Gana cripto {in}',
+        h1: 'Mina SN25 {in}',
         mission: 'Cinco slots de proveedor y cinco de extensor {in} cada época (una semana)',
         missionMany: {
             one: '{count} slot de proveedor y {count} de extensor {in} cada época (una semana)',
@@ -562,7 +557,7 @@ export default {
 
     network: {
         title: 'Estado de la red',
-        rank: 'Al final del {day}, el panel de la red contó {providers} en línea {in}: <b>el n.º {rank} de {of}</b> entre los países donde contó alguno, que en total tenían {total}.',
+        counted: 'Al final del {day}, el panel de la red contó {providers} en línea {in}.',
         change: 'Una semana antes contó {week} allí, y cuatro semanas antes, {month}.',
         changeWeek: 'Una semana antes contó {week} allí.',
         window: {
@@ -582,9 +577,8 @@ export default {
         earnDrawn: 'Sí, en pequeñas cantidades. {worth}, y los fondos acumulados {in} son de <b>{p} α</b> para proveedores y <b>{x} α</b> para extensores. Cada ganador se lleva su slot y una quinta parte del fondo de su rol. La época pasada: {pe}; {xe}{took}. Las recompensas se pagan en alpha, cuyo valor cambia, y nada está garantizado.',
         took: '; sus ganadores se llevaron {amount} α',
         earnUndrawn: 'Sí, en pequeñas cantidades. La época {epoch} no tuvo selección aleatoria, así que cada slot pasó a su fondo: los fondos {in} son ahora de <b>{p} α</b> para proveedores y <b>{x} α</b> para extensores. {worth}, y cada ganador se lleva su slot y una quinta parte del fondo de su rol. Las recompensas se pagan en alpha, cuyo valor cambia, y nada está garantizado.',
+        earnNotStarted: 'Todavía no con Captura la bandera: aún no ha empezado. Cuando empiece, cada operador de red tendrá {in} cinco slots para proveedores y cinco para extensores en cada época, y un slot que nadie gana pasa al fondo del país en su operador. Las recompensas se pagan en alpha, cuyo valor cambia, y nada está garantizado.',
         earnSoon: 'Sí, en pequeñas cantidades, {when}. Cada operador de red tiene {in} cinco slots para proveedores y cinco para extensores en cada época. {worth}. Un slot que nadie gana pasa al fondo del país en su operador, y cada ganador se lleva su slot y una quinta parte del fondo de su rol. Las recompensas se pagan en alpha, cuyo valor cambia, y nada está garantizado.',
-        whenPrelaunch: 'cuando Captura la bandera empiece con la época {first}, hacia las {clock} del {day}',
-        whenUnannounced: 'cuando Captura la bandera empiece',
         whenFirst: 'desde la época {epoch}, la primera de Captura la bandera, cuyos ganadores se seleccionarán al azar hacia el {draw}',
         whenDrawing: 'desde la época {first}, la primera de Captura la bandera, cuya selección aleatoria está en curso',
         pNone: 'ningún participante como proveedor',

@@ -65,9 +65,9 @@ export default {
         hubTitle: 'Earn by sharing internet | UR',
         // a country page's title: the first form within 60 characters
         countryTitle: {
-            full: 'Earn crypto in {the} | UR',
-            plain: 'Earn crypto in {the} | UR',
-            short: 'Earn crypto in {short} | UR',
+            full: 'Mine SN25 in {the} | UR',
+            plain: 'Mine SN25 in {the} | UR',
+            short: 'Mine SN25 in {short} | UR',
         },
         // the hub's description, within 175 characters: {lead} and one sentence of the phase
         hubLead: 'Five provider and five extender reward slots in every country, every week.',
@@ -98,8 +98,6 @@ export default {
         // {count}: the providers online there that day
         seen: { one: '{count} provider was online there on {day}.', other: '{count} providers were online there on {day}.' },
         seenNone: 'No provider was online there on {day}.',
-        // {count}: the providers online there that day; {rank} its place among the {of} countries with any
-        seenRank: { one: '{count} provider was online there on {day}, No. {rank} of {of} countries.', other: '{count} providers were online there on {day}, No. {rank} of {of} countries.' },
     },
 
     hub: {
@@ -533,7 +531,7 @@ export default {
     // a country's page
     country: {
         crumbs: 'Breadcrumb',
-        h1: 'Earn crypto in {the}',
+        h1: 'Mine SN25 in {the}',
         mission: 'Five provider and five extender slots in {the} every epoch (one week)',
         // with more than one operator; {count}: the country's slots of each role, five at each operator
         missionMany: { other: '{count} provider and {count} extender slots in {the} every epoch (one week)' },
@@ -554,8 +552,8 @@ export default {
     // a country page's own section: what the network's dashboard counted there over the window
     network: {
         title: 'Network status',
-        // {providers} is presence.providers; {rank} its place among the {of} countries with any provider online that day; {total} (presence.providers) all their providers
-        rank: "At the end of {day}, the network's dashboard counted {providers} online in {the}: <b>No. {rank} of {of}</b> among the countries where it counted any, which together had {total}.",
+        // {providers} is presence.providers
+        counted: "At the end of {day}, the network's dashboard counted {providers} online in {the}.",
         // {week} and {month} are presence.providers
         change: 'A week earlier it counted {week} there, and four weeks earlier {month}.',
         changeWeek: 'A week earlier it counted {week} there.',
@@ -574,10 +572,9 @@ export default {
         earnDrawn: "Yes, in small amounts. {worth}, and the pots carried in {the} are <b>{p} α</b> for providers and <b>{x} α</b> for extenders. Each winner takes its slot and a fifth of its role's pot. Last epoch, {pe} and {xe}{took}. Rewards are paid in alpha, whose value changes, and nothing is guaranteed.",
         took: ', and its winners took {amount} α',
         earnUndrawn: "Yes, in small amounts. Epoch {epoch} had no draw, so every slot carried: the pots in {the} are now <b>{p} α</b> for providers and <b>{x} α</b> for extenders. {worth}, and each winner takes its slot and a fifth of its role's pot. Rewards are paid in alpha, whose value changes, and nothing is guaranteed.",
-        // {when} is one of the four below
+        // until capture the flag starts
+        earnNotStarted: "Not through capture the flag yet: it has not started. Once it does, every network operator has five provider slots and five extender slots in {the} each epoch, and a slot nobody wins rolls into the country's pot at its operator. Rewards are paid in alpha, whose value changes, and nothing is guaranteed.",
         earnSoon: "Yes, in small amounts, {when}. Each epoch every network operator has five provider slots and five extender slots in {the}. {worth}. A slot nobody wins rolls into the country's pot at its operator, and each winner takes its slot and a fifth of its role's pot. Rewards are paid in alpha, whose value changes, and nothing is guaranteed.",
-        whenPrelaunch: 'once capture the flag starts with epoch {first}, at about {clock} on {day}',
-        whenUnannounced: 'once capture the flag starts',
         whenFirst: "from epoch {epoch}, capture the flag's first, which is drawn about {draw}",
         whenDrawing: "from epoch {first}, capture the flag's first, whose draw is under way",
         // last epoch's entries in a role; {count}: the role's units

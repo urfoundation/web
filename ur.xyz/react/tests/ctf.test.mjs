@@ -246,7 +246,7 @@ test('the import refuses an answer that breaks operator.yml\'s arithmetic', () =
     const broken = [
         ['a country missing', (a) => a.countries.pop()],
         ['codes out of order', (a) => a.countries.reverse()],
-        ['a chance that is not 5 / entries', (a) => { a.countries[100].providers.chance_to_win = 0.5; }],
+        ['a chance that is not 5 / entries', (a) => { const p = a.countries[100].providers; p.chance_to_win = p.chance_to_win === 0.5 ? 0.25 : 0.5; }], // 0.5 is right at ten entries
         ['more winners than units', (a) => { const r = a.countries.find((c) => c.providers.units === 0).providers; r.slots = { total: 5, won: 1, open: 4 }; }],
         ['a win estimate off by a rao', (a) => { const r = a.countries[3].extenders; r.win_estimate = amount(r.win_estimate.rao + 1); }],
         ['an alpha string that is not its rao', (a) => { a.countries[5].providers.pot.alpha = '9.000000000'; }],
@@ -558,9 +558,14 @@ test('titles fit 60 graphemes and descriptions 175 characters, and none repeats,
     }
     // the templates of SEO.md §2.2, longest first
     const byCode = MODELS.committed.byCode;
-    assert.equal(countryTitle(byCode.get('ke')), 'Earn crypto in Kenya | UR');
-    assert.equal(countryTitle(byCode.get('vc')), 'Earn crypto in Saint Vincent and the Grenadines | UR');
-    assert.equal(countryTitle(byCode.get('cd')), 'Earn crypto in the DR Congo | UR');
+    assert.equal(countryTitle(byCode.get('ke')), 'Mine SN25 in Kenya | UR');
+    assert.equal(countryTitle(byCode.get('vc')), 'Mine SN25 in Saint Vincent and the Grenadines | UR');
+    assert.equal(countryTitle(byCode.get('cd')), 'Mine SN25 in the DR Congo | UR');
+    // until capture the flag starts a page promises no earnings, names no place among the countries, and
+    // its data links, whose routes answer 503 until then, stay out (owner approved 2026-12-24)
+    for (const [phase, m] of Object.entries(MODELS)) assert.equal(m.started, !['unannounced', 'prelaunch'].includes(m.phase), phase);
+    assert.ok(!MODELS.committed.started, 'capture the flag has started: this test is for the time before');
+    for (const c of MODELS.committed.countries) assert.doesNotMatch(countryDescription(MODELS.committed, c, DAY), /No\. \d|Earn/, c.code);
 });
 
 test('the flags wave out of step as design.html staggers them: by the flag\'s place in its sprite, the same wherever it is shown', () => {

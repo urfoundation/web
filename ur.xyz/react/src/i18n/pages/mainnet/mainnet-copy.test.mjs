@@ -176,6 +176,8 @@ test('the figures and the names are the English\'s own, in Western digits', () =
             assert.doesNotMatch(text, /[٠-٩۰-۹]/, `${t.name}: ${key} writes Arabic-Indic digits`);
             if (/^(dates|summary\.epochShort)/.test(key)) continue;
             for (const figure of figures(en)) {
+                // Arabic writes two days as one word, the dual
+                if (t.lang === 'ar' && figure === '2' && /\b2 days\b/.test(en) && text.includes('يومين')) continue;
                 // a figure inside a word of the English (IPv4, SN25, vault2) is the name's
                 const mine = written(figure, t.lang);
                 const bare = new RegExp(`(^|[^\\d.,:])${mine.replace(/[.,]/g, '\\$&')}(?![\\d]|[.,:]\\d)`);

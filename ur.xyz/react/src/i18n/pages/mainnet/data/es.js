@@ -3,6 +3,16 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-validator-build-runtime-602': {
+            title: 'Actualización de validadores de SN25, 25 dic: si ejecutas el validador sn, usa la versión de sn v2026.12.22-1131888770 o posterior. Una compilación anterior no puede fijar pesos.',
+            paragraphs: [
+                'Este aviso es para los operadores de validadores de SN25 que ejecutan el validador sn, de github.com/urfoundation/sn.',
+                'Por qué ahora: el runtime 602 de Bittensor está en vigor desde el bloque 9.781.144, el 22 de diciembre a las 22:23 UTC. Las compilaciones del validador sn anteriores al commit 310b437e rechazan el runtime 602 y no fijan pesos en él.',
+                'Desde la época 12 hay un segundo motivo. Empieza en el bloque 9.801.628, hacia el 25 de diciembre a las 18:38 UTC, y desde entonces la ventana para la raíz de pagos es de 14.400 bloques en lugar de 1200. La compilación etiquetada validator-v2026.12.15 y las anteriores no lo aceptan.',
+                'Qué hacer: ejecuta la versión de sn v2026.12.22-1131888770 o posterior, o una compilación de sn main en el commit 310b437e o posterior. Ambas cubren el runtime 602, la ventana más larga y las enmiendas de liquidación de las versiones 4 y 5. Sustituyen a la compilación que indicamos el 15 de diciembre, el commit 1ab10c7b.',
+            ],
+            link: 'Ver la versión',
+        },
         'notice-subnet-latency-split': {
             title: 'Desde el próximo lanzamiento de servidores del operador de red, la confiabilidad dentro de una subred compartida sigue a la latencia. Un dispositivo muy por detrás de la latencia más baja de su subred no recibe ninguna parte de ella.',
             paragraphs: [
@@ -20,10 +30,11 @@ export default {
                 'Este aviso es para los operadores de validadores de SN25 que ejecutan el validador sn, de github.com/urfoundation/sn. El validador lee las enmiendas de liquidación firmadas en ur.xyz/amendments.yml.',
                 'Qué cambia: planeamos firmar la enmienda de liquidación versión 4, el esquema de hash de salida, desde la época de liquidación 12 de SN25, que empieza en el bloque 9.801.628, prevista para el viernes 25 de diciembre hacia las 18:38 UTC. Desde esa época, el operador de red calcula los hashes de prefijos de salida de cada época de liquidación con una clave de 32 bytes aleatorios propia de esa época, y borra la clave un día después de la época. A partir de entonces, nadie, ni siquiera el operador de red, puede comprobar una dirección contra los hashes de esa época. El egress_hash_key_id de la política sigue siendo mainnet-v1 y desde entonces nombra el esquema, y GET /verify/stats del operador de red añade egress_hash_scheme_id: mainnet-epoch-v1 desde esa época.',
                 'Qué cambia para tu validador: ninguna puntuación y ningún ajuste. Los validadores ya comparan los hashes de salida solo dentro de un mismo tempo nativo y una misma generación de liquidación, y nada lee el id del esquema.',
-                'Qué hacer: si ejecutas el validador sn, o piensas hacerlo, ejecuta a más tardar el martes 22 de diciembre una compilación de la rama main de sn en el commit 1ab10c7b o posterior, etiquetado como validator-v2026.12.15. Nuestro propio validador la ejecuta desde el 15 de diciembre. La versión del 28 de noviembre no lee la versión 4. Una compilación sin la versión 4 rechaza todo el archivo de enmiendas en cuanto el archivo incluye una línea de la versión 4: conserva la copia que ya tiene y registra un rechazo en cada actualización, cada 10 minutos; no puede aceptar ninguna enmienda posterior; y un validador sin copia guardada, tras una instalación nueva o con el directorio de estado vacío, no puede auditar la liquidación v2 hasta que se actualice.',
+                'Qué hacer: ejecuta la compilación que indica nuestro aviso del 25 de diciembre. El 15 de diciembre pedimos, a más tardar el martes 22 de diciembre, una compilación de la rama main de sn en el commit 1ab10c7b o posterior, etiquetado como validator-v2026.12.15. La versión del 28 de noviembre no lee la versión 4. Una compilación sin la versión 4 rechaza todo el archivo de enmiendas en cuanto el archivo incluye una línea de la versión 4: conserva la copia que ya tiene y registra un rechazo en cada actualización, cada 10 minutos; no puede aceptar ninguna enmienda posterior; y un validador sin copia guardada, tras una instalación nueva o con el directorio de estado vacío, no puede auditar la liquidación v2 hasta que se actualice.',
                 'Para comprobar tu compilación, ejecuta grep -n "V4 Version = 4" amendment/amendment.go en tu copia de sn. Imprime una línea cuando la compilación lee la versión 4.',
                 'La misma compilación también lee la enmienda de liquidación versión 5, el puerto seguro del tope, e incluye el inicio de sesión de los validadores para leer los intentos, el registro de claves de cliente v2 y la regla de coldkeys del censo.',
                 'Solo firmamos la línea de la versión 4 cuando todos los validadores que leen el archivo de enmiendas puedan leerla. Si no, empieza desde una época posterior.',
+                'Actualización, 25 de diciembre: la versión 4 ahora no empezará antes de la época 13, hacia el 1 de enero.',
             ],
             link: 'Ver el hito',
         },

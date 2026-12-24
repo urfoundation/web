@@ -685,7 +685,7 @@
       "date": "2026-12-15",
       "status": "done",
       "title": "Validator reads version 4",
-      "detail": "Our validator runs the SN25 validator release tagged validator-v2026.12.15, commit 1ab10c7b on sn's main branch. It reads settlement amendment versions 4 and 5. A validator that runs the sn validator should run a build from sn main at or after that commit by December 22.",
+      "detail": "Our validator runs the SN25 validator release tagged validator-v2026.12.15, commit 1ab10c7b on sn's main branch. It reads settlement amendment versions 4 and 5. The build to run now is in our notice of December 25.",
       "sources": [
         { "label": "The commit on sn main", "kind": "doc", "ref": "https://github.com/urfoundation/sn/commit/1ab10c7b6efa70b2a3536590ea366468daa17d5d" }
       ]

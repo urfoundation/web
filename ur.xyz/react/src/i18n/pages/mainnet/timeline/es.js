@@ -471,7 +471,7 @@ export default {
         },
         'validator-release-v4': {
             title: 'Validador con versión 4',
-            detail: 'Nuestro validador ejecuta la versión del validador de SN25 etiquetada validator-v2026.12.15, el commit 1ab10c7b de la rama main de sn. Lee las enmiendas de liquidación de las versiones 4 y 5. Un validador que ejecuta el validador sn debería ejecutar a más tardar el 22 de diciembre una compilación de sn main en ese commit o posterior.',
+            detail: 'Nuestro validador ejecuta la versión del validador de SN25 etiquetada validator-v2026.12.15, el commit 1ab10c7b de la rama main de sn. Lee las enmiendas de liquidación de las versiones 4 y 5. La compilación que hay que ejecutar ahora está en nuestro aviso del 25 de diciembre.',
             sources: [
                 'El commit en sn main',
             ],

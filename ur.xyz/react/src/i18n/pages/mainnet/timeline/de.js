@@ -471,7 +471,7 @@ export default {
         },
         'validator-release-v4': {
             title: 'Validator liest Version 4',
-            detail: 'Unser Validator läuft mit dem SN25-Validator-Release mit dem Tag validator-v2026.12.15, Commit 1ab10c7b auf dem main-Branch von sn. Es liest die Settlement-Amendments der Versionen 4 und 5. Ein Validator, der den sn-Validator betreibt, sollte bis zum 22. Dezember einen Build von sn main ab diesem Commit betreiben.',
+            detail: 'Unser Validator läuft mit dem SN25-Validator-Release mit dem Tag validator-v2026.12.15, Commit 1ab10c7b auf dem main-Branch von sn. Es liest die Settlement-Amendments der Versionen 4 und 5. Welchen Build du jetzt brauchst, steht in unserer Mitteilung vom 25. Dezember.',
             sources: [
                 'Der Commit auf sn main',
             ],

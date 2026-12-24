@@ -343,6 +343,18 @@ test('a later draw pending after a drawn epoch is refused: the pages would be an
     assert.match(snapshotProblems(normalize(answer, null, OP)).join(' '), /epoch 9's draw is pending after a drawn epoch/);
 });
 
+test('an answer from before the first epoch is refused: the pages would say the first epoch is under way', () => {
+    // the operator's API answers from the day its pool is registered and its carry set
+    const early = firstAnswer();
+    early.as_of = '2026-11-25T12:00:00Z';
+    early.current_epoch = { epoch: 7, start_block: 9_549_628, end_block: 9_600_027, draw_at: '2026-11-27T18:33:24Z' };
+    assert.deepEqual(apiProblems(early), [], 'the answer itself is valid');
+    assert.match(snapshotProblems(normalize(early, null, OP)).join(' '), /epoch 7 is before the first, 8: import once epoch 8 has begun/);
+    assert.throws(() => combined(early), /no operator could be included:\n {2}bringyour\.com: its snapshot breaks the pages' invariants: epoch 7 is before the first, 8/);
+    // and the first epoch's own answer imports
+    assert.equal(buildModel(combined(firstAnswer())).phase, 'first');
+});
+
 test('the import reads the operator list the site publishes', () => {
     const list = parseOperatorList(fs.readFileSync(OPERATORS_FILE, 'utf8'));
     assert.ok(list.length >= 1);

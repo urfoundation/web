@@ -650,6 +650,9 @@ export function snapshotProblems(s) {
         if (announced ? s.first_epoch === null || s.current_epoch?.epoch !== s.first_epoch || !/Z$/.test(s.current_epoch?.draw_at || '') || !isInt(s.prelaunch.start_block)
             : s.first_epoch !== null || s.current_epoch !== null || Object.keys(s.prelaunch).length > 0) bad('a pre-launch snapshot with part of a start');
     } else if (s.first_epoch === null || s.current_epoch === null) bad('a snapshot without its first epoch or its current epoch');
+    // an operator's API answers once its pool is registered and its carry set, days before the first epoch:
+    // such an answer must not read as the first epoch under way
+    else if (s.current_epoch.epoch < s.first_epoch) bad(`epoch ${s.current_epoch.epoch} is before the first, ${s.first_epoch}: import once epoch ${s.first_epoch} has begun`);
     if (s.pending_draw && s.last_epoch) bad(`epoch ${s.pending_draw.epoch}'s draw is pending after a drawn epoch: import once its root is committed`);
     let won = 0;
     let pots = 0;

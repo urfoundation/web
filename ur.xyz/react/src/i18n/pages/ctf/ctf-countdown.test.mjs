@@ -25,7 +25,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { normalize, parseNames, prelaunch } from '../../../../../scripts/ctf-import.mjs';
-import { OP, SNAPSHOT, drawnAnswer, firstAnswer } from '../../../../tests/ctf-fixtures.mjs';
+import { OP, PRELAUNCH, drawnAnswer, firstAnswer } from '../../../../tests/ctf-fixtures.mjs';
 import { buildModel, localModel, startNote } from '../../../components/pages/ctf/model.js';
 import { BLOCK_MS, HOIST_EPOCHS, blockFigure, clockFigure, startClock, timeLeftWords } from '../../../components/pages/ctf/clock.js';
 import { ctfCopy, formats } from '../../../components/pages/ctf/i18n.js';
@@ -38,15 +38,6 @@ const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// a snapshot before the start, whatever is committed now: the committed one if its start is announced, else that state
-const PRELAUNCH = SNAPSHOT.prelaunch?.starts_at ? SNAPSHOT : {
-    ...SNAPSHOT,
-    first_epoch: 8,
-    prelaunch: { start_block: 9_600_028, starts_at: '2026-11-27T18:25:24Z' },
-    current_epoch: { epoch: 8, start_block: 9_600_028, end_block: 9_650_427, draw_at: '2026-12-04T18:25:24Z' },
-    last_epoch: null,
-    pending_draw: null,
-};
 const START = Date.parse(PRELAUNCH.prelaunch.starts_at);
 const graphemes = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
 
@@ -71,8 +62,8 @@ test('the note is there only before the start, with the snapshot\'s block and ti
         }
         assert.match(note.words.about, /\{time\}/, `${lang}: the time in words has its place`);
     }
-    // the English as the owner asked for it: the epoch, the block, and the day and time, about (the committed snapshot's
-    // first epoch, 13, on the site's time basis)
+    // the English as the owner asked for it: the epoch, the block, and the day and time, about (the first epoch, 13, on
+    // the site's time basis)
     assert.equal(startNote(buildModel(PRELAUNCH)).note, `Capture the flag starts with epoch 13, at block 9,852,028, about January 1, 18:40 UTC.`);
     // a snapshot whose first epoch is not announced has no countdown note, and one from after the start neither
     for (const lang of LANGS) {
@@ -234,9 +225,9 @@ test('the countdown to epoch 13 ends within two minutes of the start the chain p
     assert.equal(formats('en').utcClock('2027-01-01T18:39:48Z'), '18:40 UTC');
     assert.equal(formats('en').utcClock('2027-01-01T18:39:29Z'), '18:39 UTC');
     // the committed snapshot, once its first epoch is announced, counts down to its start the same way
-    if (SNAPSHOT.prelaunch?.starts_at) {
-        const start = Date.parse(SNAPSHOT.prelaunch.starts_at);
-        assert.ok(Math.abs(start - chainProjected(SNAPSHOT.prelaunch.start_block)) <= 2 * MINUTE,
-            `epoch ${SNAPSHOT.first_epoch}: the snapshot starts ${SNAPSHOT.prelaunch.starts_at}, the chain projects ${new Date(chainProjected(SNAPSHOT.prelaunch.start_block)).toISOString()}`);
+    if (PRELAUNCH.prelaunch?.starts_at) {
+        const start = Date.parse(PRELAUNCH.prelaunch.starts_at);
+        assert.ok(Math.abs(start - chainProjected(PRELAUNCH.prelaunch.start_block)) <= 2 * MINUTE,
+            `epoch ${PRELAUNCH.first_epoch}: the snapshot starts ${PRELAUNCH.prelaunch.starts_at}, the chain projects ${new Date(chainProjected(PRELAUNCH.prelaunch.start_block)).toISOString()}`);
     }
 });

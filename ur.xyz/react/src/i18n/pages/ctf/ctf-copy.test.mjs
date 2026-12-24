@@ -36,7 +36,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { normalize } from '../../../../../scripts/ctf-import.mjs';
 import { namesFiles } from '../../../../../scripts/ctf-names.mjs';
-import { SLOT2, SNAPSHOT, combined, drawnAnswer, firstAnswer } from '../../../../tests/ctf-fixtures.mjs';
+import { PRELAUNCH, SLOT2, SNAPSHOT, combined, drawnAnswer, firstAnswer } from '../../../../tests/ctf-fixtures.mjs';
 import {
     DESCRIPTION_MAX,
     TITLE_MAX,
@@ -184,7 +184,7 @@ const PHASES = {
     drawn: normalize(drawnAnswer(), null),
     undrawn: normalize(drawnAnswer({ drawn: false }), null),
     // two operators: before the start (both listed), the first epoch, after a draw and without one
-    twoPrelaunch: { ...SNAPSHOT, operators: [...SNAPSHOT.operators, { ...SNAPSHOT.operators[0], domain: 'example.org', api_url: 'https://api.example.org' }] },
+    twoPrelaunch: { ...PRELAUNCH, operators: [...PRELAUNCH.operators, { ...PRELAUNCH.operators[0], domain: 'example.org', api_url: 'https://api.example.org' }] },
     twoFirst: combined(firstAnswer(), firstAnswer({ no: 2 })),
     twoDrawn: combined(drawnAnswer(), drawnAnswer({ no: 2, slot: SLOT2, vary: 7 })),
     twoUndrawn: combined(drawnAnswer({ drawn: false }), drawnAnswer({ no: 2, slot: SLOT2, vary: 7, drawn: false })),

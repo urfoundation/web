@@ -10,7 +10,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { aggregate, normalize } from '../../scripts/ctf-import.mjs';
+import { FIRST_EPOCH, aggregate, normalize } from '../../scripts/ctf-import.mjs';
+import { epochBounds } from '../src/lib/epoch.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const SNAPSHOT = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/ctf-epoch.json'), 'utf8'));
@@ -23,6 +24,24 @@ const UNINHABITED = ['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um'];
 export const OP = { domain: 'bringyour.com', api_url: 'https://api.bringyour.com' };
 export const OP2 = { domain: 'example.org', api_url: 'https://api.example.org' };
 const OPS = [OP, OP2];
+
+const isoSecond = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+const START = epochBounds(FIRST_EPOCH);
+/**
+ * The pages' snapshot from before the first epoch's start, its start announced:
+ * the committed one while it is that, and once the first import has replaced
+ * it, the same state over its countries, so that no test of what the pages say
+ * before the start depends on the day it runs.
+ */
+export const PRELAUNCH = SNAPSHOT.prelaunch?.starts_at ? SNAPSHOT : {
+    ...SNAPSHOT,
+    first_epoch: FIRST_EPOCH,
+    prelaunch: { start_block: START.startBlock, starts_at: isoSecond(START.startMs) },
+    operators: [{ ...OP, no: null, pool_id: null, status: 'prelaunch', reason: null, as_of: null, drawn: null, slot: null }],
+    current_epoch: { epoch: FIRST_EPOCH, start_block: START.startBlock, end_block: START.endBlock - 1, draw_at: isoSecond(START.endMs) },
+    last_epoch: null,
+    pending_draw: null,
+};
 
 /** The pages' snapshot of operators' answers (OP's first, then OP2's), as the import combines them. */
 export function combined(...answers) {

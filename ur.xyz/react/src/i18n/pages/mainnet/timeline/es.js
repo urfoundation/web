@@ -527,11 +527,11 @@ export default {
         },
         'egress-hash-scheme-epoch-12': {
             title: 'Claves de salida por época',
-            detail: 'Planeamos firmar la enmienda de liquidación versión 4, el esquema de hash de salida, desde la época 12, que empieza en el bloque 9.801.628. Desde entonces, el operador de red calcula los hashes de prefijos de salida de cada época de liquidación con una clave aleatoria propia de esa época y borra la clave un día después de la época, así que nadie puede comprobar una dirección contra los hashes de una época anterior. No cambia ningún valor de la liquidación ni ninguna puntuación o ajuste de los validadores. Solo la firmamos cuando todos los validadores que leen el archivo de enmiendas puedan leerla; si no, empieza desde una época posterior.',
+            detail: 'El cambio no está listo de nuestra parte para la época 12, así que ahora planeamos firmar la enmienda de liquidación versión 4, el esquema de hash de salida, desde la época 13, que empieza en el bloque 9.852.028, hacia el 1 de enero a las 18:38 UTC. Desde entonces, el operador de red calcula los hashes de prefijos de salida de cada época de liquidación con una clave aleatoria propia de esa época y borra la clave un día después de la época, así que nadie puede comprobar una dirección contra los hashes de una época anterior. No cambia ningún valor de la liquidación ni ninguna puntuación o ajuste de los validadores.',
             sources: [
                 'El archivo de enmiendas',
                 'La enmienda versión 4 en el repositorio sn',
-                'Primer bloque de la época 12, 9.801.628',
+                'Primer bloque de la época 13, 9.852.028',
             ],
         },
     },

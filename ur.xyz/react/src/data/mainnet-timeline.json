@@ -760,14 +760,14 @@
     },
     {
       "id": "egress-hash-scheme-epoch-12",
-      "date": "2026-12-25T18:38Z",
+      "date": "2027-01-01T18:38Z",
       "status": "planned",
       "title": "Per-epoch egress keys",
-      "detail": "We plan to sign settlement amendment version 4, the egress hash scheme, from epoch 12, which starts at block 9,801,628. From then, the network operator keys each settlement epoch's egress prefix hashes with a random key of that epoch's own and deletes the key a day after the epoch, so no one can test an address against an older epoch's hashes. It changes no settlement value and no validator score or setting. We sign it only once every validator that reads the amendments file can read it; otherwise it starts from a later epoch.",
+      "detail": "The change isn't ready on our side for epoch 12, so we now plan to sign settlement amendment version 4, the egress hash scheme, from epoch 13, which starts at block 9,852,028, around January 1, 18:38 UTC. From then, the network operator keys each settlement epoch's egress prefix hashes with a random key of that epoch's own and deletes the key a day after the epoch, so no one can test an address against an older epoch's hashes. It changes no settlement value and no validator score or setting.",
       "sources": [
         { "label": "The amendments file", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
         { "label": "Amendment version 4 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/SETTLEMENT-AMENDMENTS.md" },
-        { "label": "Epoch 12's first block, 9,801,628", "kind": "evm_block", "ref": "" }
+        { "label": "Epoch 13's first block, 9,852,028", "kind": "evm_block", "ref": "" }
       ]
     }
   ]

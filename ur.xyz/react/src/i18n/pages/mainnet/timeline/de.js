@@ -527,11 +527,11 @@ export default {
         },
         'egress-hash-scheme-epoch-12': {
             title: 'Egress-Schlüssel pro Epoche',
-            detail: 'Wir planen, das Settlement-Amendment Version 4, das Egress-Hash-Schema, ab Epoche 12 zu signieren, die in Block 9.801.628 beginnt. Ab dann bildet der Netzbetreiber die Egress-Präfix-Hashes jeder Settlement-Epoche mit einem zufälligen Schlüssel, der nur dieser Epoche gehört, und löscht den Schlüssel einen Tag nach der Epoche, sodass niemand eine Adresse gegen die Hashes einer früheren Epoche prüfen kann. Es ändert keinen Settlement-Wert und weder den Score noch die Einstellungen eines Validators. Wir signieren es erst, wenn jeder Validator, der die Amendment-Datei liest, es lesen kann; andernfalls beginnt es mit einer späteren Epoche.',
+            detail: 'Die Änderung ist auf unserer Seite für Epoche 12 noch nicht bereit, daher planen wir jetzt, das Settlement-Amendment Version 4, das Egress-Hash-Schema, ab Epoche 13 zu signieren, die in Block 9.852.028 beginnt, etwa am 1. Januar um 18:38 UTC. Ab dann bildet der Netzbetreiber die Egress-Präfix-Hashes jeder Settlement-Epoche mit einem zufälligen Schlüssel, der nur dieser Epoche gehört, und löscht den Schlüssel einen Tag nach der Epoche, sodass niemand eine Adresse gegen die Hashes einer früheren Epoche prüfen kann. Es ändert keinen Settlement-Wert und weder den Score noch die Einstellungen eines Validators.',
             sources: [
                 'Die Amendment-Datei',
                 'Amendment Version 4 im sn-Repo',
-                'Erster Block von Epoche 12, 9.801.628',
+                'Erster Block von Epoche 13, 9.852.028',
             ],
         },
     },

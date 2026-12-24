@@ -488,7 +488,8 @@ const NOTICES = [
     {
         // to operators of SN25 validators that run the sn validator (owner 2026-12-15, "Post on ur.xyz /mainnet now"):
         // settlement amendment version 4, the egress hash scheme (sn mainnet/SETTLEMENT-AMENDMENTS.md), planned from
-        // epoch 12 (owner 2026-12-14, "Epoch 12, Fri 12-25"), and the build that reads it, sn main at or after
+        // epoch 12 (owner 2026-12-14, "Epoch 12, Fri 12-25"), moved to epoch 13 at the earliest by its update of
+        // December 25 (owner 2026-12-24, "Yes, publish both"), and the build that reads it, sn main at or after
         // 1ab10c7b, tagged validator-v2026.12.15. It names no GitHub release: none is published for that tag. It has
         // no full text in the sn repo, so it links its milestone
         id: 'notice-validator-upgrade-v4',
@@ -502,6 +503,7 @@ const NOTICES = [
             'To check your build, run grep -n "V4 Version = 4" amendment/amendment.go in your sn checkout. It prints a line when the build reads version 4.',
             'The same build also reads settlement amendment version 5, the cap safe harbor, and has validator sign-in for attempt reads, client-key registration v2 and the census coldkey rule.',
             'We sign the version 4 line only once every validator that reads the amendments file can read it. Otherwise it starts from a later epoch.',
+            'Update, December 25: version 4 now starts from epoch 13 at the earliest, around January 1.',
         ],
         link: { label: 'See the milestone', href: '#egress-hash-scheme-epoch-12' },
     },

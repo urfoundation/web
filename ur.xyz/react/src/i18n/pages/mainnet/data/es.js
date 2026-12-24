@@ -24,6 +24,7 @@ export default {
                 'Para comprobar tu compilación, ejecuta grep -n "V4 Version = 4" amendment/amendment.go en tu copia de sn. Imprime una línea cuando la compilación lee la versión 4.',
                 'La misma compilación también lee la enmienda de liquidación versión 5, el puerto seguro del tope, e incluye el inicio de sesión de los validadores para leer los intentos, el registro de claves de cliente v2 y la regla de coldkeys del censo.',
                 'Solo firmamos la línea de la versión 4 cuando todos los validadores que leen el archivo de enmiendas puedan leerla. Si no, empieza desde una época posterior.',
+                'Actualización, 25 de diciembre: la versión 4 ahora no empezará antes de la época 13, hacia el 1 de enero.',
             ],
             link: 'Ver el hito',
         },

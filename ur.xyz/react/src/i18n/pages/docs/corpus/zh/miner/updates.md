@@ -109,7 +109,7 @@ docker compose pull
 docker compose up -d
 ```
 
-之后，`docker exec urnetwork bringyour-provider --version` 会显示它运行的版本。为旧镜像编写的脚本和 Compose 文件无需修改：镜像接受相同的命令（`auth`、`provide`、`auth-provide`、`proxy`）和相同的状态目录。会在标签移动时重新创建容器的工具（例如 Watchtower）会自行更新跟随 `latest` 的容器。如果想停留在某个版本，请使用它的标签，例如 `bringyour/community-provider:2026.11.19-1103608200`，更新时再更改标签。
+之后，`docker exec urnetwork bringyour-provider --version` 会显示它运行的版本。为旧镜像编写的脚本和 Compose 文件无需修改：镜像接受相同的命令（`auth`、`provide`、`auth-provide`、`proxy`）和相同的状态目录。会在标签移动时重新创建容器的工具（例如 Watchtower）会自行更新跟随 `latest` 的容器。如果想停留在某个版本，请使用它的标签，例如 `bringyour/community-provider:2026.12.22-1131888770`，更新时再更改标签。
 
 ## 不使用自动更新
 

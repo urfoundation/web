@@ -69,11 +69,16 @@ const SOURCE_REPO = 'https://github.com/urfoundation/sn';
 // (sn/api/operator.yml, served by each at /sn/openapi.yml).
 const CTF_HUB = '/ctf';
 const isCtfCountry = (u) => /^\/ctf\/[a-z]{2}$/.test(u);
+const CTF_SNAPSHOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../react/src/data/ctf-epoch.json');
 const CTF_OPERATORS = parseOperatorList(readFileSync(OPERATORS_FILE, 'utf8'));
-const CTF_LINES = [
+// Until capture the flag has started the operators' JSON routes have nothing to
+// answer with (503), so their lines come with its first snapshot (the pages'
+// links do the same: react/src/components/pages/ctf/model.js, stateUrls).
+const CTF_STARTED = !JSON.parse(readFileSync(CTF_SNAPSHOT, 'utf8')).prelaunch;
+const ctfLines = (started) => [
     `- Each country's page: ${SITE}/ctf/<cc>, for each of the 249 lowercase ISO 3166-1 alpha-2 codes (${SITE}/ctf/ke is Kenya's)`,
     `- Capture the flag is part of the SN25 protocol: every network operator of [the operator list](${OPERATORS_URL}) runs its own pool and draw, serves its state as JSON (public, CORS-open, amounts in alpha and rao, times in UTC), and the pages add every operator's up`,
-    ...CTF_OPERATORS.map(({ domain, api_url: api }) => `- [${domain}: capture the flag state (JSON)](${api}/sn/ctf): every country's slots, pots and chance to win at this operator, this epoch and last; one country: ${api}/sn/ctf/country/<cc>, with its history since the first epoch; the open pots ranked: ${api}/sn/ctf/top?role=provider|extender|any; the API's document: ${api}/sn/openapi.yml`),
+    ...(started ? CTF_OPERATORS : []).map(({ domain, api_url: api }) => `- [${domain}: capture the flag state (JSON)](${api}/sn/ctf): every country's slots, pots and chance to win at this operator, this epoch and last; one country: ${api}/sn/ctf/country/<cc>, with its history since the first epoch; the open pots ranked: ${api}/sn/ctf/top?role=provider|extender|any; the API's document: ${api}/sn/openapi.yml`),
     `- [Operator API (OpenAPI 3.1)](${SOURCE_REPO}/blob/main/api/operator.yml): the routes and their fields`,
     `- [Design](${SOURCE_REPO}/blob/main/CAPTURETHEFLAG.md): how the slots, the draw and the pots work`,
 ];
@@ -190,7 +195,7 @@ function docsIndex() {
     return out;
 }
 
-export function buildLlms(distDir) {
+export function buildLlms(distDir, { ctfStarted = CTF_STARTED } = {}) {
     const pages = builtPages(distDir);
     const en = [...pages.entries()].filter(([, p]) => p.lang === 'en');
     const rank = (u) => (PAGE_ORDER.includes(u) ? PAGE_ORDER.indexOf(u) : PAGE_ORDER.length);
@@ -231,7 +236,7 @@ export function buildLlms(distDir) {
 
     const ctfHub = pages.get(CTF_HUB);
     const ctfSection = ctfHub
-        ? `\n## Capture the flag\n\n- [${pageName(ctfHub.html, ctfHub.title)}](${SITE}${CTF_HUB}): ${ctfHub.description}\n${CTF_LINES.join('\n')}\n`
+        ? `\n## Capture the flag\n\n- [${pageName(ctfHub.html, ctfHub.title)}](${SITE}${CTF_HUB}): ${ctfHub.description}\n${ctfLines(ctfStarted).join('\n')}\n`
         : '';
 
     const machineLines = MACHINE_FILES

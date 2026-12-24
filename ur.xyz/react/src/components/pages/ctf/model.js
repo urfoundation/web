@@ -292,6 +292,14 @@ export function buildModel(snap) {
 }
 
 /**
+ * The operators' public JSON the pages may link: each one's state, and a
+ * country's with the one operator. None before capture the flag starts, when
+ * the routes have nothing to answer with (503).
+ */
+export const stateUrls = (m) => (m.started ? m.api.state : []);
+export const countryStateUrl = (m, code) => (m.started ? m.api.country(code) : null);
+
+/**
  * What the network's dashboard says of a country over the presence window,
  * for its page's own section (CtfCountry.jsx): null without the counts or
  * where it never counted a provider there. Its counts a week and four weeks

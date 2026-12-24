@@ -37,7 +37,7 @@ import CtfPage from '@react/components/pages/Ctf.jsx';
 import Board from '@react/components/pages/ctf/Board.jsx';
 import Countdown from '@react/components/pages/ctf/Countdown.jsx';
 import { CTF } from '@react/components/pages/ctf/data.js';
-import { SITE, hubDescription, hubTitle, localModel, startNote } from '@react/components/pages/ctf/model.js';
+import { SITE, hubDescription, hubTitle, localModel, startNote, stateUrls } from '@react/components/pages/ctf/model.js';
 import { ctfCopy } from '@react/components/pages/ctf/i18n.js';
 import { pagePath } from '@react/components/pages/ctf/links.js';
 import { ctfCardAlt, ctfOgImage } from '@react/components/pages/ctf/og.js';
@@ -79,8 +79,8 @@ const jsonLd = [{
     // from the first epoch's start, on the site's time basis, onwards (not until the first epoch is announced)
     ...(CTF.firstEpoch === null ? {} : { temporalCoverage: `${new Date(epochBounds(CTF.firstEpoch).startMs).toISOString().slice(0, 10)}/..` }),
     variableMeasured: copy.dataset.measured,
-    // the operators' APIs answer once capture the flag has started (model.js `started`)
-    ...(m.started ? { distribution: m.api.state.map((contentUrl) => ({ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl })) } : {}),
+    // none until capture the flag has started (model.js stateUrls)
+    ...(stateUrls(m).length ? { distribution: stateUrls(m).map((contentUrl) => ({ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl })) } : {}),
 }];
 // the visitor's country comes from the first operator's API (the list always names one)
 const hereOrigin = new URL(m.api.here).origin;
@@ -91,7 +91,7 @@ const hereOrigin = new URL(m.api.here).origin;
     breadcrumbName={copy.program}
     lang={lang}
     jsonLd={jsonLd}
-    alternate={m.started && m.api.state.length === 1 ? { href: m.api.state[0], type: 'application/json' } : null}
+    alternate={stateUrls(m).length === 1 ? { href: stateUrls(m)[0], type: 'application/json' } : null}
     ogImage={ctfOgImage(m)}
     ogImageAlt={ctfCardAlt(m)}
 >

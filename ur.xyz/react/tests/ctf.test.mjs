@@ -561,11 +561,8 @@ test('titles fit 60 graphemes and descriptions 175 characters, and none repeats,
     assert.equal(countryTitle(byCode.get('ke')), 'Mine SN25 in Kenya | UR');
     assert.equal(countryTitle(byCode.get('vc')), 'Mine SN25 in Saint Vincent and the Grenadines | UR');
     assert.equal(countryTitle(byCode.get('cd')), 'Mine SN25 in the DR Congo | UR');
-    // until capture the flag starts a page promises no earnings, names no place among the countries, and
-    // its data links, whose routes answer 503 until then, stay out (owner approved 2026-12-24)
-    for (const [phase, m] of Object.entries(MODELS)) assert.equal(m.started, !['unannounced', 'prelaunch'].includes(m.phase), phase);
-    assert.ok(!MODELS.committed.started, 'capture the flag has started: this test is for the time before');
-    for (const c of MODELS.committed.countries) assert.doesNotMatch(countryDescription(MODELS.committed, c, DAY), /No\. \d|Earn/, c.code);
+    // no page names a country's place among the others (owner approved 2026-12-24), in any phase
+    for (const m of Object.values(MODELS)) for (const c of m.countries) assert.doesNotMatch(countryDescription(m, c, DAY), /No\. \d/, `${m.phase} ${c.code}`);
 });
 
 test('the flags wave out of step as design.html staggers them: by the flag\'s place in its sprite, the same wherever it is shown', () => {
@@ -765,7 +762,7 @@ function countryMain(m, code, { copy = '', day = DAY, markers = true, drop = [] 
     return [
         '<div class="ctf-page"><div class="ctf-shell"><header class="ctf-hdr">',
         `<nav class="ctf-crumbs" aria-label="Breadcrumb"><a href="/ctf">Capture the flag</a><span aria-hidden="true">›</span><span aria-current="page">${esc(c.short)}</span></nav>`,
-        `<h1>Earn crypto in ${esc(c.the)} with your internet connection</h1>`,
+        `<h1>Mine SN25 in ${esc(c.the)}</h1>`,
         `<p class="ctf-intro">${esc(c.The)} has five provider slots and five extender slots each epoch${markers ? '<!-- -->' : ''}. ${esc(said)}</p></header>`,
         `<section class="ctf-mine"><h2 id="ctf-mine-h" class="ctf-me-name">${esc(c.name)}</h2><img src="/ctf/flags/${c.code}.svg" alt=""/><a class="ctf-btn ctf-btn-p" href="https://ur.io">Start mining in ${esc(c.the)}</a></section>`,
         `<section class="ctf-sec ctf-feat-sec" data-ctf-elsewhere=""><h2>Other big pots this epoch</h2><div class="ctf-feat"><article><section><h3><a href="/ctf/${next.code}">${esc(next.name)}</a></h3></section><b>${esc(next.name)} in pots</b></article></div></section>`,
@@ -794,7 +791,7 @@ test('the decision reads a page with its country as a placeholder, leaving out o
     for (const elsewhere of [...Object.values(neighbours(m, 'ke')).map((c) => c.name), 'Other big pots', 'All 249 countries', DAY, 'Kenya']) {
         assert.ok(!ke.includes(elsewhere), elsewhere);
     }
-    assert.match(ke, /^Capture the flag › ⟨country⟩ Earn crypto in ⟨country⟩ with your internet connection ⟨country⟩ has five provider slots and five extender slots each epoch\. /);
+    assert.match(ke, /^Capture the flag › ⟨country⟩ Mine SN25 in ⟨country⟩ ⟨country⟩ has five provider slots and five extender slots each epoch\. /);
     // every form of a name, whatever its length or escaping, is the one placeholder
     for (const code of ['cd', 'ci', 'us', 'bs']) assert.equal(own(code), ke, code);
     // the placeholder model is the model but for the one country, which keeps its data

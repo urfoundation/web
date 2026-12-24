@@ -73,16 +73,17 @@ test('the bands are the data\'s epochs, which agree with the epoch clock', () =>
     // a key milestone. The extender pool's start with epoch 9, epoch 9's demand
     // deposit, the modern provider gate, epoch 9's missed root, epoch 10's zero
     // price and its make-up, scheduled and then executed, the validator release
-    // that reads amendment version 4 and the egress hash scheme planned from epoch
-    // 13, after epoch 8, are not key, so the list shows them after epoch 8 and the
-    // axis ends with it
+    // that reads amendment version 4, the longer root window and the cap safe
+    // harbor from epoch 12, and the egress hash scheme planned from epoch 13, after
+    // epoch 8, are not key, so the list shows them after epoch 8 and the axis ends
+    // with it
     const grouped = groupByEpoch(events, mainnetEpochs);
     const groups = grouped.map((g) => g.id);
     assert.deepEqual(model.bands.map((b) => b.group).filter((g) => !groups.includes(g)), []);
     const after = `after-epoch-${mainnetEpochs.at(-1).number}`;
     for (const group of groups.filter((g) => g !== 'before-launch' && g !== after)) assert.ok(model.bands.some((b) => b.group === group), `${group} is a band`);
     const afterGroup = grouped.find((g) => g.id === after);
-    assert.deepEqual(afterGroup.events.map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(afterGroup.events.map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     assert.equal(model.bands.some((b) => b.group === after), afterGroup.events.some((e) => e.key === true), `${after} is a band only for a key milestone`);
 });
 

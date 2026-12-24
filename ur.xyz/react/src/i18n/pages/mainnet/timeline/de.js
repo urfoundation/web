@@ -525,6 +525,28 @@ export default {
                 'Erste Auszahlung wieder mit den Flotten, Block 9.779.842',
             ],
         },
+        'payout-root-window-epoch-12': {
+            title: 'Längeres Fenster für den Auszahlungs-Root',
+            detail: 'Ab Epoche 12 hat der Netzbetreiber 14.400 Blöcke, etwa 2 Tage, um den Auszahlungs-Root einer Epoche festzuschreiben, statt 1.200 Blöcke, etwa 4 Stunden. Das Fenster öffnet, wenn die Epoche endet, das erste längere ist also das von Epoche 12, ab etwa dem 1. Januar. Für den Root von Epoche 11 gelten weiterhin 1.200 Blöcke. Die Claims öffnen, sobald ein Root genehmigt und seine Anfechtungsfrist von 14.400 Blöcken abgelaufen ist, sie öffnen also nur dann später, wenn ein Root spät kommt. Der Subnetz-Eigentümer hat das am 23. Dezember eingeplant. Dieselbe Transaktion erhöht die Obergrenze für alle Einlagen zusammen von 156.000 auf 315.000 α. Ein Validator braucht das sn-Release v2026.12.22-1131888770 oder ein neueres oder einen Build von sn main ab Commit 310b437e.',
+            sources: [
+                'Über den Governance-Safe eingeplant, Block 9.787.561',
+                'Das Fenster für den Auszahlungs-Root im sn-Repo',
+                'Das sn-Release v2026.12.22-1131888770',
+                'Commit 310b437e auf sn main',
+                'Erster Block von Epoche 12, 9.801.628',
+            ],
+        },
+        'cap-safe-harbor-epoch-12': {
+            title: 'Safe Harbor für die Einlage',
+            detail: 'Der Subnetz-Eigentümer hat am 24. Dezember das Settlement-Amendment Version 5 signiert, die Safe-Harbor-Regel für die Obergrenze. Es gilt ab Epoche 12, die in Block 9.801.628 beginnt. Die Einlage des Netzbetreibers für eine Epoche wird nach der Nutzung der Epoche davor bepreist, und die ist erst verifiziert, wenn der Root dieser Epoche festgeschrieben ist. Ab Epoche 12 gilt eine Einlage in genau der Höhe der Obergrenze der Epoche als regelkonform, solange dieser Root nicht festgeschrieben ist, und sie bleibt es, wenn die Nutzung verifiziert ist. Bis dahin leiten Validatoren das Gewicht des Provider-Pools aus der letzten verifizierten Nutzung ab, höchstens 8 Epochen zurück. So kann die Einlage beim Beginn der Epoche hinausgehen, und ein später oder verpasster Root allein lässt den Pool nicht mehr ohne Gewicht. Der Pool wird allein nach verifizierter Nutzung ausgezahlt, das ändert sich nicht. Ein Validator braucht das sn-Release v2026.12.22-1131888770 oder ein neueres oder einen Build von sn main ab Commit 310b437e.',
+            sources: [
+                'Die Amendment-Datei',
+                'Amendment Version 5 im sn-Repo',
+                'Das sn-Release v2026.12.22-1131888770',
+                'Commit 310b437e auf sn main',
+                'Erster Block von Epoche 12, 9.801.628',
+            ],
+        },
         'egress-hash-scheme-epoch-12': {
             title: 'Egress-Schlüssel pro Epoche',
             detail: 'Die Änderung ist auf unserer Seite für Epoche 12 noch nicht bereit, daher planen wir jetzt, das Settlement-Amendment Version 4, das Egress-Hash-Schema, ab Epoche 13 zu signieren, die in Block 9.852.028 beginnt, etwa am 1. Januar um 18:38 UTC. Ab dann bildet der Netzbetreiber die Egress-Präfix-Hashes jeder Settlement-Epoche mit einem zufälligen Schlüssel, der nur dieser Epoche gehört, und löscht den Schlüssel einen Tag nach der Epoche, sodass niemand eine Adresse gegen die Hashes einer früheren Epoche prüfen kann. Es ändert keinen Settlement-Wert und weder den Score noch die Einstellungen eines Validators.',

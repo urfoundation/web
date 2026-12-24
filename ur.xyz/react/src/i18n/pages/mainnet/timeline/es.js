@@ -525,6 +525,28 @@ export default {
                 'Primer pago de nuevo con las flotas, bloque 9.779.842',
             ],
         },
+        'payout-root-window-epoch-12': {
+            title: 'Ventana más larga para la raíz de pagos',
+            detail: 'Desde la época 12, el operador de red tiene 14.400 bloques, unos 2 días, para registrar la raíz de pagos de una época, en lugar de 1200 bloques, unas 4 horas. La ventana se abre cuando termina la época, así que la primera más larga es la de la época 12, desde alrededor del 1 de enero. La raíz de la época 11 sigue teniendo 1200 bloques. Las reclamaciones se abren cuando la raíz está aprobada y ha pasado su período de impugnación de 14.400 bloques, así que solo se abren más tarde cuando una raíz llega tarde. El propietario de la subred lo programó el 23 de diciembre. La misma transacción sube el tope de todos los depósitos juntos de 156.000 a 315.000 α. Un validador necesita la versión de sn v2026.12.22-1131888770 o posterior, o una compilación de sn main en el commit 310b437e o posterior.',
+            sources: [
+                'Programado a través del Safe de gobernanza, bloque 9.787.561',
+                'La ventana para la raíz de pagos en el repositorio sn',
+                'La versión de sn v2026.12.22-1131888770',
+                'El commit 310b437e en sn main',
+                'Primer bloque de la época 12, 9.801.628',
+            ],
+        },
+        'cap-safe-harbor-epoch-12': {
+            title: 'Puerto seguro para el depósito',
+            detail: 'El propietario de la subred firmó el 24 de diciembre la enmienda de liquidación versión 5, el puerto seguro del tope. Se aplica desde la época 12, que empieza en el bloque 9.801.628. El precio del depósito del operador de red para una época se calcula con el uso de la época anterior, que solo se verifica cuando la raíz de esa época está registrada. Desde la época 12, un depósito de exactamente el tope de la época se considera conforme mientras esa raíz no esté registrada, y sigue siéndolo cuando el uso queda verificado. Hasta entonces, los validadores toman el peso del pool de proveedores del último uso verificado, como máximo 8 épocas atrás. Así, el depósito puede enviarse cuando empieza la época, y una raíz tardía o que falta ya no deja por sí sola al pool sin peso. El pago del pool depende solo del uso verificado y no cambia. Un validador necesita la versión de sn v2026.12.22-1131888770 o posterior, o una compilación de sn main en el commit 310b437e o posterior.',
+            sources: [
+                'El archivo de enmiendas',
+                'La enmienda versión 5 en el repositorio sn',
+                'La versión de sn v2026.12.22-1131888770',
+                'El commit 310b437e en sn main',
+                'Primer bloque de la época 12, 9.801.628',
+            ],
+        },
         'egress-hash-scheme-epoch-12': {
             title: 'Claves de salida por época',
             detail: 'El cambio no está listo de nuestra parte para la época 12, así que ahora planeamos firmar la enmienda de liquidación versión 4, el esquema de hash de salida, desde la época 13, que empieza en el bloque 9.852.028, hacia el 1 de enero a las 18:38 UTC. Desde entonces, el operador de red calcula los hashes de prefijos de salida de cada época de liquidación con una clave aleatoria propia de esa época y borra la clave un día después de la época, así que nadie puede comprobar una dirección contra los hashes de una época anterior. No cambia ningún valor de la liquidación ni ninguna puntuación o ajuste de los validadores.',

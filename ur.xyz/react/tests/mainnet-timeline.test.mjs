@@ -572,7 +572,7 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
     // December 14 and its make-up, scheduled on December 14 and executed on December 18, with the validator
     // release that reads amendment version 4, of December 15, between, epoch 10's root, epoch 11's price and deposit,
     // the latency split of shared subnets, of December 21, and the egress hash scheme planned from epoch 13
-    assert.deepEqual(events.slice(-16).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(events.slice(-18).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     // the signed entry is published in amendments.yml, at ur.xyz beside the price sheet and in the sn repo; epoch 9's
     // first block exists, and its source links it
     assert.deepEqual(pool.sources.map((s) => [s.label, s.ref]), [
@@ -1885,7 +1885,7 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     // then the make-up's two milestones, with the validator release of December 15 between them, epoch 10's root,
     // epoch 11's price and deposit, the latency split of shared subnets, and the egress hash scheme planned from
     // epoch 13, last
-    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${epoch8.number}`);
 
     // the page is public: no price of alpha, no internal name, host or id, and none of the words kept out of public text
@@ -1986,7 +1986,7 @@ test('the make-up for epoch 10: in the v2 vault and scheduled through the timelo
     // in date order, after epoch 10's zero price, with the validator release of December 15 between them and the
     // egress hash scheme planned from epoch 13 after them, in the group after epoch 8, and not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-10), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(-12), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     for (const event of [scheduled, funding]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -2061,7 +2061,7 @@ test('epoch 10\'s root committed on December 18, epoch 11\'s price live and its 
     // in order after the make-up's funding, before the latency split of shared subnets and the egress hash scheme
     // planned from epoch 13, not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(ids.indexOf('epoch-10-makeup-funding')), ['epoch-10-makeup-funding', root.id, price.id, deposit.id, 'subnet-latency-split', 'validator-outage-2026-12-21', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(ids.indexOf('epoch-10-makeup-funding')), ['epoch-10-makeup-funding', root.id, price.id, deposit.id, 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     assert.ok(Date.parse(ROOT.at) < Date.parse(LIVE) && Date.parse(LIVE) <= Date.parse(DEPOSIT.at));
     for (const event of [root, price, deposit]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
@@ -2159,7 +2159,7 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     assert.deepEqual(release.sources, [{ label: 'The commit on sn main', kind: 'doc', ref: `https://github.com/urfoundation/sn/commit/${COMMIT}` }]);
 
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-8), [release.id, 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', scheme.id]);
+    assert.deepEqual(ids.slice(-10), [release.id, 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', scheme.id]);
     for (const event of [release, scheme]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -2198,7 +2198,7 @@ test('the latency split of shared subnets: a milestone and a notice before the n
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${mainnetEpochs.at(-1).number}`);
     // in date order: after epoch 11's demand deposit, before the validator outage of the same day and the egress hash scheme planned from epoch 13
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-4), ['epoch-11-demand-deposit', milestone.id, 'validator-outage-2026-12-21', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(-6), ['epoch-11-demand-deposit', milestone.id, 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
     assert.ok(milestone.detail.startsWith("Rolling out with the network operator's next server release, planned for the night of December 21 to 22 UTC: when several devices provide from one subnet (the /29 of an IPv4 address, the /56 of an IPv6 address), the subnet's reliability, which weights how often clients are offered its devices, is shared between them by latency instead of evenly. "));
     // the cutoff at 1.5 times the lowest latency (DefaultSubnetLatencySplitSettings CutoffRatio) and the cut of a
@@ -2263,4 +2263,70 @@ test('the validator outage of December 21 to 22: the Top 200 fleets unpaid, the 
     assert.deepEqual(milestone.sources.map((s) => s.kind), ['substrate_block', 'substrate_block', 'substrate_block']);
     assert.deepEqual(milestone.sources.slice(0, 2).map((s) => s.ref), ['9773112', '9773892']);
     for (const source of milestone.sources) assert.ok(source.label.endsWith(`block ${Number(source.ref).toLocaleString('en-US')}`), source.label);
+});
+
+test('epoch 12 brings a longer payout root window and the cap safe harbor: two milestones, the operator guide, and the validator build both name', () => {
+    // the window: the coordinator's policyAt(11) and policyAt(12), read on chain on December 24, and its bound in the sn
+    // repo (mainnet/ROOT-WINDOW.md); the Safe scheduled it in block 9,787,561, December 23, 19:46 UTC
+    const [before, after, start12] = [1_200, 14_400, 9_801_628];
+    assert.equal((before * SECONDS_PER_BLOCK) / 3600, 4);
+    assert.equal((after * SECONDS_PER_BLOCK) / 86_400, 2);
+    // the first commit on sn main that admits Bittensor's runtime 602, in force since December 22, and the release that
+    // carries it. It contains 2b062a79, the first that accepts the longer window
+    const COMMIT = '310b437ebff281ac9afedf33e8623636113c39c9';
+    const RELEASE = 'v2026.12.22-1131888770';
+    const build = ` A validator needs the sn release ${RELEASE} or later, or a build from sn main at or after commit ${COMMIT.slice(0, 8)}.`;
+    const links = [
+        { label: `The sn release ${RELEASE}`, kind: 'doc', ref: `https://github.com/urfoundation/sn/releases/tag/${RELEASE}` },
+        { label: `Commit ${COMMIT.slice(0, 8)} on sn main`, kind: 'doc', ref: `https://github.com/urfoundation/sn/commit/${COMMIT}` },
+    ];
+    const at = '2026-12-25T18:38Z';
+    const start = { label: `Epoch 12's first block, ${thousands(start12)}`, kind: 'evm_block', ref: '' };
+
+    const root = events.find((e) => e.id === 'payout-root-window-epoch-12');
+    assert.ok(root, 'the root window is listed');
+    assert.deepEqual([root.date, root.status, root.title], [at, 'scheduled', 'Longer payout root window']);
+    assert.ok(root.detail.startsWith(`From epoch 12, the network operator has ${thousands(after)} blocks, about 2 days, to commit an epoch's payout root, instead of ${thousands(before)} blocks, about 4 hours. The window opens when the epoch ends, so the first longer one is epoch 12's, from around January 1. Epoch 11's root still has ${thousands(before)} blocks. `));
+    assert.ok(root.detail.includes(' so they open later only when a root is late. '));
+    assert.ok(root.detail.includes(' The same transaction raises the cap on all deposits together from 156,000 to 315,000 α. '));
+    assert.ok(root.detail.endsWith(build));
+    assert.deepEqual(root.sources, [
+        { label: 'Scheduled through the governance Safe, block 9,787,561', kind: 'evm_tx', ref: '0x99a75ed2077c20c2d902aaba863364dba9e05a21ba1d90ce92cead59fae557c5' },
+        { label: 'The payout root window in the sn repo', kind: 'doc', ref: 'https://github.com/urfoundation/sn/blob/main/mainnet/ROOT-WINDOW.md' },
+        ...links,
+        start,
+    ]);
+
+    // the safe harbor: what the published, signed line says, and no more
+    const amendments = fs.readFileSync(path.join(__dirname, '../../amendments/amendments.yml'), 'utf8');
+    const line = amendments.match(/UR settlement amendment v5: [^"'\n]*/)?.[0];
+    assert.ok(line, 'the signed version 5 line is published');
+    for (const part of ['from epoch 12,', 'cap safe harbor,', 'deposit exactly the epoch cap,', 'compliant while the source root is not committed or once its statement verifies,', 'pool weight from last verified usage within 8 epochs']) assert.ok(line.includes(part), part);
+    const harbor = events.find((e) => e.id === 'cap-safe-harbor-epoch-12');
+    assert.ok(harbor, 'the safe harbor is listed');
+    assert.deepEqual([harbor.date, harbor.status, harbor.title], [at, 'scheduled', 'Epoch deposit safe harbor']);
+    assert.ok(harbor.detail.startsWith(`The subnet owner signed settlement amendment version 5, the cap safe harbor, on December 24. It applies from epoch 12, which starts at block ${thousands(start12)}. `));
+    assert.ok(harbor.detail.includes(" From epoch 12, a deposit of exactly the epoch's cap counts as compliant while that root is not committed, and stays compliant once the usage is verified. Until then, validators take the provider pool's weight from the last verified usage, at most 8 epochs earlier. "));
+    assert.ok(harbor.detail.includes(' a late or missed root alone no longer leaves the pool without weight. Pool pay is by verified usage alone and does not change. '));
+    assert.ok(harbor.detail.endsWith(build));
+    assert.deepEqual(harbor.sources, [
+        { label: 'The amendments file', kind: 'doc', ref: 'https://ur.xyz/amendments.yml' },
+        { label: 'Amendment version 5 in the sn repo', kind: 'doc', ref: 'https://github.com/urfoundation/sn/blob/main/mainnet/CAP-SAFE-HARBOR.md' },
+        ...links,
+        start,
+    ]);
+
+    for (const event of [root, harbor]) {
+        assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
+        assert.equal(event.key, undefined);
+        assert.equal(event.approximate, undefined);
+        assert.equal(whenText(parseWhen(event.date), { approxStart: isApproximate(event) }), 'Fri Dec 25 · ≈18:38 UTC');
+        for (const text of [event.title, event.detail, ...event.sources.map((s) => s.label)]) assert.doesNotMatch(text, /taskworker|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bvault\b|factury|\bUID\b/i, text);
+    }
+
+    // the operator guide names both windows, and no longer says that the signed policy fixes all of them
+    const guide = fs.readFileSync(path.join(__dirname, '../../docs/operator/README.md'), 'utf8');
+    assert.ok(guide.includes(`a root-commit window of ${thousands(before)} blocks (+4 h) through epoch 11 and ${thousands(after)} blocks (+48 h) from epoch 12, `));
+    assert.ok(guide.includes(' The signed policy fixes them, except that the owner Safe widened the root-commit window on chain. '));
+    assert.doesNotMatch(guide, /all fixed by the signed policy/);
 });

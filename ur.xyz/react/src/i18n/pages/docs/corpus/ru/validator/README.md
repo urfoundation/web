@@ -31,7 +31,7 @@ description: Установка и запуск текущего валидат�
 Валидатор распространяется как `urnetwork-validator-<version>.tar.gz` на [странице выпусков build](https://github.com/urnetwork/build/releases). Архив содержит по одному бинарному файлу на платформу по пути `<os>/<arch>/validator` для Linux и macOS. Валидатор в mainnet использует бинарный файл для Linux, `linux/amd64` или `linux/arm64` (см. [Перед началом](#what-do-you-need-before-you-start)):
 
 ```bash
-VERSION=2026.10.6-1065506180   # the latest tag on the releases page, without the leading v
+VERSION=2026.12.22-1131888770   # the latest tag on the releases page, without the leading v
 curl -fSsL -o urnetwork-validator.tar.gz \
   "https://github.com/urnetwork/build/releases/download/v${VERSION}/urnetwork-validator-${VERSION}.tar.gz"
 tar -xzf urnetwork-validator.tar.gz

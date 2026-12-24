@@ -31,7 +31,7 @@ description: ثبّت مُصادِق SN25 الحالي وشغّله، وجهّز
 يُوزَّع المُصادِق باسم `urnetwork-validator-<version>.tar.gz` على [صفحة نسخ build](https://github.com/urnetwork/build/releases). يضم الأرشيف ملفًا تنفيذيًا واحدًا لكل منصة في المسار `<os>/<arch>/validator`، لنظامي Linux وmacOS. يشغّل مُصادِق الشبكة الرئيسية الملف التنفيذي لـ Linux، `linux/amd64` أو `linux/arm64` (راجع [قبل أن تبدأ](#what-do-you-need-before-you-start)):
 
 ```bash
-VERSION=2026.10.6-1065506180   # the latest tag on the releases page, without the leading v
+VERSION=2026.12.22-1131888770   # the latest tag on the releases page, without the leading v
 curl -fSsL -o urnetwork-validator.tar.gz \
   "https://github.com/urnetwork/build/releases/download/v${VERSION}/urnetwork-validator-${VERSION}.tar.gz"
 tar -xzf urnetwork-validator.tar.gz

@@ -31,7 +31,7 @@ Descarga una compilación publicada del validador o compílalo desde el código 
 El validador se distribuye como `urnetwork-validator-<version>.tar.gz` en la [página de versiones de build](https://github.com/urnetwork/build/releases). El archivo contiene un binario por plataforma en `<os>/<arch>/validator`, para Linux y macOS. Un validador de mainnet ejecuta el binario de Linux, `linux/amd64` o `linux/arm64` (consulta [Antes de empezar](#what-do-you-need-before-you-start)):
 
 ```bash
-VERSION=2026.10.6-1065506180   # the latest tag on the releases page, without the leading v
+VERSION=2026.12.22-1131888770   # the latest tag on the releases page, without the leading v
 curl -fSsL -o urnetwork-validator.tar.gz \
   "https://github.com/urnetwork/build/releases/download/v${VERSION}/urnetwork-validator-${VERSION}.tar.gz"
 tar -xzf urnetwork-validator.tar.gz

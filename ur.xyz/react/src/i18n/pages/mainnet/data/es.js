@@ -7,7 +7,7 @@ export default {
             title: 'Actualización de validadores de SN25, 25 dic: si ejecutas el validador sn, usa la versión de sn v2026.12.22-1131888770 o posterior. Una compilación anterior no puede fijar pesos.',
             paragraphs: [
                 'Este aviso es para los operadores de validadores de SN25 que ejecutan el validador sn, de github.com/urfoundation/sn.',
-                'Por qué ahora: el runtime 602 de Bittensor está en vigor desde el bloque 9.781.144, el 22 de diciembre a las 22:23 UTC. El validador sn solo fija pesos en los runtimes que su compilación conoce. Las compilaciones anteriores no conocen el runtime 602, así que no fijan ninguno.',
+                'Por qué ahora: el runtime 602 de Bittensor está en vigor desde el bloque 9.781.144, el 22 de diciembre a las 22:23 UTC. Las compilaciones del validador sn anteriores al commit 310b437e rechazan el runtime 602 y no fijan pesos en él.',
                 'Desde la época 12 hay un segundo motivo. Empieza en el bloque 9.801.628, hacia el 25 de diciembre a las 18:38 UTC, y desde entonces la ventana para la raíz de pagos es de 14.400 bloques en lugar de 1200. La compilación etiquetada validator-v2026.12.15 y las anteriores no lo aceptan.',
                 'Qué hacer: ejecuta la versión de sn v2026.12.22-1131888770 o posterior, o una compilación de sn main en el commit 310b437e o posterior. Ambas cubren el runtime 602, la ventana más larga y las enmiendas de liquidación de las versiones 4 y 5. Sustituyen a la compilación que indicamos el 15 de diciembre, el commit 1ab10c7b.',
             ],

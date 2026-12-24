@@ -7,7 +7,7 @@ export default {
             title: 'SN25-Validator-Update, 25. Dezember: Wenn du den sn-Validator betreibst, nutze das sn-Release v2026.12.22-1131888770 oder ein neueres. Ein älterer Build kann keine Gewichte setzen.',
             paragraphs: [
                 'Diese Mitteilung richtet sich an Betreiber von SN25-Validatoren, die den sn-Validator von github.com/urfoundation/sn betreiben.',
-                'Warum jetzt: Bittensors Runtime 602 gilt seit Block 9.781.144, dem 22. Dezember um 22:23 UTC. Der sn-Validator setzt Gewichte nur auf Runtimes, die sein Build kennt. Ältere Builds kennen Runtime 602 nicht und setzen deshalb keine.',
+                'Warum jetzt: Bittensors Runtime 602 gilt seit Block 9.781.144, dem 22. Dezember um 22:23 UTC. Builds des sn-Validators vor Commit 310b437e lehnen Runtime 602 ab und setzen darauf keine Gewichte.',
                 'Ab Epoche 12 gibt es einen zweiten Grund. Sie beginnt in Block 9.801.628, etwa am 25. Dezember um 18:38 UTC, und ab dann beträgt das Fenster für den Auszahlungs-Root 14.400 Blöcke statt 1.200. Der Build mit dem Tag validator-v2026.12.15 und ältere akzeptieren das nicht.',
                 'Was zu tun ist: Betreibe das sn-Release v2026.12.22-1131888770 oder ein neueres oder einen Build von sn main ab Commit 310b437e. Beide decken Runtime 602, das längere Fenster und die Settlement-Amendments der Versionen 4 und 5 ab. Sie ersetzen den Build, den wir am 15. Dezember genannt haben, Commit 1ab10c7b.',
             ],

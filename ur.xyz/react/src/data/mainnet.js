@@ -535,7 +535,7 @@ const NOTICES = [
         title: "SN25 validator update, Dec 25: if you run the sn validator, use the sn release v2026.12.22-1131888770 or later. An older build can't set weights.",
         paragraphs: [
             'This is for operators of SN25 validators that run the sn validator, from github.com/urfoundation/sn.',
-            "Why now: Bittensor's runtime 602 has been in force since block 9,781,144, December 22 at 22:23 UTC. The sn validator sets weights only on runtimes its build knows. Older builds don't know runtime 602, so they set none.",
+            "Why now: Bittensor's runtime 602 has been in force since block 9,781,144, December 22 at 22:23 UTC. Builds of the sn validator from before commit 310b437e refuse runtime 602 and set no weights on it.",
             "From epoch 12 there is a second reason. It starts at block 9,801,628, around December 25 at 18:38 UTC, and from then the payout root window is 14,400 blocks instead of 1,200. The build tagged validator-v2026.12.15 and older ones don't accept that.",
             'What to do: run the sn release v2026.12.22-1131888770 or later, or a build from sn main at or after commit 310b437e. Both cover runtime 602, the longer window and settlement amendment versions 4 and 5. They replace the build we named on December 15, commit 1ab10c7b.',
         ],

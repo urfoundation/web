@@ -2346,7 +2346,9 @@ test('the validator build that sets weights: a notice of December 25 with both r
     const [, now, epoch12, todo] = notice.paragraphs;
     // runtime 602's first block and its time, read on chain
     assert.ok(now.startsWith("Why now: Bittensor's runtime 602 has been in force since block 9,781,144, December 22 at 22:23 UTC. "));
-    assert.ok(now.endsWith(" Older builds don't know runtime 602, so they set none."));
+    // refuses 602, not every runtime it doesn't list: a build may take a successor by itself, but one of transaction
+    // version 3 only by its exact entry (sn crv4/runtime_transaction_version.go)
+    assert.ok(now.endsWith(` Builds of the sn validator from before commit ${COMMIT} refuse runtime 602 and set no weights on it.`));
     const enacted = Date.parse('2026-12-22T22:23:00Z');
     const start12 = Date.parse(events.find((e) => e.id === 'payout-root-window-epoch-12').date);
     assert.ok(Math.abs((start12 - enacted) / 1000 - (9_801_628 - 9_781_144) * SECONDS_PER_BLOCK) < 10 * 60, 'the two blocks and their times agree to ten minutes');

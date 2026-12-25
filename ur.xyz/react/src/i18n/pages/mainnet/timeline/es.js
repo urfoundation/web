@@ -16,7 +16,7 @@ export default {
         },
         'capture-the-flag-starts': {
             title: 'Captura la bandera empieza',
-            detail: 'Captura la bandera empieza con la época 13, en el bloque 9.852.028. Cada operador de red tiene cinco slots de proveedores y cinco de extensores en cada uno de los 249 países de la ISO 3166-1 en cada época. La selección aleatoria de la época 13 llega tras su final, hacia las 18:40 UTC del 8 de enero, y sus reclamaciones se abren con las del pool de esa época.',
+            detail: 'Captura la bandera empieza con la época 13, en el bloque 9.852.028. Cada operador de red tiene cinco slots de proveedores y cinco de extensores en cada uno de los 249 países de la ISO 3166-1 en cada época. La época 13 termina hacia las 18:40 UTC del 8 de enero. Después llega su selección aleatoria, y sus reclamaciones se abren con las del pool de esa época.',
             sources: [
                 'Captura la bandera en ur.xyz',
                 'El diseño, CAPTURETHEFLAG.md',

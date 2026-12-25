@@ -28,6 +28,11 @@ const MINUTE = 60_000;
 // is the chain's own projection, independent of the site's anchors.
 const CHAIN_HEAD = { block: 9_769_987, ms: Date.parse('2026-12-21T09:11:36.001Z') };
 const chainProjected = (block) => CHAIN_HEAD.ms + (block - CHAIN_HEAD.block) * BLOCK_SECONDS * 1000;
+// Once an anchor after that head is pinned (scripts/block-anchors.mjs --refresh, after an epoch starts), it is the
+// newer reading of the chain: what it projects is no longer the December head's to check.
+const HEAD_IS_NEWEST = LATEST_ANCHOR_BLOCK <= CHAIN_HEAD.block;
+// the anchors up to epoch 11's first block, as they were on 2026-12-21
+const ANCHORS_TO_EPOCH_11 = BLOCK_ANCHORS.filter((a) => a.block <= 9_751_228);
 
 // grafana.bringyour.com/stats.json on 2026-10-15 04:54 UTC: the older form,
 // whose "block" counts the site's former Sunday weeks
@@ -65,10 +70,14 @@ test('the anchor is the chain\'s timestamps', () => {
     assert.ok(Math.abs(blockTimeMs(9_286_515) - utc(2026, 9, 15, 5, 6, 36)) < 13_000);
 });
 
-test('the newest anchor is a recent finalized block: epoch 11\'s first block, at its time on chain', () => {
+test('the newest anchor is an epoch\'s first block, epoch 11\'s or a later one\'s, at its time on chain', () => {
     assert.deepEqual(ANCHORS.map((a) => a.block), BLOCK_ANCHORS.map((a) => a.block));
     assert.equal(ANCHORS[0].block, EPOCH_ONE_START_BLOCK);
-    assert.equal(LATEST_ANCHOR_BLOCK, epochStartBlock(11));
+    assert.equal(epochStartBlock(11), 9_751_228);
+    assert.equal(ANCHORS_TO_EPOCH_11.at(-1).block, 9_751_228, 'epoch 11\'s first block stays an anchor');
+    assert.equal(LATEST_ANCHOR_BLOCK, newestEpochStart(LATEST_ANCHOR_BLOCK), 'the newest anchor is an epoch\'s first block');
+    // and it is at its own time, whatever the chain's drift since the one before it
+    assert.equal(blockTimeMs(LATEST_ANCHOR_BLOCK), Date.parse(BLOCK_ANCHORS.at(-1).time));
     assert.equal(blockTimeMs(9_751_228), utc(2026, 11, 18, 18, 39, 48), 'block 9,751,228: 2026-12-18 18:39:48 UTC');
     // oldest first, each with the block's hash
     for (let i = 1; i < BLOCK_ANCHORS.length; i++) assert.ok(BLOCK_ANCHORS[i].block > BLOCK_ANCHORS[i - 1].block);
@@ -83,11 +92,18 @@ test('epoch 13 starts within two minutes of the chain\'s own projection, and so 
     // the anchor of 2026-10-24 projected 18:25:24 UTC on January 1, 14 minutes before the chain did
     const start = epochBounds(13);
     assert.equal(start.startBlock, 9_852_028);
-    assert.ok(Math.abs(start.startMs - chainProjected(9_852_028)) <= 2 * MINUTE,
-        `epoch 13: ${new Date(start.startMs).toISOString()}, the chain projects ${new Date(chainProjected(9_852_028)).toISOString()}`);
-    for (let n = 12; n <= 16; n++) {
+    if (HEAD_IS_NEWEST) {
+        assert.ok(Math.abs(start.startMs - chainProjected(9_852_028)) <= 2 * MINUTE,
+            `epoch 13: ${new Date(start.startMs).toISOString()}, the chain projects ${new Date(chainProjected(9_852_028)).toISOString()}`);
+        for (let n = 12; n <= 16; n++) {
+            const e = epochBounds(n);
+            assert.ok(Math.abs(e.startMs - chainProjected(e.startBlock)) <= 2 * MINUTE, `epoch ${n}`);
+        }
+    }
+    // from the newest anchor on, whichever it is, the epochs run at 12 s a block
+    for (let n = Math.max(13, epochAt(Date.parse(BLOCK_ANCHORS.at(-1).time)).number); n <= 16; n++) {
         const e = epochBounds(n);
-        assert.ok(Math.abs(e.startMs - chainProjected(e.startBlock)) <= 2 * MINUTE, `epoch ${n}`);
+        assert.equal(e.startMs, Date.parse(BLOCK_ANCHORS.at(-1).time) + (e.startBlock - LATEST_ANCHOR_BLOCK) * BLOCK_SECONDS * 1000, `epoch ${n}`);
     }
     // and the clock agrees: at the head's time it is epoch 11, the head's own block
     const now = epochAt(CHAIN_HEAD.ms);
@@ -108,8 +124,9 @@ test('the anchors are read from the chain and only ever added to', () => {
     assert.equal(newestEpochStart(EPOCH_ONE_START_BLOCK - 1), null);
     // after the newest anchor only, so no time projected for an earlier block moves
     const later = anchorOf(9_801_628, `0x${'1'.repeat(64)}`, utc(2026, 11, 25, 18, 40, 0));
-    assert.deepEqual(withAnchor(BLOCK_ANCHORS, later).at(-1), later);
-    assert.throws(() => withAnchor(BLOCK_ANCHORS, anchorOf(9_751_228, `0x${'1'.repeat(64)}`, 0)), /not after the newest anchor/);
+    assert.deepEqual(withAnchor(ANCHORS_TO_EPOCH_11, later).at(-1), later);
+    assert.throws(() => withAnchor(ANCHORS_TO_EPOCH_11, anchorOf(9_751_228, `0x${'1'.repeat(64)}`, 0)), /not after the newest anchor/);
+    assert.throws(() => withAnchor(BLOCK_ANCHORS, anchorOf(LATEST_ANCHOR_BLOCK, `0x${'1'.repeat(64)}`, 0)), /not after the newest anchor/);
     // the file is as the script writes it
     assert.equal(renderAnchors(BLOCK_ANCHORS, currentNotes()), fs.readFileSync(ANCHORS_FILE, 'utf8'));
 });

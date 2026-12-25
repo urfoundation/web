@@ -92,10 +92,11 @@ export function chanceOf(units) {
 /** A chance as the page writes it: "100%", "83%", "2.6%", "0.015%". */
 export const pct = (p) => EN.pct(p);
 
-// The most one winner takes from one draw, its slot and its pot share together:
+// The most one award holds, its slot and its pot share together (a client that
+// wins as provider and as extender has two awards):
 // the award cap of the version 3 amendment entry capture the flag starts under
 // ("award cap 5 alpha", sn CAPTURETHEFLAG-DRAW-MIX.md §4). What the cap holds
-// back stays in the winner's pot and carries.
+// back stays in the pot and carries.
 export const AWARD_CAP_RAO = 5 * RAO;
 
 /** What a newcomer who wins a slot takes: a slot and a fifth of the pot, to the rao, at most the award cap. */

@@ -143,7 +143,7 @@ export default {
         steps: [
             { title: 'Be there', body: "Run a provider or an extender in the country, with any network operator, for at least half the epoch, and be online when it ends. Your network's existing payout wallet is used, so there is nothing new to sign." },
             { title: 'The draw', body: 'When the epoch ends, each network operator commits the list of its eligible miners on chain, with a secret of its own. A public drand round, mixed with that secret, then picks up to five winners per country for each role from that list. With five or fewer entries, everyone wins. Miners in one /29 or /48 share a single ticket.' },
-            { title: 'Claim', body: "Each winner takes its slot and a fifth of the country's pot, up to 5 α a draw, so staying several epochs captures most of a big pot. The alpha accrues to your wallet in your operator's capture the flag pool, and you claim it with your pool earnings, in the app or with the miner." },
+            { title: 'Claim', body: "Each winner takes its slot and a fifth of the country's pot, up to 5 α per award, so staying several epochs captures most of a big pot. A miner that wins as provider and as extender has two awards. The alpha accrues to your wallet in your operator's capture the flag pool, and you claim it with your pool earnings, in the app or with the miner." },
         ],
     },
 

@@ -113,7 +113,7 @@ export default {
         steps: [
             { title: 'Estar ahí', body: 'Ejecuta un proveedor o un extensor en el país, con cualquier operador de red, durante al menos la mitad de la época y mantente en línea cuando termine. Se usa la wallet de pago que tu red ya tiene, así que no hay nada nuevo que firmar.' },
             { title: 'La selección aleatoria', body: 'Cuando termina la época, cada operador de red registra on-chain la lista de sus mineros elegibles, junto con un secreto propio. Después, una ronda pública de drand, combinada con ese secreto, elige de esa lista hasta cinco ganadores por país para cada rol. Con cinco participantes o menos, ganan todos. Los mineros de una misma subred /29 o /48 cuentan como un solo participante.' },
-            { title: 'Reclamar', body: 'Cada ganador se lleva su slot y una quinta parte del fondo del país, hasta 5 α por selección, así que quedarse varias épocas permite llevarse la mayor parte de un fondo grande. El alpha se acumula en tu wallet en el pool de Captura la bandera de tu operador y lo reclamas junto con tus ganancias del pool, en la app o con el programa minero.' },
+            { title: 'Reclamar', body: 'Cada ganador se lleva su slot y una quinta parte del fondo del país, hasta 5 α por premio, así que quedarse varias épocas permite llevarse la mayor parte de un fondo grande. Un minero que gana como proveedor y como extensor tiene dos premios. El alpha se acumula en tu wallet en el pool de Captura la bandera de tu operador y lo reclamas junto con tus ganancias del pool, en la app o con el programa minero.' },
         ],
     },
 

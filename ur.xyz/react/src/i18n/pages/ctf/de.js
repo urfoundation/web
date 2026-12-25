@@ -106,7 +106,7 @@ export default {
         steps: [
             { title: 'Sei dabei', body: 'Betreibe im Land, bei einem beliebigen Netzbetreiber, mindestens die halbe Epoche lang einen Provider oder Extender und sei online, wenn sie endet. Es wird die bestehende Auszahlungs-Wallet deines Netzwerks verwendet, du musst also nichts Neues signieren.' },
             { title: 'Die Zufallsauswahl', body: 'Wenn die Epoche endet, schreibt jeder Netzbetreiber die Liste seiner berechtigten Miner on-chain fest, zusammen mit einem eigenen Geheimwert. Eine öffentliche drand-Runde, gemischt mit diesem Geheimwert, bestimmt dann aus dieser Liste bis zu fünf Gewinner pro Land und Rolle. Bei fünf oder weniger Teilnehmern gewinnen alle. Miner im selben /29- oder /48-Subnetz zählen zusammen als ein Teilnehmer.' },
-            { title: 'Einlösen', body: 'Jeder Gewinner erhält seinen Slot und ein Fünftel des Topfes des Landes, höchstens 5 α pro Zufallsauswahl; wer also mehrere Epochen bleibt, holt den Großteil eines großen Topfes. Das Alpha wird deiner Wallet im Capture-the-Flag-Pool deines Betreibers gutgeschrieben, und du löst es zusammen mit deinen Pool-Einnahmen ein, in der App oder mit dem Miner.' },
+            { title: 'Einlösen', body: 'Jeder Gewinner erhält seinen Slot und ein Fünftel des Topfes des Landes, höchstens 5 α pro Gewinn; wer also mehrere Epochen bleibt, holt den Großteil eines großen Topfes. Ein Miner, der als Provider und als Extender gewinnt, hat zwei Gewinne. Das Alpha wird deiner Wallet im Capture-the-Flag-Pool deines Betreibers gutgeschrieben, und du löst es zusammen mit deinen Pool-Einnahmen ein, in der App oder mit dem Miner.' },
         ],
     },
 

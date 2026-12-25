@@ -2425,7 +2425,10 @@ test('capture the flag starts with epoch 13: the notice of December 31, 2026, it
     assert.deepEqual(ids.slice(-3), ['capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
     const registered = events.find((e) => e.id === 'capture-the-flag-pool-registered');
     const starts = events.find((e) => e.id === 'capture-the-flag-starts');
-    assert.deepEqual([registered.date, registered.status, registered.title], ['2026-12-31', 'done', "Capture the flag pool registered"]);
+    // the day the timelock's operation executed: December 30 at the earliest, and no later than the notice
+    assert.match(registered.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(registered.date >= '2026-12-30' && registered.date <= '2026-12-31', registered.date);
+    assert.deepEqual([registered.status, registered.title], ['done', "Capture the flag pool registered"]);
     assert.deepEqual([starts.date, starts.status, starts.title], [START_AT, 'scheduled', 'Capture the flag starts']);
     assert.equal(whenText(parseWhen(starts.date), { approxStart: isApproximate(starts) }), 'Fri Jan 1 · ≈18:40 UTC');
     for (const event of [registered, starts]) {

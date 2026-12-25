@@ -760,8 +760,8 @@
     },
     {
       "id": "payout-root-window-epoch-12",
-      "date": "2026-12-25T18:38Z",
-      "status": "scheduled",
+      "date": "2026-12-25T18:39:48Z",
+      "status": "done",
       "title": "Longer payout root window",
       "detail": "From epoch 12, the network operator has 14,400 blocks, about 2 days, to commit an epoch's payout root, instead of 1,200 blocks, about 4 hours. The window opens when the epoch ends, so the first longer one is epoch 12's, from around January 1. Epoch 11's root still has 1,200 blocks. Claims open once a root is approved and its 14,400-block challenge period has passed, so they open later only when a root is late. The subnet owner scheduled this on December 23. The same transaction raises the cap on all deposits together from 156,000 to 315,000 α. A validator needs the sn release v2026.12.22-1131888770 or later, or a build from sn main at or after commit 310b437e.",
       "sources": [
@@ -769,13 +769,13 @@
         { "label": "The payout root window in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/ROOT-WINDOW.md" },
         { "label": "The sn release v2026.12.22-1131888770", "kind": "doc", "ref": "https://github.com/urfoundation/sn/releases/tag/v2026.12.22-1131888770" },
         { "label": "Commit 310b437e on sn main", "kind": "doc", "ref": "https://github.com/urfoundation/sn/commit/310b437ebff281ac9afedf33e8623636113c39c9" },
-        { "label": "Epoch 12's first block, 9,801,628", "kind": "evm_block", "ref": "" }
+        { "label": "Epoch 12's first block, 9,801,628", "kind": "evm_block", "ref": "9801628" }
       ]
     },
     {
       "id": "cap-safe-harbor-epoch-12",
-      "date": "2026-12-25T18:38Z",
-      "status": "scheduled",
+      "date": "2026-12-25T18:39:48Z",
+      "status": "done",
       "title": "Epoch deposit safe harbor",
       "detail": "The subnet owner signed settlement amendment version 5, the cap safe harbor, on December 24. It applies from epoch 12, which starts at block 9,801,628. The network operator's deposit for an epoch is priced from the usage of the epoch before, which is verified only once that epoch's root is committed. From epoch 12, a deposit of exactly the epoch's cap counts as compliant while that root is not committed, and stays compliant once the usage is verified. Until then, validators take the provider pool's weight from the last verified usage, at most 8 epochs earlier. So the deposit can go out when the epoch starts, and a late or missed root alone no longer leaves the pool without weight. Pool pay is by verified usage alone and does not change. A validator needs the sn release v2026.12.22-1131888770 or later, or a build from sn main at or after commit 310b437e.",
       "sources": [
@@ -783,7 +783,7 @@
         { "label": "Amendment version 5 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/CAP-SAFE-HARBOR.md" },
         { "label": "The sn release v2026.12.22-1131888770", "kind": "doc", "ref": "https://github.com/urfoundation/sn/releases/tag/v2026.12.22-1131888770" },
         { "label": "Commit 310b437e on sn main", "kind": "doc", "ref": "https://github.com/urfoundation/sn/commit/310b437ebff281ac9afedf33e8623636113c39c9" },
-        { "label": "Epoch 12's first block, 9,801,628", "kind": "evm_block", "ref": "" }
+        { "label": "Epoch 12's first block, 9,801,628", "kind": "evm_block", "ref": "9801628" }
       ]
     },
     {

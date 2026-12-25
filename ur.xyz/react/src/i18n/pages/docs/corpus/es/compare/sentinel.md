@@ -16,7 +16,7 @@ Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones n
 | --- | --- | --- |
 | Qué ejecutas | El programa `provider` en una computadora con Linux, macOS o Windows que permanece en línea, con una dirección pública estable y el puerto TCP 443 entrante para su extender | El nodo dvpnx en Docker en Linux (preferiblemente Debian o Ubuntu), con 2 vCPU, 2 GB de RAM, un SSD de 10 GB, ancho de banda sin límite y una IP pública |
 | Otros requisitos | Una cuenta con un operador de red y una coldkey de Bittensor | Un saldo de P2P en la cuenta del nodo para las transacciones en cadena, y superar una comprobación de estado para poder recibir recompensas |
-| Cómo se fijan las recompensas | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado multiplicado por la confiabilidad medida; el tráfico de pago y el gratuito ganan lo mismo | Los usuarios de dVPN pagan al nodo por GB o por hora a precios que fija el operador, o mediante planes de suscripción que pagan por hora en línea |
+| Cómo se fijan las recompensas | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado; el tráfico de pago y el gratuito ganan lo mismo | Los usuarios de dVPN pagan al nodo por GB o por hora a precios que fija el operador, o mediante planes de suscripción que pagan por hora en línea |
 | Activo de pago | α ($UR), como stake nativo de α en tu coldkey | P2P, pagado cada hora |
 | Wallet o KYC | Una coldkey de Bittensor que demuestras con una declaración firmada; las páginas citadas no describen ninguna verificación de identidad | La cuenta del nodo es una wallet; no hay verificación de identidad documentada |
 | Cliente de código abierto | La guía sigue el código fuente de `sn/miner` en GitHub | Repositorio público; licencia no confirmada en las páginas revisadas |
@@ -26,7 +26,7 @@ Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones n
 
 ## En qué se diferencian las recompensas
 
-Un minero de UR en el pool de un operador gana una parte del pool: los bytes de uso completados multiplicados por la confiabilidad, donde la confiabilidad es confirmaciones entre asignaciones. Los validadores miden ese trabajo; no hay precio por byte. Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después.
+Un minero de UR en el pool de un operador gana una parte del pool en proporción a sus bytes de uso completados. Los validadores miden ese trabajo; no hay precio por byte. Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después.
 
 La página de ganancias de Sentinel describe dos formas de cobrar. Un plan de suscripción bloquea tokens para los nodos elegidos y paga por cada hora en línea. Los usuarios de pago por uso pagan por GB o por hora, a precios que el operador fija en dólares estadounidenses y que un oráculo convierte a P2P. Quienes hacen stake de P2P también reciben una parte de los pagos por ancho de banda.
 

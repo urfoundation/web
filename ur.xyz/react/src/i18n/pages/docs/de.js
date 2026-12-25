@@ -13,7 +13,7 @@ export default {
         heading: 'UR-Dokumentation',
         intro: 'Wie du am UR-Datenschutznetzwerk auf Bittensor SN25 teilnimmst, ein Leitfaden pro Rolle, und das Litepaper, das den Mechanismus erklärt, an dem sie teilnehmen. Jedes Dokument gibt es auch als Markdown.',
         markdownEnglish: 'Die Markdown-Fassungen sind auf Englisch.',
-        notice: "> **Miner: Wenn `provider setup` oder `provider service install` den Hintergrunddienst deines Miners eingerichtet hat, hat er sich seit Release 2026.10.22 nicht selbst aktualisiert.** Sobald das erste Release nach dem 11. November 2026 erschienen ist, aktualisiere ihn einmal von Hand: siehe den Hinweis oben auf [Einen Miner betreiben](/docs/miner).",
+        notice: "> **Miner: Wenn `provider setup` oder `provider service install` den Hintergrunddienst deines Miners eingerichtet hat, hat er sich seit Release 2026.10.22 nicht selbst aktualisiert.** Aktualisiere ihn einmal von Hand: siehe [Updates](/docs/miner/updates#automatic-updates-provider-service).",
     },
     nav: {
         label: 'Navigation der Dokumentation',

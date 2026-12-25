@@ -16,7 +16,7 @@ Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones n
 | --- | --- | --- |
 | Qué ejecutas | El programa `provider` en una computadora con Linux, macOS o Windows que permanece en línea, con una dirección pública estable y el puerto TCP 443 entrante para su extender | Un servidor proveedor listado en el directorio de Ethereum de Orchid; requisitos de hardware no documentados |
 | Otros requisitos | Una cuenta con un operador de red y una coldkey de Bittensor | OXT en stake en el directorio |
-| Cómo se fijan las recompensas | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado multiplicado por la confiabilidad medida; el tráfico de pago y el gratuito ganan lo mismo | Los usuarios pagan a los proveedores con nanopagos probabilísticos; los proveedores se eligen al azar, con ponderación por stake |
+| Cómo se fijan las recompensas | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado; el tráfico de pago y el gratuito ganan lo mismo | Los usuarios pagan a los proveedores con nanopagos probabilísticos; los proveedores se eligen al azar, con ponderación por stake |
 | Activo de pago | α ($UR), como stake nativo de α en tu coldkey | No documentado más allá de los nanopagos |
 | Wallet o KYC | Una coldkey de Bittensor que demuestras con una declaración firmada; las páginas citadas no describen ninguna verificación de identidad | Una cuenta de Ethereum; no hay verificación de identidad documentada |
 | Cliente de código abierto | La guía sigue el código fuente de `sn/miner` en GitHub | Sí, AGPL-3.0 |
@@ -26,7 +26,7 @@ Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones n
 
 ## En qué se diferencian las recompensas
 
-Un minero de UR en el pool de un operador gana una parte del pool: los bytes de uso completados multiplicados por la confiabilidad, donde la confiabilidad es confirmaciones entre asignaciones. Los validadores miden ese trabajo; no hay precio por byte. Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después.
+Un minero de UR en el pool de un operador gana una parte del pool en proporción a sus bytes de uso completados. Los validadores miden ese trabajo; no hay precio por byte. Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después.
 
 Orchid es un mercado de proveedores de VPN, no una app para compartir conexión residencial. Los proveedores hacen stake de OXT y compiten por las solicitudes mediante una selección aleatoria ponderada por stake. Los usuarios pagan con tickets fuera de la cadena, al estilo de una lotería, que el proveedor comprueba antes de dar servicio.
 

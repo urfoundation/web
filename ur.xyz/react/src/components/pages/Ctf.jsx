@@ -2,7 +2,7 @@ import React from 'react';
 import { CTF } from './ctf/data';
 import Board from './ctf/Board';
 import Countdown from './ctf/Countdown';
-import { EPOCH4_SLOT_RAO, EXTENDER_URL, FLAGS_LICENSE, METHOD_URL, OPERATORS_PATH, OPERATOR_YML, SOURCE_URL, defaultWinRule, localModel, startNote, unannouncedNote } from './ctf/model';
+import { EPOCH4_SLOT_RAO, EXTENDER_URL, FLAGS_LICENSE, METHOD_URL, OPERATORS_PATH, OPERATOR_YML, SOURCE_URL, defaultWinRule, localModel, startNote, stateUrls, unannouncedNote } from './ctf/model';
 import { ctfCopy, formats, interpolate } from './ctf/i18n';
 import { pagePath } from './ctf/links';
 import { rich } from './ctf/rich';
@@ -110,8 +110,8 @@ export function slotWorth(m) {
     return rich(t.slot, { slot: f.alpha(m.multi ? m.slotMax : m.slot, 3) });
 }
 
-/** Where the pages link "/sn/ctf": the one operator's state, or with more than one the operator list, which names each API. */
-export const apiHref = (m) => (m.api.state.length === 1 ? m.api.state[0] : OPERATORS_PATH);
+/** Where the pages link "/sn/ctf": the one operator's state, or before the start, and with more than one, the operator list, which names each API. */
+export const apiHref = (m) => (stateUrls(m).length === 1 ? stateUrls(m)[0] : OPERATORS_PATH);
 
 function HubQuestions({ m }) {
     const t = ctfCopy(m.lang).hubFaq;

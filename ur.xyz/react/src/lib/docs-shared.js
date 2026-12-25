@@ -102,8 +102,9 @@ export const DOC_PAGE_PATHS = Object.freeze({
 // nav's and the footer's Docs links arrive: markdown, which both renderers of
 // the landing (astro/src/pages/docs/index.astro and DocsExplorer.jsx's
 // DocsLanding) draw with lib/markdown.jsx, as the docs draw a blockquote. Empty
-// when there is none. The full notice is at the top of docs/miner/README.md.
-export const DOCS_LANDING_NOTICE = "> **Miners: if `provider setup` or `provider service install` set up your miner's background service, it hasn't updated itself since release 2026.10.22.** Once the first release after November 11, 2026 is out, update it by hand once: see the notice at the top of [Run a miner](/docs/miner).";
+// when there is none. The full notice is in docs/miner/updates.md, under the
+// provider service's automatic updates.
+export const DOCS_LANDING_NOTICE = "> **Miners: if `provider setup` or `provider service install` set up your miner's background service, it hasn't updated itself since release 2026.10.22.** Update it by hand once: see [Updates](/docs/miner/updates#automatic-updates-provider-service).";
 
 /** The URL a document is published at. */
 export function docPath(slug) {

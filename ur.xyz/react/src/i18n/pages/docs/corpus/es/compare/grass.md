@@ -16,7 +16,7 @@ Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones n
 | --- | --- | --- |
 | Qué ejecutas | El programa `provider` en una computadora con Linux, macOS o Windows que permanece en línea, con una dirección pública estable y el puerto TCP 443 entrante para su extender | El cliente de Grass; requisitos no documentados en las páginas revisadas |
 | Otros requisitos | Una cuenta con un operador de red y una coldkey de Bittensor | Una cuenta con datos de registro exactos; una cuenta por persona |
-| Cómo se fijan las recompensas | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado multiplicado por la confiabilidad medida; el tráfico de pago y el gratuito ganan lo mismo | Tiempo en línea, calidad, ubicación y uso del ancho de banda que aportas; primero vienen los puntos, que no tienen valor monetario |
+| Cómo se fijan las recompensas | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado; el tráfico de pago y el gratuito ganan lo mismo | Tiempo en línea, calidad, ubicación y uso del ancho de banda que aportas; primero vienen los puntos, que no tienen valor monetario |
 | Activo de pago | α ($UR), como stake nativo de α en tu coldkey | Tokens de Grass o USDC, a discreción de Grass, según términos de recompensas aparte |
 | Wallet o KYC | Una coldkey de Bittensor que demuestras con una declaración firmada; las páginas citadas no describen ninguna verificación de identidad | Una wallet digital sin custodia, cuya dirección pública recopila Grass; no hay verificación de identidad documentada |
 | Cliente de código abierto | La guía sigue el código fuente de `sn/miner` en GitHub | No documentado |
@@ -26,7 +26,7 @@ Esta página solo compara mecanismos: no hay cifras de ganancias, proyecciones n
 
 ## En qué se diferencian las recompensas
 
-Un minero de UR en el pool de un operador gana una parte del pool: los bytes de uso completados multiplicados por la confiabilidad, donde la confiabilidad es confirmaciones entre asignaciones. Los validadores miden ese trabajo; no hay precio por byte. Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después.
+Un minero de UR en el pool de un operador gana una parte del pool en proporción a sus bytes de uso completados. Los validadores miden ese trabajo; no hay precio por byte. Las recompensas se cuentan por época, alrededor de una semana en mainnet, y se reclaman después.
 
 Los términos de Grass dicen que las recompensas dependen del tiempo en línea, la calidad, la ubicación y el uso del ancho de banda que aportas. Los puntos no tienen valor monetario, y los términos no prometen recompensas futuras.
 

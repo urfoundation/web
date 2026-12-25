@@ -49,7 +49,7 @@ test('publishedImages is what the documents show, resolved as their pages resolv
 });
 
 /** A synthetic build: the pages buildLlms reads and the machine-readable files. */
-function fixtureBuild(run, more = () => {}) {
+function fixtureBuild(run, more = () => {}, options = {}) {
     const dist = mkdtempSync(path.join(tmpdir(), 'ur-agent-assets-'));
     const page = (urlPath, title, description, graph = []) => {
         const file = path.join(dist, urlPath === '/' ? 'index.html' : `${urlPath.slice(1)}.html`);
@@ -72,7 +72,7 @@ function fixtureBuild(run, more = () => {}) {
         file('price.rss', '<rss version="2.0"></rss>\n');
         file('amendments.yml', 'sn: 25\n');
         more(page);
-        run(buildLlms(dist));
+        run(buildLlms(dist, options));
     } finally {
         rmSync(dist, { recursive: true, force: true });
     }
@@ -96,21 +96,24 @@ test('llms.txt lists the machine-readable files, the source repository and the s
     });
 });
 
-test('llms.txt lists capture the flag\'s hub, its country pages\' pattern, its API and the API\'s document, not the 249 country pages', () => {
+for (const started of [true, false]) test(`llms.txt lists capture the flag's hub, its country pages' pattern and the API's document, not the 249 country pages, and the operators' JSON ${started ? 'once it has started' : 'not before the start'}`, () => {
     fixtureBuild(({ llms }) => {
         const section = llms.slice(llms.indexOf('## Capture the flag'), llms.indexOf('## Docs'));
         assert.ok(section.startsWith('## Capture the flag'), 'no Capture the flag section');
         assert.match(section, /^- \[Capture the flag\]\(https:\/\/ur\.xyz\/ctf\): Fixture hub description\.$/m);
-        for (const url of ['https://ur.xyz/ctf/<cc>', 'https://api.bringyour.com/sn/ctf)', 'https://api.bringyour.com/sn/ctf/country/<cc>', 'https://github.com/urfoundation/sn/blob/main/api/operator.yml', 'https://api.bringyour.com/sn/openapi.yml']) {
+        for (const url of ['https://ur.xyz/ctf/<cc>', 'https://github.com/urfoundation/sn/blob/main/api/operator.yml']) {
             assert.ok(section.includes(url), `the Capture the flag section does not name ${url}`);
+        }
+        for (const url of ['https://api.bringyour.com/sn/ctf)', 'https://api.bringyour.com/sn/ctf/country/<cc>', 'https://api.bringyour.com/sn/openapi.yml']) {
+            assert.equal(section.includes(url), started, `${url} before the start answers 503`);
         }
         assert.ok(!/\]\(https:\/\/ur\.xyz\/ctf\/[a-z]{2}\)/.test(llms), 'a country page is listed');
         const pages = llms.slice(llms.indexOf('## Pages'), llms.indexOf('## Capture the flag'));
         assert.ok(!pages.includes('https://ur.xyz/ctf'), 'the hub is listed among the pages too');
     }, (page) => {
         page('/ctf', 'Earn crypto by sharing your internet in 249 countries | UR', 'Fixture hub description.', [{ '@type': 'BreadcrumbList', itemListElement: [{ name: 'UR' }, { name: 'Capture the flag' }] }]);
-        for (const cc of ['ke', 'ng']) page(`/ctf/${cc}`, `Earn crypto in ${cc} | UR`, `Fixture ${cc} description.`);
-    });
+        for (const cc of ['ke', 'ng']) page(`/ctf/${cc}`, `Mine SN25 in ${cc} | UR`, `Fixture ${cc} description.`);
+    }, { ctfStarted: started });
 });
 
 test('llms-full.txt marks each document with its page and says where each docs document lives', () => {

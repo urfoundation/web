@@ -13,7 +13,7 @@ export default {
         heading: 'Documentación de UR',
         intro: 'Cómo participar en la red de privacidad UR en Bittensor SN25, una guía por rol, y el litepaper que explica el mecanismo en el que participan. Cada documento también se ofrece en markdown.',
         markdownEnglish: 'Las versiones en markdown están en inglés.',
-        notice: "> **Mineros: si `provider setup` o `provider service install` configuraron el servicio en segundo plano de tu minero, no se ha actualizado solo desde la versión 2026.10.22.** Cuando salga la primera versión posterior al 11 de noviembre de 2026, actualízalo a mano una vez: consulta el aviso al principio de [Ejecutar un minero](/docs/miner).",
+        notice: "> **Mineros: si `provider setup` o `provider service install` configuraron el servicio en segundo plano de tu minero, no se ha actualizado solo desde la versión 2026.10.22.** Actualízalo a mano una vez: consulta [Actualizaciones](/docs/miner/updates#automatic-updates-provider-service).",
     },
     nav: {
         label: 'Navegación de la documentación',

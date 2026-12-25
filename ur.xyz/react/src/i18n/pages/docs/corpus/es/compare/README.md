@@ -16,7 +16,7 @@ Para UR, cada dato procede de [Ejecutar un minero](/docs/miner), [Cobra por mina
 
 | Red | Qué ejecutas | Cómo se fijan las recompensas | Pago | Cliente de código abierto |
 | --- | --- | --- | --- | --- |
-| [Minero de UR](/docs/miner) | El programa `provider` en Linux, macOS o Windows, con una dirección pública y un puerto abierto | Una parte de la emisión para mineros de la subred, según el tráfico completado y la confiabilidad medida | α ($UR) a una coldkey de Bittensor que firmas | Código fuente enlazado desde la guía |
+| [Minero de UR](/docs/miner) | El programa `provider` en Linux, macOS o Windows, con una dirección pública y un puerto abierto | Una parte de la emisión para mineros de la subred, en proporción al tráfico completado | α ($UR) a una coldkey de Bittensor que firmas | Código fuente enlazado desde la guía |
 | [Nodo de Mysterium](/docs/compare/mysterium) | Software de nodo (WireGuard) mediante script, Docker o apps | Ancho de banda compartido, tiempo en línea y ubicación | MYST | Sí, GPL-3.0 |
 | [Grass](/docs/compare/grass) | El cliente de Grass; requisitos no documentados en las páginas revisadas | Tiempo en línea, calidad, ubicación y uso; primero puntos | Tokens de Grass o USDC, a discreción de Grass | No documentado |
 | [Nodo dVPN de Sentinel](/docs/compare/sentinel) | El nodo dvpnx en Docker en un servidor Linux con IP pública | Los usuarios de dVPN pagan por GB o por hora a tus precios, o mediante planes de suscripción | P2P, cada hora | Repositorio público; licencia no confirmada |

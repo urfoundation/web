@@ -107,7 +107,7 @@ function Around({ m, c, dir }) {
  * The country on the network: what the network's dashboard counted there over
  * the snapshot's window (ctf/model.js networkFacts), its own figures in the
  * static HTML, so the page says something of its country that no other page
- * says. Nothing here is a forecast: counts, places and days only. The
+ * says. Nothing here is a forecast: counts and days only. The
  * countries next to it in the count are about other countries, so they are
  * marked like the A–Z neighbours (ctf/indexing.js).
  */
@@ -121,9 +121,7 @@ function CountryNetwork({ m, c }) {
     const providers = (n) => f.count(all.presence.providers, n);
     const day = f.dayName(m.presence.day);
     const lines = [];
-    if (facts.rank) {
-        lines.push(rich(t.rank, { ...values, day, providers: providers(c.online), rank: f.int(facts.rank), of: f.int(facts.of), total: providers(m.countedTotal) }, BOLD));
-    }
+    if (c.online > 0) lines.push(rich(t.counted, { ...values, day, providers: providers(c.online) }));
     if (facts.week !== null && facts.month !== null) lines.push(interpolate(t.change, { week: providers(facts.week), month: providers(facts.month) }));
     else if (facts.week !== null) lines.push(interpolate(t.changeWeek, { week: providers(facts.week) }));
     lines.push(f.count(t.window, m.presence.days, { seen: f.int(c.seenDays), first: f.dayName(c.firstSeen), peak: providers(c.peak), peakDay: f.dayName(c.peakDay) }));
@@ -180,10 +178,10 @@ function CountryQuestions({ m, c }) {
         }, BOLD);
     } else if (m.phase === 'undrawn') {
         earn = rich(t.earnUndrawn, { ...values, epoch: m.last.epoch, p: f.alpha(c.p.pot), x: f.alpha(c.x.pot), worth: slotWorth(m) }, BOLD);
+    } else if (!m.started) {
+        earn = rich(t.earnNotStarted, values);
     } else {
         const when = {
-            unannounced: () => rich(t.whenUnannounced, {}),
-            prelaunch: () => rich(t.whenPrelaunch, { first: m.firstEpoch, clock: f.utcClock(m.startsAt), day: f.utcDay(m.startsAt) }),
             first: () => rich(t.whenFirst, { epoch: m.epoch, draw: f.utcTime(m.drawAt) }),
             drawing: () => rich(t.whenDrawing, { first: m.firstEpoch }),
         }[m.phase]();

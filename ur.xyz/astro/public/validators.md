@@ -46,7 +46,7 @@ A validator walks operator-assigned chains of miners and keeps a signed, self-pr
 
 ### Pools and fleets
 
-Each cycle a validator scores every operator's pool by demand and measured quality, and ranks the top fleets by how many distinct, routable exit IPs they serve rather than by traffic volume. While the published rate is 0, every pool is given equal demand, so measured quality alone steers the pool channel.
+Each cycle a validator scores every operator's pool by demand and measured quality, and ranks the top fleets by how many distinct, routable exit IPs they serve rather than by traffic volume.
 
 ### Copying earns nothing
 

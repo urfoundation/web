@@ -16,7 +16,7 @@ Für UR stammt jede Angabe aus [Einen Miner betreiben](/docs/miner), [Für das M
 
 | Netzwerk | Was du betreibst | Wie Belohnungen festgelegt werden | Auszahlung | Open-Source-Client |
 | --- | --- | --- | --- | --- |
-| [UR-Miner](/docs/miner) | Das Programm `provider` unter Linux, macOS oder Windows, mit einer öffentlichen Adresse und einem offenen Port | Ein Anteil an der Miner-Emission des Subnetzes, nach abgeschlossenem Verkehr und gemessener Zuverlässigkeit | α ($UR) an einen Bittensor-Coldkey, für den du signierst | Quellcode im Leitfaden verlinkt |
+| [UR-Miner](/docs/miner) | Das Programm `provider` unter Linux, macOS oder Windows, mit einer öffentlichen Adresse und einem offenen Port | Ein Anteil an der Miner-Emission des Subnetzes, proportional zu abgeschlossenem Verkehr | α ($UR) an einen Bittensor-Coldkey, für den du signierst | Quellcode im Leitfaden verlinkt |
 | [Mysterium-Knoten](/docs/compare/mysterium) | Knotensoftware (WireGuard) per Skript, Docker oder Apps | Geteilte Bandbreite, Verfügbarkeit und Standort | MYST | Ja, GPL-3.0 |
 | [Grass](/docs/compare/grass) | Der Client von Grass; Anforderungen in den geprüften Seiten nicht dokumentiert | Verfügbarkeit, Qualität, Standort und Nutzung; zuerst Punkte | Grass-Token oder USDC, nach Ermessen von Grass | Nicht dokumentiert |
 | [Sentinel-dVPN-Knoten](/docs/compare/sentinel) | Der dvpnx-Knoten in Docker auf einem Linux-Server mit öffentlicher IP | dVPN-Nutzer zahlen pro GB oder pro Stunde zu deinen Preisen oder über Abonnementpläne | P2P, stündlich | Öffentliches Repository; Lizenz nicht bestätigt |

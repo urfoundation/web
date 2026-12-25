@@ -25,9 +25,9 @@ export default {
     meta: {
         hubTitle: '共享网络赚取收益 | UR',
         countryTitle: {
-            full: '{in}赚取加密货币 | UR',
-            plain: '{in}赚取加密货币 | UR',
-            short: '{inShort}赚取加密货币 | UR',
+            full: '{in}参与 SN25 挖矿 | UR',
+            plain: '{in}参与 SN25 挖矿 | UR',
+            short: '{inShort}参与 SN25 挖矿 | UR',
         },
         hubLead: '每个国家每周都有五个提供者奖励槽位和五个扩展器奖励槽位。',
         hubLeadMany: { other: '每个国家每周都有 {count} 个提供者奖励槽位和 {count} 个扩展器奖励槽位。' },
@@ -54,7 +54,6 @@ export default {
         },
         seen: { other: '{day}，那里有 {count} 个提供者在线。' },
         seenNone: '{day}，那里没有提供者在线。',
-        seenRank: { other: '{day}，那里有 {count} 个提供者在线，在 {of} 个国家和地区中排第 {rank} 位。' },
     },
 
     hub: {
@@ -409,7 +408,7 @@ export default {
 
     country: {
         crumbs: '面包屑导航',
-        h1: '{in}赚取加密货币',
+        h1: '{in}参与 SN25 挖矿',
         mission: '{name}每个周期（一周）有五个提供者槽位和五个扩展器槽位',
         missionMany: { other: '{name}每个周期（一周）有 {count} 个提供者槽位和 {count} 个扩展器槽位' },
         answer: '{in}使用矿工程序或免费的 URnetwork 应用，以提供者或扩展器的身份挖矿，就有机会赢得每周的加密货币奖励。',
@@ -426,7 +425,7 @@ export default {
 
     network: {
         title: '网络状况',
-        rank: '网络数据面板显示，{day}结束时{name}有 {providers}在线：在统计到提供者的 {of} 个国家和地区中<b>排第 {rank} 位</b>，这些国家和地区合计 {total}。',
+        counted: '网络数据面板显示，{day}结束时{name}有 {providers}在线。',
         change: '一周前那里统计到 {week}，四周前为 {month}。',
         changeWeek: '一周前那里统计到 {week}。',
         window: { other: '最近 {count} 天中，有 {seen} 天统计到那里有提供者，第一天是 {first}；单日结束时最多为 {peak}，在 {peakDay}。' },
@@ -442,9 +441,8 @@ export default {
         earnDrawn: '可以，但金额不大。{worth}，{name}结转的累积池为提供者 <b>{p} α</b>、扩展器 <b>{x} α</b>。每位获胜者获得自己的槽位和所属角色累积池的五分之一。上个周期，{pe}，{xe}{took}。奖励以 alpha 支付，其价值会变化，一切都没有保证。',
         took: '，获胜者共获得 {amount} α',
         earnUndrawn: '可以，但金额不大。周期 {epoch} 没有进行随机选取，所有槽位均已结转：{name}目前的累积池为提供者 <b>{p} α</b>、扩展器 <b>{x} α</b>。{worth}，每位获胜者获得自己的槽位和所属角色累积池的五分之一。奖励以 alpha 支付，其价值会变化，一切都没有保证。',
+        earnNotStarted: '目前还不能通过夺旗获得收益：它尚未开始。开始后，每个周期每个网络运营商在{name}都有五个提供者槽位和五个扩展器槽位，无人赢得的槽位会结转到其运营商在该国的累积池中。奖励以 alpha 支付，其价值会变化，一切都没有保证。',
         earnSoon: '可以，但金额不大，{when}。每个周期，每个网络运营商在{name}都有五个提供者槽位和五个扩展器槽位。{worth}。无人赢得的槽位会结转到其运营商在该国的累积池中，每位获胜者获得自己的槽位和所属角色累积池的五分之一。奖励以 alpha 支付，其价值会变化，一切都没有保证。',
-        whenPrelaunch: '要等夺旗于 {day} {clock} 左右随周期 {first} 开始之后',
-        whenUnannounced: '要等夺旗开始之后',
         whenFirst: '从周期 {epoch}（夺旗的第一个周期，约于 {draw} 随机选出获胜者）起',
         whenDrawing: '从周期 {first}（夺旗的第一个周期，随机选取正在进行）起',
         pNone: '没有提供者参与',

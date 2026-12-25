@@ -16,7 +16,7 @@ Diese Seite vergleicht nur Mechanismen: keine Verdienstzahlen, Prognosen oder To
 | --- | --- | --- |
 | Was du betreibst | Das Programm `provider` auf einem Linux-, macOS- oder Windows-Computer, der online bleibt, mit einer stabilen öffentlichen Adresse und eingehendem TCP-Port 443 für seinen Extender | Der Client von Grass; Anforderungen in den geprüften Seiten nicht dokumentiert |
 | Weitere Voraussetzungen | Ein Konto bei einem Netzwerkbetreiber und ein Bittensor-Coldkey | Ein Konto mit korrekten Registrierungsangaben; ein Konto pro Person |
-| Wie Belohnungen festgelegt werden | Ein Anteil an der Miner-Emission des Subnetzes, proportional zu abgeschlossenem Verkehr mal gemessener Zuverlässigkeit; bezahlter und kostenloser Verkehr bringen gleich viel | Verfügbarkeit, Qualität, Standort und Nutzung der Bandbreite, die du beisteuerst; zuerst kommen Punkte, die keinen Geldwert haben |
+| Wie Belohnungen festgelegt werden | Ein Anteil an der Miner-Emission des Subnetzes, proportional zu abgeschlossenem Verkehr; bezahlter und kostenloser Verkehr bringen gleich viel | Verfügbarkeit, Qualität, Standort und Nutzung der Bandbreite, die du beisteuerst; zuerst kommen Punkte, die keinen Geldwert haben |
 | Auszahlungswert | α ($UR), als nativer α-Stake auf deinem Coldkey | Grass-Token oder USDC, nach Ermessen von Grass, unter gesonderten Belohnungsbedingungen |
 | Wallet oder KYC | Ein Bittensor-Coldkey, den du mit einer signierten Erklärung nachweist; die zitierten Seiten beschreiben keine Identitätsprüfung | Eine nicht verwahrende digitale Wallet, deren öffentliche Adresse Grass erfasst; keine Identitätsprüfung dokumentiert |
 | Open-Source-Client | Der Leitfaden folgt dem Quellcode `sn/miner` auf GitHub | Nicht dokumentiert |
@@ -26,7 +26,7 @@ Diese Seite vergleicht nur Mechanismen: keine Verdienstzahlen, Prognosen oder To
 
 ## Wie sich die Belohnungen unterscheiden
 
-Ein UR-Miner im Pool eines Betreibers verdient einen Anteil am Pool: abgeschlossene Nutzungsbytes mal Zuverlässigkeit, wobei Zuverlässigkeit Bestätigungen geteilt durch Zuweisungen ist. Validatoren messen diese Arbeit; es gibt keinen Preis pro Byte. Belohnungen werden pro Epoche gezählt, im Mainnet etwa eine Woche, und danach beansprucht.
+Ein UR-Miner im Pool eines Betreibers verdient einen Anteil am Pool, proportional zu seinen abgeschlossenen Nutzungsbytes. Validatoren messen diese Arbeit; es gibt keinen Preis pro Byte. Belohnungen werden pro Epoche gezählt, im Mainnet etwa eine Woche, und danach beansprucht.
 
 Die Bedingungen von Grass sagen, Belohnungen hängen von Verfügbarkeit, Qualität, Standort und Nutzung der Bandbreite ab, die du beisteuerst. Punkte haben keinen Geldwert, und die Bedingungen versprechen keine künftigen Belohnungen.
 

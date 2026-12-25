@@ -110,7 +110,7 @@ export const TOTAL_SLOTS = 2 * SLOTS_PER_ROLE * COUNTRY_COUNT;
 // the seven territories without a permanent population (CAPTURETHEFLAG.md §4.1)
 export const UNINHABITED = Object.freeze(['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um']);
 // the award cap of the version 3 entry capture the flag starts under, in rao:
-// the most one winner takes from one draw (sn CAPTURETHEFLAG-DRAW-MIX.md §4;
+// the most one award is, one win in one country and role (sn CAPTURETHEFLAG-DRAW-MIX.md §4;
 // the pages' AWARD_CAP_RAO). An answer's win_estimate is a slot plus a fifth
 // of the pot, as operator.yml defines it, or that at most the cap.
 export const AWARD_CAP_RAO = 5_000_000_000;

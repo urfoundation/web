@@ -60,7 +60,7 @@ const base = (epoch, drawAt, no = 1) => ({
         carry_contract: '0x981cfe73af944cc61589cdf6f51ccfac4cbd5f54',
         carry_coldkey: '0x48cb91133081290b45bc8350c49f03041e4a4d948e43419f011e636674a2ce57',
         first_epoch: 8,
-        countries_version: 'sha256:437f10be50e9e64024f6dbb668c672c6c3fe9f8caf25123fc661cfe8181cb792',
+        countries_version: 'sha256:1dc01d610882808f4f3c56e8025d6fdac9d2b1cb8ca12c0458f4a367d2a17986',
     },
     current_epoch: { epoch, start_block: 9247228 + (epoch - 1) * 50400, end_block: 9247228 + epoch * 50400 - 1, draw_at: drawAt },
     definitions: { chance_to_win: 'chance', win_estimate: 'estimate', available: 'available', eligibility: 'eligibility' },

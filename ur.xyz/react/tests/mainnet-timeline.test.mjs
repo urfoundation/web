@@ -2399,7 +2399,7 @@ test('capture the flag starts with epoch 13: the notice of December 31, 2026, it
     // secret published with the root, and the award cap
     assert.match(draw, /each operator commits its list of entries on chain, and with it a secret of its own\. A drand round published after that commitment, mixed with that secret, then picks up to five winners per country and role;/);
     assert.match(draw, / The operator publishes the secret with the epoch's payout root, so anyone can check every draw\. /);
-    assert.match(draw, /, at most 5 α from one draw; what the cap holds back stays in the pot\.$/);
+    assert.match(draw, /, at most 5 α per award; a client that wins as provider and as extender has two awards\. What the cap holds back stays in the pot\.$/);
     // the split as the entry states it (shares pool 4/10 ctf 1/10 head 5/10, head cedes to pool), and what it is
     // before: fleets are weighted, so the change is real from epoch 13's first block, and the notice says so
     assert.match(split, /^From epoch 13, capture the flag gets 1\/10 of the providers' share of SN25 emission, the provider pools 4\/10 and the top-level miners 5\/10\. Through epoch 12, the provider pools get 7\/10 and the top-level miners 3\/10, so the provider pools' part becomes smaller and the top-level miners' part larger\. For the same share of the usage, a provider in the pool gets about 43% less alpha from epoch 13 than through epoch 12 \(4\/10 instead of 7\/10 of the providers' share\), as long as the emission stays the same and top-level miners are weighted\. While no top-level miner is weighted, the provider pools also get the top-level miners' share\. /);

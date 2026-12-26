@@ -347,7 +347,12 @@ test('a milestone is grouped by the epoch it ends in, a day counting from its st
     assert.equal(real.find((g) => g.events.some((e) => e.id === priced.id)).id, 'epoch-7');
     assert.equal(priced.date, epoch7.start.time);
     assert.equal(epoch7.start.block, 9549628);
-    assert.match(priced.detail, /^From block 9,549,628, /);
+    // epoch 7's own deposit did not land and was made up from the operator's funds on November 30 (the notice of
+    // December 5), epoch 8 was at zero price, and the coordinator's first deposit is epoch 9's
+    assert.deepEqual([priced.status, priced.approximate], ['done', true]);
+    assert.equal(priced.detail, "From epoch 7, which began at block 9,549,628, the signed price applies: 0.010437 α per GiB and 0.005218 α per active user of the epoch before, capped at 3,000 α per operator per epoch. The network operator's deposit for epoch 7 was made up on November 30, and epoch 8 was at zero price. Epoch 9's deposit, on December 4, was the first priced one made in its own epoch.");
+    assert.equal(priced.sources.find((s) => s.kind === 'evm_block').ref, String(epoch7.start.block));
+    assert.equal(priced.sources.find((s) => s.label === 'First priced deposit').ref, '0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf');
     assert.ok(priced.sources.some((s) => s.kind === 'evm_block' && s.label === "Epoch 7's first block, 9,549,628"));
 });
 
@@ -575,7 +580,7 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
     // December 14 and its make-up, scheduled on December 14 and executed on December 18, with the validator
     // release that reads amendment version 4, of December 15, between, epoch 10's root, epoch 11's price and deposit,
     // the latency split of shared subnets, of December 21, and the egress hash scheme planned from epoch 13
-    assert.deepEqual(events.slice(-18).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(events.slice(-18).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     // the signed entry is published in amendments.yml, at ur.xyz beside the price sheet and in the sn repo; epoch 9's
     // first block exists, and its source links it
     assert.deepEqual(pool.sources.map((s) => [s.label, s.ref]), [
@@ -805,44 +810,45 @@ test('the extender pool from epoch 9: a notice beside its milestone, updated on 
     for (const words of [`${notice.title} ${notice.paragraphs.join(' ')}`, `${pool.title} ${pool.detail}`]) assert.doesNotMatch(words, avoid);
 });
 
-test('providers without UDP or IPv6: a milestone and a notice as the next releases roll it out, with SN25 rewards counted as before', () => {
+test('providers without UDP or IPv6: live since the app releases of November 19, a milestone and a notice with its update, with SN25 rewards counted as before', () => {
     // the network operator's FP2-PROTOCOL.md (server), D11.7: a /mainnet note for the change, posted on November 13
     // (owner, 2026-11-13) while it rolls out: its code is merged, and it takes effect with the network operator's
-    // next server release and the next app releases, so the note says it is rolling out and never that it is live
+    // next server release and the next app releases, so its paragraphs say it is rolling out. It went live
+    // with the app releases of November 19, and the milestone and the notice's update say so
     const milestone = events.find((e) => e.id === 'providers-without-udp-or-ipv6');
     assert.ok(milestone, 'the milestone is listed');
-    assert.equal(milestone.status, 'in_progress');
+    assert.equal(milestone.status, 'done');
     assert.equal(milestone.approximate, undefined);
-    assert.equal(milestone.date, '2026-11-13');
-    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Fri Nov 13');
+    assert.equal(milestone.date, '2026-11-19');
+    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Thu Nov 19');
     assert.equal(milestone.key, undefined);
     // the full text in the sn repo is named by the day the note was posted
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-13-providers-without-udp-or-ipv6.md';
     assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
-    assert.equal(milestone.title, 'Providers without UDP or IPv6 will be offered for the traffic they carry');
-    assert.ok(milestone.detail.startsWith("Rolling out with the network operator's next server release and the next app releases: clients will be offered a provider whose quality-probe checks failed only over HTTP/3 (UDP) for TCP traffic, and one whose checks failed only over IPv6 for IPv4 traffic. "));
-    // the providers the hard UDP gate keeps out (FP2-PROTOCOL.md §1, measured on Main on November 12)
-    assert.match(milestone.detail, / Until then, such a provider fails its checks, and clients are offered it rarely, if at all, even for the traffic it carries: on November 12, about 20,700 providers failed their checks only because of their HTTP\/3 loads\. /);
+    assert.equal(milestone.title, 'Providers without UDP or IPv6 are offered for the traffic they carry');
+    assert.ok(milestone.detail.startsWith("From the app releases of November 19, clients are offered a provider whose quality-probe checks failed only over HTTP/3 (UDP) for TCP traffic, and one whose checks failed only over IPv6 for IPv4 traffic. "));
+    // the providers the hard UDP gate kept out (FP2-PROTOCOL.md §1), with no count of ours
+    assert.match(milestone.detail, / Before, such a provider failed its checks, and clients were offered it rarely, if at all, even for the traffic it carries\. /);
     // compatible placement (§7.2), the limited window and its merged races (§7.4-7.5), overflow (§6.3)
-    assert.match(milestone.detail, / Clients will never send UDP to a provider that does not carry it\. /);
-    assert.match(milestone.detail, / Each app will keep a few of these providers beside its usual ones and race them for the TCP connections they can carry, and turn to them where a location has too few providers that carry UDP\. /);
+    assert.match(milestone.detail, / Clients never send UDP to a provider that does not carry it\. /);
+    assert.match(milestone.detail, / Each app keeps a few of these providers beside its usual ones and races them for the TCP connections they can carry, and turns to them where a location has too few providers that carry UDP\. /);
     // old clients keep the hard gate (§5.4)
     assert.match(milestone.detail, / Apps from before these releases keep the old selection\. /);
     // §1 non-goals: SN25 reads no URL outcome (qualityprobe/H3.md, "SN25")
-    assert.match(milestone.detail, / SN25 scoring, weights and payouts read none of the quality probe's checks and do not change: pool rewards are still split by completed usage, so these providers earn more only through the traffic they will carry\.$/);
-    // in date order: after the milestones of November 12, and before epoch 5's claims
+    assert.match(milestone.detail, / SN25 scoring, weights and payouts read none of the quality probe's checks and did not change: pool rewards are still split by completed usage, so these providers earn more only through the traffic they carry\.$/);
+    // in date order: after Top 200 binding, of November 17, and before the proxy-slot rule of the same day
     const ids = events.map((e) => e.id);
-    assert.equal(ids.indexOf(milestone.id), ids.indexOf('usdc-payouts-end') + 1);
-    assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('epoch-5-claims-with-recovery'));
+    assert.equal(ids.indexOf(milestone.id), ids.indexOf('top200-binding-open') + 1);
+    assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('proxy-slots-no-unit'));
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-providers-without-udp-or-ipv6');
     assert.ok(notice, 'the notice is listed');
-    // posted the day of the milestone
+    // posted on November 13, before the releases
     assert.equal(notice.date, 'November 13, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 13));
-    assert.equal(notice.title, 'Providers without UDP or IPv6 will be offered for the traffic they carry. SN25 rewards are counted as before.');
-    assert.equal(notice.paragraphs.length, 5);
-    const [today, change, evidence, sn25, status] = notice.paragraphs;
+    assert.equal(notice.title, 'Providers without UDP or IPv6 are offered for the traffic they carry. SN25 rewards are counted as before.');
+    assert.equal(notice.paragraphs.length, 6);
+    const [today, change, evidence, sn25, status, update] = notice.paragraphs;
     assert.match(today, /^The network operator's quality probe loads test sites through every provider over HTTPS \(TCP\), over HTTP\/3 \(QUIC, which runs over UDP\) where a site serves it, and over IPv6 where a provider's connections prove it\. A check passes only when every load passes\. /);
     assert.match(today, / So a provider that carries no UDP, or whose IPv6 fails, fails its checks, and clients are offered it rarely, if at all, even for the traffic it carries\. On November 12, about 20,700 providers failed their checks only because of their HTTP\/3 loads\.$/);
     assert.ok(change.startsWith("A change that offers these providers for the traffic they carry is rolling out with the network operator's next server release and the next app releases. With both, clients are offered a provider whose checks failed only over HTTP/3 (UDP) for TCP traffic, and one whose checks failed only over IPv6 for IPv4 traffic. Clients never send UDP to a provider that does not carry it. "));
@@ -853,24 +859,26 @@ test('providers without UDP or IPv6: a milestone and a notice as the next releas
     assert.match(sn25, /^SN25 scoring, weights and payouts read none of the quality probe's checks, and none of it changes: pool rewards are still split by completed usage\. /);
     // the provider status's reason (D11.6, §5.5) comes with the same releases, and there is nothing to do
     assert.match(status, /^With the same releases, a provider's status in the apps says how many of its checks failed only over HTTP\/3 \(UDP\), or only over IPv6, and what it is offered for\. There is nothing you need to do\. /);
-    // rolling out, never live: nothing says it is in effect or names a release day, and no figure of a reward
+    assert.equal(update, 'Update, December 26: the change is live. Clients on the app releases of November 19 or later are offered these providers for the traffic they carry. Older apps keep the old selection.');
+    // the published paragraphs never say it is live, and nothing gives a figure of a reward
     const words = [milestone.title, milestone.detail, notice.title, ...notice.paragraphs].join(' ');
-    assert.doesNotMatch(words, /\blive\b|\bnow (?:offered|in effect|takes? effect)\b|\breleases? of November\b|\bsince November 1[23]\b|\d\s?%|\$\s?\d|\bGB\b|\d\s?α|\balpha\b/i);
+    assert.doesNotMatch(notice.paragraphs.slice(0, 5).join(' '), /\blive\b|\breleases? of November\b/i);
+    assert.doesNotMatch(words, /\d\s?%|\$\s?\d|\bGB\b|\d\s?α|\balpha\b/i);
     // its full text is in the sn repo, as the milestone's is
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
 });
 
-test('extenders reached only over WebRTC: a milestone and a notice as the next server release rolls it out, with SN25 rewards still split by completed usage', () => {
+test('extenders reached only over WebRTC: live since the server release of November 17, a milestone and a notice with its update, with SN25 rewards still split by completed usage', () => {
     // the network operator's server change of November 16 (server ff4b49d56, the merge 6bef7cf29 of
     // fix/extender-signaled-relay-tag-1116: model contractExtenderInsertSql), which the release of November 16
-    // does not carry: the note is worded to be true from the first server release after it, and says the
-    // change is rolling out, never that it is live
+    // does not carry: the notice is worded to be true from the first server release after it, of November 17,
+    // and the milestone and the notice's update name that release
     const milestone = events.find((e) => e.id === 'extender-webrtc-relay-share');
     assert.ok(milestone, 'the milestone is listed');
-    assert.equal(milestone.status, 'in_progress');
+    assert.equal(milestone.status, 'done');
     assert.equal(milestone.approximate, undefined);
-    assert.equal(milestone.date, '2026-11-16');
-    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Mon Nov 16');
+    assert.equal(milestone.date, '2026-11-17');
+    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Tue Nov 17');
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, 'epoch-6');
     assert.equal(milestone.key, undefined);
     // in date order: after epoch 5's claims, before capture the flag's presence sampling
@@ -881,7 +889,7 @@ test('extenders reached only over WebRTC: a milestone and a notice as the next s
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-16-webrtc-extender-relay-share.md';
     assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
     assert.equal(milestone.title, 'Extenders reached only over WebRTC earn their share only on contracts they relay');
-    assert.ok(milestone.detail.startsWith("Rolling out with the network operator's first server release after November 16: an extender that can be reached only over WebRTC is one of a contract's hops, and earns its share of the contract's usage, only when the contract's device also holds a connection to the platform that does not come through that extender. "));
+    assert.ok(milestone.detail.startsWith("From the network operator's server release of November 17, an extender that can be reached only over WebRTC is one of a contract's hops, and earns its share of the contract's usage, only when the contract's device also holds a connection to the platform that does not come through that extender. "));
     // why the rule holds: the WebRTC carrier signals through the dialer's own connection (connect EXTENDER.md S8)
     assert.match(milestone.detail, / A device reaches such an extender only by signaling it through its own connection to the platform, so every device it relays holds one, while a device behind the same router or carrier-grade NAT connects directly from the address it shares with the extender and holds none\. /);
     assert.match(milestone.detail, / Those devices no longer make the extender a hop, so their providers are credited the whole of their contracts' usage, where the extender was credited a share of it\. /);
@@ -891,12 +899,12 @@ test('extenders reached only over WebRTC: a milestone and a notice as the next s
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-extender-webrtc-relay-share');
     assert.ok(notice, 'the notice is listed');
-    // posted the day of the milestone
+    // posted the day before the release
     assert.equal(notice.date, 'November 16, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 16));
     assert.equal(notice.title, 'Extenders reached only over WebRTC earn their share only on contracts they relay. Devices that share their address are not relayed.');
-    assert.equal(notice.paragraphs.length, 5);
-    const [rule, why, effect, unchanged, sn25] = notice.paragraphs;
+    assert.equal(notice.paragraphs.length, 6);
+    const [rule, why, effect, unchanged, sn25, update] = notice.paragraphs;
     assert.ok(rule.startsWith("From the network operator's first server release after November 16, an extender that can be reached only over WebRTC is one of a contract's hops, and earns its share of the contract's usage, only when the contract's device also holds a connection to the platform that does not come through that extender. "));
     assert.match(rule, / This follows the subnet owner's rule of November 11: only contracts actually relayed through an extender earn its share\.$/);
     assert.match(why, /^WebRTC lets a host behind a home router or a carrier-grade NAT relay\. A device reaches such an extender only by signaling it through the device's own connection to the platform, /);
@@ -907,10 +915,11 @@ test('extenders reached only over WebRTC: a milestone and a notice as the next s
     assert.equal(unchanged, 'Extenders that can be reached over TCP, QUIC or DNS are judged as before. Contracts created before the release keep their hops.');
     assert.match(sn25, /^SN25 pool rewards are still split by completed usage, /);
     assert.match(sn25, / There is nothing you need to do\.$/);
-    // rolling out, never live, and the release of November 16 does not carry it: nothing says it is in effect,
-    // names a release day, or gives a figure of a reward
+    assert.equal(update, "Update, December 26: the change has been live since the network operator's server release of November 17. Contracts created before that release keep their hops.");
+    // the published paragraphs never say it is live, and nothing gives a figure of a reward
     const words = [milestone.title, milestone.detail, notice.title, ...notice.paragraphs].join(' ');
-    assert.doesNotMatch(words, /\blive\b|\bnow (?:in effect|takes? effect|credited)\b|\breleases? of November\b|\bsince November 1[6-7]\b|\d\s?%|\$\s?\d|\bGB\b|\bMB\b|\d\s?α|\balpha\b/i);
+    assert.doesNotMatch(notice.paragraphs.slice(0, 5).join(' '), /\blive\b|\breleases? of November\b/i);
+    assert.doesNotMatch(words, /\d\s?%|\$\s?\d|\bGB\b|\bMB\b|\d\s?α|\balpha\b/i);
     // its full text is in the sn repo, as the milestone's is
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
 });
@@ -1113,10 +1122,10 @@ test('Top 200 fleet binding is open: a milestone and a notice, with the limits a
     // epoch after the current one) and the oracle that mirrors a published manifest (sn commitmentoracle)
     assert.ok(milestone.detail.startsWith("A network projected to rank inside SN25's head of 200 top-level seats can claim its spot: register a hotkey on SN25, publish the fleet's manifest from it, which the network operator's commitment oracle mirrors to the coordinator on chain 964, and bind each device for up to 12 epochs, starting after the current epoch. "));
     assert.match(milestone.detail, / a bound device leaves the provider pool while its binding is active\. Nothing changes for a provider that doesn't claim\.$/);
-    // in date order: after the milestones of November 16, before the proxy-slot rule of November 19
+    // in date order: after the WebRTC extenders' share, of the same day, before the providers without UDP or IPv6, of November 19
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf(milestone.id), ids.indexOf('extender-webrtc-relay-share') + 1);
-    assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('proxy-slots-no-unit'));
+    assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('providers-without-udp-or-ipv6'));
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-top200-binding-open');
     assert.ok(notice, 'the notice is listed');
@@ -1168,9 +1177,9 @@ test('a proxy slot shows no unit: a milestone dated the day of the server releas
     assert.equal(milestone.title, 'No proxy slot units');
     assert.ok(milestone.detail.startsWith("From the network operator's server release of November 19, a provider whose platform connections say they come through a proxy counts at no address of its own: "));
     assert.match(milestone.detail, / Direct hosts are unchanged, so bind direct devices only\. Withdrawn on November 21, 2026\.$/);
-    // in date order: after Top 200 binding, of November 17, before the first priced deposits, at epoch 7's first block
+    // in date order: after the providers without UDP or IPv6, of the same day, before the first priced deposits, at epoch 7's first block
     const ids = events.map((e) => e.id);
-    assert.equal(ids.indexOf(milestone.id), ids.indexOf('top200-binding-open') + 1);
+    assert.equal(ids.indexOf(milestone.id), ids.indexOf('providers-without-udp-or-ipv6') + 1);
     assert.equal(ids.indexOf(milestone.id) + 1, ids.indexOf('demand-deposits-priced'));
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, 'epoch-6');
 
@@ -1890,7 +1899,7 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     // then the make-up's two milestones, with the validator release of December 15 between them, epoch 10's root,
     // epoch 11's price and deposit, the latency split of shared subnets, and the egress hash scheme planned from
     // epoch 13, last
-    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${epoch8.number}`);
 
     // the page is public: no price of alpha, no internal name, host or id, and none of the words kept out of public text
@@ -1991,7 +2000,7 @@ test('the make-up for epoch 10: in the v2 vault and scheduled through the timelo
     // in date order, after epoch 10's zero price, with the validator release of December 15 between them and the
     // egress hash scheme planned from epoch 13 after them, in the group after epoch 8, and not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-12), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(-12), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     for (const event of [scheduled, funding]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -2066,7 +2075,7 @@ test('epoch 10\'s root committed on December 18, epoch 11\'s price live and its 
     // in order after the make-up's funding, before the latency split of shared subnets and the egress hash scheme
     // planned from epoch 13, not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(ids.indexOf('epoch-10-makeup-funding')), ['epoch-10-makeup-funding', root.id, price.id, deposit.id, 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(ids.indexOf('epoch-10-makeup-funding')), ['epoch-10-makeup-funding', root.id, price.id, deposit.id, 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     assert.ok(Date.parse(ROOT.at) < Date.parse(LIVE) && Date.parse(LIVE) <= Date.parse(DEPOSIT.at));
     for (const event of [root, price, deposit]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
@@ -2164,7 +2173,7 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     assert.deepEqual(release.sources, [{ label: 'The commit on sn main', kind: 'doc', ref: `https://github.com/urfoundation/sn/commit/${COMMIT}` }]);
 
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-10), [release.id, 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', scheme.id]);
+    assert.deepEqual(ids.slice(-10), [release.id, 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', scheme.id]);
     for (const event of [release, scheme]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -2183,48 +2192,48 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     assert.deepEqual([...words.join(' ').matchAll(/0x[0-9a-fA-F]+/g)], []);
 });
 
-test('the latency split of shared subnets: a milestone and a notice before the next server release carries it, half the shared subnets until December 23 at 18:00 UTC', () => {
+test('the latency split of shared subnets: live since the server release of December 22, a milestone and a notice with its update, half the shared subnets until December 23 at 18:00 UTC', () => {
     // the network operator's server change of December 21 (server feat/subnet-latency-split-ab-1209, c742013fb;
     // owner 2026-12-21, "Merge all changes. I approve all changes."): the reliability drain stores each treated
     // subnet's latency shares (model/subnet_latency_split_ab.go), half the subnets by their hash's first bit until
     // subnetLatencySplitEverySubnetFrom, 2026-12-23 18:00Z, then every one. Posted before the first server release
-    // that carries it, planned for the night of December 21 to 22: the note says the change is rolling out with
-    // that release, never that it is live
+    // that carries it, planned for the night of December 21 to 22: the notice's paragraphs say the change
+    // is rolling out with that release. It went live on December 22, and the milestone and the update say so
     const SWITCH = '2026-12-23T18:00:00Z';
     assert.equal(new Date(SWITCH).getUTCDay(), 3);
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-21-subnet-latency-split.md';
 
     const milestone = events.find((e) => e.id === 'subnet-latency-split');
     assert.ok(milestone, 'the milestone is listed');
-    assert.deepEqual([milestone.date, milestone.status, milestone.title], ['2026-12-21', 'in_progress', 'Reliability within a shared subnet follows latency']);
+    assert.deepEqual([milestone.date, milestone.status, milestone.title], ['2026-12-22', 'done', 'Reliability within a shared subnet follows latency']);
     assert.equal(milestone.approximate, undefined);
     assert.equal(milestone.key, undefined);
-    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Mon Dec 21');
+    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Tue Dec 22');
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${mainnetEpochs.at(-1).number}`);
-    // in date order: after epoch 11's demand deposit, before the validator outage of the same day and the egress hash scheme planned from epoch 13
+    // in date order: after the validator outage that began on December 21, before the milestones of epoch 12
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-6), ['epoch-11-demand-deposit', milestone.id, 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
+    assert.deepEqual(ids.slice(-6), ['epoch-11-demand-deposit', 'validator-outage-2026-12-21', milestone.id, 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12']);
     assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
-    assert.ok(milestone.detail.startsWith("Rolling out with the network operator's next server release, planned for the night of December 21 to 22 UTC: when several devices provide from one subnet (the /29 of an IPv4 address, the /56 of an IPv6 address), the subnet's reliability, which weights how often clients are offered its devices, is shared between them by latency instead of evenly. "));
+    assert.ok(milestone.detail.startsWith("From the network operator's server release of December 22, when several devices provide from one subnet (the /29 of an IPv4 address, the /56 of an IPv6 address), the subnet's reliability, which weights how often clients are offered its devices, is shared between them by latency instead of evenly. "));
     // the cutoff at 1.5 times the lowest latency (DefaultSubnetLatencySplitSettings CutoffRatio) and the cut of a
     // device with no latency while another is measured
     assert.match(milestone.detail, / A device at 1\.5 times or more of the subnet's lowest latency gets no share of it, and neither does a device with no latency measurement while another device there has one\. /);
     // every subnet keeps exactly its 1 per block, and a subnet of one splits 1/1
     assert.match(milestone.detail, / Each subnet keeps the same reliability in total, and a device alone on its subnet is not affected\. /);
-    assert.match(milestone.detail, / Until December 23 at 18:00 UTC half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison; from then on every shared subnet uses it\. /);
+    assert.match(milestone.detail, / Until December 23 at 18:00 UTC half of the shared subnets, chosen by a fixed hash of the subnet, used the new split and the other half kept the even one, for comparison; since then every shared subnet uses it\. /);
     assert.match(milestone.detail, / Clients are still offered providers weighted by reliability, and SN25 pool rewards are still split by completed usage\.$/);
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-subnet-latency-split');
     assert.ok(notice, 'the notice is listed');
-    // below the validator build's of December 25, posted the day of the milestone
+    // below the validator build's of December 25, posted the day before the release
     assert.equal(mainnetNotices[1], notice);
     assert.equal(notice.date, 'December 21, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 21));
-    assert.equal(notice.title, "From the network operator's next server release, reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.");
+    assert.equal(notice.title, "Reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.");
     assert.equal(notice.table, undefined);
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
-    assert.equal(notice.paragraphs.length, 5);
-    const [rule, measure, shares, unchanged, rollout] = notice.paragraphs;
+    assert.equal(notice.paragraphs.length, 6);
+    const [rule, measure, shares, unchanged, rollout, update] = notice.paragraphs;
     assert.ok(rule.startsWith("From the network operator's next server release, planned for the night of December 21 to 22 UTC, a subnet's reliability is shared between its devices by latency instead of evenly. "));
     assert.match(rule, / It is counted in 60-second blocks, and each block of a subnet, the \/29 of an IPv4 address or the \/56 of an IPv6 address, is worth the same\.$/);
     // the URL probe's tcp time, the median of the newest three successful runs within the hour, when two or more
@@ -2238,11 +2247,13 @@ test('the latency split of shared subnets: a milestone and a notice before the n
     assert.ok(rollout.startsWith('Until December 23 at 18:00 UTC, half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison. From then on every shared subnet uses it, with no further release. '));
     assert.match(rollout, / There is nothing you need to do\.$/);
 
-    // rolling out, never live; no figure of a reward, a count of devices or networks, or a share of them; and the
+    assert.equal(update, "Update, December 26: the change has been live since the network operator's server release of December 22. The comparison ended on December 23 at 18:00 UTC, and every shared subnet has used the new split since then.");
+    // the published paragraphs never say it is live; no figure of a reward, a count of devices or networks, or a share of them; and the
     // page is public: no internal name, path, host or id
     const words = [milestone.title, milestone.detail, notice.title, ...notice.paragraphs];
+    assert.doesNotMatch(notice.paragraphs.slice(0, 5).join(' '), /\blive\b|\bsince December\b/i);
     for (const text of words) {
-        assert.doesNotMatch(text, /\blive\b|\bnow (?:in effect|takes? effect)\b|\bsince December\b|\d\s?%|\$\s?\d|\d\s?α|\balpha\b|\bUSDC\b/i, text);
+        assert.doesNotMatch(text, /\d\s?%|\$\s?\d|\d\s?α|\balpha\b|\bUSDC\b/i, text);
         assert.doesNotMatch(text, /taskworker|\bdrain\b|\bppb\b|latency_share|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bnetwork_id\b|factury|[0-9a-f]{8}-[0-9a-f]{4}-/i, text);
     }
     assert.deepEqual([...words.join(' ').matchAll(/0x[0-9a-fA-F]+/g)], []);

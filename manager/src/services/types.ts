@@ -863,7 +863,6 @@ export interface PerformanceProfile {
  */
 export interface WindowSizeSettings {
   window_size_min?: number;
-  window_size_min_p2p_only?: number;
   window_size_max?: number;
   window_size_hard_max?: number;
   window_size_reconnect_scale?: number;

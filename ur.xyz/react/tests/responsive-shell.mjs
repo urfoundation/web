@@ -372,6 +372,9 @@ async function auditDashboardLate(browser, base) {
   // what panel 33 feeds: the continents and the country search's list (the count of countries is the stats feed's)
   const fed = await page.evaluate(() => [document.querySelectorAll('#c-reg .r').length, document.querySelectorAll('#c-list option').length]);
   assert(fed[0] === 6 && fed[1] > 0, `/dashboard (late answers) coverage after its read: ${fed[0]} continents, ${fed[1]} countries`);
+  // The panel says "unavailable" only once no other read is out, and a busy
+  // machine draws that a moment after the coverage: one look caught it waiting.
+  await page.waitForFunction(() => document.querySelector('#oe-figs')?.closest('.pn')?.classList.contains('na'), null, { timeout: 15_000 }).catch(() => {});
   const epoch = await panel('#oe-figs');
   assert(epoch?.na === unavailable, `/dashboard (late answers) this epoch without the stats feed: ${JSON.stringify(epoch)}`);
 

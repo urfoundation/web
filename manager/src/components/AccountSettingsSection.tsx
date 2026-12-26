@@ -65,7 +65,6 @@ const AccountSettingsSection: React.FC = () => {
 
   const [windowType, setWindowType] = useState('quality');
   const [windowSizeMin, setWindowSizeMin] = useState('');
-  const [windowSizeMinP2pOnly, setWindowSizeMinP2pOnly] = useState('');
   const [windowSizeMax, setWindowSizeMax] = useState('');
   const [windowSizeHardMax, setWindowSizeHardMax] = useState('');
   const [windowSizeReconnectScale, setWindowSizeReconnectScale] = useState('');
@@ -239,7 +238,6 @@ const AccountSettingsSection: React.FC = () => {
               window_type?: string;
               window_size_settings?: {
                 window_size_min?: number;
-                window_size_min_p2p_only?: number;
                 window_size_max?: number;
                 window_size_hard_max?: number;
                 window_size_reconnect_scale?: number;
@@ -274,7 +272,7 @@ const AccountSettingsSection: React.FC = () => {
           if (httpsRequireAuth) request.proxy_config.https_require_auth = httpsRequireAuth;
         }
 
-        const hasInitialDeviceState = (!hasAdvancedLocation && countryCode) || hasAdvancedLocation || windowType || windowSizeMin || windowSizeMinP2pOnly || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
+        const hasInitialDeviceState = (!hasAdvancedLocation && countryCode) || hasAdvancedLocation || windowType || windowSizeMin || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
         if (hasInitialDeviceState) {
           request.proxy_config.initial_device_state = {};
 
@@ -298,17 +296,16 @@ const AccountSettingsSection: React.FC = () => {
             if (locationType) request.proxy_config.initial_device_state.location.location_type = locationType;
           }
 
-          const hasPerformanceProfile = windowType || windowSizeMin || windowSizeMinP2pOnly || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
+          const hasPerformanceProfile = windowType || windowSizeMin || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
           if (hasPerformanceProfile) {
             request.proxy_config.initial_device_state.performance_profile = {};
 
             if (windowType) request.proxy_config.initial_device_state.performance_profile.window_type = windowType;
 
-            const hasWindowSizeSettings = windowSizeMin || windowSizeMinP2pOnly || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
+            const hasWindowSizeSettings = windowSizeMin || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
             if (hasWindowSizeSettings) {
               request.proxy_config.initial_device_state.performance_profile.window_size_settings = {};
               if (windowSizeMin) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_min = parseInt(windowSizeMin);
-              if (windowSizeMinP2pOnly) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_min_p2p_only = parseInt(windowSizeMinP2pOnly);
               if (windowSizeMax) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_max = parseInt(windowSizeMax);
               if (windowSizeHardMax) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_hard_max = parseInt(windowSizeHardMax);
               if (windowSizeReconnectScale) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_reconnect_scale = parseInt(windowSizeReconnectScale);
@@ -1033,21 +1030,6 @@ const AccountSettingsSection: React.FC = () => {
                         disabled={isGeneratingAuthClient}
                       />
                       <p className="text-xs text-ur-gray mt-1">Minimum connection window size</p>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-ur-gray mb-2">
-                        Window Size Min P2P Only
-                      </label>
-                      <input
-                        type="number"
-                        value={windowSizeMinP2pOnly}
-                        onChange={(e) => setWindowSizeMinP2pOnly(e.target.value)}
-                        placeholder="0"
-                        className="w-full px-3 py-2 bg-ur-raised border border-ur-border rounded-lg focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all duration-200 text-ur-white placeholder-ur-gray-dark text-sm"
-                        disabled={isGeneratingAuthClient}
-                      />
-                      <p className="text-xs text-ur-gray mt-1">Min items connected via P2P only. Leave 0 for default.</p>
                     </div>
 
                     <div>

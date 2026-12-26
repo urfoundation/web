@@ -54,12 +54,6 @@ const ICONS = {
             <path d="M6.5 16h14L17 19.5H3z" />
         </>
     ),
-    ethos: (
-        <>
-            <path d="M12 1.75 5.75 12.1 12 15.8l6.25-3.7z" />
-            <path d="M12 17.2 5.75 13.5 12 22.25l6.25-8.75z" />
-        </>
-    ),
     wireguard: (
         <path d="M12 1.9 4 4.9v6.2c0 4.6 3.1 8.6 8 10.3 4.9-1.7 8-5.7 8-10.3V4.9zm0 2.14 6 2.25v4.81c0 3.6-2.4 6.86-6 8.36-3.6-1.5-6-4.76-6-8.36V6.29z" />
     )
@@ -74,7 +68,6 @@ const STORES = [
     { id: 'fdroid', label: 'F-Droid' },
     { id: 'github', label: 'GitHub' },
     { id: 'solanaMobile', label: 'Solana Mobile' },
-    { id: 'ethos', label: 'ethOS' },
     { id: 'wireguard', label: 'WireGuard' }
 ];
 

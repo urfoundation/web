@@ -369,7 +369,7 @@
     {
       "id": "pro-grant-per-cycle",
       "date": "2026-11-11",
-      "status": "scheduled",
+      "status": "done",
       "title": "Pro data by cycle",
       "detail": "From the network operator's server release of November 11, a Pro network gets its full monthly data on its own monthly cycle, counted from the day its subscription started or last renewed, and each cycle's grant carries that cycle's share of the subscription's revenue. The network operator's provider subsidy counts that revenue once, as the traffic the grant funds is settled. Before, a paid period's revenue could count twice, in full through its 600 GiB credit and again as a share through the monthly grant on the 1st, and a long-running Google Play subscription counted only a share spread over the months since it began. SN25 pool rewards are counted as before: the pool is split by completed usage, and subscription payments are not an input. For traffic since the October 6 cutoff, the provider subsidy pays no USDC and only counts toward the weekly points the network operator awards. A Pro network that holds the November 1 grant gets its first cycle grant on December 1 at 00:00 UTC, and nothing granted before the release changes. Customers pay the same.",
       "sources": [
@@ -418,12 +418,12 @@
     },
     {
       "id": "epoch-5-claims-with-recovery",
-      "date": "2026-11-15T18:25:00Z/2026-11-15T22:25:00Z",
-      "status": "planned",
+      "date": "2026-11-15T18:54:12Z",
+      "status": "done",
       "title": "Epoch 5 claims",
       "detail": "Epoch 5 ends at block 9,499,228, and claims follow its 14,400-block challenge period. The recovered epoch 1 and 3 funding is not part of epoch 5's payout: adding it was not scheduled in time (see the epoch 3 notice at the top).",
       "sources": [
-        { "label": "Epoch 5 ledger root", "kind": "evm_tx", "ref": "" }
+        { "label": "Epoch 5 ledger root", "kind": "evm_tx", "ref": "0x6ec8f2e3c126f803e3d3ebd9a5eb6befae800c79b5642fd1dafe762f5be83c15" }
       ]
     },
     {

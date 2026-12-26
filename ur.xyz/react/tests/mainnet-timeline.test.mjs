@@ -438,7 +438,10 @@ test('the epoch 3 notice gives the epochs\' dates, and links to its full text in
     assert.match(recovery.detail, /It was not scheduled, so the recovered funds are not paid with epoch 5/);
     assert.ok(recovery.sources.every((s) => s.ref !== ''), 'the recovery lists only transactions that exist');
     const epoch5 = events.find((e) => e.id === 'epoch-5-claims-with-recovery');
-    assert.equal(epoch5.status, 'planned');
+    // done once its root finalized, at block 9,513,759 (tx 0x0bc5113a…), 14,406 blocks after its commit at block 9,499,353
+    assert.deepEqual([epoch5.status, epoch5.date], ['done', '2026-11-15T18:54:12Z']);
+    assert.equal(whenText(parseWhen(epoch5.date), { approxStart: isApproximate(epoch5) }), 'Sun Nov 15 · 18:54 UTC');
+    assert.deepEqual(epoch5.sources, [{ label: 'Epoch 5 ledger root', kind: 'evm_tx', ref: '0x6ec8f2e3c126f803e3d3ebd9a5eb6befae800c79b5642fd1dafe762f5be83c15' }]);
     assert.equal(epoch5.title, 'Epoch 5 claims');
     assert.match(epoch5.detail, /The recovered epoch 1 and 3 funding is not part of epoch 5's payout/);
     for (const event of events) {
@@ -619,10 +622,10 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
 
 test('Pro data on each network\'s own cycle: a milestone and a notice for the subsidy\'s revenue, with SN25 rewards counted as before', () => {
     // the network operator's server release of November 11 (server d96add0d6, PRO-GRANT-CYCLE.md, "Accounting
-    // notes" and "Cutover"): scheduled until it has rolled out, then done and dated by its rollout
+    // notes" and "Cutover"), which rolled out that day
     const cycle = events.find((e) => e.id === 'pro-grant-per-cycle');
     assert.ok(cycle, 'the milestone is listed');
-    assert.equal(cycle.status, 'scheduled');
+    assert.equal(cycle.status, 'done');
     assert.equal(cycle.date, '2026-11-11');
     assert.equal(whenText(parseWhen(cycle.date), { approxStart: isApproximate(cycle) }), 'Wed Nov 11');
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === cycle.id)).id, 'epoch-5');

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './LaunchVideo.css';
 import { useLanguage } from '../i18n';
-import { DISMISS_KEY, LAUNCH_VIDEO_HASH, POSTER_SRC } from '../lib/launch-video.js';
+import { DISMISS_KEY, LAUNCH_VIDEO_HASH, POSTER_SRC, posterSrc } from '../lib/launch-video.js';
 import { setPageCovered } from '../lib/onScreen.js';
 
 /**
@@ -57,6 +57,7 @@ export default function LaunchVideo() {
     const [started, setStarted] = useState(false); // playback began at least once
     const [blocked, setBlocked] = useState(false); // even muted autoplay refused
     const [fullscreen, setFullscreen] = useState(false);
+    const [poster, setPoster] = useState(POSTER_SRC); // chosen as the film opens, and kept if the phone turns
     const overlayRef = useRef(null);
     const frameRef = useRef(null);
     const videoRef = useRef(null);
@@ -72,6 +73,7 @@ export default function LaunchVideo() {
         setStarted(false);
         setBlocked(false);
         setFullscreen(false);
+        setPoster(posterSrc());
         setPhase('open');
     }, []);
 
@@ -253,7 +255,7 @@ export default function LaunchVideo() {
                     ref={videoRef}
                     className="lv-video"
                     src={VIDEO_SRC}
-                    poster={POSTER_SRC}
+                    poster={poster}
                     preload="auto"
                     playsInline
                     onClick={onVideoClick}

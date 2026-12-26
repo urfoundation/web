@@ -92,6 +92,7 @@ gates: install-playwright-browser
 	node --test ../react/tests/research-competition.test.mjs
 	node --test ../react/tests/research-competition-card.test.mjs
 	node --test ../react/tests/epoch.test.mjs
+	node --test ../react/tests/launch-video.test.mjs
 	node --test ../react/tests/dashboard-live.test.mjs
 	node --test ../react/tests/code-marks.test.mjs
 	node --test ../react/tests/docs-search.test.mjs

@@ -9,7 +9,9 @@ import { authClientFlow } from '../services/flows';
 import { useCooldown, useFlowState, useStillWorking } from '../hooks/useKeyedProgress';
 import { subscriptionPortalOutcome } from '../services/subscriptionPortal';
 import { HTTPS_SOCKS_NO_SEAL_NOTE, WIREGUARD_NO_SEAL_NOTE } from '../services/hostedProxyNoSeal';
-import type { Location } from '../services/types';
+import { WINDOW_SIZE_NOTE, windowSizeFromInputs } from '../services/windowSize';
+import type { WindowSizeInputs } from '../services/windowSize';
+import type { AuthClientRequest, Location } from '../services/types';
 import toast from 'react-hot-toast';
 import PasswordResetModal from './PasswordResetModal';
 import DeleteAccountModal from './DeleteAccountModal';
@@ -50,7 +52,6 @@ const AccountSettingsSection: React.FC = () => {
 
   const [clientId, setClientId] = useState('');
   const [sourceClientId, setSourceClientId] = useState('');
-  const [derivedClientId, setDerivedClientId] = useState('');
 
   const [lockCallerIp, setLockCallerIp] = useState(false);
   const [lockIpList, setLockIpList] = useState('');
@@ -70,6 +71,14 @@ const AccountSettingsSection: React.FC = () => {
   const [windowSizeReconnectScale, setWindowSizeReconnectScale] = useState('');
   const [keepHealthiestCount, setKeepHealthiestCount] = useState('');
   const [ulimit, setUlimit] = useState('');
+  const windowSize = windowSizeFromInputs({
+    min: windowSizeMin,
+    max: windowSizeMax,
+    hardMax: windowSizeHardMax,
+    reconnectScale: windowSizeReconnectScale,
+    keepHealthiestCount,
+    ulimit,
+  });
 
   const [enableWg, setEnableWg] = useState(false);
   const [showWgPrivateKey, setShowWgPrivateKey] = useState(false);
@@ -205,57 +214,32 @@ const AccountSettingsSection: React.FC = () => {
     }
   };
 
+  /** under a window size number: why the server would refuse it */
+  const windowSizeProblem = (field: keyof WindowSizeInputs) =>
+    windowSize.problem?.field === field && (
+      <p role="alert" className="text-xs text-ur-coral mt-1">{windowSize.problem.text}</p>
+    );
+
   const handleGenerateAuthClient = async () => {
     if (!token || isGeneratingAuthClient) return;
+    const hasProxyConfig = showAdvanced || countryCode || enableWg;
+    // the server would refuse it; the field says so too, unless it is folded
+    // away. Without a proxy config the numbers are not sent at all.
+    if (hasProxyConfig && windowSize.problem) {
+      toast.error(windowSize.problem.text);
+      return;
+    }
 
     setCopiedFields({});
 
     try {
-      const request: {
-        client_id?: string;
-        source_client_id?: string;
-        description?: string;
-        device_spec?: string;
-        derived_client_id?: string;
-        proxy_config?: {
-          enable_wg?: boolean;
-          lock_caller_ip?: boolean;
-          lock_ip_list?: string[];
-          https_require_auth?: boolean;
-          initial_device_state?: {
-            country_code?: string;
-            location?: {
-              connect_location_id?: {
-                client_id?: string;
-                location_id?: string;
-                location_group_id?: string;
-                best_available?: boolean;
-              };
-              name?: string;
-              location_type?: string;
-            };
-            performance_profile?: {
-              window_type?: string;
-              window_size_settings?: {
-                window_size_min?: number;
-                window_size_max?: number;
-                window_size_hard_max?: number;
-                window_size_reconnect_scale?: number;
-                keep_healthiest_count?: number;
-                ulimit?: number;
-              };
-            };
-          };
-        };
-      } = {};
+      const request: AuthClientRequest = {};
 
       if (clientId) request.client_id = clientId;
       if (sourceClientId) request.source_client_id = sourceClientId;
       if (description) request.description = description;
       if (deviceSpec) request.device_spec = deviceSpec;
-      if (derivedClientId) request.derived_client_id = derivedClientId;
 
-      const hasProxyConfig = showAdvanced || countryCode || enableWg;
       if (hasProxyConfig) {
         request.proxy_config = {};
 
@@ -272,7 +256,7 @@ const AccountSettingsSection: React.FC = () => {
           if (httpsRequireAuth) request.proxy_config.https_require_auth = httpsRequireAuth;
         }
 
-        const hasInitialDeviceState = (!hasAdvancedLocation && countryCode) || hasAdvancedLocation || windowType || windowSizeMin || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
+        const hasInitialDeviceState = (!hasAdvancedLocation && countryCode) || hasAdvancedLocation || windowType || windowSize.windowSize;
         if (hasInitialDeviceState) {
           request.proxy_config.initial_device_state = {};
 
@@ -296,21 +280,14 @@ const AccountSettingsSection: React.FC = () => {
             if (locationType) request.proxy_config.initial_device_state.location.location_type = locationType;
           }
 
-          const hasPerformanceProfile = windowType || windowSizeMin || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
+          const hasPerformanceProfile = windowType || windowSize.windowSize;
           if (hasPerformanceProfile) {
             request.proxy_config.initial_device_state.performance_profile = {};
 
             if (windowType) request.proxy_config.initial_device_state.performance_profile.window_type = windowType;
 
-            const hasWindowSizeSettings = windowSizeMin || windowSizeMax || windowSizeHardMax || windowSizeReconnectScale || keepHealthiestCount || ulimit;
-            if (hasWindowSizeSettings) {
-              request.proxy_config.initial_device_state.performance_profile.window_size_settings = {};
-              if (windowSizeMin) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_min = parseInt(windowSizeMin);
-              if (windowSizeMax) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_max = parseInt(windowSizeMax);
-              if (windowSizeHardMax) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_hard_max = parseInt(windowSizeHardMax);
-              if (windowSizeReconnectScale) request.proxy_config.initial_device_state.performance_profile.window_size_settings.window_size_reconnect_scale = parseInt(windowSizeReconnectScale);
-              if (keepHealthiestCount) request.proxy_config.initial_device_state.performance_profile.window_size_settings.keep_healthiest_count = parseInt(keepHealthiestCount);
-              if (ulimit) request.proxy_config.initial_device_state.performance_profile.window_size_settings.ulimit = parseInt(ulimit);
+            if (windowSize.windowSize) {
+              request.proxy_config.initial_device_state.performance_profile.window_size = windowSize.windowSize;
             }
           }
         }
@@ -771,21 +748,6 @@ const AccountSettingsSection: React.FC = () => {
                       />
                       <p className="text-xs text-ur-gray mt-1">Optional. The source client id when creating an ancillary client id.</p>
                     </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-ur-gray mb-2">
-                        Derived Client ID
-                      </label>
-                      <input
-                        type="text"
-                        value={derivedClientId}
-                        onChange={(e) => setDerivedClientId(e.target.value)}
-                        placeholder="Derived Client ID"
-                        className="w-full px-3 py-2 bg-ur-raised border border-ur-border rounded-lg focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all duration-200 text-ur-white placeholder-ur-gray-dark text-sm"
-                        disabled={isGeneratingAuthClient}
-                      />
-                      <p className="text-xs text-ur-gray mt-1">Optional. The client that the new client is derived from. If called with a client JWT, the derived client id is inferred from the JWT.</p>
-                    </div>
                   </div>
                 </div>
 
@@ -1016,6 +978,8 @@ const AccountSettingsSection: React.FC = () => {
                     <p className="text-xs text-ur-gray mt-1">Default is 'quality'. Choose between quality and speed optimization.</p>
                   </div>
 
+                  <p className="text-xs text-ur-gray">{WINDOW_SIZE_NOTE}</p>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-ur-gray mb-2">
@@ -1023,13 +987,15 @@ const AccountSettingsSection: React.FC = () => {
                       </label>
                       <input
                         type="number"
+                        min="0"
                         value={windowSizeMin}
                         onChange={(e) => setWindowSizeMin(e.target.value)}
-                        placeholder="0"
+                        placeholder="1"
                         className="w-full px-3 py-2 bg-ur-raised border border-ur-border rounded-lg focus:ring-2 focus:ring-ur-blue focus:border-ur-blue transition-all duration-200 text-ur-white placeholder-ur-gray-dark text-sm"
                         disabled={isGeneratingAuthClient}
                       />
-                      <p className="text-xs text-ur-gray mt-1">Minimum connection window size</p>
+                      <p className="text-xs text-ur-gray mt-1">Minimum connection window size. Blank means 1.</p>
+                      {windowSizeProblem('min')}
                     </div>
 
                     <div>
@@ -1038,6 +1004,7 @@ const AccountSettingsSection: React.FC = () => {
                       </label>
                       <input
                         type="number"
+                        min="0"
                         value={windowSizeMax}
                         onChange={(e) => setWindowSizeMax(e.target.value)}
                         placeholder="0"
@@ -1045,6 +1012,7 @@ const AccountSettingsSection: React.FC = () => {
                         disabled={isGeneratingAuthClient}
                       />
                       <p className="text-xs text-ur-gray mt-1">Inclusive soft limit. When max equals min, fixed size mode is enabled.</p>
+                      {windowSizeProblem('max')}
                     </div>
 
                     <div>
@@ -1053,6 +1021,7 @@ const AccountSettingsSection: React.FC = () => {
                       </label>
                       <input
                         type="number"
+                        min="0"
                         value={windowSizeHardMax}
                         onChange={(e) => setWindowSizeHardMax(e.target.value)}
                         placeholder="0"
@@ -1060,6 +1029,7 @@ const AccountSettingsSection: React.FC = () => {
                         disabled={isGeneratingAuthClient}
                       />
                       <p className="text-xs text-ur-gray mt-1">Leave 0 to disable (no hard limit)</p>
+                      {windowSizeProblem('hardMax')}
                     </div>
 
                     <div>
@@ -1068,6 +1038,8 @@ const AccountSettingsSection: React.FC = () => {
                       </label>
                       <input
                         type="number"
+                        min="0"
+                        step="any"
                         value={windowSizeReconnectScale}
                         onChange={(e) => setWindowSizeReconnectScale(e.target.value)}
                         placeholder="0"
@@ -1075,6 +1047,7 @@ const AccountSettingsSection: React.FC = () => {
                         disabled={isGeneratingAuthClient}
                       />
                       <p className="text-xs text-ur-gray mt-1">Clients per source per stream</p>
+                      {windowSizeProblem('reconnectScale')}
                     </div>
 
                     <div>
@@ -1083,6 +1056,7 @@ const AccountSettingsSection: React.FC = () => {
                       </label>
                       <input
                         type="number"
+                        min="0"
                         value={keepHealthiestCount}
                         onChange={(e) => setKeepHealthiestCount(e.target.value)}
                         placeholder="0"
@@ -1090,6 +1064,7 @@ const AccountSettingsSection: React.FC = () => {
                         disabled={isGeneratingAuthClient}
                       />
                       <p className="text-xs text-ur-gray mt-1">Leave 0 to disable</p>
+                      {windowSizeProblem('keepHealthiestCount')}
                     </div>
 
                     <div>
@@ -1098,6 +1073,7 @@ const AccountSettingsSection: React.FC = () => {
                       </label>
                       <input
                         type="number"
+                        min="0"
                         value={ulimit}
                         onChange={(e) => setUlimit(e.target.value)}
                         placeholder="0"
@@ -1105,6 +1081,7 @@ const AccountSettingsSection: React.FC = () => {
                         disabled={isGeneratingAuthClient}
                       />
                       <p className="text-xs text-ur-gray mt-1">Leave 0 to disable (no limit)</p>
+                      {windowSizeProblem('ulimit')}
                     </div>
                   </div>
                 </div>

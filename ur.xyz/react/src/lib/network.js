@@ -72,7 +72,6 @@ export const NETWORK_OPERATORS = [
             fdroid: 'https://f-droid.org/packages/com.bringyour.network/',
             github: 'https://github.com/urnetwork/build/releases',
             solanaMobile: 'https://ur.io',
-            ethos: 'https://ur.io',
             wireguard: 'https://ur.io'
         }
     }

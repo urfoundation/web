@@ -1237,22 +1237,22 @@ test('proxy slots count like any other provider again: a milestone and a notice,
     assert.doesNotMatch(words, /\d\s?%|\$\s?\d|\d\s?α|\balpha\b/i);
 });
 
-test('the measured cohort rotates from epoch 8: a scheduled milestone at epoch 8\'s first block', () => {
+test('the measured cohort rotates from epoch 8: a done milestone at epoch 8\'s first block', () => {
     // verify cohort v2 (sn VERIFY-COHORT-V2.md, approved November 17): with the validator release that ships before
     // epoch 8, the validator retires an idle provider's quality score, and the network operator's measured cohort
-    // keeps a device only until two epochs after its last measurement and admits by rank. Scheduled until the first
-    // epoch-8 summary shows the validator retiring, then done, with the release as its source
+    // keeps a device only until two epochs after its last measurement and admits by rank. Done: the first
+    // epoch-8 summary shows the validator retiring. The design is its source
     const epoch7 = mainnetEpochs.find((e) => e.number === 7);
     const milestone = events.find((e) => e.id === 'measured-cohort-rotates-epoch-8');
     assert.ok(milestone, 'the milestone is listed');
-    assert.equal(milestone.status, 'scheduled');
+    assert.equal(milestone.status, 'done');
     assert.equal(milestone.approximate, undefined);
     assert.equal(milestone.key, undefined);
     // epoch 8's first block, at its own timestamp (the chain's, 18:33:24 UTC), no longer a projection
     assert.equal(milestone.date, epoch7.end.time);
     assert.equal(epoch7.end.time, '2026-11-27T18:33:24Z');
     assert.equal(epoch7.end.projected, undefined);
-    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Fri Nov 27 · ≈18:33 UTC');
+    assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Fri Nov 27 · 18:33 UTC');
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, 'epoch-8');
     // in date order: after proxy slots counting again, of November 21, before the epoch 8 late-binding window, which
     // opened at epoch 8's first block as the chain timed it

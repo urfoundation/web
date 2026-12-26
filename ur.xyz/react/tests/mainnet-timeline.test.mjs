@@ -2285,12 +2285,13 @@ test('epoch 12 brings a longer payout root window and the cap safe harbor: two m
         { label: `The sn release ${RELEASE}`, kind: 'doc', ref: `https://github.com/urfoundation/sn/releases/tag/${RELEASE}` },
         { label: `Commit ${COMMIT.slice(0, 8)} on sn main`, kind: 'doc', ref: `https://github.com/urfoundation/sn/commit/${COMMIT}` },
     ];
-    const at = '2026-12-25T18:38Z';
-    const start = { label: `Epoch 12's first block, ${thousands(start12)}`, kind: 'evm_block', ref: '' };
+    // the block's own time, read on chain
+    const at = '2026-12-25T18:39:48Z';
+    const start = { label: `Epoch 12's first block, ${thousands(start12)}`, kind: 'evm_block', ref: String(start12) };
 
     const root = events.find((e) => e.id === 'payout-root-window-epoch-12');
     assert.ok(root, 'the root window is listed');
-    assert.deepEqual([root.date, root.status, root.title], [at, 'scheduled', 'Longer payout root window']);
+    assert.deepEqual([root.date, root.status, root.title], [at, 'done', 'Longer payout root window']);
     assert.ok(root.detail.startsWith(`From epoch 12, the network operator has ${thousands(after)} blocks, about 2 days, to commit an epoch's payout root, instead of ${thousands(before)} blocks, about 4 hours. The window opens when the epoch ends, so the first longer one is epoch 12's, from around January 1. Epoch 11's root still has ${thousands(before)} blocks. `));
     assert.ok(root.detail.includes(' so they open later only when a root is late. '));
     assert.ok(root.detail.includes(' The same transaction raises the cap on all deposits together from 156,000 to 315,000 α. '));
@@ -2309,7 +2310,7 @@ test('epoch 12 brings a longer payout root window and the cap safe harbor: two m
     for (const part of ['from epoch 12,', 'cap safe harbor,', 'deposit exactly the epoch cap,', 'compliant while the source root is not committed or once its statement verifies,', 'pool weight from last verified usage within 8 epochs']) assert.ok(line.includes(part), part);
     const harbor = events.find((e) => e.id === 'cap-safe-harbor-epoch-12');
     assert.ok(harbor, 'the safe harbor is listed');
-    assert.deepEqual([harbor.date, harbor.status, harbor.title], [at, 'scheduled', 'Epoch deposit safe harbor']);
+    assert.deepEqual([harbor.date, harbor.status, harbor.title], [at, 'done', 'Epoch deposit safe harbor']);
     assert.ok(harbor.detail.startsWith(`The subnet owner signed settlement amendment version 5, the cap safe harbor, on December 24. It applies from epoch 12, which starts at block ${thousands(start12)}. `));
     assert.ok(harbor.detail.includes(" From epoch 12, a deposit of exactly the epoch's cap counts as compliant while that root is not committed, and stays compliant once the usage is verified. Until then, validators take the provider pool's weight from the last verified usage, at most 8 epochs earlier. "));
     assert.ok(harbor.detail.includes(' a late or missed root alone no longer leaves the pool without weight. Pool pay is by verified usage alone and does not change. '));
@@ -2325,7 +2326,7 @@ test('epoch 12 brings a longer payout root window and the cap safe harbor: two m
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
         assert.equal(event.approximate, undefined);
-        assert.equal(whenText(parseWhen(event.date), { approxStart: isApproximate(event) }), 'Fri Dec 25 · ≈18:38 UTC');
+        assert.equal(whenText(parseWhen(event.date), { approxStart: isApproximate(event) }), 'Fri Dec 25 · 18:39 UTC');
         for (const text of [event.title, event.detail, ...event.sources.map((s) => s.label)]) assert.doesNotMatch(text, /taskworker|\bapi\b|bringyour|\bedge-\d|\bwarp\b|\bvault\b|factury|\bUID\b/i, text);
     }
 

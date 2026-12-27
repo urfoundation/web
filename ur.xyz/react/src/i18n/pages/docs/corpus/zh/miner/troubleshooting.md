@@ -97,6 +97,10 @@ chmod 700 ~/.urnetwork
 
 使用 `--all-operators` 时，表示该运营商尚未登录。请运行 `provider auth --operator=<domain>`，或使用 `--auto-register --hotkey_seed_file=<path>` 启动。矿工每五分钟会再检查一次。请参阅[为每个列出的运营商挖矿](/docs/miner/advanced#mine-every-listed-operator)。
 
+### 你的提供者被标为仅支持 TCP？
+
+那么它无法传输 UDP。只有较新的应用会使用它，而且仅用于普通连接。视频通话、游戏和 HTTP/3 会交给其他提供者。如果你使用代理，请选择支持 SOCKS5 UDP ASSOCIATE 的代理。如果你运行的是修改过的或较旧的程序，请更新到当前版本。
+
 ## 扩展器
 
 `provider status` 中有一行 Extender，`provider doctor` 中有一行 Inbound 443。在日志中，`extender` 记录的 `reason` 说明出了什么问题，`guidance` 说明如何修复。扩展器关闭期间，矿工会继续挖矿。请参阅[运行扩展器](/docs/miner/extender)。

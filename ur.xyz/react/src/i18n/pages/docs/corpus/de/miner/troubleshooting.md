@@ -97,6 +97,10 @@ Unter Windows startet der Installer den Miner, wenn du dich anmeldest, und er st
 
 Mit `--all-operators` hat dieser Betreiber noch keine Anmeldung. Führe `provider auth --operator=<domain>` aus oder starte mit `--auto-register --hotkey_seed_file=<path>`. Der Miner prüft alle fünf Minuten erneut. Siehe [Für jeden gelisteten Betreiber minen](/docs/miner/advanced#mine-every-listed-operator).
 
+### Ist dein Provider nur für TCP gelistet?
+
+Dann kann er kein UDP weiterleiten. Nur neuere Apps nutzen ihn, und nur für normale Verbindungen. Videoanrufe, Spiele und HTTP/3 gehen an andere Provider. Wenn du einen Proxy verwendest, wähle einen, der SOCKS5 UDP ASSOCIATE unterstützt. Wenn du ein verändertes oder älteres Programm verwendest, aktualisiere auf das aktuelle Release.
+
 ## Der Extender
 
 `provider status` hat eine Zeile Extender und `provider doctor` eine Zeile Inbound 443. Im Log sagt `reason` im `extender`-Eintrag, was nicht stimmt, und `guidance`, wie man es behebt. Der Miner mint weiter, während sein Extender aus ist. Siehe [Einen Extender betreiben](/docs/miner/extender).

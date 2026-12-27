@@ -97,6 +97,10 @@ En Windows, el instalador inicia el minero cuando inicias sesión, y se detiene 
 
 Con `--all-operators`, ese operador aún no tiene sesión iniciada. Ejecuta `provider auth --operator=<domain>`, o inicia con `--auto-register --hotkey_seed_file=<path>`. El minero vuelve a comprobarlo cada cinco minutos. Consulta [Minar para todos los operadores de la lista](/docs/miner/advanced#mine-every-listed-operator).
 
+### ¿Tu proveedor aparece como solo TCP?
+
+Entonces no puede transmitir UDP. Solo lo usan las apps más nuevas, y solo para conexiones normales. Las videollamadas, los juegos y HTTP/3 van a otros proveedores. Si usas un proxy, elige uno que admita SOCKS5 UDP ASSOCIATE. Si usas un programa modificado o más antiguo, actualízalo a la versión actual.
+
 ## El extensor
 
 `provider status` tiene una línea Extender, y `provider doctor` una línea Inbound 443. En el registro, el `reason` de la entrada `extender` dice qué falla y su `guidance` cómo arreglarlo. El minero sigue minando mientras su extensor está desactivado. Consulta [Ejecutar un extensor](/docs/miner/extender).

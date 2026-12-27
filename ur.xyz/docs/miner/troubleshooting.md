@@ -97,6 +97,10 @@ On Windows, the installer starts the miner when you sign in, and it stops when y
 
 With `--all-operators`, that operator has no sign-in yet. Run `provider auth --operator=<domain>`, or start with `--auto-register --hotkey_seed_file=<path>`. The miner checks again every five minutes. See [Mine every listed operator](/docs/miner/advanced#mine-every-listed-operator).
 
+### Is your provider listed as TCP only?
+
+Then it can't pass UDP. Only newer apps and hosted proxies use it, and only for normal connections. Video calls, games and HTTP/3 go to other providers. If you use a proxy, choose one that supports SOCKS5 UDP ASSOCIATE. If you run a modified or older program, update to the current release.
+
 ## The extender
 
 `provider status` has an Extender line, and `provider doctor` an Inbound 443 line. In the log, the `extender` record's `reason` says what's wrong and its `guidance` how to fix it. The miner keeps mining while its extender is off. See [Run an extender](/docs/miner/extender).

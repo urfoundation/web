@@ -99,7 +99,7 @@ With `--all-operators`, that operator has no sign-in yet. Run `provider auth --o
 
 ### Is your provider listed as TCP only?
 
-Then it can't pass UDP. Only newer apps use it, and only for normal connections. Video calls, games and HTTP/3 go to other providers. If you use a proxy, choose one that supports SOCKS5 UDP ASSOCIATE. If you run a modified or older program, update to the current release.
+Then it can't pass UDP. Only newer apps and hosted proxies use it, and only for normal connections. Video calls, games and HTTP/3 go to other providers. If you use a proxy, choose one that supports SOCKS5 UDP ASSOCIATE. If you run a modified or older program, update to the current release.
 
 ## The extender
 

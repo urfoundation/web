@@ -99,7 +99,7 @@ Mit `--all-operators` hat dieser Betreiber noch keine Anmeldung. Führe `provide
 
 ### Ist dein Provider nur für TCP gelistet?
 
-Dann kann er kein UDP weiterleiten. Nur neuere Apps nutzen ihn, und nur für normale Verbindungen. Videoanrufe, Spiele und HTTP/3 gehen an andere Provider. Wenn du einen Proxy verwendest, wähle einen, der SOCKS5 UDP ASSOCIATE unterstützt. Wenn du ein verändertes oder älteres Programm verwendest, aktualisiere auf das aktuelle Release.
+Dann kann er kein UDP weiterleiten. Nur neuere Apps und gehostete Proxys nutzen ihn, und nur für normale Verbindungen. Videoanrufe, Spiele und HTTP/3 gehen an andere Provider. Wenn du einen Proxy verwendest, wähle einen, der SOCKS5 UDP ASSOCIATE unterstützt. Wenn du ein verändertes oder älteres Programm verwendest, aktualisiere auf das aktuelle Release.
 
 ## Der Extender
 

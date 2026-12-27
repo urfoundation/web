@@ -33,7 +33,7 @@ La coinbase de Bittensor emite nuevos UR en cada ciclo, que se reparten de tres 
 | Flujo | Parte | Destinatarios |
 | --- | ---: | --- |
 | Propietario | 18 % | Propietario de la subred |
-| Mineros | 41 % | Los proveedores reciben la parte de momentum, un 10 % en el lanzamiento, a través de los pools de los operadores y los slots de mineros de nivel superior; la Network Capacity Reserve recibe el resto |
+| Mineros | 41 % | Los proveedores reciben la parte de momentum, un 10 % en el lanzamiento, a través de los pools de los operadores, los slots de mineros de nivel superior y, desde la época 13, Captura la bandera; la Network Capacity Reserve recibe el resto |
 | Validadores | 41 % | Validadores independientes, que reciben dividendos nativos por una puntuación precisa |
 
 Los operadores financian la red depositando UR en proporción a su uso real, a una tarifa de referencia publicada. Un depósito es una señal de demanda real respaldada por ingresos: el contrato traslada cada depósito a la reserva de la subred. Los depósitos acumulados de un operador reducen la tarifa a la que debe depositar, de modo que los operadores comprometidos pueden incorporarse con menos capital inicial. Los operadores depositan a la tarifa publicada; la [página de precios](/price) muestra la tarifa vigente y las anteriores.

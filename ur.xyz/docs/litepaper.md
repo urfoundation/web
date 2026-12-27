@@ -33,7 +33,7 @@ New UR is emitted by Bittensor's coinbase each cycle and split three ways:
 | Stream | Share | Recipients |
 | --- | ---: | --- |
 | Owner | 18% | Subnet Owner |
-| Miners | 41% | Providers receive the momentum share, 10% at launch, through operator pools and top-level miner slots; the Network Capacity Reserve receives the rest |
+| Miners | 41% | Providers receive the momentum share, 10% at launch, through operator pools, top-level miner slots and, from epoch 13, capture the flag; the Network Capacity Reserve receives the rest |
 | Validators | 41% | Independent validators, receiving native dividends for accurate scoring |
 
 Operators fund the network by depositing UR sized to their real usage, at a published reference rate. A deposit is a revenue-backed signal of real demand: the contract moves every deposit into the subnet reserve. An operator's cumulative deposits lower the rate it must post, so committed operators can onboard with less up-front capital. Operators deposit at the published rate; the [price page](/price) shows the rate in force and earlier ones.

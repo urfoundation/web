@@ -33,7 +33,7 @@ Neue UR werden in jedem Zyklus von Bittensors Coinbase emittiert und dreifach au
 | Strom | Anteil | Empfänger |
 | --- | ---: | --- |
 | Eigentümer | 18 % | Subnet-Eigentümer |
-| Miner | 41 % | Provider erhalten den Momentum-Anteil, zum Start 10 %, über die Pools der Betreiber und die Slots der Top-Level-Miner; die Network Capacity Reserve erhält den Rest |
+| Miner | 41 % | Provider erhalten den Momentum-Anteil, zum Start 10 %, über die Pools der Betreiber, die Slots der Top-Level-Miner und, ab Epoche 13, Capture the Flag; die Network Capacity Reserve erhält den Rest |
 | Validatoren | 41 % | Unabhängige Validatoren, die native Dividenden für genaue Bewertungen erhalten |
 
 Betreiber finanzieren das Netzwerk, indem sie UR in Höhe ihrer tatsächlichen Nutzung zu einem veröffentlichten Referenztarif einzahlen. Eine Einlage ist ein durch Einnahmen gedecktes Signal echter Nachfrage: Der Vertrag überführt jede Einlage in die Reserve des Subnets. Die kumulierten Einlagen eines Betreibers senken den Tarif, den er hinterlegen muss, sodass engagierte Betreiber mit weniger Anfangskapital einsteigen können. Betreiber zahlen zum veröffentlichten Tarif ein; die [Preisseite](/price) zeigt den geltenden und frühere Tarife.

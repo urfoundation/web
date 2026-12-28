@@ -807,7 +807,6 @@ export interface AuthClientRequest {
   source_client_id?: string;
   description?: string;
   device_spec?: string;
-  derived_client_id?: string;
   proxy_config?: ProxyConfig;
 }
 
@@ -855,7 +854,7 @@ export interface ConnectLocationId {
  */
 export interface PerformanceProfile {
   window_type?: string;
-  window_size_settings?: WindowSizeSettings;
+  window_size?: WindowSizeSettings;
 }
 
 /**

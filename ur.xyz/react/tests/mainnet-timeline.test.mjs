@@ -859,7 +859,7 @@ test('providers without UDP or IPv6: live since the app releases of November 19,
     assert.match(sn25, /^SN25 scoring, weights and payouts read none of the quality probe's checks, and none of it changes: pool rewards are still split by completed usage\. /);
     // the provider status's reason (D11.6, §5.5) comes with the same releases, and there is nothing to do
     assert.match(status, /^With the same releases, a provider's status in the apps says how many of its checks failed only over HTTP\/3 \(UDP\), or only over IPv6, and what it is offered for\. There is nothing you need to do\. /);
-    assert.equal(update, 'Update, December 26: the change is live. Clients on the app releases of November 19 or later are offered these providers for the traffic they carry. Older apps keep the old selection.');
+    assert.equal(update, 'Update, December 30: the change is live. Clients on the app releases of November 19 or later are offered these providers for the traffic they carry. Older apps keep the old selection.');
     // the published paragraphs never say it is live, and nothing gives a figure of a reward
     const words = [milestone.title, milestone.detail, notice.title, ...notice.paragraphs].join(' ');
     assert.doesNotMatch(notice.paragraphs.slice(0, 5).join(' '), /\blive\b|\breleases? of November\b/i);
@@ -915,7 +915,7 @@ test('extenders reached only over WebRTC: live since the server release of Novem
     assert.equal(unchanged, 'Extenders that can be reached over TCP, QUIC or DNS are judged as before. Contracts created before the release keep their hops.');
     assert.match(sn25, /^SN25 pool rewards are still split by completed usage, /);
     assert.match(sn25, / There is nothing you need to do\.$/);
-    assert.equal(update, "Update, December 26: the change has been live since the network operator's server release of November 17. Contracts created before that release keep their hops.");
+    assert.equal(update, "Update, December 30: the change has been live since the network operator's server release of November 17. Contracts created before that release keep their hops.");
     // the published paragraphs never say it is live, and nothing gives a figure of a reward
     const words = [milestone.title, milestone.detail, notice.title, ...notice.paragraphs].join(' ');
     assert.doesNotMatch(notice.paragraphs.slice(0, 5).join(' '), /\blive\b|\breleases? of November\b/i);
@@ -2247,7 +2247,7 @@ test('the latency split of shared subnets: live since the server release of Dece
     assert.ok(rollout.startsWith('Until December 23 at 18:00 UTC, half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison. From then on every shared subnet uses it, with no further release. '));
     assert.match(rollout, / There is nothing you need to do\.$/);
 
-    assert.equal(update, "Update, December 26: the change has been live since the network operator's server release of December 22. The comparison ended on December 23 at 18:00 UTC, and every shared subnet has used the new split since then.");
+    assert.equal(update, "Update, December 30: the change has been live since the network operator's server release of December 22. The comparison ended on December 23 at 18:00 UTC, and every shared subnet has used the new split since then.");
     // the published paragraphs never say it is live; no figure of a reward, a count of devices or networks, or a share of them; and the
     // page is public: no internal name, path, host or id
     const words = [milestone.title, milestone.detail, notice.title, ...notice.paragraphs];

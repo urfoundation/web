@@ -266,13 +266,14 @@ const NOTICES = [
     {
         id: 'notice-providers-without-udp-or-ipv6',
         date: 'November 13, 2026',
-        title: 'Providers without UDP or IPv6 will be offered for the traffic they carry. SN25 rewards are counted as before.',
+        title: 'Providers without UDP or IPv6 are offered for the traffic they carry. SN25 rewards are counted as before.',
         paragraphs: [
             "The network operator's quality probe loads test sites through every provider over HTTPS (TCP), over HTTP/3 (QUIC, which runs over UDP) where a site serves it, and over IPv6 where a provider's connections prove it. A check passes only when every load passes. So a provider that carries no UDP, or whose IPv6 fails, fails its checks, and clients are offered it rarely, if at all, even for the traffic it carries. On November 12, about 20,700 providers failed their checks only because of their HTTP/3 loads.",
             "A change that offers these providers for the traffic they carry is rolling out with the network operator's next server release and the next app releases. With both, clients are offered a provider whose checks failed only over HTTP/3 (UDP) for TCP traffic, and one whose checks failed only over IPv6 for IPv4 traffic. Clients never send UDP to a provider that does not carry it. Each app keeps a few of these providers beside its usual ones, and they join the race for every TCP connection they can carry. The apps also turn to them where a location has too few providers that carry UDP.",
             "Only failed checks count against a provider: one with no failed check over UDP or IPv6 is offered for both, as before, and one that regains UDP or IPv6 is offered for it again within 8 hours. The network operator's hosted proxies take the same change with their next release, and apps from before these releases keep the old selection.",
             "SN25 scoring, weights and payouts read none of the quality probe's checks, and none of it changes: pool rewards are still split by completed usage. A provider offered for the traffic it carries serves more of it, so it earns more through that traffic alone.",
             "With the same releases, a provider's status in the apps says how many of its checks failed only over HTTP/3 (UDP), or only over IPv6, and what it is offered for. There is nothing you need to do. A provider that carries no UDP can carry it again by updating to the latest release, since some older builds do not route UDP, and by checking that its network does not block UDP.",
+            "Update, December 30: the change is live. Clients on the app releases of November 19 or later are offered these providers for the traffic they carry. Older apps keep the old selection.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-13-providers-without-udp-or-ipv6.md' },
     },
@@ -286,6 +287,7 @@ const NOTICES = [
             "So such a device no longer makes the extender a hop, and its provider is credited the whole of the contract's usage, where the extender was credited a share of it, usually half. On November 16, one such extender was a hop on every contract of 84 devices of two other networks behind its address, none of which held a connection anywhere else. A device the extender relays keeps it as one of its contracts' hops, as before.",
             "Extenders that can be reached over TCP, QUIC or DNS are judged as before. Contracts created before the release keep their hops.",
             "SN25 pool rewards are still split by completed usage, and the network operator's provider subsidy, which for traffic since the October 6 cutoff only counts toward the weekly points it awards, follows the same hops. There is nothing you need to do.",
+            "Update, December 30: the change has been live since the network operator's server release of November 17. Contracts created before that release keep their hops.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-16-webrtc-extender-relay-share.md' },
     },
@@ -515,17 +517,18 @@ const NOTICES = [
         // the latency split of a shared subnet's reliability (server feat/subnet-latency-split-ab-1209, c742013fb;
         // owner 2026-12-21, "Merge all changes. I approve all changes."), which moves traffic and so completed usage
         // within shared subnets: posted before the first server release that carries it, planned for the night of
-        // December 21 to 22, so it says the change is planned, never that it is live. Half of the shared subnets
+        // December 21 to 22, so its paragraphs say the change is planned, and the update says it is live. Half of the shared subnets
         // until the date written in the code, 2026-12-23 18:00Z, then every one. Its full text is in the sn repo
         id: 'notice-subnet-latency-split',
         date: 'December 21, 2026',
-        title: "From the network operator's next server release, reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.",
+        title: "Reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.",
         paragraphs: [
             "From the network operator's next server release, planned for the night of December 21 to 22 UTC, a subnet's reliability is shared between its devices by latency instead of evenly. A provider's reliability weights how often clients are offered it, and with that, the traffic it carries. It is counted in 60-second blocks, and each block of a subnet, the /29 of an IPv4 address or the /56 of an IPv6 address, is worth the same.",
             "The devices of a subnet are compared by one measurement: the median time each device's three newest successful network checks of the last hour took to open a connection to a website through it, or, where fewer than two devices have such a check, each device's connection latency to the platform. A device without that measurement is compared by the other one.",
             'A device at 1.5 times or more of the lowest latency it is compared against, counted as at least 10 ms, gets no share of the block, and neither does a device with no latency measurement while another device there has one. The others share the whole block, more of it the closer they are to the lowest latency, each up to half the throughput measured on its connection.',
             "Each subnet keeps exactly the reliability it has today, and a device alone on its subnet is not affected. Clients are still offered providers weighted by reliability, and SN25 pool rewards are still split by completed usage. So on a shared subnet, traffic, and with it completed usage and rewards, moves toward the devices with the lowest latency, and where devices of different networks share a subnet, earnings move between those networks.",
             'Until December 23 at 18:00 UTC, half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison. From then on every shared subnet uses it, with no further release. The network operator compares delivery, latency and device load between the two halves and can stop the change with a server release. There is nothing you need to do.',
+            "Update, December 30: the change has been live since the network operator's server release of December 22. The comparison ended on December 23 at 18:00 UTC, and every shared subnet has used the new split since then.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-21-subnet-latency-split.md' },
     },

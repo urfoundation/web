@@ -83,7 +83,7 @@ test('the bands are the data\'s epochs, which agree with the epoch clock', () =>
     const after = `after-epoch-${mainnetEpochs.at(-1).number}`;
     for (const group of groups.filter((g) => g !== 'before-launch' && g !== after)) assert.ok(model.bands.some((b) => b.group === group), `${group} is a band`);
     const afterGroup = grouped.find((g) => g.id === after);
-    assert.deepEqual(afterGroup.events.map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'subnet-latency-split', 'validator-outage-2026-12-21', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
+    assert.deepEqual(afterGroup.events.map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
     assert.equal(model.bands.some((b) => b.group === after), afterGroup.events.some((e) => e.key === true), `${after} is a band only for a key milestone`);
 });
 
@@ -181,15 +181,15 @@ test('the text: what a screen reader reads, the key dates\' days and the legend'
     assert.equal(marker('first-v2-claim').label, '6. First settlement v2 claims, Sun Nov 8 · 19:10–19:11 UTC, Done');
     assert.equal(marker('v1-contracts-deployed').label, '1. Version 1 contracts deployed, Thu Oct 8 · 17:59–18:16 UTC, Done');
     assert.equal(marker('settlement-v2-active').label, '5. Settlement v2 active, Fri Oct 30 · ≈18:25 UTC, Done');
-    assert.equal(marker('demand-deposits-priced').label, '8. Signed price goes live, Fri Nov 20 · ≈18:25 UTC, Scheduled');
+    assert.equal(marker('demand-deposits-priced').label, '8. Signed price goes live, Fri Nov 20 · ≈18:25 UTC, Done');
     assert.deepEqual(model.markers.map((m) => m.day), ['Oct 8', 'Oct 9', 'Oct 11', 'Oct 23', 'Oct 30', 'Nov 8', 'Nov 11', 'Nov 20']);
     assert.deepEqual(model.markers.map((m) => m.dateTime), model.markers.map((m) => byId(m.id).date.split('/')[0]));
     const registration = model.spans[0];
     assert.equal(registration.days, 'Oct 24–30');
     assert.equal(registration.label, 'Settlement v2 pool registered, Sat Oct 24 · ≈16:40 → Fri Oct 30 · ≈18:24 UTC, Done');
     assert.deepEqual(model.settlements, [{ settlement: 'v1', label: 'Version 1' }, { settlement: 'v2', label: 'Settlement v2' }]);
-    // every key milestone but the priced deposits is done, and those are scheduled
-    assert.deepEqual(model.looks, [{ look: 'filled', label: 'Done' }, { look: 'outlined', label: 'Scheduled' }]);
+    // every key milestone is done
+    assert.deepEqual(model.looks, [{ look: 'filled', label: 'Done' }]);
     // the model is plain data, for the static page to hand to its island
     assert.deepEqual(JSON.parse(JSON.stringify(model)), model);
 });

@@ -31,6 +31,7 @@ const CHECKED = [
 	"src/services/seedphraseFlow.ts",
 	"src/services/apiKeyFlow.ts",
 	"src/services/authClientFlow.ts",
+	"src/services/windowSize.ts",
 	"src/services/redeemFlow.ts",
 	"src/services/bulkRemoveFlow.ts",
 	"src/services/flows.ts",

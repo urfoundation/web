@@ -3,27 +3,27 @@
   "pages": {
     "/ar/mainnet": {
       "fingerprint": "1d2c2f01df071e08",
-      "lastmod": "2026-12-29"
+      "lastmod": "2026-12-30"
     },
     "/de/mainnet": {
       "fingerprint": "312a73c5e4722f2b",
-      "lastmod": "2026-12-29"
+      "lastmod": "2026-12-30"
     },
     "/es/mainnet": {
       "fingerprint": "8d202640128bc165",
-      "lastmod": "2026-12-29"
+      "lastmod": "2026-12-30"
     },
     "/mainnet": {
       "fingerprint": "d9b61b923f0bd2cf",
-      "lastmod": "2026-12-29"
+      "lastmod": "2026-12-30"
     },
     "/ru/mainnet": {
       "fingerprint": "1fb65df7adddac78",
-      "lastmod": "2026-12-29"
+      "lastmod": "2026-12-30"
     },
     "/zh/mainnet": {
       "fingerprint": "4154b7ffc181ff23",
-      "lastmod": "2026-12-29"
+      "lastmod": "2026-12-30"
     }
   }
 }

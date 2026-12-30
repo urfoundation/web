@@ -2382,10 +2382,13 @@ test('the validator build that sets weights: a notice of December 25 with both r
     // closed, so its title alone has to say what to run and why
     assert.equal(mainnetNotices[2], notice);
     assert.equal(notice.date, 'December 25, 2026');
-    assert.equal(notice.title, `SN25 validator update, Dec 25: if you run the sn validator, use the sn release ${RELEASE} or later. An older build can't set weights.`);
-    assert.deepEqual(notice.link, { label: 'See the release', href: `https://github.com/urfoundation/sn/releases/tag/${RELEASE}` });
-    assert.equal(notice.paragraphs.length, 4);
-    const [, now, epoch12, todo] = notice.paragraphs;
+    // since runtime 607 the release it named on December 25 no longer runs, so the title and the link name the commit
+    const RUNS_607 = '601d9c02044e0dc264d0694d4aefa82f180c87c2';
+    assert.equal(notice.title, `SN25 validator update, Dec 25, updated Dec 31: if you run the sn validator, please update it now to a build that contains commit ${RUNS_607.slice(0, 8)}.`);
+    assert.deepEqual(notice.link, { label: 'See the commit', href: `https://github.com/urfoundation/sn/commit/${RUNS_607}` });
+    assert.equal(notice.paragraphs.length, 5);
+    const [, now, epoch12, todo, update] = notice.paragraphs;
+    assert.equal(update, `Update, December 31: Bittensor now runs runtime 607. The release ${RELEASE} and older builds don't admit it, so they set no weights. Run an sn build that contains commit ${RUNS_607.slice(0, 8)}, from sn main or a later release.`);
     // runtime 602's first block and its time, read on chain
     assert.ok(now.startsWith("Why now: Bittensor's runtime 602 has been in force since block 9,781,144, December 22 at 22:23 UTC. "));
     // refuses 602, not every runtime it doesn't list: a build may take a successor by itself, but one of transaction

@@ -63,9 +63,9 @@ test('the note is there only before the start, with the snapshot\'s block and ti
         assert.match(note.words.about, /\{time\}/, `${lang}: the time in words has its place`);
     }
     // the English as the owner asked for it: the epoch, the block, and the day and time, about (the first epoch, 13, on
-    // the site's time basis), at the start as projected on December 21; the page's own minute follows the newest anchor
-    const asProjected = { ...PRELAUNCH, prelaunch: { ...PRELAUNCH.prelaunch, starts_at: '2027-01-01T18:39:48Z' } };
-    assert.equal(startNote(buildModel(asProjected)).note, `Capture the flag starts with epoch 13, at block 9,852,028, about January 1, 18:40 UTC.`);
+    // the site's time basis), at a start invented for the test; the page's own minute follows the newest anchor
+    const invented = { ...PRELAUNCH, prelaunch: { ...PRELAUNCH.prelaunch, starts_at: '2027-02-03T04:05:48Z' } };
+    assert.equal(startNote(buildModel(invented)).note, `Capture the flag starts with epoch 13, at block 9,852,028, about February 3, 04:06 UTC.`);
     // a snapshot whose first epoch is not announced has no countdown note, and one from after the start neither
     for (const lang of LANGS) {
         const m = localModel(buildModel({ ...PRELAUNCH, first_epoch: null, prelaunch: {}, current_epoch: null }), lang);
@@ -201,7 +201,7 @@ test('the countdown\'s figures are the language\'s: two digits at least, Western
 
 // Finney's finalized head on 2026-12-21, read through the public entrypoint node (chain_getFinalizedHead, then
 // Timestamp.Now at that hash): block 9,769,987 at 09:11:36.001 UTC. A later block's time projected from it, at 12 s
-// a block, is the chain's own projection: epoch 13's first block, 9,852,028, about 18:39:48 UTC on January 1, 2027.
+// a block, is the chain's own projection.
 // Once an anchor after that head is pinned (scripts/block-anchors.mjs --refresh, after an epoch starts), it is the
 // newer reading of the chain, and a later block's time is projected from it.
 const CHAIN_HEAD = { block: 9_769_987, ms: Date.parse('2026-12-21T09:11:36.001Z') };
@@ -225,12 +225,10 @@ test('the countdown to epoch 13 ends within two minutes of the start the chain p
     assert.ok(Math.abs(head.ms + left - projected) <= 2 * MINUTE,
         `the countdown ends ${new Date(head.ms + left).toISOString()}, the chain projects ${new Date(projected).toISOString()}`);
     assert.ok(Math.abs(clock.blocks - (9_852_028 - head.block)) <= 10, `${clock.blocks} blocks left`);
-    // the note gives the time to the nearest minute: about 18:40 UTC by the reading of December 21, as the /mainnet
-    // notice and the sn notice do
-    assert.equal(note.note, `Capture the flag starts with epoch 13, at block 9,852,028, about January 1, ${formats('en').utcClock(note.startsAt)}.`);
-    if (head === CHAIN_HEAD) assert.equal(formats('en').utcClock(note.startsAt), '18:40 UTC');
-    assert.equal(formats('en').utcClock('2027-01-01T18:39:48Z'), '18:40 UTC');
-    assert.equal(formats('en').utcClock('2027-01-01T18:39:29Z'), '18:39 UTC');
+    // the note gives the time to the nearest minute, as the /mainnet notice and the sn notice do
+    assert.equal(note.note, `Capture the flag starts with epoch 13, at block 9,852,028, about ${new Date(note.startsAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })}, ${formats('en').utcClock(note.startsAt)}.`);
+    assert.equal(formats('en').utcClock('2027-02-03T04:05:48Z'), '04:06 UTC');
+    assert.equal(formats('en').utcClock('2027-02-03T04:05:29Z'), '04:05 UTC');
     // the committed snapshot, once its first epoch is announced, counts down to its start the same way
     if (PRELAUNCH.prelaunch?.starts_at) {
         const start = Date.parse(PRELAUNCH.prelaunch.starts_at);

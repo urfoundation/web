@@ -37,12 +37,33 @@ import {
     whenText,
 } from '../src/components/pages/mainnet/timeline.js';
 import { noticeClick } from '../src/components/pages/mainnet/notices.js';
+import { BLOCK_ANCHORS } from '../src/lib/block-anchors.js';
 import { FIRST_EPOCH } from '../../scripts/ctf-import.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(__dirname, '../src/data/mainnet-timeline.json');
 const timeline = JSON.parse(fs.readFileSync(DATA, 'utf8'));
 const { explorers, events } = timeline;
+
+// a day and a time as the page's sentences write them: "December 25", "December 25 at 18:40 UTC", to the nearest minute
+const dayText = (date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+// Epoch 13's first block, 12 epochs of 50,400 blocks after epoch 1's, and its time as the chain projects it: from the
+// newest block anchor before it (src/lib/block-anchors.js, read from the chain), at 12 seconds a block. Every sentence
+// that gives its day or time is held to this, so when the chain runs late and a newer anchor moves the projection, the
+// texts have to move with it. at(n) is the time n blocks later
+const EPOCH_13 = (() => {
+    const start = 9_247_228 + (13 - 1) * 50_400;
+    const anchor = BLOCK_ANCHORS.filter((a) => a.block < start).at(-1);
+    const at = (blocks) => {
+        const ms = Date.parse(anchor.time) + (start + blocks - anchor.block) * SECONDS_PER_BLOCK * 1000;
+        const date = new Date(Math.round(ms / 60_000) * 60_000);
+        const day = dayText(date);
+        return { date, day, text: `${day} at ${date.toISOString().slice(11, 16)} UTC` };
+    };
+    return { start, at };
+})();
+// the day the notice of its start was posted
+const POSTED = new Date(noticeDay(mainnetNotices.find((n) => n.id === 'notice-capture-the-flag-starts')));
 
 test('an amount in a notice\'s table is written as the page writes figures, and one it cannot read is not written', () => {
     // English, Arabic and Chinese keep the English's digits and separators
@@ -945,7 +966,7 @@ test('the notices at the top run newest first, by the day each was posted', () =
     // other way round, so this order is the sort's. The notice of November 19, that a proxy slot showed no unit,
     // came off the top when it was withdrawn on November 21; its milestone keeps the record
     assert.deepEqual(mainnetNotices.map((n) => [n.id, n.date]), [
-        ['notice-capture-the-flag-starts', 'December 31, 2026'],
+        ['notice-capture-the-flag-starts', `${dayText(POSTED)}, ${POSTED.getUTCFullYear()}`],
         ['notice-fleet-document-runtime-604', 'December 30, 2026'],
         ['notice-validator-build-runtime-602', 'December 25, 2026'],
         ['notice-subnet-latency-split', 'December 21, 2026'],
@@ -1025,7 +1046,7 @@ test('capture the flag is postponed: a milestone of December 1, and the notice o
     // no epoch is a capture the flag epoch yet: the flag beside an epoch's settlement waits for the first one
     assert.deepEqual(mainnetEpochs.filter((e) => 'captureTheFlag' in e), []);
     assert.equal(mainnetEpochs.find((e) => e.number === 8).summary, 'Zero price as a bridge; its root also pays epoch 7');
-    // and no milestone but the two of its start of December 31, 2026 gives capture the flag a start, a draw or claims
+    // and no milestone but the two of its start gives capture the flag a start, a draw or claims
     for (const event of events.filter((e) => !['capture-the-flag-pool-registered', 'capture-the-flag-starts'].includes(e.id))) {
         assert.doesNotMatch(`${event.title} ${event.detail}`, /capture the flag (?:starts|pays) |first capture the flag|flag draw|draws? the winners/i, event.id);
     }
@@ -1037,7 +1058,7 @@ test('capture the flag is postponed: a milestone of December 1, and the notice o
     assert.equal(notice.title, 'Capture the flag: ten slots in every country, beside the provider pool. Its start is postponed.');
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-11-capture-the-flag.md' });
     assert.equal(notice.paragraphs.length, 7);
-    assert.equal(notice.paragraphs[0], `Update, December 31: capture the flag starts with epoch 13, at block 9,852,028, about January 1 at 18:40 UTC (the notice of December 31). Its draw mixes the drand round with each operator's own secret, and each award is at most 5 α.`);
+    assert.equal(notice.paragraphs[0], `Update, ${dayText(POSTED)}: capture the flag starts with epoch 13, at block 9,852,028, about ${EPOCH_13.at(0).text} (the notice of ${dayText(POSTED)}). Its draw mixes the drand round with each operator's own secret, and each award is at most 5 α.`);
     assert.equal(notice.paragraphs[1], 'Update, December 3: capture the flag does not start with epoch 8, as earlier notices said, or with epoch 9. Its first epoch will be announced once its pool is registered on chain. The dates below no longer hold.');
     const text = notice.paragraphs.slice(2).join(' ');
     const slots = 249 * (5 + 5);
@@ -2308,7 +2329,7 @@ test('epoch 12 brings a longer payout root window and the cap safe harbor: two m
     const root = events.find((e) => e.id === 'payout-root-window-epoch-12');
     assert.ok(root, 'the root window is listed');
     assert.deepEqual([root.date, root.status, root.title], [at, 'done', 'Longer payout root window']);
-    assert.ok(root.detail.startsWith(`From epoch 12, the network operator has ${thousands(after)} blocks, about 2 days, to commit an epoch's payout root, instead of ${thousands(before)} blocks, about 4 hours. The window opens when the epoch ends, so the first longer one is epoch 12's, from around January 1. Epoch 11's root still has ${thousands(before)} blocks. `));
+    assert.ok(root.detail.startsWith(`From epoch 12, the network operator has ${thousands(after)} blocks, about 2 days, to commit an epoch's payout root, instead of ${thousands(before)} blocks, about 4 hours. The window opens when the epoch ends, so the first longer one is epoch 12's, from around ${EPOCH_13.at(0).day}. Epoch 11's root still has ${thousands(before)} blocks. `));
     assert.ok(root.detail.includes(' so they open later only when a root is late. '));
     assert.ok(root.detail.includes(' The same transaction raises the cap on all deposits together from 156,000 to 315,000 α. '));
     assert.ok(root.detail.endsWith(build));
@@ -2399,28 +2420,25 @@ test("the fleet document for runtime 604: a notice of December 30 with the runti
     assert.match(guide, /fleet-runtime-authority\/runtime-604\.json\) has the SHA-256 `[0-9a-f]{64}`/);
 });
 
-test('capture the flag starts with epoch 13: the notice of December 31, 2026, its pool registered and its start as milestones, and /ctf counting down to it', () => {
+test('capture the flag starts with epoch 13: the notice of its start, its pool registered and its start as milestones, and /ctf counting down to it', () => {
     // the pool registered through the 72-hour timelock, the carry created and the subnet owner's version 3 entry signed
-    // (sn CAPTURETHEFLAG.md §11.2; the draw and the cap, CAPTURETHEFLAG-DRAW-MIX.md): epoch 13's first block, 12
-    // epochs of 50,400 blocks after epoch 1's, at about 18:40 UTC at the chain's pace of December 21 (block
-    // 9,769,589 at 07:52:00 UTC, 12 seconds a block)
-    const START = 9_247_228 + (13 - 1) * 50_400;
+    // (sn CAPTURETHEFLAG.md §11.2; the draw and the cap, CAPTURETHEFLAG-DRAW-MIX.md): epoch 13's first block
+    const START = EPOCH_13.start;
     assert.equal(START, 9852028);
-    const START_AT = '2027-01-01T18:40Z';
-    const projected = Date.parse('2026-12-21T07:52:00Z') + (START - 9_769_589) * SECONDS_PER_BLOCK * 1000;
-    assert.ok(Math.abs(Date.parse(START_AT) - projected) < 5 * 60 * 1000, `${START_AT} is within five minutes of ${new Date(projected).toISOString()}`);
+    const START_AT = `${EPOCH_13.at(0).date.toISOString().slice(0, 16)}Z`;
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-capture-the-flag-starts');
     assert.ok(notice, 'the notice is listed');
     // the newest notice, at the top, dated the day it was posted, with its full text in the sn repo, named by that day
     assert.equal(mainnetNotices[0], notice);
-    assert.equal(notice.date, 'December 31, 2026');
-    assert.deepEqual(notice.link, { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-31-capture-the-flag-starts-epoch-13.md' });
+    const posted = POSTED.toISOString().slice(0, 10);
+    assert.ok(posted >= '2026-12-31' && POSTED < EPOCH_13.at(0).date, `posted ${posted}, before the start`);
+    assert.deepEqual(notice.link, { label: 'Read the full notice', href: `https://github.com/urfoundation/sn/blob/main/mainnet/notices/${posted}-capture-the-flag-starts-epoch-13.md` });
     assert.equal(notice.links, undefined);
     assert.equal(notice.table, undefined);
     assert.equal(notice.paragraphs.length, 5);
     const [start, slots, draw, split, paid] = notice.paragraphs;
-    assert.equal(start, `Capture the flag starts with SN25 settlement epoch 13, which starts at block 9,852,028, about January 1, 2027 at 18:40 UTC. Its pool, pool 4,294,967,297, is registered on chain, the carry contract that keeps its pots with the pool is created, and the subnet owner has signed the settlement amendment entry, version 3, that starts capture the flag with epoch 13, published at ur.xyz/amendments.yml. The milestones below link each step on chain.`);
+    assert.equal(start, `Capture the flag starts with SN25 settlement epoch 13, which starts at block 9,852,028, about ${EPOCH_13.at(0).text.replace(' at ', ', 2027 at ')}. Its pool, pool 4,294,967,297, is registered on chain, the carry contract that keeps its pots with the pool is created, and the subnet owner has signed the settlement amendment entry, version 3, that starts capture the flag with epoch 13, published at ur.xyz/amendments.yml. The milestones below link each step on chain.`);
     assert.ok(start.includes(`at block ${thousands(START)}, `));
     assert.ok(slots.includes(` divided by ${thousands(249 * (5 + 5))}. `));
     // the draw as the entry states it: the operator's secret committed with its list, mixed with drand's round, the
@@ -2440,32 +2458,32 @@ test('capture the flag starts with epoch 13: the notice of December 31, 2026, it
     const flag = [1195.84 / 10, (1195.84 / 10) * (15 / 10)];
     assert.ok(split.includes(` At epoch 4's scale, and with all validators weighting it, capture the flag gets about ${flag[0].toFixed(2)} α an epoch, and a slot is worth about ${(flag[0] / 2490).toFixed(3)} α; for a whole epoch at 15%, that would be about ${flag[1].toFixed(2)} α and ${(flag[1] / 2490).toFixed(3)} α. These figures are not a forecast. `));
     assert.match(split, / These figures are not a forecast\. Rewards are paid in alpha, whose value changes and can fall, /);
-    // the last sentence of the owner's funds disclaimer (localizations bittensor_funds_disclaimer_funds_only), as written
-    assert.equal(paid, `Winners are paid to the payout wallet the provider pool already uses, so there is nothing new to sign. Epoch 13 ends about January 8 at 18:40 UTC. Its draw follows, and its capture the flag claims open with its pool claims, in the same claim flow, once the validator has approved its root and the 14,400-block challenge period has passed: between about January 10 and January 12, depending on when the root is committed. Claims never expire. URnetwork does not touch and is not responsible for any user funds. ur.xyz/ctf shows every country's slots and counts down to the start. A validator needs the sn release v2026.12.22-1131888770 or later, which weights the capture the flag pool by default. For the planned 15%, it will need a newer release, which this page will name, and a treasury approval of its own signed for 15%. Miners do not need to do anything.`);
     // claims open 14,400 blocks after the root is committed, and from epoch 12 the root may come up to 14,400 blocks
     // after the epoch's end
-    const ends = projected + 50_400 * SECONDS_PER_BLOCK * 1000;
-    const days = [1, 2].map((windows) => new Date(ends + windows * 14_400 * SECONDS_PER_BLOCK * 1000).toISOString().slice(0, 10));
-    assert.deepEqual(days, ['2027-01-10', '2027-01-12']);
+    const claims = [1, 2].map((windows) => EPOCH_13.at(50_400 + windows * 14_400).day);
+    // the last sentence of the owner's funds disclaimer (localizations bittensor_funds_disclaimer_funds_only), as written
+    assert.equal(paid, `Winners are paid to the payout wallet the provider pool already uses, so there is nothing new to sign. Epoch 13 ends about ${EPOCH_13.at(50_400).text}. Its draw follows, and its capture the flag claims open with its pool claims, in the same claim flow, once the validator has approved its root and the 14,400-block challenge period has passed: between about ${claims.join(' and ')}, depending on when the root is committed. Claims never expire. URnetwork does not touch and is not responsible for any user funds. ur.xyz/ctf shows every country's slots and counts down to the start. A validator needs the sn release v2026.12.22-1131888770 or later, which weights the capture the flag pool by default. For the planned 15%, it will need a newer release, which this page will name, and a treasury approval of its own signed for 15%. Miners do not need to do anything.`);
     assert.ok(paid.includes(' URnetwork does not touch and is not responsible for any user funds. '));
     // plain words and no earnings promises (sn design/ctf/SEO.md §2.3)
     const avoid = /guarantee|risk-free|\breturns?\b|\byield|\bAPY\b|lottery|jackpot|\bbet\b|invest|passive income|get rich|easy money|financial freedom|quit your job|\bjobs?\b|hiring|salary|wage|\$\s?\d/i;
     assert.doesNotMatch(`${notice.title} ${notice.paragraphs.join(' ')}`, avoid);
-    assert.equal(notice.title, `Capture the flag starts with epoch 13, about January 1 at 18:40 UTC: ten slots in every country each epoch, beside the provider pool.`);
+    assert.equal(notice.title, `Capture the flag starts with epoch 13, about ${EPOCH_13.at(0).text}: ten slots in every country each epoch, beside the provider pool.`);
     // the notice of November 11 says so in its newest update, first
-    assert.equal(mainnetNotices.find((n) => n.id === 'notice-capture-the-flag').paragraphs[0], `Update, December 31: capture the flag starts with epoch 13, at block 9,852,028, about January 1 at 18:40 UTC (the notice of December 31). Its draw mixes the drand round with each operator's own secret, and each award is at most 5 α.`);
+    assert.equal(mainnetNotices.find((n) => n.id === 'notice-capture-the-flag').paragraphs[0], `Update, ${dayText(POSTED)}: capture the flag starts with epoch 13, at block 9,852,028, about ${EPOCH_13.at(0).text} (the notice of ${dayText(POSTED)}). Its draw mixes the drand round with each operator's own secret, and each award is at most 5 α.`);
 
     // its milestones, last and in date order: the pool registered (done) and the start (scheduled, epoch 13's first block)
     const ids = events.map((e) => e.id);
     assert.deepEqual(ids.slice(-3), ['egress-hash-scheme-epoch-12', 'capture-the-flag-pool-registered', 'capture-the-flag-starts']);
     const registered = events.find((e) => e.id === 'capture-the-flag-pool-registered');
     const starts = events.find((e) => e.id === 'capture-the-flag-starts');
-    // the day the timelock's operation executed: December 30 at the earliest, and no later than the notice
+    // the day the timelock's operation executed: no earlier than the milestone before it, and no later than the notice
     assert.match(registered.date, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(registered.date >= '2026-12-30' && registered.date <= '2026-12-31', registered.date);
+    assert.ok(registered.date >= '2026-12-31' && registered.date <= posted, registered.date);
     assert.deepEqual([registered.status, registered.title], ['done', "Capture the flag pool registered"]);
     assert.deepEqual([starts.date, starts.status, starts.title], [START_AT, 'scheduled', 'Capture the flag starts']);
-    assert.equal(whenText(parseWhen(starts.date), { approxStart: isApproximate(starts) }), 'Fri Jan 1 · ≈18:40 UTC');
+    const START_DAY = EPOCH_13.at(0).date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', '');
+    assert.equal(whenText(parseWhen(starts.date), { approxStart: isApproximate(starts) }), `${START_DAY} · ≈${START_AT.slice(11, 16)} UTC`);
+    assert.ok(starts.detail.includes(` Epoch 13 ends about ${EPOCH_13.at(50_400).text}. `));
     for (const event of [registered, starts]) {
         assert.equal(event.key, undefined);
         assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === event.id)).id, `after-epoch-${mainnetEpochs.at(-1).number}`);

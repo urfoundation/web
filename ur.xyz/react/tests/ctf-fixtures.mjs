@@ -10,7 +10,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { aggregate, normalize } from '../../scripts/ctf-import.mjs';
+import { FIRST_EPOCH, aggregate, normalize } from '../../scripts/ctf-import.mjs';
+import { epochBounds } from '../src/lib/epoch.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const SNAPSHOT = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/ctf-epoch.json'), 'utf8'));
@@ -23,6 +24,24 @@ const UNINHABITED = ['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um'];
 export const OP = { domain: 'bringyour.com', api_url: 'https://api.bringyour.com' };
 export const OP2 = { domain: 'example.org', api_url: 'https://api.example.org' };
 const OPS = [OP, OP2];
+
+const isoSecond = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+const START = epochBounds(FIRST_EPOCH);
+/**
+ * The pages' snapshot from before the first epoch's start, its start announced:
+ * the committed one while it is that, and once the first import has replaced
+ * it, the same state over its countries, so that no test of what the pages say
+ * before the start depends on the day it runs.
+ */
+export const PRELAUNCH = SNAPSHOT.prelaunch?.starts_at ? SNAPSHOT : {
+    ...SNAPSHOT,
+    first_epoch: FIRST_EPOCH,
+    prelaunch: { start_block: START.startBlock, starts_at: isoSecond(START.startMs) },
+    operators: [{ ...OP, no: null, pool_id: null, status: 'prelaunch', reason: null, as_of: null, drawn: null, slot: null }],
+    current_epoch: { epoch: FIRST_EPOCH, start_block: START.startBlock, end_block: START.endBlock - 1, draw_at: isoSecond(START.endMs) },
+    last_epoch: null,
+    pending_draw: null,
+};
 
 /** The pages' snapshot of operators' answers (OP's first, then OP2's), as the import combines them. */
 export function combined(...answers) {
@@ -41,7 +60,7 @@ const base = (epoch, drawAt, no = 1) => ({
         carry_contract: '0x981cfe73af944cc61589cdf6f51ccfac4cbd5f54',
         carry_coldkey: '0x48cb91133081290b45bc8350c49f03041e4a4d948e43419f011e636674a2ce57',
         first_epoch: 8,
-        countries_version: 'sha256:437f10be50e9e64024f6dbb668c672c6c3fe9f8caf25123fc661cfe8181cb792',
+        countries_version: 'sha256:1dc01d610882808f4f3c56e8025d6fdac9d2b1cb8ca12c0458f4a367d2a17986',
     },
     current_epoch: { epoch, start_block: 9247228 + (epoch - 1) * 50400, end_block: 9247228 + epoch * 50400 - 1, draw_at: drawAt },
     definitions: { chance_to_win: 'chance', win_estimate: 'estimate', available: 'available', eligibility: 'eligibility' },

@@ -20,9 +20,8 @@
  * stayed on version 1, and its funding is recovered: see its notice below).
  * `captureTheFlag: true` marks an epoch in which capture the flag pays beside
  * the provider pool, and the page flags it in the epoch's row and over its
- * milestones. No epoch carries it yet: capture the flag does not start with
- * epoch 8 or 9, and its first epoch will be announced once its pool is
- * registered on chain (the capture the flag notice below).
+ * milestones. No epoch listed carries it: capture the flag starts with epoch
+ * 13, after the last epoch listed (the notice of December 31, 2026, below).
  *
  * Plain data with no imports: the page, the SPA and the node test
  * (tests/mainnet-timeline.test.mjs) all read it. Its one rule is the order of
@@ -143,7 +142,10 @@ export const mainnetActions = {
 // in the order they were posted: a new notice goes at the end. The page shows
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
-// posted, the later first. So it shows that validators that run the sn
+// posted, the later first. So it shows that capture the flag starts with epoch
+// 13, of December 31, 2026, then which sn validator build sets weights, of
+// December 25, then that reliability within a shared subnet follows latency, of
+// December 21, then that validators that run the sn
 // validator should upgrade by December 22, before settlement amendment version
 // 4 is signed from epoch 12, of December 15, then that epoch 9's missed root left the
 // provider pool without weight in epoch 10, which is at zero price as a bridge
@@ -166,8 +168,9 @@ export const mainnetActions = {
 // November 16, then the providers without UDP or IPv6, offered for the traffic
 // they carry as the next releases roll out, of November 13, then the extender
 // pool, which starts with epoch 9, and the extenders' share on the contracts
-// they can relay, both of November 12, then capture the flag, whose start is
-// postponed, and Pro data on each network's own cycle, both of November 11, then
+// they can relay, both of November 12, then capture the flag, whose start was
+// postponed, with its update of December 31, 2026 on the start, and Pro data
+// on each network's own cycle, both of November 11, then
 // epoch 3's delayed payout and its recovery, with the updates that followed,
 // which the milestones and the box point to as "the epoch 3 notice at the
 // top". Their dates are the
@@ -223,6 +226,7 @@ const NOTICES = [
         date: 'November 11, 2026',
         title: 'Capture the flag: ten slots in every country, beside the provider pool. Its start is postponed.',
         paragraphs: [
+            "Update, December 31: capture the flag starts with epoch 13, at block 9,852,028, about January 1 at 18:40 UTC (the notice of December 31). Its draw mixes the drand round with each operator's own secret, and each award is at most 5 α.",
             'Update, December 3: capture the flag does not start with epoch 8, as earlier notices said, or with epoch 9. Its first epoch will be announced once its pool is registered on chain. The dates below no longer hold.',
             "From epoch 8, which starts at block 9,600,028 around November 27, 18:25 UTC, each network operator gets a second SN25 pool beside its provider pool: capture the flag. The provider pool pays for usage, and capture the flag pays for being present in a country. Each of the 249 ISO 3166-1 countries has ten slots each epoch (one week), five for providers and five for extenders, and every slot is worth the same: the pool's new funding for the epoch divided by 2,490.",
             "A provider or extender enters its country's draw when it was online, passing its network operator's checks and in that country for at least half of the epoch, and is active at its end. Each operator commits its list of entries on chain, and a drand round published after it draws up to five winners per country and role. Miners in one /29 IPv4 or /48 IPv6 block share one entry. With five entries or fewer, each wins a slot; with more, each entry's chance is 5 in the number of entries.",
@@ -262,13 +266,14 @@ const NOTICES = [
     {
         id: 'notice-providers-without-udp-or-ipv6',
         date: 'November 13, 2026',
-        title: 'Providers without UDP or IPv6 will be offered for the traffic they carry. SN25 rewards are counted as before.',
+        title: 'Providers without UDP or IPv6 are offered for the traffic they carry. SN25 rewards are counted as before.',
         paragraphs: [
             "The network operator's quality probe loads test sites through every provider over HTTPS (TCP), over HTTP/3 (QUIC, which runs over UDP) where a site serves it, and over IPv6 where a provider's connections prove it. A check passes only when every load passes. So a provider that carries no UDP, or whose IPv6 fails, fails its checks, and clients are offered it rarely, if at all, even for the traffic it carries. On November 12, about 20,700 providers failed their checks only because of their HTTP/3 loads.",
             "A change that offers these providers for the traffic they carry is rolling out with the network operator's next server release and the next app releases. With both, clients are offered a provider whose checks failed only over HTTP/3 (UDP) for TCP traffic, and one whose checks failed only over IPv6 for IPv4 traffic. Clients never send UDP to a provider that does not carry it. Each app keeps a few of these providers beside its usual ones, and they join the race for every TCP connection they can carry. The apps also turn to them where a location has too few providers that carry UDP.",
             "Only failed checks count against a provider: one with no failed check over UDP or IPv6 is offered for both, as before, and one that regains UDP or IPv6 is offered for it again within 8 hours. The network operator's hosted proxies take the same change with their next release, and apps from before these releases keep the old selection.",
             "SN25 scoring, weights and payouts read none of the quality probe's checks, and none of it changes: pool rewards are still split by completed usage. A provider offered for the traffic it carries serves more of it, so it earns more through that traffic alone.",
             "With the same releases, a provider's status in the apps says how many of its checks failed only over HTTP/3 (UDP), or only over IPv6, and what it is offered for. There is nothing you need to do. A provider that carries no UDP can carry it again by updating to the latest release, since some older builds do not route UDP, and by checking that its network does not block UDP.",
+            "Update, December 30: the change is live. Clients on the app releases of November 19 or later are offered these providers for the traffic they carry. Older apps keep the old selection.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-13-providers-without-udp-or-ipv6.md' },
     },
@@ -282,6 +287,7 @@ const NOTICES = [
             "So such a device no longer makes the extender a hop, and its provider is credited the whole of the contract's usage, where the extender was credited a share of it, usually half. On November 16, one such extender was a hop on every contract of 84 devices of two other networks behind its address, none of which held a connection anywhere else. A device the extender relays keeps it as one of its contracts' hops, as before.",
             "Extenders that can be reached over TCP, QUIC or DNS are judged as before. Contracts created before the release keep their hops.",
             "SN25 pool rewards are still split by completed usage, and the network operator's provider subsidy, which for traffic since the October 6 cutoff only counts toward the weekly points it awards, follows the same hops. There is nothing you need to do.",
+            "Update, December 30: the change has been live since the network operator's server release of November 17. Contracts created before that release keep their hops.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-16-webrtc-extender-relay-share.md' },
     },
@@ -511,17 +517,18 @@ const NOTICES = [
         // the latency split of a shared subnet's reliability (server feat/subnet-latency-split-ab-1209, c742013fb;
         // owner 2026-12-21, "Merge all changes. I approve all changes."), which moves traffic and so completed usage
         // within shared subnets: posted before the first server release that carries it, planned for the night of
-        // December 21 to 22, so it says the change is planned, never that it is live. Half of the shared subnets
+        // December 21 to 22, so its paragraphs say the change is planned, and the update says it is live. Half of the shared subnets
         // until the date written in the code, 2026-12-23 18:00Z, then every one. Its full text is in the sn repo
         id: 'notice-subnet-latency-split',
         date: 'December 21, 2026',
-        title: "From the network operator's next server release, reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.",
+        title: "Reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.",
         paragraphs: [
             "From the network operator's next server release, planned for the night of December 21 to 22 UTC, a subnet's reliability is shared between its devices by latency instead of evenly. A provider's reliability weights how often clients are offered it, and with that, the traffic it carries. It is counted in 60-second blocks, and each block of a subnet, the /29 of an IPv4 address or the /56 of an IPv6 address, is worth the same.",
             "The devices of a subnet are compared by one measurement: the median time each device's three newest successful network checks of the last hour took to open a connection to a website through it, or, where fewer than two devices have such a check, each device's connection latency to the platform. A device without that measurement is compared by the other one.",
             'A device at 1.5 times or more of the lowest latency it is compared against, counted as at least 10 ms, gets no share of the block, and neither does a device with no latency measurement while another device there has one. The others share the whole block, more of it the closer they are to the lowest latency, each up to half the throughput measured on its connection.',
             "Each subnet keeps exactly the reliability it has today, and a device alone on its subnet is not affected. Clients are still offered providers weighted by reliability, and SN25 pool rewards are still split by completed usage. So on a shared subnet, traffic, and with it completed usage and rewards, moves toward the devices with the lowest latency, and where devices of different networks share a subnet, earnings move between those networks.",
             'Until December 23 at 18:00 UTC, half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison. From then on every shared subnet uses it, with no further release. The network operator compares delivery, latency and device load between the two halves and can stop the change with a server release. There is nothing you need to do.',
+            "Update, December 30: the change has been live since the network operator's server release of December 22. The comparison ended on December 23 at 18:00 UTC, and every shared subnet has used the new split since then.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-21-subnet-latency-split.md' },
     },
@@ -552,6 +559,23 @@ const NOTICES = [
             "Bittensor switched to runtime 604 on December 29 at 18:59 UTC (block 9,830,527). The provider's fleet commands check a document for exactly the runtime that runs, so they stopped with the one for 603. The document for 604 is public now: please download the new one, runtime-604.json, as the miner guide says. The provider releases from v2026.12.17 on accept it; you don't need to register or bind again.",
         ],
         link: { label: 'The miner guide', href: '/docs/miner/advanced' },
+    },
+    {
+        // capture the flag starts with epoch 13: its pool registered through the timelock, its carry created and the
+        // subnet owner's version 3 entry signed (sn CAPTURETHEFLAG.md §11.2, CAPTURETHEFLAG-DRAW-MIX.md), so its draw
+        // mixes the operator's secret with drand's round and each award is at most 5 α. Its transactions are its
+        // milestones' sources (capture-the-flag-pool-registered)
+        id: 'notice-capture-the-flag-starts',
+        date: 'December 31, 2026',
+        title: 'Capture the flag starts with epoch 13, about January 1 at 18:40 UTC: ten slots in every country each epoch, beside the provider pool.',
+        paragraphs: [
+            'Capture the flag starts with SN25 settlement epoch 13, which starts at block 9,852,028, about January 1, 2027 at 18:40 UTC. Its pool, pool 4,294,967,297, is registered on chain, the carry contract that keeps its pots with the pool is created, and the subnet owner has signed the settlement amendment entry, version 3, that starts capture the flag with epoch 13, published at ur.xyz/amendments.yml. The milestones below link each step on chain.',
+            "Each network operator runs a capture the flag pool beside its provider pool. Each of the 249 ISO 3166-1 countries has ten slots each epoch (one week), five for providers and five for extenders, and every slot is worth the same: the pool's new funding for the epoch divided by 2,490. A provider or extender enters its country's draw when it was online, passing its network operator's checks and in that country for at least half of the epoch, and is active at its end. Miners in one /29 IPv4 or /48 IPv6 block share one entry.",
+            "When the epoch ends, each operator commits its list of entries on chain, and with it a secret of its own. A drand round published after that commitment, mixed with that secret, then picks up to five winners per country and role; with five entries or fewer, each wins a slot. The operator publishes the secret with the epoch's payout root, so anyone can check every draw. A slot with no winner carries forward into its country's pot for that role, and each winner takes its own slot and a fifth of that pot, at most 5 α per award; a client that wins as provider and as extender has two awards. What the cap holds back stays in the pot.",
+            "From epoch 13, capture the flag gets 1/10 of the providers' share of SN25 emission, the provider pools 4/10 and the top-level miners 5/10. Through epoch 12, the provider pools get 7/10 and the top-level miners 3/10, so the provider pools' part becomes smaller and the top-level miners' part larger. The providers' share itself is 10% of SN25's miner emission. A rise to 15% is planned for the first half of January: UR's validator would then weight 15% for the providers, and the Network Capacity Reserve's part would fall from 90% to 85%. Each validator sets its own weights. Providers would be paid the full 15% only once the other validators weight it too; while some still weight 10%, it would be less. For the same share of the usage, a provider in the pool gets about 43% less alpha from epoch 13 than through epoch 12 (4/10 instead of 7/10 of the providers' share). With a providers' share of 15%, it would be about 14% less (6% instead of 7% of the miner emission). Both hold as long as the emission stays the same and top-level miners are weighted. While no top-level miner is weighted, the provider pools also get the top-level miners' share. At epoch 4's scale, and with all validators weighting it, capture the flag gets about 119.58 α an epoch, and a slot is worth about 0.048 α; for a whole epoch at 15%, that would be about 179.38 α and 0.072 α. These figures are not a forecast. Rewards are paid in alpha, whose value changes and can fall, and what a miner receives depends on its uptime, on how many others are eligible in its country and on the network's emission.",
+            "Winners are paid to the payout wallet the provider pool already uses, so there is nothing new to sign. Epoch 13 ends about January 8 at 18:40 UTC. Its draw follows, and its capture the flag claims open with its pool claims, in the same claim flow, once the validator has approved its root and the 14,400-block challenge period has passed: between about January 10 and January 12, depending on when the root is committed. Claims never expire. URnetwork does not touch and is not responsible for any user funds. ur.xyz/ctf shows every country's slots and counts down to the start. A validator needs the sn release v2026.12.22-1131888770 or later, which weights the capture the flag pool by default. For the planned 15%, it will need a newer release, which this page will name, and a treasury approval of its own signed for 15%. Miners do not need to do anything.",
+        ],
+        link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-31-capture-the-flag-starts-epoch-13.md' },
     },
 ];
 

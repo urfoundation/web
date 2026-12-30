@@ -33,7 +33,7 @@ New UR is emitted by Bittensor's coinbase each cycle and split three ways:
 | Stream | Share | Recipients |
 | --- | ---: | --- |
 | Owner | 18% | Subnet Owner |
-| Miners | 41% | Providers receive the momentum share, 10% at launch, through operator pools and top-level miner slots; the Network Capacity Reserve receives the rest |
+| Miners | 41% | Providers receive the momentum share, 10% at launch, through operator pools, top-level miner slots and, from epoch 13, capture the flag; the Network Capacity Reserve receives the rest |
 | Validators | 41% | Independent validators, receiving native dividends for accurate scoring |
 
 Operators fund the network by depositing UR sized to their real usage, at a published reference rate. A deposit is a revenue-backed signal of real demand: the contract moves every deposit into the subnet reserve. An operator's cumulative deposits lower the rate it must post, so committed operators can onboard with less up-front capital. Operators deposit at the published rate; the [price page](/price) shows the rate in force and earlier ones.
@@ -46,7 +46,7 @@ A single operator can serve well over 100,000 miners, far more than a subnet's r
 
 The pool is the on-ramp. Every operator holds one on-chain slot for all of its miners; validators weight that pool by the operator's demand and its measured quality, and each miner claims its share directly from the settlement contract with a cryptographic proof. There is no slot to win and nothing to burn. It is where a miner starts and earns a baseline reward.
 
-Beside the pool, in the same tier, each operator will also have a capture the flag pool, with ten reward slots in every country: five for providers and five for extenders. Capture the flag's first epoch will be announced once its pool is registered on chain. The operator's miners enter it with the pool's registration and burn nothing. Each epoch a public draw fills the slots from the miners that were online, passing the operator's checks and in the country for at least half of the epoch, and active at its end; a slot nobody wins carries forward into that country's pot for its role. Capture the flag takes a tenth of the providers' share.
+Beside the pool, in the same tier, each operator also has a capture the flag pool from epoch 13, with ten reward slots in every country: five for providers and five for extenders. The operator's miners enter it with the pool's registration and burn nothing. Each epoch a public draw fills the slots from the miners that were online, passing the operator's checks and in the country for at least half of the epoch, and active at its end; a slot nobody wins carries forward into that country's pot for its role. Capture the flag takes a tenth of the providers' share.
 
 Top-level miners are the supply apex. The roughly 200 largest fleets, ranked by how many distinct, routable exit IPs they actually serve rather than by traffic volume, each claim their own on-chain slot and are paid directly by the network, with no operator in the payout path. A shared IP is split among the fleets that claim it, so breadth cannot be double-counted.
 

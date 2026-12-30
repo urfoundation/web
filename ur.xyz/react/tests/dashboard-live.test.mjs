@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { CHAIN_READS, DEPOSITS, PAYOUTS, assembleLive, buildHistory, buildLive, epochClock, grafana, liveReads, providersEarned } from '../src/lib/dashboardData.js';
-import { EPOCH_ZERO_START_MS } from '../src/lib/epoch.js';
+import { EPOCH_BLOCKS, EPOCH_ONE_START_BLOCK, EPOCH_ZERO_START_MS, LATEST_ANCHOR_BLOCK } from '../src/lib/epoch.js';
 import { COORDINATOR, CONVICTION_TOPIC, DEPOSIT_TOPIC, LOCK_ACCOUNT, decodeDepositLog, readDeposits } from '../src/lib/deposits.js';
 import { COUNTRIES, grafanaPanel, grafanaStats } from './dashboard-fixture.mjs';
 
@@ -142,10 +142,16 @@ test("epoch bounds: the chain's own start where the feed reported it, else inter
     assert.equal(at(0), EPOCH_ZERO_START_MS);
     assert.equal(at(1), Date.UTC(2026, 9, 9, 18, 9));
     assert.equal(at(6), Date.UTC(2026, 10, 13, 18, 28));
-    // epoch 5 lies between the latest anchor (24 Oct) and epoch 6's reported start: within a few minutes of 6 Nov 18:27
+    // epoch 5 lies between the anchor of 24 Oct and epoch 6's reported start: within a few minutes of 6 Nov 18:27
     assert.ok(Math.abs(at(5) - Date.UTC(2026, 10, 6, 18, 27)) < 10 * 60_000, new Date(at(5)).toISOString());
-    // past the last known start, 12 s a block
-    assert.equal(at(7) - at(6), 50_400 * 12_000);
+    // epoch 11's first block is an anchor, at its time on chain: epochs 7 to 10 lie between it and epoch 6's
+    // reported start
+    assert.equal(at(11), Date.UTC(2026, 11, 18, 18, 39, 48));
+    assert.ok(at(6) < at(7) && at(7) < at(10) && at(10) < at(11));
+    // past the last known time, the newest anchor's (an epoch's first block), 12 s a block
+    const newest = 1 + (LATEST_ANCHOR_BLOCK - EPOCH_ONE_START_BLOCK) / EPOCH_BLOCKS;
+    assert.ok(Number.isInteger(newest) && newest >= 11, `the newest anchor is epoch ${newest}'s first block`);
+    assert.equal(at(newest + 1) - at(newest), 50_400 * 12_000);
 });
 
 test("what providers earned goes to the epoch that earned it: the feed's figure now is the epoch just finished's, its previous the one before", async () => {

@@ -1,9 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { BarChart3, RefreshCw, AlertCircle, Activity, Clock, Database, Search, DollarSign, Users, TrendingUp, X } from 'lucide-react';
+import { BarChart3, RefreshCw, AlertCircle, Activity, Clock, Database, Search, DollarSign, Users, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { fetchProviderStats } from '../services/api';
 import type { Provider } from '../services/api';
+import {
+  formatTransferGib,
+  formatUptimeHours,
+  providerStatsPage,
+  providerStatsTotals,
+  uptimeLevel,
+} from '../services/providerStats';
 import toast from 'react-hot-toast';
+
+const UPTIME_DOT = {
+  high: 'bg-ur-green',
+  fair: 'bg-ur-yellow-light',
+  low: 'bg-ur-coral',
+};
 
 const StatsSection: React.FC = () => {
   const { token } = useAuth();
@@ -11,7 +24,7 @@ const StatsSection: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string>('');
-  const [showWarningBanner, setShowWarningBanner] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const loadStats = async () => {
     if (!token) return;
@@ -42,27 +55,8 @@ const StatsSection: React.FC = () => {
     loadStats();
   }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const calculateTotals = () => {
-    return stats.reduce((acc, provider) => ({
-      uptime: acc.uptime + provider.uptime_last_24h,
-      transfer: acc.transfer + provider.transfer_data_last_24h,
-      payout: acc.payout + provider.payout_last_24h,
-      interest: acc.interest + provider.search_interest_last_24h,
-      contracts: acc.contracts + provider.contracts_last_24h,
-      clients: acc.clients + provider.clients_last_24h,
-      activeProviders: acc.activeProviders + (provider.connected ? 1 : 0),
-    }), {
-      uptime: 0,
-      transfer: 0,
-      payout: 0,
-      interest: 0,
-      contracts: 0,
-      clients: 0,
-      activeProviders: 0,
-    });
-  };
-
-  const totals = calculateTotals();
+  const totals = providerStatsTotals(stats);
+  const table = providerStatsPage(stats, currentPage);
 
   const StatCard = ({ title, value, icon: Icon, accent }: {
     title: string;
@@ -85,30 +79,6 @@ const StatsSection: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {showWarningBanner && (
-        <div className="bg-ur-yellow-light/10 border-l-4 border-ur-yellow-light p-4 rounded-lg shadow-ur-flat animate-staggerFadeUp" style={{ animationDelay: '0.05s' }}>
-          <div className="flex items-start justify-between">
-            <div className="flex items-start gap-3">
-              <AlertCircle size={20} className="text-ur-yellow-light mt-0.5 shrink-0" />
-              <div>
-                <h3 className="font-medium text-ur-yellow-light mb-1">Development Notice</h3>
-                <p className="text-ur-yellow-light text-sm">
-                  This Statistics page is currently under development. The backend API is not yet complete, 
-                  so the data shown here is temporary placeholder information and may not reflect actual network statistics.
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={() => setShowWarningBanner(false)}
-              className="text-ur-yellow-light hover:text-ur-white focus:outline-hidden transition-colors p-1 rounded-lg hover:bg-ur-yellow-light/10 ml-4 shrink-0"
-              aria-label="Dismiss warning"
-            >
-              <X size={18} />
-            </button>
-          </div>
-        </div>
-      )}
-
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-staggerFadeUp" style={{ animationDelay: '0.1s' }}>
         <div>
           <h2 className="text-3xl font-bold text-ur-white flex items-center gap-3">
@@ -118,7 +88,7 @@ const StatsSection: React.FC = () => {
             Provider Statistics
           </h2>
           <p className="text-ur-gray mt-2">
-            Real-time network performance metrics and analytics
+            Your providers in the last 24 hours
           </p>
           {lastUpdated && (
             <p className="text-sm text-ur-gray-dark mt-1 flex items-center gap-2">
@@ -166,13 +136,13 @@ const StatsSection: React.FC = () => {
             />
             <StatCard
               title="Average Uptime"
-              value={`${(totals.uptime / (stats.length || 1)).toFixed(1)}%`}
+              value={formatUptimeHours(totals.averageUptimeHours)}
               icon={Clock}
               accent="bg-ur-blue-light"
             />
             <StatCard
               title="Total Data Transfer"
-              value={`${(totals.transfer / 1024).toFixed(2)} GB`}
+              value={formatTransferGib(totals.transferGib)}
               icon={Database}
               accent="bg-ur-pink"
             />
@@ -223,7 +193,7 @@ const StatsSection: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="bg-ur-panel divide-y divide-ur-border">
-                  {stats.map((provider, index) => (
+                  {table.providers.map((provider, index) => (
                     <tr key={provider.client_id} className={`hover:bg-ur-raised/50 transition-colors ${index % 2 === 0 ? 'bg-ur-panel' : 'bg-ur-tint'}`}>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
@@ -240,14 +210,13 @@ const StatsSection: React.FC = () => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-ur-white">
                         <div className="flex items-center gap-2">
                           <div className={`w-2 h-2 rounded-full ${
- provider.uptime_last_24h >= 90 ? 'bg-ur-green' :
- provider.uptime_last_24h >= 70 ? 'bg-ur-yellow-light' : 'bg-ur-coral'
+ UPTIME_DOT[uptimeLevel(provider.uptime_last_24h)]
  }`}></div>
-                          {provider.uptime_last_24h.toFixed(1)}%
+                          {formatUptimeHours(provider.uptime_last_24h)}
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-ur-white font-medium">
-                        {(provider.transfer_data_last_24h / 1024).toFixed(2)} GB
+                        {formatTransferGib(provider.transfer_data_last_24h)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-ur-green font-medium">
                         ${provider.payout_last_24h.toFixed(2)}
@@ -273,6 +242,32 @@ const StatsSection: React.FC = () => {
                 </div>
               )}
             </div>
+
+            {table.pageCount > 1 && (
+              <div className="flex items-center justify-between gap-4 px-6 py-4 border-t border-ur-border">
+                <span className="text-sm text-ur-gray">
+                  Showing {table.first} to {table.last} of {stats.length} providers
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setCurrentPage(table.page - 1)}
+                    disabled={table.page === 1}
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-ur-raised text-ur-gray hover:bg-ur-hover border border-ur-border transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    <ChevronLeft size={16} />
+                    Previous
+                  </button>
+                  <button
+                    onClick={() => setCurrentPage(table.page + 1)}
+                    disabled={table.page === table.pageCount}
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-ur-raised text-ur-gray hover:bg-ur-hover border border-ur-border transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    Next
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

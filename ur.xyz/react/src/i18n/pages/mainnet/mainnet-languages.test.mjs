@@ -181,8 +181,9 @@ test('every language gives epoch 13\'s start, its end and its claims at the day 
         // a day of the start's month and any time in UTC, as the language writes them
         const month = dayText(new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1)));
         const days = new RegExp(`(?<!\\d)${month.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/1(?!.*\d)/, '\\d{1,2}')}(?!\\d)`, 'g');
-        const says = (text, where, dates, clocks) => {
-            const found = [...text.matchAll(days)].map((m) => m[0]);
+        const says = (text, where, dates, clocks, posted = null) => {
+            // the day an update was posted, where it is another day of the same month, is no day of the start's
+            const found = [...text.matchAll(days)].map((m) => m[0]).filter((day) => !posted || day === dayText(start) || day !== dayText(posted));
             assert.deepEqual([...new Set(found)], dates.map(dayText), `${lang}: ${where}: ${text}`);
             assert.deepEqual([...new Set([...text.matchAll(/\d{1,2}:\d{2}/g)].map((m) => m[0]))], clocks.map((d) => d.toISOString().slice(11, 16)), `${lang}: ${where}: ${text}`);
         };
@@ -190,7 +191,7 @@ test('every language gives epoch 13\'s start, its end and its claims at the day 
         const notice = notices.find((n) => n.id === 'notice-capture-the-flag-starts');
         says(notice.title, 'the title', [start], [start]);
         says(notice.paragraphs[0], 'the start', [start], [start]);
-        says(notices.find((n) => n.id === 'notice-capture-the-flag').paragraphs[0], 'the update', [start], [start]);
+        says(notices.find((n) => n.id === 'notice-capture-the-flag').paragraphs[0], 'the update', [start], [start], new Date(noticeDay(notice)));
         const claims = notice.paragraphs[4];
         assert.ok([end, last].every((d) => claims.includes(dayText(d))) && claims.includes(end.toISOString().slice(11, 16)), `${lang}: ${claims}`);
         // the claims open between two days, the first of them by its number alone where the language writes the month once

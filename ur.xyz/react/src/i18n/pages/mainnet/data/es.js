@@ -14,6 +14,13 @@ export default {
             ],
             link: 'Leer el aviso completo',
         },
+        'notice-fleet-document-runtimes-604-607': {
+            title: 'Los comandos de flota del proveedor vuelven a funcionar en el runtime 607 de Bittensor',
+            paragraphs: [
+                'Bittensor cambió al runtime 607 el 30 de diciembre (bloque 9.834.222). Los comandos de flota del proveedor comprueban un documento que nombra exactamente el runtime en uso, así que dejaron de funcionar con el del 604. El documento nuevo, catalog-604-607.json, nombra el 604 y el 607: descárgalo, como indica la guía del minero; sustituye a runtime-604.json. Las versiones del proveedor desde la v2026.12.17 lo aceptan; no hace falta volver a registrarse ni volver a vincular.',
+            ],
+            link: 'La guía del minero',
+        },
         'notice-fleet-document-runtime-604': {
             title: 'Los comandos de flota del proveedor vuelven a funcionar en el runtime 604 de Bittensor',
             paragraphs: [

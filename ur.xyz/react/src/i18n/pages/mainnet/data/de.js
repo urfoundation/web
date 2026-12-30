@@ -14,6 +14,13 @@ export default {
             ],
             link: 'Vollständige Mitteilung lesen',
         },
+        'notice-fleet-document-runtimes-604-607': {
+            title: 'Die Flotten-Befehle des Providers funktionieren auf Bittensors Runtime 607 wieder',
+            paragraphs: [
+                'Bittensor ist am 30. Dezember (Block 9.834.222) zu Runtime 607 gewechselt. Die Flotten-Befehle des Providers prüfen ein Dokument, das genau die laufende Runtime nennt. Deshalb funktionierten sie mit dem Dokument für 604 nicht mehr. Das neue Dokument, catalog-604-607.json, nennt 604 und 607: Bitte lade es herunter, wie es im Miner-Leitfaden steht; es ersetzt runtime-604.json. Die Provider-Releases ab v2026.12.17 akzeptieren es; du musst dich weder neu registrieren noch neu binden.',
+            ],
+            link: 'Zum Miner-Leitfaden',
+        },
         'notice-fleet-document-runtime-604': {
             title: 'Die Flotten-Befehle des Providers funktionieren auf Bittensors Runtime 604 wieder',
             paragraphs: [

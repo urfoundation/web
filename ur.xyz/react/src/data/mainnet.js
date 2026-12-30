@@ -541,6 +541,18 @@ const NOTICES = [
         ],
         link: { label: 'See the release', href: 'https://github.com/urfoundation/sn/releases/tag/v2026.12.22-1131888770' },
     },
+    {
+        // to miners who use the provider's fleet commands: the document that lets them run on runtime 604 (sn
+        // mainnet/fleet-runtime-authority/runtime-604.json). True only once that file is on sn's main branch. The
+        // releases it names were run with the document against a simulated node that answers as 604
+        id: 'notice-fleet-document-runtime-604',
+        date: 'December 30, 2026',
+        title: 'Provider fleet commands work again on Bittensor runtime 604',
+        paragraphs: [
+            "Bittensor switched to runtime 604 on December 29 at 18:59 UTC (block 9,830,527). The provider's fleet commands check a document for exactly the runtime that runs, so they stopped with the one for 603. The document for 604 is public now: please download the new one, runtime-604.json, as the miner guide says. The provider releases from v2026.12.17 on accept it; you don't need to register or bind again.",
+        ],
+        link: { label: 'The miner guide', href: '/docs/miner/advanced' },
+    },
 ];
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

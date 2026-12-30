@@ -3,6 +3,13 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-fleet-document-runtime-604': {
+            title: 'Los comandos de flota del proveedor vuelven a funcionar en el runtime 604 de Bittensor',
+            paragraphs: [
+                'Bittensor pasó al runtime 604 el 29 de diciembre a las 18:59 UTC (bloque 9.830.527). Los comandos de flota del proveedor comprueban un documento hecho exactamente para el runtime en uso, así que dejaron de funcionar con el del 603. El documento para el 604 ya es público: descarga el nuevo, runtime-604.json, como indica la guía del minero. Las versiones del proveedor desde la v2026.12.17 lo aceptan; no hace falta volver a registrarse ni volver a vincular.',
+            ],
+            link: 'La guía del minero',
+        },
         'notice-validator-build-runtime-602': {
             title: 'Actualización de validadores de SN25, 25 dic: si ejecutas el validador sn, usa la versión de sn v2026.12.22-1131888770 o posterior. Una compilación anterior no puede fijar pesos.',
             paragraphs: [

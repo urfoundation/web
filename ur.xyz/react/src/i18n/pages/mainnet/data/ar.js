@@ -4,6 +4,13 @@
 // Figures keep Western digits. «إصدار» is emission on this site, so a software release is «تحديث».
 export default {
     notices: {
+        'notice-fleet-document-runtime-604': {
+            title: 'أوامر الأسطول الخاصة بالمزوّد تعمل من جديد على runtime 604 في Bittensor',
+            paragraphs: [
+                'انتقلت Bittensor إلى runtime 604 في 29 ديسمبر الساعة 18:59 UTC (الكتلة 9,830,527). تتحقق أوامر الأسطول الخاصة بالمزوّد من وثيقة مخصّصة لـruntime العامل تحديدًا، ولذلك توقفت عن العمل بوثيقة 603. وثيقة 604 منشورة الآن: يُرجى تنزيل الوثيقة الجديدة runtime-604.json كما يوضح دليل المعدّن. تقبلها إصدارات المزوّد بدءًا من v2026.12.17، ولا حاجة إلى التسجيل أو الربط من جديد.',
+            ],
+            link: 'دليل المعدّن',
+        },
         'notice-validator-build-runtime-602': {
             title: 'تحديث مُصادِقي SN25، 25 ديسمبر: إن كنت تشغّل مُصادِق sn، فاستخدم إصدار sn v2026.12.22-1131888770 أو إصدارًا أحدث. البنية الأقدم لا تستطيع تعيين الأوزان.',
             paragraphs: [

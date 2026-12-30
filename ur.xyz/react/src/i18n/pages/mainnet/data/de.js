@@ -3,6 +3,13 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept de <key> ...` from react/.
 export default {
     notices: {
+        'notice-fleet-document-runtime-604': {
+            title: 'Die Flotten-Befehle des Providers funktionieren auf Bittensors Runtime 604 wieder',
+            paragraphs: [
+                'Bittensor ist am 29. Dezember um 18:59 UTC (Block 9.830.527) zu Runtime 604 gewechselt. Die Flotten-Befehle des Providers prüfen ein Dokument für genau die Runtime, die läuft. Deshalb funktionierten sie mit dem Dokument für 603 nicht mehr. Das Dokument für 604 ist jetzt öffentlich: Bitte lade das neue Dokument, runtime-604.json, herunter, wie es im Miner-Leitfaden steht. Die Provider-Releases ab v2026.12.17 akzeptieren es; du musst dich weder neu registrieren noch neu binden.',
+            ],
+            link: 'Zum Miner-Leitfaden',
+        },
         'notice-validator-build-runtime-602': {
             title: 'SN25-Validator-Update, 25. Dezember: Wenn du den sn-Validator betreibst, nutze das sn-Release v2026.12.22-1131888770 oder ein neueres. Ein älterer Build kann keine Gewichte setzen.',
             paragraphs: [

@@ -54,6 +54,7 @@ export default {
                 'La misma compilación también lee la enmienda de liquidación versión 5, el puerto seguro del tope, e incluye el inicio de sesión de los validadores para leer los intentos, el registro de claves de cliente v2 y la regla de coldkeys del censo.',
                 'Solo firmamos la línea de la versión 4 cuando todos los validadores que leen el archivo de enmiendas puedan leerla. Si no, empieza desde una época posterior.',
                 'Actualización, 25 de diciembre: la versión 4 ahora no empezará antes de la época 13, hacia el 1 de enero.',
+                'Actualización, 31 de diciembre: la versión 4 tampoco empieza con la época 13. Anunciaremos aquí su primera época antes de firmarla.',
             ],
             link: 'Ver el hito',
         },

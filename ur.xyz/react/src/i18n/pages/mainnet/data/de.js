@@ -54,6 +54,7 @@ export default {
                 'Derselbe Build liest auch das Settlement-Amendment Version 5, die Safe-Harbor-Regel für die Obergrenze, und enthält die Anmeldung der Validatoren für das Lesen von Attempts, die Client-Key-Registrierung v2 und die Coldkey-Regel des Zensus.',
                 'Wir signieren die Zeile der Version 4 erst, wenn jeder Validator, der die Amendment-Datei liest, sie lesen kann. Andernfalls beginnt sie mit einer späteren Epoche.',
                 'Update, 25. Dezember: Version 4 beginnt nun frühestens mit Epoche 13, etwa am 1. Januar.',
+                'Update, 31. Dezember: Version 4 beginnt auch nicht mit Epoche 13. Wir geben ihre erste Epoche hier bekannt, bevor wir sie signieren.',
             ],
             link: 'Zum Meilenstein',
         },

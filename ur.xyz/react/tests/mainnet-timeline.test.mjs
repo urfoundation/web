@@ -580,9 +580,9 @@ test('the extender amendment: the pool begins epoch 9, and the billing change is
     // the modern provider gate of December 9, epoch 9's missed root of December 11, epoch 10's zero price of
     // December 14 and its make-up, scheduled on December 14 and executed on December 18, with the validator
     // release that reads amendment version 4, of December 15, between, epoch 10's root, epoch 11's price and deposit,
-    // the latency split of shared subnets, of December 22, capture the flag's pool registered, of December 31, and,
-    // both from epoch 13, the egress hash scheme planned and capture the flag's start
-    assert.deepEqual(events.slice(-20).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
+    // the latency split of shared subnets, of December 22, the egress hash scheme postponed, of December 31, capture
+    // the flag's pool registered, and, with epoch 13, its start
+    assert.deepEqual(events.slice(-20).map((e) => e.id), ['extender-pool-epoch-8', 'epoch-8-root', 'epoch-9-demand-deposit', 'epoch-8-claims', 'modern-provider-gate', 'epoch-9-root-missed', 'epoch-10-zero-price', 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12', 'capture-the-flag-pool-registered', 'capture-the-flag-starts']);
     // the signed entry is published in amendments.yml, at ur.xyz beside the price sheet and in the sn repo; epoch 9's
     // first block exists, and its source links it
     assert.deepEqual(pool.sources.map((s) => [s.label, s.ref]), [
@@ -1903,9 +1903,9 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     const ids = events.map((e) => e.id);
     assert.equal(ids.indexOf(milestone.id), ids.indexOf('epoch-9-root-missed') + 1);
     // then the make-up's two milestones, with the validator release of December 15 between them, epoch 10's root,
-    // epoch 11's price and deposit, the latency split of shared subnets, capture the flag's pool
-    // registered, the egress hash scheme planned from epoch 13 and capture the flag's start, last
-    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
+    // epoch 11's price and deposit, the latency split of shared subnets, the egress hash scheme postponed, capture the
+    // flag's pool registered and its start, last
+    assert.deepEqual(ids.slice(ids.indexOf(milestone.id)), [milestone.id, 'epoch-10-makeup-scheduled', 'validator-release-v4', 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12', 'capture-the-flag-pool-registered', 'capture-the-flag-starts']);
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${epoch8.number}`);
 
     // the page is public: no price of alpha, no internal name, host or id, and none of the words kept out of public text
@@ -2004,9 +2004,9 @@ test('the make-up for epoch 10: in the v2 vault and scheduled through the timelo
     assert.ok(Date.parse(READY) < Date.parse('2026-12-18T18:35:48Z'));
 
     // in date order, after epoch 10's zero price, with the validator release of December 15 between them and the
-    // egress hash scheme planned from epoch 13 after them, in the group after epoch 8, and not key
+    // egress hash scheme postponed after them, in the group after epoch 8, and not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-14), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
+    assert.deepEqual(ids.slice(-14), ['epoch-10-zero-price', scheduled.id, 'validator-release-v4', funding.id, 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12', 'capture-the-flag-pool-registered', 'capture-the-flag-starts']);
     for (const event of [scheduled, funding]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -2079,9 +2079,9 @@ test('epoch 10\'s root committed on December 18, epoch 11\'s price live and its 
     ]);
 
     // in order after the make-up's funding, before the latency split of shared subnets and the egress hash scheme
-    // planned from epoch 13, not key
+    // postponed, not key
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(ids.indexOf('epoch-10-makeup-funding')), ['epoch-10-makeup-funding', root.id, price.id, deposit.id, 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
+    assert.deepEqual(ids.slice(ids.indexOf('epoch-10-makeup-funding')), ['epoch-10-makeup-funding', root.id, price.id, deposit.id, 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12', 'capture-the-flag-pool-registered', 'capture-the-flag-starts']);
     assert.ok(Date.parse(ROOT.at) < Date.parse(LIVE) && Date.parse(LIVE) <= Date.parse(DEPOSIT.at));
     for (const event of [root, price, deposit]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
@@ -2124,11 +2124,6 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     assert.equal(new Date(Date.UTC(2026, 11, 22)).getUTCDay(), 2);
     assert.equal(new Date(Date.UTC(2026, 11, 25)).getUTCDay(), 5);
     assert.ok(Date.UTC(2026, 11, 23) < Date.parse(START12_AT), 'the deadline is before epoch 12 starts');
-    // moved to epoch 13 (owner 2026-12-24, "Yes, publish both"): one epoch of 50,400 blocks, seven days, later
-    const START13 = START12 + 50_400;
-    assert.equal(START13, 9_852_028);
-    const START13_AT = '2027-01-01T18:38Z';
-    assert.equal(Date.parse(START13_AT) - Date.parse(START12_AT), 50_400 * SECONDS_PER_BLOCK * 1000);
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-validator-upgrade-v4');
     assert.ok(notice, 'the notice is listed');
@@ -2142,8 +2137,8 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     assert.equal(notice.table, undefined);
     // it has no full text in the sn repo, so it links its milestone on this page
     assert.deepEqual(notice.link, { label: 'See the milestone', href: '#egress-hash-scheme-epoch-12' });
-    assert.equal(notice.paragraphs.length, 8);
-    const [who, what, yours, todo, check, also, signing, update] = notice.paragraphs;
+    assert.equal(notice.paragraphs.length, 9);
+    const [who, what, yours, todo, check, also, signing, moved, postponed] = notice.paragraphs;
     assert.equal(who, 'This is for operators of SN25 validators that run the sn validator, from github.com/urfoundation/sn. The validator reads the signed settlement amendments at ur.xyz/amendments.yml.');
     assert.ok(what.startsWith(`What changes: we plan to sign settlement amendment version 4, the egress hash scheme, from SN25 settlement epoch 12, which starts at block ${thousands(START12)}, about Friday, December 25 at 18:38 UTC. `));
     assert.ok(what.includes("the network operator keys each settlement epoch's egress prefix hashes with 32 random bytes of that epoch's own, and deletes the key a day after the epoch."));
@@ -2155,21 +2150,22 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     // version 5 only as part of the same build, with no date for its signing
     assert.equal(also, 'The same build also reads settlement amendment version 5, the cap safe harbor, and has validator sign-in for attempt reads, client-key registration v2 and the census coldkey rule.');
     assert.equal(signing, 'We sign the version 4 line only once every validator that reads the amendments file can read it. Otherwise it starts from a later epoch.');
-    // the notice keeps what it announced on December 15; its last sentence says that the epoch moved
-    assert.equal(update, 'Update, December 25: version 4 now starts from epoch 13 at the earliest, around January 1.');
+    // the notice keeps what it announced on December 15 and on December 25; its last sentence says that no epoch is
+    // set any more
+    assert.equal(moved, 'Update, December 25: version 4 now starts from epoch 13 at the earliest, around January 1.');
+    assert.equal(postponed, 'Update, December 31: version 4 does not start with epoch 13 either. We will announce its first epoch here before we sign it.');
 
-    // its milestone: the scheme, now planned from epoch 13's first block, last on the page; the id, which the
-    // notice links, keeps the epoch it was first planned for
+    // its milestone: the scheme postponed, dated the day the notice says so, with no first epoch and no block; the
+    // id, which the notice links, keeps the epoch it was first planned for
     const scheme = events.find((e) => e.id === notice.link.href.slice(1));
     assert.ok(scheme, 'the milestone is listed');
-    assert.deepEqual([scheme.date, scheme.status, scheme.title], [START13_AT, 'planned', 'Per-epoch egress keys']);
+    assert.deepEqual([scheme.date, scheme.status, scheme.title], ['2026-12-31', 'done', 'Per-epoch egress keys postponed']);
     assert.equal(scheme.approximate, undefined);
-    assert.equal(whenText(parseWhen(scheme.date), { approxStart: isApproximate(scheme) }), 'Fri Jan 1 · ≈18:38 UTC');
-    assert.equal(scheme.detail, `The change isn't ready on our side for epoch 12, so we now plan to sign settlement amendment version 4, the egress hash scheme, from epoch 13, which starts at block ${thousands(START13)}, around January 1, 18:38 UTC. From then, the network operator keys each settlement epoch's egress prefix hashes with a random key of that epoch's own and deletes the key a day after the epoch, so no one can test an address against an older epoch's hashes. It changes no settlement value and no validator score or setting.`);
+    assert.equal(whenText(parseWhen(scheme.date), { approxStart: isApproximate(scheme) }), 'Thu Dec 31');
+    assert.equal(scheme.detail, "We no longer plan to sign settlement amendment version 4, the egress hash scheme, from epoch 13: the change isn't ready on our side. We will announce its first epoch here before we sign it. From that epoch, the network operator keys each settlement epoch's egress prefix hashes with a random key of that epoch's own and deletes the key a day after the epoch, so no one can test an address against an older epoch's hashes. It changes no settlement value and no validator score or setting.");
     assert.deepEqual(scheme.sources, [
         { label: 'The amendments file', kind: 'doc', ref: 'https://ur.xyz/amendments.yml' },
         { label: 'Amendment version 4 in the sn repo', kind: 'doc', ref: 'https://github.com/urfoundation/sn/blob/main/mainnet/SETTLEMENT-AMENDMENTS.md' },
-        { label: `Epoch 13's first block, ${thousands(START13)}`, kind: 'evm_block', ref: '' },
     ]);
 
     // the release: done on December 15, the commit on sn main, between the make-up's two milestones
@@ -2180,7 +2176,7 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     assert.deepEqual(release.sources, [{ label: 'The commit on sn main', kind: 'doc', ref: `https://github.com/urfoundation/sn/commit/${COMMIT}` }]);
 
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-12), [release.id, 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'capture-the-flag-pool-registered', scheme.id, 'capture-the-flag-starts']);
+    assert.deepEqual(ids.slice(-12), [release.id, 'epoch-10-makeup-funding', 'epoch-10-root', 'epoch-11-price', 'epoch-11-demand-deposit', 'validator-outage-2026-12-21', 'subnet-latency-split', 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', scheme.id, 'capture-the-flag-pool-registered', 'capture-the-flag-starts']);
     for (const event of [release, scheme]) {
         assert.ok(event.title.split(' ').length <= 4, 'a title is at most four words');
         assert.equal(event.key, undefined);
@@ -2217,10 +2213,10 @@ test('the latency split of shared subnets: live since the server release of Dece
     assert.equal(milestone.key, undefined);
     assert.equal(whenText(parseWhen(milestone.date), { approxStart: isApproximate(milestone) }), 'Tue Dec 22');
     assert.equal(groupByEpoch(events, mainnetEpochs).find((g) => g.events.some((e) => e.id === milestone.id)).id, `after-epoch-${mainnetEpochs.at(-1).number}`);
-    // in date order: after the validator outage that began on December 21, before the milestones of epoch 12, capture the flag's
-    // pool registered, the egress hash scheme planned from epoch 13 and capture the flag's start
+    // in date order: after the validator outage that began on December 21, before the milestones of epoch 12, the
+    // egress hash scheme postponed, capture the flag's pool registered and its start
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-8), ['epoch-11-demand-deposit', 'validator-outage-2026-12-21', milestone.id, 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
+    assert.deepEqual(ids.slice(-8), ['epoch-11-demand-deposit', 'validator-outage-2026-12-21', milestone.id, 'payout-root-window-epoch-12', 'cap-safe-harbor-epoch-12', 'egress-hash-scheme-epoch-12', 'capture-the-flag-pool-registered', 'capture-the-flag-starts']);
     assert.deepEqual(milestone.sources, [{ label: 'The full notice in the sn repo', kind: 'doc', ref: fullText }]);
     assert.ok(milestone.detail.startsWith("From the network operator's server release of December 22, when several devices provide from one subnet (the /29 of an IPv4 address, the /56 of an IPv6 address), the subnet's reliability, which weights how often clients are offered its devices, is shared between them by latency instead of evenly. "));
     // the cutoff at 1.5 times the lowest latency (DefaultSubnetLatencySplitSettings CutoffRatio) and the cut of a
@@ -2461,7 +2457,7 @@ test('capture the flag starts with epoch 13: the notice of December 31, 2026, it
 
     // its milestones, last and in date order: the pool registered (done) and the start (scheduled, epoch 13's first block)
     const ids = events.map((e) => e.id);
-    assert.deepEqual(ids.slice(-3), ['capture-the-flag-pool-registered', 'egress-hash-scheme-epoch-12', 'capture-the-flag-starts']);
+    assert.deepEqual(ids.slice(-3), ['egress-hash-scheme-epoch-12', 'capture-the-flag-pool-registered', 'capture-the-flag-starts']);
     const registered = events.find((e) => e.id === 'capture-the-flag-pool-registered');
     const starts = events.find((e) => e.id === 'capture-the-flag-starts');
     // the day the timelock's operation executed: December 30 at the earliest, and no later than the notice

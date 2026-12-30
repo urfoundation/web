@@ -788,6 +788,17 @@
       ]
     },
     {
+      "id": "egress-hash-scheme-epoch-12",
+      "date": "2026-12-31",
+      "status": "done",
+      "title": "Per-epoch egress keys postponed",
+      "detail": "We no longer plan to sign settlement amendment version 4, the egress hash scheme, from epoch 13: the change isn't ready on our side. We will announce its first epoch here before we sign it. From that epoch, the network operator keys each settlement epoch's egress prefix hashes with a random key of that epoch's own and deletes the key a day after the epoch, so no one can test an address against an older epoch's hashes. It changes no settlement value and no validator score or setting.",
+      "sources": [
+        { "label": "The amendments file", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
+        { "label": "Amendment version 4 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/SETTLEMENT-AMENDMENTS.md" }
+      ]
+    },
+    {
       "id": "capture-the-flag-pool-registered",
       "date": "2026-12-31",
       "status": "done",
@@ -799,18 +810,6 @@
         { "label": "Carry contract created", "kind": "evm_tx", "ref": "" },
         { "label": "Signed amendment entry", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
         { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-31-capture-the-flag-starts-epoch-13.md" }
-      ]
-    },
-    {
-      "id": "egress-hash-scheme-epoch-12",
-      "date": "2027-01-01T18:38Z",
-      "status": "planned",
-      "title": "Per-epoch egress keys",
-      "detail": "The change isn't ready on our side for epoch 12, so we now plan to sign settlement amendment version 4, the egress hash scheme, from epoch 13, which starts at block 9,852,028, around January 1, 18:38 UTC. From then, the network operator keys each settlement epoch's egress prefix hashes with a random key of that epoch's own and deletes the key a day after the epoch, so no one can test an address against an older epoch's hashes. It changes no settlement value and no validator score or setting.",
-      "sources": [
-        { "label": "The amendments file", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
-        { "label": "Amendment version 4 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/SETTLEMENT-AMENDMENTS.md" },
-        { "label": "Epoch 13's first block, 9,852,028", "kind": "evm_block", "ref": "" }
       ]
     },
     {

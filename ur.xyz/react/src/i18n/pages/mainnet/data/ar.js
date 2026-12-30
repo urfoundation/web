@@ -4,6 +4,13 @@
 // Figures keep Western digits. «إصدار» is emission on this site, so a software release is «تحديث».
 export default {
     notices: {
+        'notice-fleet-document-runtimes-604-607': {
+            title: 'أوامر الأسطول الخاصة بالمزوّد تعمل من جديد على runtime 607 في Bittensor',
+            paragraphs: [
+                'انتقلت شبكة Bittensor إلى runtime 607 في 30 ديسمبر (الكتلة 9,834,222). تتحقق أوامر الأسطول الخاصة بالمزوّد من وثيقة تذكر runtime العامل تحديدًا، ولذلك توقفت عن العمل مع وثيقة 604. الوثيقة الجديدة catalog-604-607.json تذكر 604 و607 معًا: يُرجى تنزيلها كما يوضح دليل المعدّن؛ وهي تحل محل runtime-604.json. تقبلها إصدارات المزوّد بدءًا من v2026.12.17، ولا حاجة إلى التسجيل أو الربط من جديد.',
+            ],
+            link: 'دليل المعدّن',
+        },
         'notice-fleet-document-runtime-604': {
             title: 'أوامر الأسطول الخاصة بالمزوّد تعمل من جديد على runtime 604 في Bittensor',
             paragraphs: [

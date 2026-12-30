@@ -553,6 +553,18 @@ const NOTICES = [
         ],
         link: { label: 'The miner guide', href: '/docs/miner/advanced' },
     },
+    {
+        // to miners who use the provider's fleet commands: the document that lets them run on runtime 607, and names 604 too (sn
+        // mainnet/fleet-runtime-authority/catalog-604-607.json). True only once that file is on sn's main branch. The releases it
+        // names were run with the document against a simulated node that answers as 604, as 606 and as 607
+        id: 'notice-fleet-document-runtimes-604-607',
+        date: 'December 31, 2026',
+        title: 'Provider fleet commands work again on Bittensor runtime 607',
+        paragraphs: [
+            "Bittensor switched to runtime 607 on December 30 (block 9,834,222). The provider's fleet commands check a document that names exactly the runtime that runs, so they stopped with the one for 604. The new document, catalog-604-607.json, names both 604 and 607: please download it, as the miner guide says; it replaces runtime-604.json. The provider releases from v2026.12.17 on accept it; you don't need to register or bind again.",
+        ],
+        link: { label: 'The miner guide', href: '/docs/miner/advanced' },
+    },
 ];
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

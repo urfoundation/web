@@ -6,16 +6,18 @@
  * transfer in GiB. The page printed the hours as a percentage and divided the
  * GiB again, so a provider up all day read 24.0% with a red dot and one that
  * carried a few GiB read 0.00 GB.
+ *
+ * The api knows the connections that are open now, so the hours are how long a
+ * provider has been connected, not how much of the day it was up: they begin
+ * again when it reconnects. So the page says "Connected for" and judges the
+ * hours with no color.
  */
 import type { Provider } from "./types";
-
-/** The hours of the window the api counts over. */
-export const STATS_WINDOW_HOURS = 24;
 
 /** How many providers the table draws at a time. */
 export const PROVIDERS_PER_PAGE = 50;
 
-export const formatUptimeHours = (hours: number): string =>
+export const formatConnectedHours = (hours: number): string =>
 	`${hours.toFixed(1)} h`;
 
 /** A figure in GiB, in the unit it reads best in. */
@@ -29,21 +31,10 @@ export const formatTransferGib = (gib: number): string => {
 	return `${gib.toFixed(2)} GiB`;
 };
 
-export type UptimeLevel = "high" | "fair" | "low";
-
-/** High from 90% of the window on, fair from 70% on. */
-export const uptimeLevel = (hours: number): UptimeLevel => {
-	const share = hours / STATS_WINDOW_HOURS;
-	if (0.9 <= share) {
-		return "high";
-	}
-	return 0.7 <= share ? "fair" : "low";
-};
-
 export interface ProviderStatsTotals {
 	activeProviders: number;
 	/** hours, over the providers that are connected */
-	averageUptimeHours: number;
+	averageConnectedHours: number;
 	transferGib: number;
 	payout: number;
 	interest: number;
@@ -68,17 +59,17 @@ export const providerStatsTotals = (
 ): ProviderStatsTotals => {
 	const totals: ProviderStatsTotals = {
 		activeProviders: 0,
-		averageUptimeHours: 0,
+		averageConnectedHours: 0,
 		transferGib: 0,
 		payout: 0,
 		interest: 0,
 		contracts: 0,
 	};
-	let uptimeHours = 0;
+	let connectedHours = 0;
 	for (const provider of providers) {
 		if (provider.connected) {
 			totals.activeProviders += 1;
-			uptimeHours += provider.uptime_last_24h;
+			connectedHours += provider.uptime_last_24h;
 		}
 		totals.transferGib += provider.transfer_data_last_24h;
 		totals.payout += provider.payout_last_24h;
@@ -86,7 +77,7 @@ export const providerStatsTotals = (
 		totals.contracts += provider.contracts_last_24h;
 	}
 	if (0 < totals.activeProviders) {
-		totals.averageUptimeHours = uptimeHours / totals.activeProviders;
+		totals.averageConnectedHours = connectedHours / totals.activeProviders;
 	}
 	return totals;
 };

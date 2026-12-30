@@ -4,19 +4,12 @@ import { useAuth } from '../hooks/useAuth';
 import { fetchProviderStats } from '../services/api';
 import type { Provider } from '../services/api';
 import {
+  formatConnectedHours,
   formatTransferGib,
-  formatUptimeHours,
   providerStatsPage,
   providerStatsTotals,
-  uptimeLevel,
 } from '../services/providerStats';
 import toast from 'react-hot-toast';
-
-const UPTIME_DOT = {
-  high: 'bg-ur-green',
-  fair: 'bg-ur-yellow-light',
-  low: 'bg-ur-coral',
-};
 
 const StatsSection: React.FC = () => {
   const { token } = useAuth();
@@ -135,8 +128,8 @@ const StatsSection: React.FC = () => {
               accent="bg-ur-green"
             />
             <StatCard
-              title="Average Uptime"
-              value={formatUptimeHours(totals.averageUptimeHours)}
+              title="Average Connected Time"
+              value={formatConnectedHours(totals.averageConnectedHours)}
               icon={Clock}
               accent="bg-ur-blue-light"
             />
@@ -185,7 +178,7 @@ const StatsSection: React.FC = () => {
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-ur-gray uppercase tracking-wider">Status</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-ur-gray uppercase tracking-wider">Client ID</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-ur-gray uppercase tracking-wider">Uptime</th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-ur-gray uppercase tracking-wider">Connected for</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-ur-gray uppercase tracking-wider">Transfer</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-ur-gray uppercase tracking-wider">Payout</th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-ur-gray uppercase tracking-wider">Interest</th>
@@ -208,12 +201,7 @@ const StatsSection: React.FC = () => {
                         {provider.client_id}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-ur-white">
-                        <div className="flex items-center gap-2">
-                          <div className={`w-2 h-2 rounded-full ${
- UPTIME_DOT[uptimeLevel(provider.uptime_last_24h)]
- }`}></div>
-                          {formatUptimeHours(provider.uptime_last_24h)}
-                        </div>
+                        {formatConnectedHours(provider.uptime_last_24h)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-ur-white font-medium">
                         {formatTransferGib(provider.transfer_data_last_24h)}

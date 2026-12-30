@@ -3,6 +3,13 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept zh <key> ...` from react/.
 export default {
     notices: {
+        'notice-fleet-document-runtime-604': {
+            title: '提供者的集群命令已可在 Bittensor 的 runtime 604 上重新使用',
+            paragraphs: [
+                'Bittensor 已于 12月29日 18:59 UTC（区块 9,830,527）切换到 runtime 604。提供者的集群命令会检查一份专门针对当前运行的 runtime 的文件，因此使用 603 的文件时这些命令不再可用。604 的文件现已公开：请按照矿工指南下载新文件 runtime-604.json。v2026.12.17 及之后的提供者版本接受该文件；无需重新注册或重新绑定。',
+            ],
+            link: '矿工指南',
+        },
         'notice-validator-build-runtime-602': {
             title: 'SN25 验证者更新，12月25日：如果你运行 sn 验证者，请使用 sn 版本 v2026.12.22-1131888770 或更高版本。更早的构建无法设置权重。',
             paragraphs: [

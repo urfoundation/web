@@ -4,9 +4,9 @@
 export default {
     notices: {
         'notice-fleet-document-runtimes-604-607': {
-            title: '提供者的集群命令已可在 Bittensor runtime 607 上重新使用',
+            title: '提供者的集群命令已可在 Bittensor 的 runtime 607 上重新使用',
             paragraphs: [
-                'Bittensor 已于 12 月 30 日（区块 9,834,222）切换到 runtime 607。提供者的集群命令会检查一份写明当前运行的 runtime 的文件，因此使用 604 的文件时无法继续工作。新文件 catalog-604-607.json 同时写明了 604 和 607：请按照矿工指南下载该文件；它取代 runtime-604.json。v2026.12.17 及之后的提供者版本接受该文件；无需重新注册或重新绑定。',
+                'Bittensor 已于 12月30日（区块 9,834,222）切换到 runtime 607。提供者的集群命令会检查一份写明当前运行的确切 runtime 的文件，因此使用 604 的文件时这些命令不再可用。新文件 catalog-604-607.json 同时写明了 604 和 607：请按照矿工指南下载该文件；它取代 runtime-604.json。v2026.12.17 及之后的提供者版本接受该文件；无需重新注册或重新绑定。',
             ],
             link: '矿工指南',
         },

@@ -143,7 +143,8 @@ export const mainnetActions = {
 // mainnetNotices, the same notices newest first: sorted by `date`, the day each
 // was posted ("November 11, 2026"), and within a day by the order they were
 // posted, the later first. So it shows that capture the flag starts with epoch
-// 13, of December 31, 2026, then which sn validator build sets weights, of
+// 13, of December 31, 2026, then that the provider's fleet commands work again
+// on runtime 604, of December 30, then which sn validator build sets weights, of
 // December 25, then that reliability within a shared subnet follows latency, of
 // December 21, then that validators that run the sn
 // validator should upgrade by December 22, before settlement amendment version

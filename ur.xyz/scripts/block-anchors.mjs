@@ -2,7 +2,7 @@
 // The site's block anchors (react/src/lib/block-anchors.js): finalized Finney blocks and their
 // timestamps, which lib/epoch.js projects every block's time from, at 12 seconds a block. The
 // chain runs slower than that now and then, so an anchor kept by hand drifts: the /ctf countdown
-// to epoch 13 once read 18:25 UTC from an anchor of October 24, when the chain projected 18:40.
+// to epoch 13 once read 14 minutes early, from an anchor of October 24.
 // This reads the anchors from the chain instead, read-only, through the public JSON-RPC nodes
 // (lib/subtensor.js: the entrypoint, then the lite node; the archive node for an older block's
 // state).
@@ -14,7 +14,9 @@
 //                                               minutes off, or an anchor's hash or time is not
 //                                               the chain's
 //   node scripts/block-anchors.mjs --refresh    pin the first block of the newest epoch that has
-//                                               started (and is finalized) as a new anchor, and
+//                                               started (and is finalized) as a new anchor, and the
+//                                               finalized head too when the chain has fallen more
+//                                               than two minutes behind within that epoch, and
 //                                               rewrite react/src/lib/block-anchors.js; an anchor
 //                                               is only ever added, so no earlier time moves
 // Run --refresh after an epoch starts, before an import or a copy that projects a later block's
@@ -23,7 +25,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BLOCK_ANCHORS } from '../react/src/lib/block-anchors.js';
-import { EPOCH_BLOCKS, EPOCH_ONE_START_BLOCK, blockTimeMs, epochStartBlock } from '../react/src/lib/epoch.js';
+import { BLOCK_SECONDS, EPOCH_BLOCKS, EPOCH_ONE_START_BLOCK, blockTimeMs, epochStartBlock } from '../react/src/lib/epoch.js';
 import { FINNEY_ARCHIVE, FINNEY_RPC, rpc, storageKey } from '../react/src/lib/subtensor.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,6 +64,44 @@ export function withAnchor(anchors, anchor) {
 
 /** How far the projection of `block` from the anchors is from its time on chain, in ms (positive: the chain is behind). */
 export const driftMs = (block, chainMs, timeOf = blockTimeMs) => chainMs - timeOf(block);
+
+/** The time of `block`, at or after `anchor`, projected from it, in ms. */
+export const projectedFrom = (anchor, block) => Date.parse(anchor.time) + (block - anchor.block) * BLOCK_SECONDS * 1000;
+
+/** A length of time as an anchor's note gives it: "16 minutes", "11 hours and 37 minutes". */
+export function lengthText(ms) {
+    const total = Math.round(ms / 60_000);
+    const [hours, rest] = [Math.floor(total / 60), total % 60];
+    const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+    return [hours && count(hours, 'hour'), (rest || !hours) && count(rest, 'minute')].filter(Boolean).join(' and ');
+}
+
+/**
+ * The anchors and their notes after a refresh. `start` is the first block of
+ * the newest epoch that has started and `head` the finalized head, each
+ * { block, hash, ms }: the epoch's first block is added when it is newer than
+ * the anchors, and then the head, when the projection from the newest anchor
+ * is still more than MAX_DRIFT_MS off it (the chain fell behind within the
+ * epoch, so the epochs ahead would be projected too early). Returns
+ * { anchors, notes, added }, `added` the anchors that are new.
+ */
+export function refreshed(anchors, notes, { start, head }) {
+    const out = { anchors: [...anchors], notes: new Map(notes), added: [] };
+    const add = (b, note) => {
+        const anchor = anchorOf(b.block, b.hash, b.ms);
+        out.anchors = withAnchor(out.anchors, anchor);
+        out.notes.set(anchor.block, note);
+        out.added.push(anchor);
+    };
+    const epoch = 1 + (start.block - EPOCH_ONE_START_BLOCK) / EPOCH_BLOCKS;
+    if (start.block > out.anchors.at(-1).block) add(start, `epoch ${epoch}'s first block`);
+    const newest = out.anchors.at(-1);
+    const drift = head.ms - projectedFrom(newest, head.block);
+    if (head.block > newest.block && Math.abs(drift) > MAX_DRIFT_MS) {
+        add(head, `the chain ran ${lengthText(Math.abs(drift))} ${drift > 0 ? 'behind' : 'ahead of'} the projection from block ${newest.block.toLocaleString('en-US')} by this block`);
+    }
+    return out;
+}
 
 const thousands = (n) => n.toLocaleString('en-US').replace(/,/g, '_');
 
@@ -120,18 +160,13 @@ async function main() {
     const drift = driftMs(head.block, head.ms);
     console.log(`finalized head: block ${head.block} (${head.hash}) at ${at(head.ms)}; the newest anchor, block ${BLOCK_ANCHORS.at(-1).block}, projects ${at(blockTimeMs(head.block))}: the chain is ${minutes(drift)} from it`);
     if (args.includes('--refresh')) {
-        const start = newestEpochStart(head.block);
-        if (start === null || start <= BLOCK_ANCHORS.at(-1).block) {
-            console.log(`no newer epoch start than the newest anchor, block ${BLOCK_ANCHORS.at(-1).block}: nothing to add`);
+        const { anchors, notes, added } = refreshed(BLOCK_ANCHORS, currentNotes(), { start: await readBlock(newestEpochStart(head.block)), head });
+        if (!added.length) {
+            console.log(`no newer epoch start than the newest anchor, block ${BLOCK_ANCHORS.at(-1).block}, and its projection holds: nothing to add`);
             return;
         }
-        const b = await readBlock(start);
-        const epoch = 1 + (start - EPOCH_ONE_START_BLOCK) / EPOCH_BLOCKS;
-        const anchors = withAnchor(BLOCK_ANCHORS, anchorOf(b.block, b.hash, b.ms));
-        const notes = currentNotes();
-        notes.set(b.block, `epoch ${epoch}'s first block`);
         writeFileSync(ANCHORS_FILE, renderAnchors(anchors, notes));
-        console.log(`added block ${b.block} (${b.hash}) at ${at(b.ms)}, epoch ${epoch}'s first block: ${path.relative(ROOT, ANCHORS_FILE)}`);
+        for (const a of added) console.log(`added block ${a.block} (${a.hash}) at ${a.time}, ${notes.get(a.block)}: ${path.relative(ROOT, ANCHORS_FILE)}`);
         return;
     }
     if (args.includes('--check')) {

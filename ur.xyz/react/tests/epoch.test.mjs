@@ -15,7 +15,8 @@ import {
 } from '../src/lib/epoch.js';
 import { BLOCK_ANCHORS } from '../src/lib/block-anchors.js';
 import {
-    ANCHORS_FILE, MAX_DRIFT_MS, anchorOf, currentNotes, decodeMoment, driftMs, newestEpochStart, renderAnchors, withAnchor,
+    ANCHORS_FILE, MAX_DRIFT_MS, anchorOf, currentNotes, decodeMoment, driftMs, lengthText, newestEpochStart, projectedFrom, refreshed,
+    renderAnchors, withAnchor,
 } from '../../scripts/block-anchors.mjs';
 
 const utc = (...args) => Date.UTC(...args);
@@ -70,12 +71,16 @@ test('the anchor is the chain\'s timestamps', () => {
     assert.ok(Math.abs(blockTimeMs(9_286_515) - utc(2026, 9, 15, 5, 6, 36)) < 13_000);
 });
 
-test('the newest anchor is an epoch\'s first block, epoch 11\'s or a later one\'s, at its time on chain', () => {
+test('the newest anchor is an epoch\'s first block, epoch 11\'s or a later one\'s, or a block the chain reached late, at its time on chain', () => {
     assert.deepEqual(ANCHORS.map((a) => a.block), BLOCK_ANCHORS.map((a) => a.block));
     assert.equal(ANCHORS[0].block, EPOCH_ONE_START_BLOCK);
     assert.equal(epochStartBlock(11), 9_751_228);
     assert.equal(ANCHORS_TO_EPOCH_11.at(-1).block, 9_751_228, 'epoch 11\'s first block stays an anchor');
-    assert.equal(LATEST_ANCHOR_BLOCK, newestEpochStart(LATEST_ANCHOR_BLOCK), 'the newest anchor is an epoch\'s first block');
+    // an anchor inside an epoch is there because the chain had fallen behind the anchor before it
+    BLOCK_ANCHORS.forEach((a, i) => {
+        if (a.block === newestEpochStart(a.block)) return;
+        assert.ok(Date.parse(a.time) - projectedFrom(BLOCK_ANCHORS[i - 1], a.block) > MAX_DRIFT_MS, `block ${a.block} is neither an epoch's first block nor late`);
+    });
     // and it is at its own time, whatever the chain's drift since the one before it
     assert.equal(blockTimeMs(LATEST_ANCHOR_BLOCK), Date.parse(BLOCK_ANCHORS.at(-1).time));
     assert.equal(blockTimeMs(9_751_228), utc(2026, 11, 18, 18, 39, 48), 'block 9,751,228: 2026-12-18 18:39:48 UTC');
@@ -89,7 +94,7 @@ test('the newest anchor is an epoch\'s first block, epoch 11\'s or a later one\'
 });
 
 test('epoch 13 starts within two minutes of the chain\'s own projection, and so does every epoch the anchor projects', () => {
-    // the anchor of 2026-10-24 projected 18:25:24 UTC on January 1, 14 minutes before the chain did
+    // the anchor of 2026-10-24 projected its start 14 minutes before the chain did
     const start = epochBounds(13);
     assert.equal(start.startBlock, 9_852_028);
     if (HEAD_IS_NEWEST) {
@@ -129,6 +134,33 @@ test('the anchors are read from the chain and only ever added to', () => {
     assert.throws(() => withAnchor(BLOCK_ANCHORS, anchorOf(LATEST_ANCHOR_BLOCK, `0x${'1'.repeat(64)}`, 0)), /not after the newest anchor/);
     // the file is as the script writes it
     assert.equal(renderAnchors(BLOCK_ANCHORS, currentNotes()), fs.readFileSync(ANCHORS_FILE, 'utf8'));
+});
+
+test('a refresh pins the head too when the chain fell behind within the epoch, so the epochs ahead are projected from there', () => {
+    // epoch 12's first block on time, then no block for eleven and a half hours, and a head after it
+    const HOUR = 60 * MINUTE;
+    const block = (n, ms, digit) => ({ block: n, hash: `0x${digit.repeat(64)}`, ms });
+    const start = block(9_801_628, utc(2026, 11, 25, 18, 39, 48), '1');
+    const onTime = (n) => start.ms + (n - start.block) * 12_000;
+    const late = block(9_834_500, onTime(9_834_500) + 11.5 * HOUR, '2');
+    const run = (head, anchors = ANCHORS_TO_EPOCH_11) => refreshed(anchors, new Map(), { start, head });
+
+    // before: the epoch's first block alone, from which epoch 13 would be projected the whole stop too early
+    const kept = run(block(9_834_500, onTime(9_834_500) + MAX_DRIFT_MS, '2'));
+    assert.deepEqual(kept.added.map((a) => a.block), [start.block], 'a head within two minutes is not pinned');
+
+    const { anchors, notes, added } = run(late);
+    assert.deepEqual(added.map((a) => a.block), [start.block, late.block]);
+    assert.deepEqual(anchors.slice(0, -2), ANCHORS_TO_EPOCH_11, 'only added to');
+    assert.equal(projectedFrom(anchors.at(-1), 9_852_028) - projectedFrom(anchors.at(-2), 9_852_028), 11.5 * HOUR);
+    assert.equal(notes.get(start.block), "epoch 12's first block");
+    assert.equal(notes.get(late.block), 'the chain ran 11 hours and 30 minutes behind the projection from block 9,801,628 by this block');
+    // again on what it wrote: nothing to add while the projection holds, and the head once more when it doesn't
+    const later = (extra) => block(9_840_000, late.ms + (9_840_000 - late.block) * 12_000 + extra, '3');
+    assert.deepEqual(refreshed(anchors, notes, { start, head: later(MINUTE) }).added, []);
+    assert.deepEqual(refreshed(anchors, notes, { start, head: later(3 * MINUTE) }).added.map((a) => a.block), [9_840_000]);
+    // the lengths a note gives
+    assert.deepEqual([16 * MINUTE, HOUR, HOUR + MINUTE, 26 * HOUR + 5 * MINUTE].map(lengthText), ['16 minutes', '1 hour', '1 hour and 1 minute', '26 hours and 5 minutes']);
 });
 
 test('on 2026-10-15 it is epoch 1, which ends at block 9,297,628, about 18:09 UTC on Oct 16', () => {

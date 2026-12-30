@@ -18,7 +18,8 @@
  * sn repo's timeline update, mainnet/TIMELINE-UPDATE.md, and by epoch 11's
  * first block, on 2026-12-18, 14 more), so the anchors are refreshed from the
  * chain (scripts/block-anchors.mjs --refresh, which pins the newest epoch's
- * first block) rather than kept by hand. An anchor added later never moves a
+ * first block, and the finalized head when the chain has fallen behind since)
+ * rather than kept by hand. An anchor added later never moves a
  * time projected for an earlier block. An operator feed that reports its
  * epoch takes precedence (feedEpoch): its bounds come from the chain.
  */

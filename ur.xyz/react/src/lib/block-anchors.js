@@ -6,7 +6,8 @@
  * time projected for an earlier block.
  *
  * Written by scripts/block-anchors.mjs (--refresh pins the first block of the
- * newest epoch that has started); not edited by hand. `node
+ * newest epoch that has started, and the finalized head when the chain has
+ * fallen behind within that epoch); not edited by hand. `node
  * scripts/block-anchors.mjs --check` fails when the newest anchor's projection
  * is more than two minutes off the chain's finalized head.
  */

@@ -148,10 +148,11 @@ test("epoch bounds: the chain's own start where the feed reported it, else inter
     // reported start
     assert.equal(at(11), Date.UTC(2026, 11, 18, 18, 39, 48));
     assert.ok(at(6) < at(7) && at(7) < at(10) && at(10) < at(11));
-    // past the last known time, the newest anchor's (an epoch's first block), 12 s a block
-    const newest = 1 + (LATEST_ANCHOR_BLOCK - EPOCH_ONE_START_BLOCK) / EPOCH_BLOCKS;
-    assert.ok(Number.isInteger(newest) && newest >= 11, `the newest anchor is epoch ${newest}'s first block`);
-    assert.equal(at(newest + 1) - at(newest), 50_400 * 12_000);
+    // past the last known time, the newest anchor's (an epoch's first block, or a later one in the epoch when the
+    // chain fell behind within it), 12 s a block
+    const ahead = 1 + Math.ceil((LATEST_ANCHOR_BLOCK - EPOCH_ONE_START_BLOCK) / EPOCH_BLOCKS);
+    assert.ok(ahead >= 11, `the newest anchor is in epoch ${ahead} or at its start`);
+    assert.equal(at(ahead + 1) - at(ahead), 50_400 * 12_000);
 });
 
 test("what providers earned goes to the epoch that earned it: the feed's figure now is the epoch just finished's, its previous the one before", async () => {

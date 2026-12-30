@@ -18,4 +18,8 @@ export const BLOCK_ANCHORS = Object.freeze([
     Object.freeze({ block: 9_354_702, hash: '0xda802271639568a0cf4ee0e5eb32ce1f5d85fde9575a8788dfcd2f4678e3233d', time: '2026-10-24T16:40:12Z' }),
     // epoch 11's first block
     Object.freeze({ block: 9_751_228, hash: '0xdbdf0bc43c88515dc438e2e04819e6839084a9c87fa69a329662a5bb64082a56', time: '2026-12-18T18:39:48Z' }),
+    // epoch 12's first block
+    Object.freeze({ block: 9_801_628, hash: '0xd03424e6a4d847f803ff46ffdffc660460251bc9ce61001d9b9590eba3b0230b', time: '2026-12-25T18:39:48Z' }),
+    // the chain ran 3 hours and 46 minutes behind the projection from block 9,801,628 by this block
+    Object.freeze({ block: 9_836_229, hash: '0x607a4267b6db0e2cf40c2598f0befcd6c69e92b8032dfff949769bae7ed0c500', time: '2026-12-30T17:46:24Z' }),
 ]);

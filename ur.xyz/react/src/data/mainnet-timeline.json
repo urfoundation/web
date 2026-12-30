@@ -814,10 +814,10 @@
     },
     {
       "id": "capture-the-flag-starts",
-      "date": "2027-01-01T18:40Z",
+      "date": "2027-01-01T22:26Z",
       "status": "scheduled",
       "title": "Capture the flag starts",
-      "detail": "Capture the flag starts with epoch 13, at block 9,852,028. Each network operator has five provider slots and five extender slots in each of the 249 ISO 3166-1 countries each epoch. Epoch 13 ends about January 8 at 18:40 UTC. Its draw follows, and its claims open with the epoch's pool claims.",
+      "detail": "Capture the flag starts with epoch 13, at block 9,852,028. Each network operator has five provider slots and five extender slots in each of the 249 ISO 3166-1 countries each epoch. Epoch 13 ends about January 8 at 22:26 UTC. Its draw follows, and its claims open with the epoch's pool claims.",
       "sources": [
         { "label": "Capture the flag on ur.xyz", "kind": "doc", "ref": "https://ur.xyz/ctf" },
         { "label": "The design, CAPTURETHEFLAG.md", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/CAPTURETHEFLAG.md" },

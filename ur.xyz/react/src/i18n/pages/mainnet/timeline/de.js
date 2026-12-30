@@ -16,7 +16,7 @@ export default {
         },
         'capture-the-flag-starts': {
             title: 'Capture the Flag startet',
-            detail: 'Capture the Flag startet mit Epoche 13, in Block 9.852.028. Jeder Netzbetreiber hat in jeder Epoche in jedem der 249 Länder nach ISO 3166-1 fünf Provider-Slots und fünf Extender-Slots. Epoche 13 endet etwa am 8. Januar um 18:40 UTC. Ihre Zufallsauswahl folgt danach, und ihre Claims öffnen mit den Pool-Claims der Epoche.',
+            detail: 'Capture the Flag startet mit Epoche 13, in Block 9.852.028. Jeder Netzbetreiber hat in jeder Epoche in jedem der 249 Länder nach ISO 3166-1 fünf Provider-Slots und fünf Extender-Slots. Epoche 13 endet etwa am 8. Januar um 22:26 UTC. Ihre Zufallsauswahl folgt danach, und ihre Claims öffnen mit den Pool-Claims der Epoche.',
             sources: [
                 'Capture the Flag auf ur.xyz',
                 'Das Design, CAPTURETHEFLAG.md',

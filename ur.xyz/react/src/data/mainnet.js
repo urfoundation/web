@@ -489,9 +489,9 @@ const NOTICES = [
         // to operators of SN25 validators that run the sn validator (owner 2026-12-15, "Post on ur.xyz /mainnet now"):
         // settlement amendment version 4, the egress hash scheme (sn mainnet/SETTLEMENT-AMENDMENTS.md), planned from
         // epoch 12 (owner 2026-12-14, "Epoch 12, Fri 12-25"), moved to epoch 13 at the earliest by its update of
-        // December 25 (owner 2026-12-24, "Yes, publish both"), and the first build that reads it, sn main at or after
-        // 1ab10c7b, tagged validator-v2026.12.15. The build to run is the one the notice of December 25 names. It has
-        // no full text in the sn repo, so it links its milestone
+        // December 25, and postponed, with no new epoch yet, by its update of December 31, and the first build that
+        // reads it, sn main at or after 1ab10c7b, tagged validator-v2026.12.15. The build to run is the one the notice
+        // of December 25 names. It has no full text in the sn repo, so it links its milestone
         id: 'notice-validator-upgrade-v4',
         date: 'December 15, 2026',
         title: 'SN25 validator update, Dec 15: if you run the sn validator, please upgrade by Tuesday, December 22. We plan to sign settlement amendment version 4 from epoch 12.',
@@ -504,6 +504,7 @@ const NOTICES = [
             'The same build also reads settlement amendment version 5, the cap safe harbor, and has validator sign-in for attempt reads, client-key registration v2 and the census coldkey rule.',
             'We sign the version 4 line only once every validator that reads the amendments file can read it. Otherwise it starts from a later epoch.',
             'Update, December 25: version 4 now starts from epoch 13 at the earliest, around January 1.',
+            'Update, December 31: version 4 does not start with epoch 13 either. We will announce its first epoch here before we sign it.',
         ],
         link: { label: 'See the milestone', href: '#egress-hash-scheme-epoch-12' },
     },
@@ -530,16 +531,19 @@ const NOTICES = [
         // main that admits Bittensor's runtime 602 (crv4/runtime_profile.go) is 310b437e, the release that carries it
         // v2026.12.22-1131888770; a build without it signs no weights (validator/production_runtime_hold.go). Runtime
         // 602's first block and time are read on chain. The longer root window needs 2b062a79, which 310b437e contains
+        // The update of December 31 names the commit a build needs for runtime 607, 3eb0575b: no release published
+        // so far admits a runtime after 602
         id: 'notice-validator-build-runtime-602',
         date: 'December 25, 2026',
-        title: "SN25 validator update, Dec 25: if you run the sn validator, use the sn release v2026.12.22-1131888770 or later. An older build can't set weights.",
+        title: 'SN25 validator update, Dec 25, updated Dec 31: if you run the sn validator, please update it now to a build that contains commit 3eb0575b.',
         paragraphs: [
             'This is for operators of SN25 validators that run the sn validator, from github.com/urfoundation/sn.',
             "Why now: Bittensor's runtime 602 has been in force since block 9,781,144, December 22 at 22:23 UTC. Builds of the sn validator from before commit 310b437e refuse runtime 602 and set no weights on it.",
             "From epoch 12 there is a second reason. It starts at block 9,801,628, around December 25 at 18:38 UTC, and from then the payout root window is 14,400 blocks instead of 1,200. The build tagged validator-v2026.12.15 and older ones don't accept that.",
             'What to do: run the sn release v2026.12.22-1131888770 or later, or a build from sn main at or after commit 310b437e. Both cover runtime 602, the longer window and settlement amendment versions 4 and 5. They replace the build we named on December 15, commit 1ab10c7b.',
+            "Update, December 31: Bittensor now runs runtime 607. The release v2026.12.22-1131888770 and older builds don't admit it, so they set no weights. Run an sn build that contains commit 3eb0575b, from sn main or a later release.",
         ],
-        link: { label: 'See the release', href: 'https://github.com/urfoundation/sn/releases/tag/v2026.12.22-1131888770' },
+        link: { label: 'See the commit', href: 'https://github.com/urfoundation/sn/commit/3eb0575b8887518bcf87f907da30d2a5a419c201' },
     },
     {
         // to miners who use the provider's fleet commands: the document that lets them run on runtime 604 (sn
@@ -550,6 +554,18 @@ const NOTICES = [
         title: 'Provider fleet commands work again on Bittensor runtime 604',
         paragraphs: [
             "Bittensor switched to runtime 604 on December 29 at 18:59 UTC (block 9,830,527). The provider's fleet commands check a document for exactly the runtime that runs, so they stopped with the one for 603. The document for 604 is public now: please download the new one, runtime-604.json, as the miner guide says. The provider releases from v2026.12.17 on accept it; you don't need to register or bind again.",
+        ],
+        link: { label: 'The miner guide', href: '/docs/miner/advanced' },
+    },
+    {
+        // to miners who use the provider's fleet commands: the document that lets them run on runtime 607, and names 604 too (sn
+        // mainnet/fleet-runtime-authority/catalog-604-607.json). True only once that file is on sn's main branch. The releases it
+        // names were run with the document against a simulated node that answers as 604, as 606 and as 607
+        id: 'notice-fleet-document-runtimes-604-607',
+        date: 'December 31, 2026',
+        title: 'Provider fleet commands work again on Bittensor runtime 607',
+        paragraphs: [
+            "Bittensor switched to runtime 607 on December 30 (block 9,834,222). The provider's fleet commands check a document that names exactly the runtime that runs, so they stopped with the one for 604. The new document, catalog-604-607.json, names both 604 and 607: please download it, as the miner guide says; it replaces runtime-604.json. The provider releases from v2026.12.17 on accept it; you don't need to register or bind again.",
         ],
         link: { label: 'The miner guide', href: '/docs/miner/advanced' },
     },

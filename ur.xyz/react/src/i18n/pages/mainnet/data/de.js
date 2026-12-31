@@ -3,6 +3,13 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept de <key> ...` from react/.
 export default {
     notices: {
+        'notice-fleet-document-runtimes-604-607': {
+            title: 'Die Flotten-Befehle des Providers funktionieren auf Bittensors Runtime 607 wieder',
+            paragraphs: [
+                'Bittensor ist am 30. Dezember (Block 9.834.222) zu Runtime 607 gewechselt. Die Flotten-Befehle des Providers prüfen ein Dokument, das genau die laufende Runtime nennt. Deshalb funktionierten sie mit dem Dokument für 604 nicht mehr. Das neue Dokument, catalog-604-607.json, nennt 604 und 607: Bitte lade es herunter, wie es im Miner-Leitfaden steht; es ersetzt runtime-604.json. Die Provider-Releases ab v2026.12.17 akzeptieren es; du musst dich weder neu registrieren noch neu binden.',
+            ],
+            link: 'Zum Miner-Leitfaden',
+        },
         'notice-fleet-document-runtime-604': {
             title: 'Die Flotten-Befehle des Providers funktionieren auf Bittensors Runtime 604 wieder',
             paragraphs: [
@@ -11,14 +18,15 @@ export default {
             link: 'Zum Miner-Leitfaden',
         },
         'notice-validator-build-runtime-602': {
-            title: 'SN25-Validator-Update, 25. Dezember: Wenn du den sn-Validator betreibst, nutze das sn-Release v2026.12.22-1131888770 oder ein neueres. Ein älterer Build kann keine Gewichte setzen.',
+            title: 'SN25-Validator-Update, 25. Dezember, aktualisiert am 31. Dezember: Wenn du den sn-Validator betreibst, aktualisiere ihn bitte jetzt auf einen Build, der Commit 3eb0575b enthält.',
             paragraphs: [
                 'Diese Mitteilung richtet sich an Betreiber von SN25-Validatoren, die den sn-Validator von github.com/urfoundation/sn betreiben.',
                 'Warum jetzt: Bittensors Runtime 602 gilt seit Block 9.781.144, dem 22. Dezember um 22:23 UTC. Builds des sn-Validators vor Commit 310b437e lehnen Runtime 602 ab und setzen darauf keine Gewichte.',
                 'Ab Epoche 12 gibt es einen zweiten Grund. Sie beginnt in Block 9.801.628, etwa am 25. Dezember um 18:38 UTC, und ab dann beträgt das Fenster für den Auszahlungs-Root 14.400 Blöcke statt 1.200. Der Build mit dem Tag validator-v2026.12.15 und ältere akzeptieren das nicht.',
                 'Was zu tun ist: Betreibe das sn-Release v2026.12.22-1131888770 oder ein neueres oder einen Build von sn main ab Commit 310b437e. Beide decken Runtime 602, das längere Fenster und die Settlement-Amendments der Versionen 4 und 5 ab. Sie ersetzen den Build, den wir am 15. Dezember genannt haben, Commit 1ab10c7b.',
+                'Update, 31. Dezember: Bittensor läuft jetzt auf Runtime 607. Das Release v2026.12.22-1131888770 und ältere Builds lassen sie nicht zu und setzen deshalb keine Gewichte. Betreibe einen sn-Build, der Commit 3eb0575b enthält, von sn main oder aus einem späteren Release.',
             ],
-            link: 'Zum Release',
+            link: 'Zum Commit',
         },
         'notice-subnet-latency-split': {
             title: 'Ab dem nächsten Server-Release des Netzbetreibers folgt die Zuverlässigkeit innerhalb eines geteilten Subnetzes der Latenz. Ein Gerät, das weit hinter der niedrigsten Latenz seines Subnetzes liegt, erhält keinen Anteil daran.',
@@ -42,6 +50,7 @@ export default {
                 'Derselbe Build liest auch das Settlement-Amendment Version 5, die Safe-Harbor-Regel für die Obergrenze, und enthält die Anmeldung der Validatoren für das Lesen von Attempts, die Client-Key-Registrierung v2 und die Coldkey-Regel des Zensus.',
                 'Wir signieren die Zeile der Version 4 erst, wenn jeder Validator, der die Amendment-Datei liest, sie lesen kann. Andernfalls beginnt sie mit einer späteren Epoche.',
                 'Update, 25. Dezember: Version 4 beginnt nun frühestens mit Epoche 13, etwa am 1. Januar.',
+                'Update, 31. Dezember: Version 4 beginnt auch nicht mit Epoche 13. Wir geben ihre erste Epoche hier bekannt, bevor wir sie signieren.',
             ],
             link: 'Zum Meilenstein',
         },

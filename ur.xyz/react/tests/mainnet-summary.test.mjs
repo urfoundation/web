@@ -74,9 +74,8 @@ test('the bands are the data\'s epochs, which agree with the epoch clock', () =>
     // deposit, the modern provider gate, epoch 9's missed root, epoch 10's zero
     // price and its make-up, scheduled and then executed, the validator release
     // that reads amendment version 4, the longer root window and the cap safe
-    // harbor from epoch 12, and the egress hash scheme planned from epoch 13, after
-    // epoch 8, are not key, so the list shows them after epoch 8 and the axis ends
-    // with it
+    // harbor from epoch 12, and the egress hash scheme postponed, after epoch 8, are
+    // not key, so the list shows them after epoch 8 and the axis ends with it
     const grouped = groupByEpoch(events, mainnetEpochs);
     const groups = grouped.map((g) => g.id);
     assert.deepEqual(model.bands.map((b) => b.group).filter((g) => !groups.includes(g)), []);

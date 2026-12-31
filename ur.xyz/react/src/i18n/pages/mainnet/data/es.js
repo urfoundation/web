@@ -3,6 +3,13 @@
 // `node tests/i18n-staleness.mjs --unit mainnet/data --accept es <key> ...` from react/.
 export default {
     notices: {
+        'notice-fleet-document-runtimes-604-607': {
+            title: 'Los comandos de flota del proveedor vuelven a funcionar en el runtime 607 de Bittensor',
+            paragraphs: [
+                'Bittensor pasó al runtime 607 el 30 de diciembre (bloque 9.834.222). Los comandos de flota del proveedor comprueban un documento que nombra exactamente el runtime en uso, así que dejaron de funcionar con el del 604. El documento nuevo, catalog-604-607.json, nombra tanto el 604 como el 607: descárgalo, como indica la guía del minero; sustituye a runtime-604.json. Las versiones del proveedor desde la v2026.12.17 lo aceptan; no hace falta volver a registrarse ni volver a vincular.',
+            ],
+            link: 'La guía del minero',
+        },
         'notice-fleet-document-runtime-604': {
             title: 'Los comandos de flota del proveedor vuelven a funcionar en el runtime 604 de Bittensor',
             paragraphs: [
@@ -11,14 +18,15 @@ export default {
             link: 'La guía del minero',
         },
         'notice-validator-build-runtime-602': {
-            title: 'Actualización de validadores de SN25, 25 dic: si ejecutas el validador sn, usa la versión de sn v2026.12.22-1131888770 o posterior. Una compilación anterior no puede fijar pesos.',
+            title: 'Actualización de validadores de SN25, 25 dic, actualizada el 31 dic: si ejecutas el validador sn, actualízalo ahora a una compilación que contenga el commit 3eb0575b.',
             paragraphs: [
                 'Este aviso es para los operadores de validadores de SN25 que ejecutan el validador sn, de github.com/urfoundation/sn.',
                 'Por qué ahora: el runtime 602 de Bittensor está en vigor desde el bloque 9.781.144, el 22 de diciembre a las 22:23 UTC. Las compilaciones del validador sn anteriores al commit 310b437e rechazan el runtime 602 y no fijan pesos en él.',
                 'Desde la época 12 hay un segundo motivo. Empieza en el bloque 9.801.628, hacia el 25 de diciembre a las 18:38 UTC, y desde entonces la ventana para la raíz de pagos es de 14.400 bloques en lugar de 1200. La compilación etiquetada validator-v2026.12.15 y las anteriores no lo aceptan.',
                 'Qué hacer: ejecuta la versión de sn v2026.12.22-1131888770 o posterior, o una compilación de sn main en el commit 310b437e o posterior. Ambas cubren el runtime 602, la ventana más larga y las enmiendas de liquidación de las versiones 4 y 5. Sustituyen a la compilación que indicamos el 15 de diciembre, el commit 1ab10c7b.',
+                'Actualización, 31 de diciembre: Bittensor usa ahora el runtime 607. La versión v2026.12.22-1131888770 y las compilaciones más antiguas no lo admiten, así que no fijan pesos. Ejecuta una compilación de sn que contenga el commit 3eb0575b, de sn main o de una versión posterior.',
             ],
-            link: 'Ver la versión',
+            link: 'Ver el commit',
         },
         'notice-subnet-latency-split': {
             title: 'Desde el próximo lanzamiento de servidores del operador de red, la confiabilidad dentro de una subred compartida sigue a la latencia. Un dispositivo muy por detrás de la latencia más baja de su subred no recibe ninguna parte de ella.',
@@ -42,6 +50,7 @@ export default {
                 'La misma compilación también lee la enmienda de liquidación versión 5, el puerto seguro del tope, e incluye el inicio de sesión de los validadores para leer los intentos, el registro de claves de cliente v2 y la regla de coldkeys del censo.',
                 'Solo firmamos la línea de la versión 4 cuando todos los validadores que leen el archivo de enmiendas puedan leerla. Si no, empieza desde una época posterior.',
                 'Actualización, 25 de diciembre: la versión 4 ahora no empezará antes de la época 13, hacia el 1 de enero.',
+                'Actualización, 31 de diciembre: la versión 4 tampoco empieza con la época 13. Anunciaremos aquí su primera época antes de firmarla.',
             ],
             link: 'Ver el hito',
         },

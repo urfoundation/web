@@ -2516,7 +2516,7 @@ test('capture the flag starts with epoch 13: the notice of its start, its pool r
         ["The full notice in the sn repo", 'doc'],
     ]);
     assert.deepEqual(registered.sources.slice(3).map((s) => s.ref), ['https://ur.xyz/amendments.yml', notice.link.href]);
-    for (const source of registered.sources.slice(0, 3)) assert.ok(source.ref === '' || REF_FORMATS[source.kind].test(source.ref), source.label);
+    for (const source of registered.sources.slice(0, 3)) assert.match(source.ref, REF_FORMATS[source.kind], source.label);
     assert.deepEqual(starts.sources, [
         { label: 'Capture the flag on ur.xyz', kind: 'doc', ref: 'https://ur.xyz/ctf' },
         { label: 'The design, CAPTURETHEFLAG.md', kind: 'doc', ref: 'https://github.com/urfoundation/sn/blob/main/CAPTURETHEFLAG.md' },

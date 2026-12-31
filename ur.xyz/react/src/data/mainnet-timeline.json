@@ -805,9 +805,9 @@
       "title": "Capture the flag pool registered",
       "detail": "Through the governance Safe's 72-hour timelock, the settlement v2 contract is upgraded and the network operator's capture the flag pool, pool 4,294,967,297, is registered from epoch 13. The carry contract that keeps the pots with the pool is created after it, and the subnet owner signs the amendment entry, version 3, that starts capture the flag with epoch 13: its draw mixes the drand round with the operator's own secret, and each award is at most 5 α.",
       "sources": [
-        { "label": "Upgrade and registration through the timelock", "kind": "evm_tx", "ref": "" },
-        { "label": "Carry contract", "kind": "evm_address", "ref": "" },
-        { "label": "Carry contract created", "kind": "evm_tx", "ref": "" },
+        { "label": "Upgrade and registration through the timelock", "kind": "evm_tx", "ref": "0xd2982ab6f04d5718a42372443187accd98530b6b21e8a52c7af0fc9301068011" },
+        { "label": "Carry contract", "kind": "evm_address", "ref": "0x39cE74B2DD7f7140020949bf306d59D2B0f20c69" },
+        { "label": "Carry contract created", "kind": "evm_tx", "ref": "0xa6f52be052b8ea48013d2b09f85bc3c013614a798cfeb25958c05f89b9449260" },
         { "label": "Signed amendment entry", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
         { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-31-capture-the-flag-starts-epoch-13.md" }
       ]

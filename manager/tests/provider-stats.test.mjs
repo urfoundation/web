@@ -1,10 +1,9 @@
 // The statistics page (src/services/providerStats.ts, shown by StatsSection).
 //
 // GET /stats/providers gives a provider's uptime of the last 24 hours in hours
-// and its transfer in GiB. The page printed the hours as a percentage, with the
-// colors of a percentage, and divided the GiB by 1024 and called them GB. Its
-// average counted the providers that are offline, it drew every provider of the
-// network at once, and a notice called the figures placeholder data.
+// and its transfer in GiB, and the page shows both in these units. The average
+// is over the providers that are connected, and the table draws a long list one
+// page at a time.
 //
 // The hours are those of the connections that are open now. A provider that
 // reconnected has few of them, which says nothing bad, so no color judges them.

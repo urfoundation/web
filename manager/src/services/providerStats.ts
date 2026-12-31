@@ -3,9 +3,7 @@
  * StatsSection.
  *
  * Over the last 24 hours the api gives a provider's uptime in hours and its
- * transfer in GiB. The page printed the hours as a percentage and divided the
- * GiB again, so a provider up all day read 24.0% with a red dot and one that
- * carried a few GiB read 0.00 GB.
+ * transfer in GiB, and the page shows both in these units.
  *
  * The api knows the connections that are open now, so the hours are how long a
  * provider has been connected, not how much of the day it was up: they begin

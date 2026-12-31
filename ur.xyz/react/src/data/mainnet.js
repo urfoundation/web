@@ -531,19 +531,19 @@ const NOTICES = [
         // main that admits Bittensor's runtime 602 (crv4/runtime_profile.go) is 310b437e, the release that carries it
         // v2026.12.22-1131888770; a build without it signs no weights (validator/production_runtime_hold.go). Runtime
         // 602's first block and time are read on chain. The longer root window needs 2b062a79, which 310b437e contains
-        // The update of December 31 names the commit a build needs for runtime 607, 601d9c02: no release published
+        // The update of December 31 names the commit a build needs for runtime 607, 3eb0575b: no release published
         // so far admits a runtime after 602
         id: 'notice-validator-build-runtime-602',
         date: 'December 25, 2026',
-        title: 'SN25 validator update, Dec 25, updated Dec 31: if you run the sn validator, please update it now to a build that contains commit 601d9c02.',
+        title: 'SN25 validator update, Dec 25, updated Dec 31: if you run the sn validator, please update it now to a build that contains commit 3eb0575b.',
         paragraphs: [
             'This is for operators of SN25 validators that run the sn validator, from github.com/urfoundation/sn.',
             "Why now: Bittensor's runtime 602 has been in force since block 9,781,144, December 22 at 22:23 UTC. Builds of the sn validator from before commit 310b437e refuse runtime 602 and set no weights on it.",
             "From epoch 12 there is a second reason. It starts at block 9,801,628, around December 25 at 18:38 UTC, and from then the payout root window is 14,400 blocks instead of 1,200. The build tagged validator-v2026.12.15 and older ones don't accept that.",
             'What to do: run the sn release v2026.12.22-1131888770 or later, or a build from sn main at or after commit 310b437e. Both cover runtime 602, the longer window and settlement amendment versions 4 and 5. They replace the build we named on December 15, commit 1ab10c7b.',
-            "Update, December 31: Bittensor now runs runtime 607. The release v2026.12.22-1131888770 and older builds don't admit it, so they set no weights. Run an sn build that contains commit 601d9c02, from sn main or a later release.",
+            "Update, December 31: Bittensor now runs runtime 607. The release v2026.12.22-1131888770 and older builds don't admit it, so they set no weights. Run an sn build that contains commit 3eb0575b, from sn main or a later release.",
         ],
-        link: { label: 'See the commit', href: 'https://github.com/urfoundation/sn/commit/601d9c02044e0dc264d0694d4aefa82f180c87c2' },
+        link: { label: 'See the commit', href: 'https://github.com/urfoundation/sn/commit/3eb0575b8887518bcf87f907da30d2a5a419c201' },
     },
     {
         // to miners who use the provider's fleet commands: the document that lets them run on runtime 604 (sn

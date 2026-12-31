@@ -13,3 +13,5 @@ signed_amendments:
     signature: "0x39aebae53b8aeecd94645728c304987ce156c8d2d3cd88df337a8b9443c13d1a167ee22e0aed94f5963d06e9edc065df69d327fcd41333f2fd99af6dfe81d7721b"
   - line: "UR settlement amendment v5: chain 964, sn 25, no 1, from epoch 12, cap safe harbor, deposit exactly the epoch cap, compliant while the source root is not committed or once its statement verifies, pool weight from last verified usage within 8 epochs"
     signature: "0x66359d94f32f26fce04f96fadf8b3410d8054d5032fe73633d15922d0cb3a92b527c36428d1494fac4d2518d246921bbeaef54ab8fcf90a77a0a57c19fff97611b"
+  - line: "UR settlement amendment v3: chain 964, sn 25, no 1, from epoch 13, capture the flag, ctf pool 4294967297, carry 0x39cE74B2DD7f7140020949bf306d59D2B0f20c69, shares pool 4/10 ctf 1/10 head 5/10, head cedes to pool, slots 5 providers 5 extenders, countries iso 3166-1 249, presence half epoch, units egress prefix, draw drand quicknet 60s after census mixed with operator secret committed in census, award cap 5 alpha"
+    signature: "0x8ad0f5d46e52f1a9d5cc14d3913a2c47124af314a7efb2ca96a5ef0ba4d707e74687cd74282f2129f3b85a00758d08724c176f3c89c7b5d23af789f7d4a70fe91c"

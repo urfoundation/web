@@ -32,8 +32,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { COUNTRY_COUNT, OPERATOR_DIR, OPERATORS_FILE, UNINHABITED, aggregate, apiProblems, normalize, parseNames, parseOperatorList, prelaunch, presenceFrom, sentenceName, serialize, snapshotProblems } from '../../scripts/ctf-import.mjs';
+import { AWARD_CAP_RAO as IMPORT_AWARD_CAP_RAO, COUNTRY_COUNT, OPERATOR_DIR, OPERATORS_FILE, UNINHABITED, aggregate, apiProblems, normalize, parseNames, parseOperatorList, prelaunch, presenceFrom, sentenceName, serialize, snapshotProblems } from '../../scripts/ctf-import.mjs';
 import {
+    AWARD_CAP_RAO,
     HUB_TITLE,
     buildModel,
     byName,
@@ -204,7 +205,7 @@ test('the pre-launch import reads the server\'s country table and the dashboard\
     const bounds = { startBlock: 9_600_028, endBlock: 9_650_428, startMs: Date.UTC(2026, 10, 27, 18, 25, 24), endMs: Date.UTC(2026, 11, 4, 18, 25, 24) };
     const now = Date.UTC(2026, 10, 11);
     // its first epoch is not announced: an import writes no first epoch, no start and no draw, and a re-import keeps it
-    const open = prelaunch({ names, presence, now, operators: [OP, OP2] });
+    const open = prelaunch({ names, presence, now, operators: [OP, OP2], firstEpoch: null });
     assert.deepEqual([open.first_epoch, open.prelaunch, open.current_epoch], [null, {}, null]);
     // once it is announced, with its start on the site's time basis
     const s = prelaunch({ names, presence, now, bounds, operators: [OP, OP2], firstEpoch: 8 });
@@ -279,6 +280,45 @@ test('the chance to win is the draw\'s exact odds: 100% at five entries or fewer
     assert.equal(winEstimate(SLOT, 230_523_168), SLOT + 46_104_633);
 });
 
+// A drawn answer whose provider pot in one open country is `potRao`, with the
+// sums that pot enters kept (available, carried), and the win estimate the
+// operator's API gives for it: `est(full)` of the uncapped slot + pot / 5.
+function bigPotAnswer(potRao, est = (full) => full) {
+    const answer = drawnAnswer();
+    const c = answer.countries.find((row) => row.providers.slots.won < 5 && row.extenders.slots.won < 5);
+    const r = c.providers;
+    const grew = potRao - r.pot.rao;
+    r.pot = amount(potRao);
+    r.win_estimate = amount(est(SLOT + Math.floor(potRao / 5)));
+    c.available = amount(c.available.rao + grew);
+    answer.last_epoch.amounts.carried = amount(answer.last_epoch.amounts.carried.rao + grew);
+    return { answer, code: c.code };
+}
+
+test('a winner\'s estimate is at most the award cap of 5 α, the version 3 entry\'s, however big the pot', () => {
+    assert.equal(AWARD_CAP_RAO, 5_000_000_000);
+    assert.equal(IMPORT_AWARD_CAP_RAO, AWARD_CAP_RAO, 'the import and the pages hold the same cap');
+    // below the cap, a slot and a fifth of the pot
+    assert.equal(winEstimate(SLOT, 0), SLOT);
+    assert.equal(winEstimate(SLOT, 5 * (AWARD_CAP_RAO - SLOT)), AWARD_CAP_RAO);
+    // above it, the cap: the pot share is cut first, and a slot above the cap is cut too
+    assert.equal(winEstimate(SLOT, 100_000_000_000), AWARD_CAP_RAO);
+    assert.equal(winEstimate(SLOT, 5 * (AWARD_CAP_RAO - SLOT) + 5), AWARD_CAP_RAO);
+    assert.equal(winEstimate(6_000_000_000, 0), AWARD_CAP_RAO);
+    // a page states the cap for a pot of 100 α, whether or not the operator's API capped its own estimate
+    for (const [what, est] of [['uncapped', (full) => full], ['capped', (full) => Math.min(full, AWARD_CAP_RAO)]]) {
+        const { answer, code } = bigPotAnswer(100_000_000_000, est);
+        assert.deepEqual(apiProblems(answer), [], `the import refused an answer with its estimate ${what}`);
+        const m = buildModel(combined(answer));
+        const c = m.byCode.get(code);
+        assert.equal(c.p.est, AWARD_CAP_RAO, what);
+        assert.equal(nextStep(m, c).take, 'about 5.00 α this epoch', what);
+    }
+    // any other estimate is refused
+    const { answer } = bigPotAnswer(100_000_000_000, () => AWARD_CAP_RAO + 1);
+    assert.ok(apiProblems(answer).length > 0, 'the import accepted an estimate that is neither the API\'s arithmetic nor that capped');
+});
+
 test('without a draw last epoch the pages claim no default win and show no chance', () => {
     for (const phase of ['committed', 'first', 'pending', 'undrawn']) {
         const m = MODELS[phase];
@@ -301,6 +341,18 @@ test('a later draw pending after a drawn epoch is refused: the pages would be an
     answer.pending_draw = { epoch: 9, census_hash: null, census_block: null, round: null };
     assert.deepEqual(apiProblems(answer), [], 'the answer itself is valid');
     assert.match(snapshotProblems(normalize(answer, null, OP)).join(' '), /epoch 9's draw is pending after a drawn epoch/);
+});
+
+test('an answer from before the first epoch is refused: the pages would say the first epoch is under way', () => {
+    // the operator's API answers from the day its pool is registered and its carry set
+    const early = firstAnswer();
+    early.as_of = '2026-11-25T12:00:00Z';
+    early.current_epoch = { epoch: 7, start_block: 9_549_628, end_block: 9_600_027, draw_at: '2026-11-27T18:33:24Z' };
+    assert.deepEqual(apiProblems(early), [], 'the answer itself is valid');
+    assert.match(snapshotProblems(normalize(early, null, OP)).join(' '), /epoch 7 is before the first, 8: import once epoch 8 has begun/);
+    assert.throws(() => combined(early), /no operator could be included:\n {2}bringyour\.com: its snapshot breaks the pages' invariants: epoch 7 is before the first, 8/);
+    // and the first epoch's own answer imports
+    assert.equal(buildModel(combined(firstAnswer())).phase, 'first');
 });
 
 test('the import reads the operator list the site publishes', () => {
@@ -897,15 +949,16 @@ test('the seo-audit holds the built pages to the decision, and reads the figures
     assert.match(problems[0], /^\/ctf\/ad, \/ctf\/ae, \/ctf\/af and \d+ more: read the same but for the country's name, though the figures they print differ \(a page leaves out its own figures\)$/);
 });
 
-test('the litepaper: the provider pool has no slot to win, and capture the flag\'s pool beside it is not started', () => {
+test('the litepaper: the provider pool has no slot to win, and capture the flag\'s pool beside it from epoch 13', () => {
     const litepaper = fs.readFileSync(path.join(ROOT, 'docs/litepaper.md'), 'utf8');
-    assert.match(litepaper, /\. There is no slot to win and nothing to burn\. It is where a miner starts and earns a baseline reward\.\n\nBeside the pool, in the same tier, each operator will also have a capture the flag pool, with ten reward slots in every country: five for providers and five for extenders\. Capture the flag's first epoch will be announced once its pool is registered on chain\. /);
+    assert.match(litepaper, /\. There is no slot to win and nothing to burn\. It is where a miner starts and earns a baseline reward\.\n\nBeside the pool, in the same tier, each operator also has a capture the flag pool from epoch 13, with ten reward slots in every country: five for providers and five for extenders\. The operator's miners enter it /);
     const flag = litepaper.split('\n').find((line) => line.startsWith('Beside the pool, in the same tier,'));
     assert.match(flag, / The operator's miners enter it with the pool's registration and burn nothing\. /);
     assert.match(flag, / online, passing the operator's checks and in the country for at least half of the epoch, and active at its end; /);
     assert.match(flag, / Capture the flag takes a tenth of the providers' share\.$/);
-    // no date, epoch or block for its start, and no earnings promises (sn design/ctf/SEO.md §2.3)
-    assert.doesNotMatch(flag, /epoch [89]|\b20\d\d\b/i);
+    // its first epoch and no other, no date or block, and no earnings promises (sn design/ctf/SEO.md §2.3)
+    assert.deepEqual([...flag.matchAll(/epoch \d+/gi)].map((x) => x[0]), ['epoch 13']);
+    assert.doesNotMatch(flag, /\b20\d\d\b/i);
     assert.doesNotMatch(flag, /guarantee|risk-free|\breturns?\b|\byield|\bAPY\b|lottery|jackpot|\bbet\b|invest|passive income|get rich|easy money|financial freedom|quit your job|\bjobs?\b|hiring|salary|wage|\$\s?\d/i);
 });
 

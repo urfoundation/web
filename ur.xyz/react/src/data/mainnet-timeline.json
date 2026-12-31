@@ -407,16 +407,6 @@
       "sources": []
     },
     {
-      "id": "providers-without-udp-or-ipv6",
-      "date": "2026-11-13",
-      "status": "in_progress",
-      "title": "Providers without UDP or IPv6 will be offered for the traffic they carry",
-      "detail": "Rolling out with the network operator's next server release and the next app releases: clients will be offered a provider whose quality-probe checks failed only over HTTP/3 (UDP) for TCP traffic, and one whose checks failed only over IPv6 for IPv4 traffic. Until then, such a provider fails its checks, and clients are offered it rarely, if at all, even for the traffic it carries: on November 12, about 20,700 providers failed their checks only because of their HTTP/3 loads. Clients will never send UDP to a provider that does not carry it. Each app will keep a few of these providers beside its usual ones and race them for the TCP connections they can carry, and turn to them where a location has too few providers that carry UDP. Apps from before these releases keep the old selection. SN25 scoring, weights and payouts read none of the quality probe's checks and do not change: pool rewards are still split by completed usage, so these providers earn more only through the traffic they will carry.",
-      "sources": [
-        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-13-providers-without-udp-or-ipv6.md" }
-      ]
-    },
-    {
       "id": "epoch-5-claims-with-recovery",
       "date": "2026-11-15T18:54:12Z",
       "status": "done",
@@ -428,10 +418,10 @@
     },
     {
       "id": "extender-webrtc-relay-share",
-      "date": "2026-11-16",
-      "status": "in_progress",
+      "date": "2026-11-17",
+      "status": "done",
       "title": "Extenders reached only over WebRTC earn their share only on contracts they relay",
-      "detail": "Rolling out with the network operator's first server release after November 16: an extender that can be reached only over WebRTC is one of a contract's hops, and earns its share of the contract's usage, only when the contract's device also holds a connection to the platform that does not come through that extender. A device reaches such an extender only by signaling it through its own connection to the platform, so every device it relays holds one, while a device behind the same router or carrier-grade NAT connects directly from the address it shares with the extender and holds none. Those devices no longer make the extender a hop, so their providers are credited the whole of their contracts' usage, where the extender was credited a share of it. On November 16, one such extender was a hop on every contract of 84 devices of two other networks behind its address. Extenders that can be reached over TCP, QUIC or DNS are judged as before, contracts created before the release keep their hops, and SN25 pool rewards are still split by completed usage.",
+      "detail": "From the network operator's server release of November 17, an extender that can be reached only over WebRTC is one of a contract's hops, and earns its share of the contract's usage, only when the contract's device also holds a connection to the platform that does not come through that extender. A device reaches such an extender only by signaling it through its own connection to the platform, so every device it relays holds one, while a device behind the same router or carrier-grade NAT connects directly from the address it shares with the extender and holds none. Those devices no longer make the extender a hop, so their providers are credited the whole of their contracts' usage, where the extender was credited a share of it. On November 16, one such extender was a hop on every contract of 84 devices of two other networks behind its address. Extenders that can be reached over TCP, QUIC or DNS are judged as before, contracts created before the release keep their hops, and SN25 pool rewards are still split by completed usage.",
       "sources": [
         { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-16-webrtc-extender-relay-share.md" }
       ]
@@ -447,6 +437,16 @@
       ]
     },
     {
+      "id": "providers-without-udp-or-ipv6",
+      "date": "2026-11-19",
+      "status": "done",
+      "title": "Providers without UDP or IPv6 are offered for the traffic they carry",
+      "detail": "From the app releases of November 19, clients are offered a provider whose quality-probe checks failed only over HTTP/3 (UDP) for TCP traffic, and one whose checks failed only over IPv6 for IPv4 traffic. Before, such a provider failed its checks, and clients were offered it rarely, if at all, even for the traffic it carries. Clients never send UDP to a provider that does not carry it. Each app keeps a few of these providers beside its usual ones and races them for the TCP connections they can carry, and turns to them where a location has too few providers that carry UDP. Apps from before these releases keep the old selection. SN25 scoring, weights and payouts read none of the quality probe's checks and did not change: pool rewards are still split by completed usage, so these providers earn more only through the traffic they carry.",
+      "sources": [
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-11-13-providers-without-udp-or-ipv6.md" }
+      ]
+    },
+    {
       "id": "proxy-slots-no-unit",
       "date": "2026-11-19",
       "status": "done",
@@ -459,15 +459,16 @@
     {
       "id": "demand-deposits-priced",
       "date": "2026-11-20T18:25:00Z",
-      "status": "scheduled",
+      "approximate": true,
+      "status": "done",
       "key": true,
       "title": "Signed price goes live",
-      "detail": "From block 9,549,628, each network operator deposits 0.010437 α per GiB and 0.005218 α per active user of epoch 6, capped at 3,000 α per operator per epoch, as signed by the subnet owner in price.yml (published November 3). Validators check each operator's deposit for each epoch against it at every steering pass, with the validator release that ships before epoch 7. Until an operator's deposit matches what its previous epoch's usage owes, its pool gets no weight.",
+      "detail": "From epoch 7, which began at block 9,549,628, the signed price applies: 0.010437 α per GiB and 0.005218 α per active user of the epoch before, capped at 3,000 α per operator per epoch. The network operator's deposit for epoch 7 was made up on November 30, and epoch 8 was at zero price. Epoch 9's deposit, on December 4, was the first priced one made in its own epoch.",
       "sources": [
         { "label": "price.yml", "kind": "doc", "ref": "https://ur.xyz/price.yml" },
         { "label": "The signed price in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/price.yml" },
-        { "label": "Epoch 7's first block, 9,549,628", "kind": "evm_block", "ref": "" },
-        { "label": "First priced deposit", "kind": "evm_tx", "ref": "" }
+        { "label": "Epoch 7's first block, 9,549,628", "kind": "evm_block", "ref": "9549628" },
+        { "label": "First priced deposit", "kind": "evm_tx", "ref": "0xbf6e953dd450387b761ef95f24a58a243be04c7f39e2f8c7ff64db54c39fffdf" }
       ]
     },
     {
@@ -737,16 +738,6 @@
       ]
     },
     {
-      "id": "subnet-latency-split",
-      "date": "2026-12-21",
-      "status": "in_progress",
-      "title": "Reliability within a shared subnet follows latency",
-      "detail": "Rolling out with the network operator's next server release, planned for the night of December 21 to 22 UTC: when several devices provide from one subnet (the /29 of an IPv4 address, the /56 of an IPv6 address), the subnet's reliability, which weights how often clients are offered its devices, is shared between them by latency instead of evenly. A device at 1.5 times or more of the subnet's lowest latency gets no share of it, and neither does a device with no latency measurement while another device there has one. Each subnet keeps the same reliability in total, and a device alone on its subnet is not affected. Until December 23 at 18:00 UTC half of the shared subnets, chosen by a fixed hash of the subnet, use the new split and the other half keep the even one, for comparison; from then on every shared subnet uses it. Clients are still offered providers weighted by reliability, and SN25 pool rewards are still split by completed usage.",
-      "sources": [
-        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-21-subnet-latency-split.md" }
-      ]
-    },
-    {
       "id": "validator-outage-2026-12-21",
       "date": "2026-12-21T21:38Z",
       "status": "done",
@@ -756,6 +747,16 @@
         { "label": "Fallback weights set, block 9,773,112", "kind": "substrate_block", "ref": "9773112" },
         { "label": "Runtime 601 enacted, block 9,773,892", "kind": "substrate_block", "ref": "9773892" },
         { "label": "First payout with the fleets again, block 9,779,842", "kind": "substrate_block", "ref": "9779842" }
+      ]
+    },
+    {
+      "id": "subnet-latency-split",
+      "date": "2026-12-22",
+      "status": "done",
+      "title": "Reliability within a shared subnet follows latency",
+      "detail": "From the network operator's server release of December 22, when several devices provide from one subnet (the /29 of an IPv4 address, the /56 of an IPv6 address), the subnet's reliability, which weights how often clients are offered its devices, is shared between them by latency instead of evenly. A device at 1.5 times or more of the subnet's lowest latency gets no share of it, and neither does a device with no latency measurement while another device there has one. Each subnet keeps the same reliability in total, and a device alone on its subnet is not affected. Until December 23 at 18:00 UTC half of the shared subnets, chosen by a fixed hash of the subnet, used the new split and the other half kept the even one, for comparison; since then every shared subnet uses it. Clients are still offered providers weighted by reliability, and SN25 pool rewards are still split by completed usage.",
+      "sources": [
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-21-subnet-latency-split.md" }
       ]
     },
     {
@@ -795,6 +796,32 @@
       "sources": [
         { "label": "The amendments file", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
         { "label": "Amendment version 4 in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/SETTLEMENT-AMENDMENTS.md" }
+      ]
+    },
+    {
+      "id": "capture-the-flag-pool-registered",
+      "date": "2026-12-31",
+      "status": "done",
+      "title": "Capture the flag pool registered",
+      "detail": "Through the governance Safe's 72-hour timelock, the settlement v2 contract is upgraded and the network operator's capture the flag pool, pool 4,294,967,297, is registered from epoch 13. The carry contract that keeps the pots with the pool is created after it, and the subnet owner signs the amendment entry, version 3, that starts capture the flag with epoch 13: its draw mixes the drand round with the operator's own secret, and each award is at most 5 α.",
+      "sources": [
+        { "label": "Upgrade and registration through the timelock", "kind": "evm_tx", "ref": "0xd2982ab6f04d5718a42372443187accd98530b6b21e8a52c7af0fc9301068011" },
+        { "label": "Carry contract", "kind": "evm_address", "ref": "0x39cE74B2DD7f7140020949bf306d59D2B0f20c69" },
+        { "label": "Carry contract created", "kind": "evm_tx", "ref": "0xa6f52be052b8ea48013d2b09f85bc3c013614a798cfeb25958c05f89b9449260" },
+        { "label": "Signed amendment entry", "kind": "doc", "ref": "https://ur.xyz/amendments.yml" },
+        { "label": "The full notice in the sn repo", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-31-capture-the-flag-starts-epoch-13.md" }
+      ]
+    },
+    {
+      "id": "capture-the-flag-starts",
+      "date": "2027-01-01T22:26Z",
+      "status": "scheduled",
+      "title": "Capture the flag starts",
+      "detail": "Capture the flag starts with epoch 13, at block 9,852,028. Each network operator has five provider slots and five extender slots in each of the 249 ISO 3166-1 countries each epoch. Epoch 13 ends about January 8 at 22:26 UTC. Its draw follows, and its claims open with the epoch's pool claims.",
+      "sources": [
+        { "label": "Capture the flag on ur.xyz", "kind": "doc", "ref": "https://ur.xyz/ctf" },
+        { "label": "The design, CAPTURETHEFLAG.md", "kind": "doc", "ref": "https://github.com/urfoundation/sn/blob/main/CAPTURETHEFLAG.md" },
+        { "label": "Epoch 13's first block, 9,852,028", "kind": "evm_block", "ref": "" }
       ]
     }
   ]

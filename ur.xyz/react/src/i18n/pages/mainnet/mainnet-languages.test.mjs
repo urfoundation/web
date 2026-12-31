@@ -15,7 +15,8 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { loadPageCopy } from '../../page-copy.js';
-import { mainnetActions, mainnetEpochs, mainnetNotices, noticeDay } from '../../../data/mainnet.js';
+import { mainnetActions, mainnetEpochs, mainnetNotices, noticeDay, SECONDS_PER_BLOCK } from '../../../data/mainnet.js';
+import { BLOCK_ANCHORS } from '../../../lib/block-anchors.js';
 import { localizeActions, localizeEpochs, localizeEvents, localizeNotices, noticeDate } from '../../../components/pages/mainnet/copy.js';
 import { epochBlocks, figure, groupByEpoch, isApproximate, parseWhen, sourceRows, whenText } from '../../../components/pages/mainnet/timeline.js';
 import { axisNow, summaryModel } from '../../../components/pages/mainnet/summary.js';
@@ -167,6 +168,41 @@ test('dates and blocks are written in each language, at the same UTC times, with
     assert.equal(epochBlocks(mainnetEpochs[0], { lang: 'ar', t: page('ar') }), 'الكتل 9,240,028 ← 9,247,228 · 7,200 كتلة، 1 يوم');
     assert.equal(at('2026-10-08T18:36:12Z', page('de')), 'Do., 8. Okt. · 18:36 UTC');
     assert.equal(at('2026-10-08T18:36:12Z', page('zh')), '10月8日周四 · 18:36 UTC');
+});
+
+test('every language gives epoch 13\'s start, its end and its claims at the day and minute the chain projects', () => {
+    // the start and its projection from the newest block anchor before it, as tests/mainnet-timeline.test.mjs has them
+    const START = 9_852_028;
+    const anchor = BLOCK_ANCHORS.filter((a) => a.block < START).at(-1);
+    const at = (blocks) => new Date(Math.round((Date.parse(anchor.time) + (START + blocks - anchor.block) * SECONDS_PER_BLOCK * 1000) / 60_000) * 60_000);
+    const [start, end, first, last] = [0, 50_400, 50_400 + 14_400, 50_400 + 2 * 14_400].map(at);
+    for (const lang of LANGS) {
+        const dayText = (date) => date.toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : lang, { month: 'long', day: 'numeric', timeZone: 'UTC' });
+        // a day of the start's month and any time in UTC, as the language writes them
+        const month = dayText(new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1)));
+        const days = new RegExp(`(?<!\\d)${month.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/1(?!.*\d)/, '\\d{1,2}')}(?!\\d)`, 'g');
+        const says = (text, where, dates, clocks, posted = null) => {
+            // the day an update was posted, where it is another day of the same month, is no day of the start's
+            const found = [...text.matchAll(days)].map((m) => m[0]).filter((day) => !posted || day === dayText(start) || day !== dayText(posted));
+            assert.deepEqual([...new Set(found)], dates.map(dayText), `${lang}: ${where}: ${text}`);
+            assert.deepEqual([...new Set([...text.matchAll(/\d{1,2}:\d{2}/g)].map((m) => m[0]))], clocks.map((d) => d.toISOString().slice(11, 16)), `${lang}: ${where}: ${text}`);
+        };
+        const notices = localizeNotices(mainnetNotices, data(lang), page(lang));
+        const notice = notices.find((n) => n.id === 'notice-capture-the-flag-starts');
+        says(notice.title, 'the title', [start], [start]);
+        says(notice.paragraphs[0], 'the start', [start], [start]);
+        says(notices.find((n) => n.id === 'notice-capture-the-flag').paragraphs[0], 'the update', [start], [start], new Date(noticeDay(notice)));
+        const claims = notice.paragraphs[4];
+        assert.ok([end, last].every((d) => claims.includes(dayText(d))) && claims.includes(end.toISOString().slice(11, 16)), `${lang}: ${claims}`);
+        // the claims open between two days, the first of them by its number alone where the language writes the month once
+        assert.match(claims.slice(claims.indexOf('14')), new RegExp(`(?<!\\d)${first.getUTCDate()}(?!\\d).*(?<!\\d)${last.getUTCDate()}(?!\\d)`), `${lang}: ${claims}`);
+        const known = new Set([end, first, last].map(dayText));
+        for (const [day] of claims.matchAll(days)) assert.ok(known.has(day), `${lang}: ${day} in ${claims}`);
+        const milestone = (id) => localizeEvents(events, timeline(lang)).find((e) => e.id === id).detail;
+        says(milestone('capture-the-flag-starts'), 'the milestone', [end], [end]);
+        says(milestone('payout-root-window-epoch-12'), 'the longer root window', [start], []);
+        says(page(lang).settlement.paragraphs.at(-1), 'the settlement versions', [start], []);
+    }
 });
 
 test('the summary\'s model is in the page\'s language, and its island writes "now" in it', () => {

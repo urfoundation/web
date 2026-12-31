@@ -66,14 +66,18 @@
 // no first epoch, no start and no draw time, and the pages say that it has
 // not started (model.js, phase `unannounced`). Set FIRST_EPOCH to its epoch
 // when it is announced: the aggregate then has its start, on the site's time
-// basis (lib/epoch.js), and the pages count down to it.
+// basis (lib/epoch.js), and the pages count down to it. That basis is the
+// newest block anchor (lib/block-anchors.js), so the import first reads the
+// chain's finalized head and refuses a start projected from an anchor more
+// than two minutes off it (refresh it: node scripts/block-anchors.mjs
+// --refresh); --offline skips that read.
 //
 // Usage (from ur.xyz):
 //   node scripts/ctf-import.mjs                          read each listed operator's GET <api_url>/sn/ctf
 //   node scripts/ctf-import.mjs --from <domain>=<answer.json> [--from …]   saved answers instead, one
 //        --from per operator (a bare <answer.json> when the list has one operator); a listed operator
 //        without one is left out
-//   node scripts/ctf-import.mjs --prelaunch --names <server>/model/iso_country_names.go [--now <iso>]
+//   node scripts/ctf-import.mjs --prelaunch --names <server>/model/iso_country_names.go [--now <iso>] [--offline]
 //   ... --operators <operators.yml>                      another operator list (default operators/operators.yml)
 //   ... --check                                          exit 1 if the files are not what the import writes
 // Then render the social card for the new snapshot (node scripts/generate-og.mjs --ctf) and rebuild.
@@ -105,9 +109,14 @@ export const SLOTS_PER_ROLE = 5;
 export const TOTAL_SLOTS = 2 * SLOTS_PER_ROLE * COUNTRY_COUNT;
 // the seven territories without a permanent population (CAPTURETHEFLAG.md §4.1)
 export const UNINHABITED = Object.freeze(['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um']);
+// the award cap of the version 3 entry capture the flag starts under, in rao:
+// the most one award is, one win in one country and role (sn CAPTURETHEFLAG-DRAW-MIX.md §4;
+// the pages' AWARD_CAP_RAO). An answer's win_estimate is a slot plus a fifth
+// of the pot, as operator.yml defines it, or that at most the cap.
+export const AWARD_CAP_RAO = 5_000_000_000;
 // CTF's first epoch, null until it is announced: then its bounds are on the
 // site's time basis (lib/epoch.js)
-export const FIRST_EPOCH = null;
+export const FIRST_EPOCH = 13;
 const PRESENCE_DAYS = 90;
 // the weeks before the presence day that a country's weekly counts go back
 const WEEKS = 8;
@@ -338,7 +347,8 @@ export function apiProblems(api) {
             pots += pot || 0;
             roleAwards += got || 0;
             const est = amount(r.win_estimate, `${where}.win_estimate`, { nullable: true });
-            if (le === null ? r.win_estimate !== null || pot !== 0 : est !== slot + Math.floor((pot || 0) / 5)) bad(`${where}: win_estimate is not slot + floor(pot / 5)`);
+            const full = le === null ? null : slot + Math.floor((pot || 0) / 5);
+            if (le === null ? r.win_estimate !== null || pot !== 0 : est !== full && est !== Math.min(full, AWARD_CAP_RAO)) bad(`${where}: win_estimate is not slot + floor(pot / 5), nor that at most the award cap`);
             const figures = [r.slots, r.units, r.near_misses, r.entries, r.chance_to_win];
             if (!drawn) {
                 if (figures.some((v) => v !== null)) bad(`${where}: draw figures without a draw last epoch`);
@@ -640,6 +650,9 @@ export function snapshotProblems(s) {
         if (announced ? s.first_epoch === null || s.current_epoch?.epoch !== s.first_epoch || !/Z$/.test(s.current_epoch?.draw_at || '') || !isInt(s.prelaunch.start_block)
             : s.first_epoch !== null || s.current_epoch !== null || Object.keys(s.prelaunch).length > 0) bad('a pre-launch snapshot with part of a start');
     } else if (s.first_epoch === null || s.current_epoch === null) bad('a snapshot without its first epoch or its current epoch');
+    // an operator's API answers once its pool is registered and its carry set, days before the first epoch:
+    // such an answer must not read as the first epoch under way
+    else if (s.current_epoch.epoch < s.first_epoch) bad(`epoch ${s.current_epoch.epoch} is before the first, ${s.first_epoch}: import once epoch ${s.first_epoch} has begun`);
     if (s.pending_draw && s.last_epoch) bad(`epoch ${s.pending_draw.epoch}'s draw is pending after a drawn epoch: import once its root is committed`);
     let won = 0;
     let pots = 0;
@@ -788,6 +801,15 @@ async function main() {
         if (names.size !== COUNTRY_COUNT) throw new Error(`${namesFile} names ${names.size} countries, not ${COUNTRY_COUNT}`);
         const now = opt('--now') ? Date.parse(opt('--now')) : Date.now();
         const { epochBounds } = await import('../react/src/lib/epoch.js');
+        if (FIRST_EPOCH !== null && !args.includes('--check') && !args.includes('--offline')) {
+            // the start is projected from the newest anchor: not from one the chain has drifted away from
+            const { MAX_DRIFT_MS, driftMs, readHead } = await import('./block-anchors.mjs');
+            const head = await readHead();
+            const drift = driftMs(head.block, head.ms);
+            if (Math.abs(drift) > MAX_DRIFT_MS) {
+                throw new Error(`the site's block anchor projects the finalized head, block ${head.block}, ${Math.round(drift / 1000)} s off its time on chain: run node scripts/block-anchors.mjs --refresh first`);
+            }
+        }
         snapshot = prelaunch({ names, presence: presenceFrom(history, dayOf(iso(now))), now, bounds: FIRST_EPOCH === null ? null : epochBounds(FIRST_EPOCH), operators: list });
     } else {
         let from = null;

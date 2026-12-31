@@ -2385,7 +2385,7 @@ test('the validator build that sets weights: a notice of December 25 with both r
     assert.equal(mainnetNotices[3], notice);
     assert.equal(notice.date, 'December 25, 2026');
     // since runtime 607 the release it named on December 25 no longer runs, so the title and the link name the commit
-    const RUNS_607 = '601d9c02044e0dc264d0694d4aefa82f180c87c2';
+    const RUNS_607 = '3eb0575b8887518bcf87f907da30d2a5a419c201';
     assert.equal(notice.title, `SN25 validator update, Dec 25, updated Dec 31: if you run the sn validator, please update it now to a build that contains commit ${RUNS_607.slice(0, 8)}.`);
     assert.deepEqual(notice.link, { label: 'See the commit', href: `https://github.com/urfoundation/sn/commit/${RUNS_607}` });
     assert.equal(notice.paragraphs.length, 5);

@@ -153,9 +153,9 @@ export interface Provider {
   connected: boolean;
   /** Array of connection/disconnection events in last 24h */
   connected_events_last_24h: ProviderEvent[];
-  /** Uptime percentage in last 24h (0-100) */
+  /** Hours in last 24h that the connections open now have been up (0-24) */
   uptime_last_24h: number;
-  /** Data transferred in last 24h (in MB) */
+  /** Data transferred in last 24h (in GiB) */
   transfer_data_last_24h: number;
   /** Payout amount in last 24h (in USD) */
   payout_last_24h: number;

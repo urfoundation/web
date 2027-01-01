@@ -948,7 +948,8 @@ test('extenders reached only over WebRTC: live since the server release of Novem
 });
 
 test('the notices at the top run newest first, by the day each was posted', () => {
-    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): capture the flag's start with epoch 13,
+    // the page shows mainnetNotices in order (components/pages/Mainnet.jsx): the fleet document for runtimes
+    // 604, 607 and 608, of January 1, 2027, then capture the flag's start with epoch 13,
     // of December 31, 2026, then the fleet document for runtimes 604 and 607, of December 31 too, then the one for
     // runtime 604, of December 30, then the validator build that
     // runtime 602 and epoch 12 need, of December 25, then the latency split of shared subnets, of
@@ -967,6 +968,7 @@ test('the notices at the top run newest first, by the day each was posted', () =
     // other way round, so this order is the sort's. The notice of November 19, that a proxy slot showed no unit,
     // came off the top when it was withdrawn on November 21; its milestone keeps the record
     assert.deepEqual(mainnetNotices.map((n) => [n.id, n.date]), [
+        ['notice-fleet-document-runtimes-604-607-608', 'January 1, 2027'],
         ['notice-capture-the-flag-starts', `${dayText(POSTED)}, ${POSTED.getUTCFullYear()}`],
         ['notice-fleet-document-runtimes-604-607', 'December 31, 2026'],
         ['notice-fleet-document-runtime-604', 'December 30, 2026'],
@@ -1250,7 +1252,7 @@ test('proxy slots count like any other provider again: a milestone and a notice,
     assert.ok(notice, 'the notice is listed');
     // posted the day of the milestone, below the notices of December 21, December 15, December 14, December 11, December 7, December
     // 5, December 1 and November 27, and the full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[12], notice);
+    assert.equal(mainnetNotices[13], notice);
     assert.equal(notice.date, 'November 21, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 21));
     assert.equal(notice.title, 'Proxy slots count like any other provider again.');
@@ -1339,7 +1341,7 @@ test('Top 200 bindings that land by November 29 count for epoch 8: a milestone o
     // below the notices of December 21, December 15, December 14, December 11, December 7, December 5 and December 1:
     // posted the day
     // the window opened, and the full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[11], notice);
+    assert.equal(mainnetNotices[12], notice);
     assert.equal(notice.date, 'November 27, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 10, 27));
     assert.equal(notice.title, 'Top 200 bindings that land by November 29 count for epoch 8.');
@@ -1396,7 +1398,7 @@ test('epoch 7\'s root missed its window, and epoch 8 is at zero price as a bridg
     assert.ok(notice, 'the notice is listed');
     // under the notices of December 21, of December 15, of December 14, of December 11, of December 7 and of December 5 on the payouts of
     // epochs 7 to 9, dated the day it was posted; its full text in the sn repo is named by that day
-    assert.equal(mainnetNotices[10], notice);
+    assert.equal(mainnetNotices[11], notice);
     assert.equal(notice.date, 'December 1, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 1));
     assert.equal(notice.title, "Epoch 7's root missed its window. It is paid with epoch 8's root, and epoch 8 is at zero price as a bridge.");
@@ -1584,7 +1586,7 @@ test('the notice of December 5: epoch 8\'s root pays epochs 7 and 8 with the com
     // under the notices of December 14, December 11 and December 7, dated the day it was posted; its full text in the sn
     // repo is named by that day
     const notice = mainnetNotices.find((n) => n.id === 'notice-epochs-7-9-payouts');
-    assert.equal(mainnetNotices[9], notice);
+    assert.equal(mainnetNotices[10], notice);
     assert.equal(notice.date, 'December 5, 2026');
     assert.equal(notice.link.href, 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-05-epochs-7-to-9-deposits-and-funding.md');
     assert.equal(notice.title, "Epoch 8's root pays epochs 7 and 8, with the compensation. Claims open about December 6, and epoch 9's demand deposit is in.");
@@ -1713,7 +1715,7 @@ test('the notice of December 7: the epoch 8 late-binding window\'s validator rel
     // by that day
     const fullText = 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-07-epoch-8-late-binding-release.md';
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-8-late-binding-release');
-    assert.equal(mainnetNotices[8], notice);
+    assert.equal(mainnetNotices[9], notice);
     assert.equal(notice.date, 'December 7, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 7));
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: fullText });
@@ -1788,7 +1790,7 @@ test('the notice of December 11: epoch 9\'s settlement root missed its window, a
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-9-root-missed');
     assert.ok(notice, 'the notice is listed');
     // under the notices of December 31, December 30, December 25, December 21, December 15 and December 14, dated the day it was posted
-    assert.equal(mainnetNotices[7], notice);
+    assert.equal(mainnetNotices[8], notice);
     assert.equal(notice.date, 'December 11, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 11));
     assert.equal(notice.title, 'SN25 settlement update, Dec 11: the epoch 9 settlement root was not committed within its window, which closed at 22:36 UTC.');
@@ -1848,7 +1850,7 @@ test('the notice of December 14: epoch 9\'s missed root left the provider pool w
     const notice = mainnetNotices.find((n) => n.id === 'notice-epoch-10-zero-price');
     assert.ok(notice, 'the notice is listed');
     // under the notices of December 31, December 30, December 25, December 21 and December 15, dated the day it was posted
-    assert.equal(mainnetNotices[6], notice);
+    assert.equal(mainnetNotices[7], notice);
     assert.equal(notice.date, 'December 14, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 14));
     assert.equal(notice.title, "SN25 settlement update, Dec 14: epoch 9's missed root left the provider pool without weight in epoch 10. Epoch 10 is now at zero price as a bridge, and the loss will be made up.");
@@ -2152,7 +2154,7 @@ test('the notice of December 15: validators that run the sn validator upgrade by
     assert.ok(notice, 'the notice is listed');
     // the sixth newest: the latency split's of December 21, the validator build's of December 25, the two fleet
     // documents' of December 30 and 31 and capture the flag's start of December 31 are above it
-    assert.equal(mainnetNotices[5], notice);
+    assert.equal(mainnetNotices[6], notice);
     assert.equal(notice.date, 'December 15, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 15));
     assert.equal(notice.title, 'SN25 validator update, Dec 15: if you run the sn validator, please upgrade by Tuesday, December 22. We plan to sign settlement amendment version 4 from epoch 12.');
@@ -2275,7 +2277,7 @@ test('the latency split of shared subnets: live since the server release of Dece
     assert.ok(notice, 'the notice is listed');
     // below capture the flag's start of December 31, the two fleet documents' of December 31 and 30 and the validator
     // build's of December 25, posted the day before the release
-    assert.equal(mainnetNotices[4], notice);
+    assert.equal(mainnetNotices[5], notice);
     assert.equal(notice.date, 'December 21, 2026');
     assert.equal(noticeDay(notice), Date.UTC(2026, 11, 21));
     assert.equal(notice.title, "Reliability within a shared subnet follows latency. A device far behind the lowest latency on its subnet gets no share of it.");
@@ -2403,15 +2405,18 @@ test('the validator build that sets weights: a notice of December 25 with both r
     assert.ok(notice, 'the notice is listed');
     // under capture the flag's start of December 31 and the two fleet documents' of December 31 and 30: the page shows
     // a notice closed, so its title alone has to say what to run and why
-    assert.equal(mainnetNotices[3], notice);
+    assert.equal(mainnetNotices[4], notice);
     assert.equal(notice.date, 'December 25, 2026');
-    // since runtime 607 the release it named on December 25 no longer runs, so the title and the link name the commit
-    const RUNS_607 = '3eb0575b8887518bcf87f907da30d2a5a419c201';
-    assert.equal(notice.title, `SN25 validator update, Dec 25, updated Dec 31: if you run the sn validator, please update it now to a build that contains commit ${RUNS_607.slice(0, 8)}.`);
-    assert.deepEqual(notice.link, { label: 'See the commit', href: `https://github.com/urfoundation/sn/commit/${RUNS_607}` });
-    assert.equal(notice.paragraphs.length, 5);
-    const [, now, epoch12, todo, update] = notice.paragraphs;
-    assert.equal(update, `Update, December 31: Bittensor now runs runtime 607. The release ${RELEASE} and older builds don't admit it, so they set no weights. Run an sn build that contains commit ${RUNS_607.slice(0, 8)}, from sn main or a later release.`);
+    // since runtime 607 the release it named on December 25 no longer runs, and since 608 the commit of December 31
+    // doesn't either, so the title and the link name the commit that admits 608
+    const RUNS_607 = '3eb0575b';
+    const RUNS_608 = 'e23a5e779a1b15adea354ede205eaa831cdb6001';
+    assert.equal(notice.title, `SN25 validator update, Dec 25, updated Jan 1: if you run the sn validator, please update it now to a build that contains commit ${RUNS_608.slice(0, 8)}.`);
+    assert.deepEqual(notice.link, { label: 'See the commit', href: `https://github.com/urfoundation/sn/commit/${RUNS_608}` });
+    assert.equal(notice.paragraphs.length, 6);
+    const [, now, epoch12, todo, update, newest] = notice.paragraphs;
+    assert.equal(update, `Update, December 31: Bittensor now runs runtime 607. The release ${RELEASE} and older builds don't admit it, so they set no weights. Run an sn build that contains commit ${RUNS_607}, from sn main or a later release.`);
+    assert.equal(newest, `Update, January 1: Bittensor now runs runtime 608. The build we named on December 31, commit ${RUNS_607}, doesn't admit it, so it sets no weights. Run an sn build that contains commit ${RUNS_608.slice(0, 8)}, from sn main or a later release.`);
     // runtime 602's first block and its time, read on chain
     assert.ok(now.startsWith("Why now: Bittensor's runtime 602 has been in force since block 9,781,144, December 22 at 22:23 UTC. "));
     // refuses 602, not every runtime it doesn't list: a build may take a successor by itself, but one of transaction
@@ -2433,7 +2438,7 @@ test('the validator build that sets weights: a notice of December 25 with both r
 
 test("the fleet document for runtime 604: a notice of December 30 with the runtime's block, the file and the releases that accept it", () => {
     const notice = mainnetNotices.find((n) => n.id === 'notice-fleet-document-runtime-604');
-    assert.equal(mainnetNotices[2], notice);
+    assert.equal(mainnetNotices[3], notice);
     assert.equal(notice.title, 'Provider fleet commands work again on Bittensor runtime 604');
     assert.equal(notice.paragraphs.length, 1);
     const [text] = notice.paragraphs;
@@ -2445,7 +2450,7 @@ test("the fleet document for runtime 604: a notice of December 30 with the runti
 
 test("the fleet document for runtimes 604 and 607: a notice of December 31 with the file, what it replaces and the releases that accept it", () => {
     const notice = mainnetNotices.find((n) => n.id === 'notice-fleet-document-runtimes-604-607');
-    assert.equal(mainnetNotices[1], notice);
+    assert.equal(mainnetNotices[2], notice);
     assert.equal(notice.title, 'Provider fleet commands work again on Bittensor runtime 607');
     assert.equal(notice.paragraphs.length, 1);
     const [text] = notice.paragraphs;
@@ -2453,9 +2458,21 @@ test("the fleet document for runtimes 604 and 607: a notice of December 31 with 
     assert.match(text, / catalog-604-607\.json, names both 604 and 607: please download it, as the miner guide says; /);
     assert.match(text, / it replaces runtime-604\.json\. The provider releases from v2026\.12\.17 on accept it; you don't need to register or bind again\.$/);
     assert.deepEqual(notice.link, { label: 'The miner guide', href: '/docs/miner/advanced' });
+});
+
+test("the fleet document for runtimes 604, 607 and 608: a notice of January 1, 2027 with the file, what it replaces and the releases that accept it", () => {
+    const notice = mainnetNotices.find((n) => n.id === 'notice-fleet-document-runtimes-604-607-608');
+    assert.equal(mainnetNotices[0], notice);
+    assert.equal(notice.title, 'Provider fleet commands work again on Bittensor runtime 608');
+    assert.equal(notice.paragraphs.length, 1);
+    const [text] = notice.paragraphs;
+    assert.match(text, /^Bittensor switched to runtime 608 on December 31 \(block 9,844,527\)\. /);
+    assert.match(text, / catalog-604-607-608\.json, names 604, 607 and 608: please download it, as the miner guide says; /);
+    assert.match(text, / it replaces catalog-604-607\.json\. The provider releases from v2026\.12\.17 on accept it; you don't need to register or bind again\.$/);
+    assert.deepEqual(notice.link, { label: 'The miner guide', href: '/docs/miner/advanced' });
     // the guide it sends the miner to links that same document, with a sum and no placeholder
     const guide = fs.readFileSync(path.join(__dirname, '../../docs/miner/advanced.md'), 'utf8');
-    assert.match(guide, /fleet-runtime-authority\/catalog-604-607\.json\) has the SHA-256 `[0-9a-f]{64}`/);
+    assert.match(guide, /fleet-runtime-authority\/catalog-604-607-608\.json\) has the SHA-256 `[0-9a-f]{64}`/);
 });
 
 test('capture the flag starts with epoch 13: the notice of its start, its pool registered and its start as milestones, and /ctf counting down to it', () => {
@@ -2467,8 +2484,8 @@ test('capture the flag starts with epoch 13: the notice of its start, its pool r
 
     const notice = mainnetNotices.find((n) => n.id === 'notice-capture-the-flag-starts');
     assert.ok(notice, 'the notice is listed');
-    // the newest notice, at the top, dated the day it was posted, with its full text in the sn repo, named by that day
-    assert.equal(mainnetNotices[0], notice);
+    // under the fleet document's of January 1, 2027, dated the day it was posted, with its full text in the sn repo, named by that day
+    assert.equal(mainnetNotices[1], notice);
     const posted = POSTED.toISOString().slice(0, 10);
     assert.ok(posted >= '2026-12-31' && POSTED < EPOCH_13.at(0).date, `posted ${posted}, before the start`);
     assert.deepEqual(notice.link, { label: 'Read the full notice', href: `https://github.com/urfoundation/sn/blob/main/mainnet/notices/${posted}-capture-the-flag-starts-epoch-13.md` });
@@ -2500,7 +2517,7 @@ test('capture the flag starts with epoch 13: the notice of its start, its pool r
     // after the epoch's end
     const claims = [1, 2].map((windows) => EPOCH_13.at(50_400 + windows * 14_400).day);
     // the last sentence of the owner's funds disclaimer (localizations bittensor_funds_disclaimer_funds_only), as written
-    assert.equal(paid, `Winners are paid to the payout wallet the provider pool already uses, so there is nothing new to sign. Epoch 13 ends about ${EPOCH_13.at(50_400).text}. Its draw follows, and its capture the flag claims open with its pool claims, in the same claim flow, once the validator has approved its root and the 14,400-block challenge period has passed: between about ${claims.join(' and ')}, depending on when the root is committed. Claims never expire. URnetwork does not touch and is not responsible for any user funds. ur.xyz/ctf shows every country's slots and counts down to the start. A validator needs an sn build that contains commit 3eb0575b, from sn main or a later release. It admits Bittensor's runtime 607 and weights the capture the flag pool by default. The release v2026.12.22-1131888770 doesn't admit any runtime after 602. For the planned 15%, it will need a newer release, which this page will name, and a treasury approval of its own signed for 15%. Miners do not need to do anything.`);
+    assert.equal(paid, `Winners are paid to the payout wallet the provider pool already uses, so there is nothing new to sign. Epoch 13 ends about ${EPOCH_13.at(50_400).text}. Its draw follows, and its capture the flag claims open with its pool claims, in the same claim flow, once the validator has approved its root and the 14,400-block challenge period has passed: between about ${claims.join(' and ')}, depending on when the root is committed. Claims never expire. URnetwork does not touch and is not responsible for any user funds. ur.xyz/ctf shows every country's slots and counts down to the start. A validator needs an sn build that contains commit e23a5e77, from sn main or a later release. It admits Bittensor's runtime 608 and weights the capture the flag pool by default. The release v2026.12.22-1131888770 doesn't admit any runtime after 602. For the planned 15%, it will need a newer release, which this page will name, and a treasury approval of its own signed for 15%. Miners do not need to do anything.`);
     assert.ok(paid.includes(' URnetwork does not touch and is not responsible for any user funds. '));
     // plain words and no earnings promises (sn design/ctf/SEO.md §2.3)
     const avoid = /guarantee|risk-free|\breturns?\b|\byield|\bAPY\b|lottery|jackpot|\bbet\b|invest|passive income|get rich|easy money|financial freedom|quit your job|\bjobs?\b|hiring|salary|wage|\$\s?\d/i;

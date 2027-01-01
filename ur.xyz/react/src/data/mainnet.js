@@ -539,19 +539,20 @@ const NOTICES = [
         // main that admits Bittensor's runtime 602 (crv4/runtime_profile.go) is 310b437e, the release that carries it
         // v2026.12.22-1131888770; a build without it signs no weights (validator/production_runtime_hold.go). Runtime
         // 602's first block and time are read on chain. The longer root window needs 2b062a79, which 310b437e contains
-        // The update of December 31 names the commit a build needs for runtime 607, 3eb0575b: no release published
-        // so far admits a runtime after 602
+        // The update of January 1 names the commit a build needs for runtime 608, e23a5e77, as the one of December 31
+        // named 3eb0575b for 607: no release published so far admits a runtime after 602
         id: 'notice-validator-build-runtime-602',
         date: 'December 25, 2026',
-        title: 'SN25 validator update, Dec 25, updated Dec 31: if you run the sn validator, please update it now to a build that contains commit 3eb0575b.',
+        title: 'SN25 validator update, Dec 25, updated Jan 1: if you run the sn validator, please update it now to a build that contains commit e23a5e77.',
         paragraphs: [
             'This is for operators of SN25 validators that run the sn validator, from github.com/urfoundation/sn.',
             "Why now: Bittensor's runtime 602 has been in force since block 9,781,144, December 22 at 22:23 UTC. Builds of the sn validator from before commit 310b437e refuse runtime 602 and set no weights on it.",
             "From epoch 12 there is a second reason. It starts at block 9,801,628, around December 25 at 18:38 UTC, and from then the payout root window is 14,400 blocks instead of 1,200. The build tagged validator-v2026.12.15 and older ones don't accept that.",
             'What to do: run the sn release v2026.12.22-1131888770 or later, or a build from sn main at or after commit 310b437e. Both cover runtime 602, the longer window and settlement amendment versions 4 and 5. They replace the build we named on December 15, commit 1ab10c7b.',
             "Update, December 31: Bittensor now runs runtime 607. The release v2026.12.22-1131888770 and older builds don't admit it, so they set no weights. Run an sn build that contains commit 3eb0575b, from sn main or a later release.",
+            "Update, January 1: Bittensor now runs runtime 608. The build we named on December 31, commit 3eb0575b, doesn't admit it, so it sets no weights. Run an sn build that contains commit e23a5e77, from sn main or a later release.",
         ],
-        link: { label: 'See the commit', href: 'https://github.com/urfoundation/sn/commit/3eb0575b8887518bcf87f907da30d2a5a419c201' },
+        link: { label: 'See the commit', href: 'https://github.com/urfoundation/sn/commit/e23a5e779a1b15adea354ede205eaa831cdb6001' },
     },
     {
         // to miners who use the provider's fleet commands: the document that lets them run on runtime 604 (sn
@@ -590,9 +591,21 @@ const NOTICES = [
             "Each network operator runs a capture the flag pool beside its provider pool. Each of the 249 ISO 3166-1 countries has ten slots each epoch (one week), five for providers and five for extenders, and every slot is worth the same: the pool's new funding for the epoch divided by 2,490. A provider or extender enters its country's draw when it was online, passing its network operator's checks and in that country for at least half of the epoch, and is active at its end. Miners in one /29 IPv4 or /48 IPv6 block share one entry.",
             "When the epoch ends, each operator commits its list of entries on chain, and with it a secret of its own. A drand round published after that commitment, mixed with that secret, then picks up to five winners per country and role; with five entries or fewer, each wins a slot. The operator publishes the secret with the epoch's payout root, so anyone can check every draw. A slot with no winner carries forward into its country's pot for that role, and each winner takes its own slot and a fifth of that pot, at most 5 α per award; a client that wins as provider and as extender has two awards. What the cap holds back stays in the pot.",
             "From epoch 13, capture the flag gets 1/10 of the providers' share of SN25 emission, the provider pools 4/10 and the top-level miners 5/10. Through epoch 12, the provider pools get 7/10 and the top-level miners 3/10, so the provider pools' part becomes smaller and the top-level miners' part larger. The providers' share itself is 10% of SN25's miner emission. A rise to 15% is planned for the first half of January: UR's validator would then weight 15% for the providers, and the Network Capacity Reserve's part would fall from 90% to 85%. Each validator sets its own weights. Providers would be paid the full 15% only once the other validators weight it too; while some still weight 10%, it would be less. For the same share of the usage, a provider in the pool gets about 43% less alpha from epoch 13 than through epoch 12 (4/10 instead of 7/10 of the providers' share). With a providers' share of 15%, it would be about 14% less (6% instead of 7% of the miner emission). Both hold as long as the emission stays the same and top-level miners are weighted. While no top-level miner is weighted, the provider pools also get the top-level miners' share. At epoch 4's scale, and with all validators weighting it, capture the flag gets about 119.58 α an epoch, and a slot is worth about 0.048 α; for a whole epoch at 15%, that would be about 179.38 α and 0.072 α. These figures are not a forecast. Rewards are paid in alpha, whose value changes and can fall, and what a miner receives depends on its uptime, on how many others are eligible in its country and on the network's emission.",
-            "Winners are paid to the payout wallet the provider pool already uses, so there is nothing new to sign. Epoch 13 ends about January 8 at 22:26 UTC. Its draw follows, and its capture the flag claims open with its pool claims, in the same claim flow, once the validator has approved its root and the 14,400-block challenge period has passed: between about January 10 and January 12, depending on when the root is committed. Claims never expire. URnetwork does not touch and is not responsible for any user funds. ur.xyz/ctf shows every country's slots and counts down to the start. A validator needs an sn build that contains commit 3eb0575b, from sn main or a later release. It admits Bittensor's runtime 607 and weights the capture the flag pool by default. The release v2026.12.22-1131888770 doesn't admit any runtime after 602. For the planned 15%, it will need a newer release, which this page will name, and a treasury approval of its own signed for 15%. Miners do not need to do anything.",
+            "Winners are paid to the payout wallet the provider pool already uses, so there is nothing new to sign. Epoch 13 ends about January 8 at 22:26 UTC. Its draw follows, and its capture the flag claims open with its pool claims, in the same claim flow, once the validator has approved its root and the 14,400-block challenge period has passed: between about January 10 and January 12, depending on when the root is committed. Claims never expire. URnetwork does not touch and is not responsible for any user funds. ur.xyz/ctf shows every country's slots and counts down to the start. A validator needs an sn build that contains commit e23a5e77, from sn main or a later release. It admits Bittensor's runtime 608 and weights the capture the flag pool by default. The release v2026.12.22-1131888770 doesn't admit any runtime after 602. For the planned 15%, it will need a newer release, which this page will name, and a treasury approval of its own signed for 15%. Miners do not need to do anything.",
         ],
         link: { label: 'Read the full notice', href: 'https://github.com/urfoundation/sn/blob/main/mainnet/notices/2026-12-31-capture-the-flag-starts-epoch-13.md' },
+    },
+    {
+        // to miners who use the provider's fleet commands: the document that lets them run on runtime 608, and names 604 and 607 too
+        // (sn mainnet/fleet-runtime-authority/catalog-604-607-608.json). True only once that file is on sn's main branch. The releases
+        // it names were run with the document against a simulated node that answers as 604, as 606, as 607 and as 608
+        id: 'notice-fleet-document-runtimes-604-607-608',
+        date: 'January 1, 2027',
+        title: 'Provider fleet commands work again on Bittensor runtime 608',
+        paragraphs: [
+            "Bittensor switched to runtime 608 on December 31 (block 9,844,527). The provider's fleet commands check a document that names exactly the runtime that runs, so they stopped with the one for 604 and 607. The new document, catalog-604-607-608.json, names 604, 607 and 608: please download it, as the miner guide says; it replaces catalog-604-607.json. The provider releases from v2026.12.17 on accept it; you don't need to register or bind again.",
+        ],
+        link: { label: 'The miner guide', href: '/docs/miner/advanced' },
     },
 ];
 

@@ -14,6 +14,11 @@ export default {
                 'Die vollständige Mitteilung im sn-Repo',
             ],
         },
+        'providers-drawn-by-measured-speed': {
+            title: 'Schnellere Provider häufiger ausgewählt',
+            detail: 'Ab dem Server-Release des Netzbetreibers vom 1. Januar werden Clients Provider nach ihrer gemessenen Geschwindigkeit angeboten. Mindestens einmal am Tag lädt die Netzwerkprüfung über jeden Provider eine kleine Datei herunter. Ein Provider, der 2 MB/s (16 Mbit/s) erreicht oder so schnell ist, wie es seine Entfernung zulässt, behält sein volles Auswahlgewicht. Ein langsamerer wird im Verhältnis seltener angeboten, bis hinunter auf ein Zehntel seines Gewichts, und wird daher meist weniger Verkehr transportieren und weniger verdienen. Ein Provider ohne Messung zählt bis zu seiner ersten zur Hälfte. Kein Provider wird wegen seiner Geschwindigkeit von der Liste genommen. Der Provider-Status zeigt das daraus resultierende Auswahlgewicht.',
+            sources: [],
+        },
         'capture-the-flag-starts': {
             title: 'Capture the Flag startet',
             detail: 'Capture the Flag startet mit Epoche 13, in Block 9.852.028. Jeder Netzbetreiber hat in jeder Epoche in jedem der 249 Länder nach ISO 3166-1 fünf Provider-Slots und fünf Extender-Slots. Epoche 13 endet etwa am 8. Januar um 22:26 UTC. Ihre Zufallsauswahl folgt danach, und ihre Claims öffnen mit den Pool-Claims der Epoche.',

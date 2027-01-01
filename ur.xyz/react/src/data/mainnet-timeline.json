@@ -813,6 +813,14 @@
       ]
     },
     {
+      "id": "providers-drawn-by-measured-speed",
+      "date": "2027-01-01",
+      "status": "done",
+      "title": "Faster providers drawn more",
+      "detail": "From the network operator's server release of January 1, clients are offered providers by their measured speed. At least once a day, the network check downloads a small file through every provider. A provider that reaches 2 MB/s (16 Mbit/s), or is as fast as its distance allows, keeps its full selection weight. A slower one is offered less often in proportion, down to a tenth of its weight, so it will usually carry less traffic and earn less. A provider without a measurement yet counts half until its first one. No provider is taken off the list for its speed. The provider status shows the selection weight that results.",
+      "sources": []
+    },
+    {
       "id": "capture-the-flag-starts",
       "date": "2027-01-01T22:26Z",
       "status": "scheduled",

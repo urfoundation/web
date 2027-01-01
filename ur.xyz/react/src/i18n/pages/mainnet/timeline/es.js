@@ -14,6 +14,11 @@ export default {
                 'El aviso completo en el repositorio sn',
             ],
         },
+        'providers-drawn-by-measured-speed': {
+            title: 'Los proveedores más rápidos se seleccionan más',
+            detail: 'Desde la versión del servidor del operador de red del 1 de enero, a los clientes se les ofrecen proveedores según su velocidad medida. Al menos una vez al día, la comprobación de red descarga un archivo pequeño a través de cada proveedor. Un proveedor que alcanza 2 MB/s (16 Mbps), o que es tan rápido como permite su distancia, conserva todo su peso de selección. Uno más lento se ofrece con menos frecuencia, en proporción, hasta una décima parte de su peso, así que normalmente transportará menos tráfico y ganará menos. Un proveedor que aún no tiene una medición cuenta la mitad hasta la primera. Ningún proveedor se quita de la lista por su velocidad. El estado del proveedor muestra el peso de selección resultante.',
+            sources: [],
+        },
         'capture-the-flag-starts': {
             title: 'Captura la bandera empieza',
             detail: 'Captura la bandera empieza con la época 13, en el bloque 9.852.028. Cada operador de red tiene cinco slots de proveedores y cinco de extensores en cada uno de los 249 países de la ISO 3166-1 en cada época. La época 13 termina hacia las 22:26 UTC del 8 de enero. Después llega su selección aleatoria, y sus reclamaciones se abren con las del pool de esa época.',

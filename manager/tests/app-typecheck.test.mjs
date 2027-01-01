@@ -32,6 +32,7 @@ const CHECKED = [
 	"src/services/apiKeyFlow.ts",
 	"src/services/authClientFlow.ts",
 	"src/services/windowSize.ts",
+	"src/services/providerStats.ts",
 	"src/services/redeemFlow.ts",
 	"src/services/bulkRemoveFlow.ts",
 	"src/services/flows.ts",
@@ -46,6 +47,7 @@ const CHECKED = [
 	"src/components/RedeemTransferBalanceCodeModal.tsx",
 	"src/components/PasswordResetModal.tsx",
 	"src/components/BulkDeleteForm.tsx",
+	"src/components/StatsSection.tsx",
 ];
 
 /** TypeScript spells paths with forward slashes, whatever the platform */

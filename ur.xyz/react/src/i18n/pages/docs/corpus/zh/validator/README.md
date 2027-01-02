@@ -30,7 +30,7 @@ UR 验证者运行在 **Bittensor SN25，netuid 25** 上。当前的 [`sn/valida
 
 验证者以 `urnetwork-validator-<version>.tar.gz` 的形式发布在 [build 版本发布页面](https://github.com/urnetwork/build/releases)上。该压缩包为每个平台包含一个二进制文件，位于 `<os>/<arch>/validator`，适用于 Linux 和 macOS。主网验证者运行 Linux 二进制文件，即 `linux/amd64` 或 `linux/arm64`（请参阅[开始之前](#what-do-you-need-before-you-start)）：
 
-请使用 v2027 或更新的版本。Bittensor 自 2026年12月31日 起运行 runtime 608，v2027 之前的版本都不支持它：较旧的验证者不会设置权重。如果发布页面上还没有 v2027，请按下文从源代码构建，使用 `sn` main。
+请使用 v2027 或更新的版本。Bittensor 自 2026年12月31日 起运行 runtime 608，v2027 之前的版本都不支持它：较旧的验证者不会设置权重。如果发布页面上还没有 v2027，请按下文从源代码构建，使用 `sn` `main`。
 
 ```bash
 VERSION=2027.M.D-NUMBER   # the latest tag on the releases page, without the leading v

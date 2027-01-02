@@ -30,7 +30,7 @@ Download a release build of the validator, or build it from source.
 
 The validator ships as `urnetwork-validator-<version>.tar.gz` on the [build releases page](https://github.com/urnetwork/build/releases). The tarball holds one binary per platform at `<os>/<arch>/validator`, for Linux and macOS. A mainnet validator runs the Linux binary, `linux/amd64` or `linux/arm64` (see [Before you start](#what-do-you-need-before-you-start)):
 
-Take v2027 or newer. Bittensor has run runtime 608 since December 31, 2026, and no release before v2027 admits it: an older validator sets no weights. If the releases page shows no v2027 yet, build from source as below, from `sn` main.
+Take v2027 or newer. Bittensor has run runtime 608 since December 31, 2026, and no release before v2027 admits it: an older validator sets no weights. If the releases page shows no v2027 yet, build from source as below, from `sn` `main`.
 
 ```bash
 VERSION=2027.M.D-NUMBER   # the latest tag on the releases page, without the leading v

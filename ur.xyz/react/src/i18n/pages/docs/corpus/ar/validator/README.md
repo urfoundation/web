@@ -30,8 +30,10 @@ description: ثبّت مُصادِق SN25 الحالي وشغّله، وجهّز
 
 يُوزَّع المُصادِق باسم `urnetwork-validator-<version>.tar.gz` على [صفحة نسخ build](https://github.com/urnetwork/build/releases). يضم الأرشيف ملفًا تنفيذيًا واحدًا لكل منصة في المسار `<os>/<arch>/validator`، لنظامي Linux وmacOS. يشغّل مُصادِق الشبكة الرئيسية الملف التنفيذي لـ Linux، `linux/amd64` أو `linux/arm64` (راجع [قبل أن تبدأ](#what-do-you-need-before-you-start)):
 
+استخدم الإصدار v2027 أو أحدث. تعمل Bittensor على runtime 608 منذ 31 ديسمبر 2026، ولا يدعمه أي إصدار قبل v2027: فالمُصادِق الأقدم لا يعيّن أي أوزان. وإذا لم تعرض صفحة الإصدارات أي إصدار v2027 بعد، فابنِه من المصدر كما هو موضّح أدناه، من `sn` main.
+
 ```bash
-VERSION=2026.12.22-1131888770   # the latest tag on the releases page, without the leading v
+VERSION=2027.M.D-NUMBER   # the latest tag on the releases page, without the leading v
 curl -fSsL -o urnetwork-validator.tar.gz \
   "https://github.com/urnetwork/build/releases/download/v${VERSION}/urnetwork-validator-${VERSION}.tar.gz"
 tar -xzf urnetwork-validator.tar.gz

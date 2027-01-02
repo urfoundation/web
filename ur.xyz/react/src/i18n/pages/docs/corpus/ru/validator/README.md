@@ -30,8 +30,10 @@ description: Установка и запуск текущего валидат�
 
 Валидатор распространяется как `urnetwork-validator-<version>.tar.gz` на [странице выпусков build](https://github.com/urnetwork/build/releases). Архив содержит по одному бинарному файлу на платформу по пути `<os>/<arch>/validator` для Linux и macOS. Валидатор в mainnet использует бинарный файл для Linux, `linux/amd64` или `linux/arm64` (см. [Перед началом](#what-do-you-need-before-you-start)):
 
+Берите v2027 или новее. Bittensor работает на runtime 608 с 31 декабря 2026 года, и ни один выпуск до v2027 его не поддерживает: более старый валидатор не устанавливает веса. Если на странице выпусков ещё нет v2027, соберите из исходного кода, как описано ниже, из `sn` main.
+
 ```bash
-VERSION=2026.12.22-1131888770   # the latest tag on the releases page, without the leading v
+VERSION=2027.M.D-NUMBER   # the latest tag on the releases page, without the leading v
 curl -fSsL -o urnetwork-validator.tar.gz \
   "https://github.com/urnetwork/build/releases/download/v${VERSION}/urnetwork-validator-${VERSION}.tar.gz"
 tar -xzf urnetwork-validator.tar.gz
